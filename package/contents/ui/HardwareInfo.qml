@@ -37,12 +37,15 @@ Window {
         const d = devices.find(x => x.key === current);
         return d ? d.title : "";
     }
-    readonly property string command: {
+    // built when loading, not as a binding: in onCurrentChanged a binding on
+    // `current` may still hold the previous device's command
+    function commandFor(key) {
         const script = Qt.resolvedUrl("../code/hw-info.sh").toString().replace(/^file:\/\//, "");
-        const arg = current === "system" ? "system"
-                  : /^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(current) ? current : "";
+        const arg = key === "system" ? "system"
+                  : /^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(key) ? key : "";
         return arg ? "sh '" + script + "' " + arg : "";
     }
+    property string pending: ""       // source whose answer is awaited
 
     function openFor(key) {
         current = devices.some(d => d.key === key) ? key : (devices.length ? devices[0].key : "");
@@ -58,10 +61,12 @@ Window {
     function load() {
         rows = [];
         copied = false;
-        if (!command) return;
+        const cmd = commandFor(current);
+        if (!cmd) { loading = false; pending = ""; return; }
         loading = true;
         // a new source string each time: the engine would otherwise hand back the old result
-        exec.connectSource(command + " #" + Date.now());
+        pending = cmd + " #" + Date.now();
+        exec.connectSource(pending);
     }
     onCurrentChanged: if (visible) load()
 
@@ -77,7 +82,7 @@ Window {
         connectedSources: []
         onNewData: (source, data) => {
             disconnectSource(source);
-            if (source.split(" #")[0] !== info.command) return;   // an older device
+            if (source !== info.pending) return;   // an older request (other tab)
             info.loading = false;
             const out = String(data["stdout"] || "");
             info.rows = info.current === "system" ? HwInfo.systemRows(out, info.fmt, UpdateCheck.current)
