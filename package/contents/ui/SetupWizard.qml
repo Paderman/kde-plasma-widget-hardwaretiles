@@ -61,6 +61,10 @@ Item {
     readonly property color hl: Kirigami.Theme.highlightColor
 
     onGpusChanged: if (!touched && !chosen.length && gpus.length) chosen = [Hardware.pickGpu(probe.hw, preselect).addr]
+    // The widget reads its hardware only once at start. Started again later (settings),
+    // the wizard would build the tiles from that old picture – e.g. fan names
+    // changed in /etc/sensors.d since then. So it looks again when it opens.
+    Component.onCompleted: if (probe && probe.ready && !probe.running) probe.refresh()
 
     function setOpt(k, v) { const o = Object.assign({}, opts); o[k] = v; opts = o; }
 
