@@ -39,6 +39,8 @@ function about(cfg, translate) {
         return tr("How busy the video unit of the graphics built into the processor is – playing, recording or converting videos. Only programs of your user are counted.");
     if (cfg.source === "igpu" && cfg.key === "memory")
         return tr("Graphics built into the processor have no memory of their own – they use part of the main memory. This shows how much the programs using them occupy right now.");
+    if (cfg.source === "igpu" && cfg.key === "throttle")
+        return tr("Shows whether and why the graphics built into the processor is currently running below its possible clock.");
     if (cfg.source === "igpu" && cfg.key === "clock")
         return tr("Current clock of the graphics built into the processor. 0 MHz means it is asleep – normal when it has nothing to do.");
     if (cfg.source === "igpu")

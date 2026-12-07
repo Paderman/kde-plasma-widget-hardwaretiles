@@ -21,11 +21,11 @@ msgstr ""
 msgid "Sensors"
 msgstr "Датчики"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1261
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1262
 msgid "Notifications"
 msgstr "Сповіщення"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1230
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1231
 msgid "Appearance"
 msgstr "Вигляд"
 
@@ -47,8 +47,14 @@ msgid "Restart Plasma desktop?"
 msgstr "Перезапустити робочий стіл Plasma?"
 
 #: package/contents/ui/ConfigAbout.qml:57
-msgid "Desktop, panels and widgets disappear for a few seconds and then start again. Open programs keep running. This settings window closes – changes that have not been applied are lost."
-msgstr "Робочий стіл, панелі та віджети зникнуть на кілька секунд і запустяться знову. Відкриті програми продовжать працювати. Це вікно налаштувань закриється – незастосовані зміни буде втрачено."
+msgid ""
+"Desktop, panels and widgets disappear for a few seconds and then start "
+"again. Open programs keep running. This settings window closes – changes "
+"that have not been applied are lost."
+msgstr ""
+"Робочий стіл, панелі та віджети зникнуть на кілька секунд і запустяться "
+"знову. Відкриті програми продовжать працювати. Це вікно налаштувань "
+"закриється – незастосовані зміни буде втрачено."
 
 #: package/contents/ui/ConfigAbout.qml:61
 msgid "Restart"
@@ -85,8 +91,11 @@ msgid "Hardware not detected"
 msgstr "Обладнання не розпізнано"
 
 #: package/contents/ui/ConfigAbout.qml:121
-msgid "“Report a problem” and “Hardware not detected” each open a form on GitHub."
-msgstr "«Повідомити про проблему» та «Обладнання не розпізнано» відкривають форму на GitHub."
+msgid ""
+"“Report a problem” and “Hardware not detected” each open a form on GitHub."
+msgstr ""
+"«Повідомити про проблему» та «Обладнання не розпізнано» відкривають форму на"
+" GitHub."
 
 #: package/contents/ui/ConfigAbout.qml:128
 msgid "Updates:"
@@ -97,8 +106,12 @@ msgid "Look for new versions once a week"
 msgstr "Перевіряти наявність нових версій раз на тиждень"
 
 #: package/contents/ui/ConfigAbout.qml:136
-msgid "Once a week the widget asks GitHub for the newest version number and shows a note in the widget when a new version is out."
-msgstr "Раз на тиждень віджет запитує в GitHub номер найновішої версії та показує у віджеті сповіщення, коли виходить нова версія."
+msgid ""
+"Once a week the widget asks GitHub for the newest version number and shows a"
+" note in the widget when a new version is out."
+msgstr ""
+"Раз на тиждень віджет запитує в GitHub номер найновішої версії та показує у "
+"віджеті сповіщення, коли виходить нова версія."
 
 #: package/contents/ui/ConfigAbout.qml:141
 msgid "Check now"
@@ -120,17 +133,33 @@ msgstr "Ще не опубліковано жодної версії."
 msgid "GitHub could not be reached (%1)."
 msgstr "Не вдалося зв'язатися з GitHub (%1)."
 
-#: package/contents/ui/ConfigAbout.qml:165 package/contents/ui/FullView.qml:588
+#: package/contents/ui/ConfigAbout.qml:165
+#: package/contents/ui/FullView.qml:588
 msgid "Open download page"
 msgstr "Відкрити сторінку завантаження"
 
 #: package/contents/ui/ConfigAbout.qml:170
-msgid "Installed via “Get New Widgets” or Discover? Then Discover installs updates for you – the check here only informs you."
-msgstr "Встановлено через «Отримати нові віджети» або Discover? Тоді Discover сам встановлює оновлення – перевірка тут лише інформує."
+msgid ""
+"Installed via “Get New Widgets” or Discover? Then Discover installs updates "
+"for you – the check here only informs you."
+msgstr ""
+"Встановлено через «Отримати нові віджети» або Discover? Тоді Discover сам "
+"встановлює оновлення – перевірка тут лише інформує."
 
 #: package/contents/ui/ConfigAbout.qml:180
-msgid "Privacy: the check only runs when you allow it or click “Check now”. Your computer then asks api.github.com for the newest version number. GitHub sees your IP address, as with any website visit; Hardware Tiles sends no other data and keeps no statistics. Details: <a href=\"%1\">GitHub privacy statement</a>."
-msgstr "Конфіденційність: перевірка виконується, лише якщо ви її дозволили або натиснули «Перевірити зараз». Комп'ютер запитує в api.github.com номер останньої версії. GitHub бачить вашу IP-адресу, як під час будь-якого відвідування сайту; Hardware Tiles не надсилає жодних інших даних і не веде статистики. Докладніше: <a href=\"%1\">заява про конфіденційність GitHub</a>."
+msgid ""
+"Privacy: the check only runs when you allow it or click “Check now”. Your "
+"computer then asks api.github.com for the newest version number. GitHub sees"
+" your IP address, as with any website visit; Hardware Tiles sends no other "
+"data and keeps no statistics. Details: <a href=\"%1\">GitHub privacy "
+"statement</a>."
+msgstr ""
+"Конфіденційність: перевірка виконується, лише якщо ви її дозволили або "
+"натиснули «Перевірити зараз». Комп'ютер запитує в api.github.com номер "
+"останньої версії. GitHub бачить вашу IP-адресу, як під час будь-якого "
+"відвідування сайту; Hardware Tiles не надсилає жодних інших даних і не веде "
+"статистики. Докладніше: <a href=\"%1\">заява про конфіденційність "
+"GitHub</a>."
 
 #: package/contents/ui/ConfigAbout.qml:187
 msgid "Troubleshooting:"
@@ -141,8 +170,15 @@ msgid "Restart Plasma desktop …"
 msgstr "Перезапустити робочий стіл Plasma…"
 
 #: package/contents/ui/ConfigAbout.qml:194
-msgid "Helps when the widget or the desktop no longer reacts properly, e.g. after an update. Same as “systemctl --user restart plasma-plasmashell” in a terminal. If it happens again, please report it with “Report a problem”."
-msgstr "Допомагає, якщо віджет або робочий стіл перестали нормально реагувати, наприклад після оновлення. Те саме, що “systemctl --user restart plasma-plasmashell” у терміналі. Якщо це повториться, повідомте про це кнопкою «Повідомити про проблему»."
+msgid ""
+"Helps when the widget or the desktop no longer reacts properly, e.g. after "
+"an update. Same as “systemctl --user restart plasma-plasmashell” in a "
+"terminal. If it happens again, please report it with “Report a problem”."
+msgstr ""
+"Допомагає, якщо віджет або робочий стіл перестали нормально реагувати, "
+"наприклад після оновлення. Те саме, що “systemctl --user restart plasma-"
+"plasmashell” у терміналі. Якщо це повториться, повідомте про це кнопкою "
+"«Повідомити про проблему»."
 
 #: package/contents/ui/ConfigAbout.qml:202
 msgid "Plasma could not be restarted: %1"
@@ -157,23 +193,32 @@ msgid "Notify on critical values"
 msgstr "Сповіщати про критичні значення"
 
 #: package/contents/ui/ConfigAlerts.qml:48
-msgid "Critical notifications stay until you close them and also appear in “Do not disturb” mode."
-msgstr "Критичні сповіщення залишаються, доки ви їх не закриєте, і показуються навіть у режимі «Не турбувати»."
+msgid ""
+"Critical notifications stay until you close them and also appear in “Do not "
+"disturb” mode."
+msgstr ""
+"Критичні сповіщення залишаються, доки ви їх не закриєте, і показуються "
+"навіть у режимі «Не турбувати»."
 
 #: package/contents/ui/ConfigAlerts.qml:56
 msgid "Also when the warning threshold is reached"
 msgstr "Також при досягненні порогу попередження"
 
 #: package/contents/ui/ConfigAlerts.qml:59
-msgid "Without this, only critical values (red) notify. With it, the warning threshold (orange) notifies too."
-msgstr "Без цього параметра сповіщають лише критичні значення (червоний). З ним сповіщає й поріг попередження (помаранчевий)."
+msgid ""
+"Without this, only critical values (red) notify. With it, the warning "
+"threshold (orange) notifies too."
+msgstr ""
+"Без цього параметра сповіщають лише критичні значення (червоний). З ним "
+"сповіщає й поріг попередження (помаранчевий)."
 
 #: package/contents/ui/ConfigAlerts.qml:67
 msgid "All-clear when the value is back to normal"
 msgstr "Скасовувати тривогу, коли значення знову в нормі"
 
 #: package/contents/ui/ConfigAlerts.qml:70
-msgid "One more notification as soon as the value drops below the threshold again."
+msgid ""
+"One more notification as soon as the value drops below the threshold again."
 msgstr "Ще одне сповіщення, щойно значення знову опуститься нижче порогу."
 
 #: package/contents/ui/ConfigAlerts.qml:77
@@ -188,8 +233,12 @@ msgstr[1] "%1 секунди"
 msgstr[2] "%1 секунд"
 
 #: package/contents/ui/ConfigAlerts.qml:88
-msgid "A notification is triggered when a value stays above its threshold for this long – short spikes are ignored."
-msgstr "Сповіщення спрацьовує, коли значення залишається вище порогу протягом цього часу – короткі сплески ігноруються."
+msgid ""
+"A notification is triggered when a value stays above its threshold for this "
+"long – short spikes are ignored."
+msgstr ""
+"Сповіщення спрацьовує, коли значення залишається вище порогу протягом цього "
+"часу – короткі сплески ігноруються."
 
 #: package/contents/ui/ConfigAlerts.qml:92
 msgid "Warn again only:"
@@ -200,8 +249,12 @@ msgid "%1 below the threshold"
 msgstr "%1 нижче порогу"
 
 #: package/contents/ui/ConfigAlerts.qml:103
-msgid "You are warned again only after the value has dropped below the threshold by this margin in between – in the sensor's unit, e.g. 3 °C or 3 %."
-msgstr "Повторне попередження з'явиться, лише якщо значення в проміжку опуститься нижче порогу на цю величину – в одиницях датчика, наприклад 3 °C або 3 %."
+msgid ""
+"You are warned again only after the value has dropped below the threshold by"
+" this margin in between – in the sensor's unit, e.g. 3 °C or 3 %."
+msgstr ""
+"Повторне попередження з'явиться, лише якщо значення в проміжку опуститься "
+"нижче порогу на цю величину – в одиницях датчика, наприклад 3 °C або 3 %."
 
 #: package/contents/ui/ConfigAlerts.qml:107
 msgid "Repeat at the earliest after:"
@@ -215,12 +268,20 @@ msgstr[1] "%1 хвилини"
 msgstr[2] "%1 хвилин"
 
 #: package/contents/ui/ConfigAlerts.qml:118
-msgid "The same sensor notifies at the same level at most once within this time. If it gets worse – from warning to critical – you are notified at once."
-msgstr "Той самий датчик сповіщає на тому самому рівні не частіше одного разу за цей час. Якщо стає гірше – з попередження до критичного, – сповіщення надходить одразу."
+msgid ""
+"The same sensor notifies at the same level at most once within this time. If"
+" it gets worse – from warning to critical – you are notified at once."
+msgstr ""
+"Той самий датчик сповіщає на тому самому рівні не частіше одного разу за цей"
+" час. Якщо стає гірше – з попередження до критичного, – сповіщення надходить"
+" одразу."
 
 #: package/contents/ui/ConfigAlerts.qml:126
-msgid "Thresholds and the “Notify” switch are set per sensor on the “Sensors” page."
-msgstr "Пороги та перемикач «Сповіщати» задаються для кожного датчика на сторінці «Датчики»."
+msgid ""
+"Thresholds and the “Notify” switch are set per sensor on the “Sensors” page."
+msgstr ""
+"Пороги та перемикач «Сповіщати» задаються для кожного датчика на сторінці "
+"«Датчики»."
 
 #: package/contents/ui/ConfigAlerts.qml:129
 msgid "Graphics card fans"
@@ -235,8 +296,19 @@ msgid "Warn when a fan stands still or runs too slowly"
 msgstr "Попереджати, якщо вентилятор стоїть або обертається надто повільно"
 
 #: package/contents/ui/ConfigAlerts.qml:139
-msgid "For NVIDIA cards whose driver reports the measured fan speed. A fan that stands still for 15 seconds although the card wants it to turn is critical. A fan that runs clearly slower than the other fans of the card at the same setting for 30 seconds is a warning – the comparison needs at least two fans. Fans that the card switches off when idle do not trigger anything."
-msgstr "Для карт NVIDIA, драйвер яких повідомляє виміряні оберти. Вентилятор, що стоїть 15 секунд, хоча карта вимагає обертання, — критичний стан. Вентилятор, який 30 секунд обертається помітно повільніше за інші вентилятори карти за того самого налаштування, викликає попередження; для порівняння потрібно щонайменше два вентилятори. Вентилятори, які карта вимикає у простої, нічого не викликають."
+msgid ""
+"For NVIDIA cards whose driver reports the measured fan speed. A fan that "
+"stands still for 15 seconds although the card wants it to turn is critical. "
+"A fan that runs clearly slower than the other fans of the card at the same "
+"setting for 30 seconds is a warning – the comparison needs at least two "
+"fans. Fans that the card switches off when idle do not trigger anything."
+msgstr ""
+"Для карт NVIDIA, драйвер яких повідомляє виміряні оберти. Вентилятор, що "
+"стоїть 15 секунд, хоча карта вимагає обертання, — критичний стан. "
+"Вентилятор, який 30 секунд обертається помітно повільніше за інші "
+"вентилятори карти за того самого налаштування, викликає попередження; для "
+"порівняння потрібно щонайменше два вентилятори. Вентилятори, які карта "
+"вимикає у простої, нічого не викликають."
 
 #: package/contents/ui/ConfigAlerts.qml:143
 msgid "Too slow below:"
@@ -252,21 +324,34 @@ msgid "%1 % of the fastest fan"
 msgstr "%1 % від найшвидшого вентилятора"
 
 #: package/contents/ui/ConfigAlerts.qml:156
-msgid "A fan counts as too slow when it turns slower than this share of the fastest fan of the card. “Off”: only a fan that stands still is reported."
-msgstr "Вентилятор вважається надто повільним, якщо обертається повільніше за цю частку найшвидшого вентилятора карти. «Вимк.»: повідомляється лише про вентилятор, що зупинився."
+msgid ""
+"A fan counts as too slow when it turns slower than this share of the fastest"
+" fan of the card. “Off”: only a fan that stands still is reported."
+msgstr ""
+"Вентилятор вважається надто повільним, якщо обертається повільніше за цю "
+"частку найшвидшого вентилятора карти. «Вимк.»: повідомляється лише про "
+"вентилятор, що зупинився."
 
 #: package/contents/ui/ConfigAlerts.qml:165
 msgid "Send test notification"
 msgstr "Надіслати тестове сповіщення"
 
 #: package/contents/ui/ConfigAlerts.qml:169
-msgid "Sends a sample notification, so you can see what it looks like and whether it arrives."
-msgstr "Надсилає пробне сповіщення, щоб побачити, як воно виглядає і чи воно надходить."
+msgid ""
+"Sends a sample notification, so you can see what it looks like and whether "
+"it arrives."
+msgstr ""
+"Надсилає пробне сповіщення, щоб побачити, як воно виглядає і чи воно "
+"надходить."
 
 #: package/contents/ui/ConfigAlerts.qml:179
 #: package/contents/ui/ConfigAppearance.qml:326
-msgid "Reset a single setting: right-click it, or click it with the middle mouse button (scroll wheel)."
-msgstr "Скинути окреме налаштування: клацання правою кнопкою або середньою кнопкою миші (коліщатком) на ньому."
+msgid ""
+"Reset a single setting: right-click it, or click it with the middle mouse "
+"button (scroll wheel)."
+msgstr ""
+"Скинути окреме налаштування: клацання правою кнопкою або середньою кнопкою "
+"миші (коліщатком) на ньому."
 
 #: package/contents/ui/ConfigAlerts.qml:184
 #: package/contents/ui/ConfigAppearance.qml:331
@@ -275,12 +360,20 @@ msgstr "Відновити типові значення"
 
 #: package/contents/ui/ConfigAlerts.qml:195
 #: package/contents/ui/ConfigAppearance.qml:342
-msgid "Reset. It takes effect only after “Apply” – “Cancel” keeps everything as it was."
-msgstr "Скинуто. Зміни набудуть чинності лише після «Застосувати» – «Скасувати» залишить усе як було."
+msgid ""
+"Reset. It takes effect only after “Apply” – “Cancel” keeps everything as it "
+"was."
+msgstr ""
+"Скинуто. Зміни набудуть чинності лише після «Застосувати» – «Скасувати» "
+"залишить усе як було."
 
 #: package/contents/ui/ConfigAlerts.qml:196
-msgid "Only affects the general settings on this page – your sensor tiles, their thresholds and the per-sensor “Notify” switch are kept."
-msgstr "Стосується лише загальних налаштувань на цій сторінці – плитки датчиків, їхні пороги та перемикач «Сповіщати» для кожного датчика зберігаються."
+msgid ""
+"Only affects the general settings on this page – your sensor tiles, their "
+"thresholds and the per-sensor “Notify” switch are kept."
+msgstr ""
+"Стосується лише загальних налаштувань на цій сторінці – плитки датчиків, "
+"їхні пороги та перемикач «Сповіщати» для кожного датчика зберігаються."
 
 #: package/contents/ui/ConfigAlerts.qml:206
 msgid "VRAM temperature critical: 102 °C"
@@ -299,14 +392,18 @@ msgid "Columns:"
 msgstr "Стовпці:"
 
 #: package/contents/ui/ConfigAppearance.qml:83
-#: package/contents/ui/ConfigSensors.qml:465
-#: package/contents/ui/ConfigSensors.qml:657
+#: package/contents/ui/ConfigSensors.qml:480
+#: package/contents/ui/ConfigSensors.qml:679
 msgid "Automatic"
 msgstr "Автоматично"
 
 #: package/contents/ui/ConfigAppearance.qml:88
-msgid "“Automatic”: the number of columns at which the tiles get biggest in the widget's size."
-msgstr "«Автоматично»: кількість стовпців, за якої плитки найбільші за розміру віджета."
+msgid ""
+"“Automatic”: the number of columns at which the tiles get biggest in the "
+"widget's size."
+msgstr ""
+"«Автоматично»: кількість стовпців, за якої плитки найбільші за розміру "
+"віджета."
 
 #: package/contents/ui/ConfigAppearance.qml:92
 msgid "On the desktop:"
@@ -317,31 +414,41 @@ msgid "Shrink tiles so everything fits without scrolling"
 msgstr "Зменшувати плитки, щоб усе вміщалося без прокручування"
 
 #: package/contents/ui/ConfigAppearance.qml:99
-msgid "All tiles get smaller together until they fit into the widget – no scroll bar needed. Without it, the tiles keep their size and the view can be scrolled."
-msgstr "Усі плитки разом зменшуються, доки не вмістяться у віджет, — без смуги прокручування. Без цього параметра плитки зберігають розмір, а вигляд можна прокручувати."
+msgid ""
+"All tiles get smaller together until they fit into the widget – no scroll "
+"bar needed. Without it, the tiles keep their size and the view can be "
+"scrolled."
+msgstr ""
+"Усі плитки разом зменшуються, доки не вмістяться у віджет, — без смуги "
+"прокручування. Без цього параметра плитки зберігають розмір, а вигляд можна "
+"прокручувати."
 
 #: package/contents/ui/ConfigAppearance.qml:103
 msgid "Tile style:"
 msgstr "Стиль плиток:"
 
 #: package/contents/ui/ConfigAppearance.qml:110
-#: package/contents/ui/FullView.qml:1127
+#: package/contents/ui/FullView.qml:1128
 msgid "Glass (subtle)"
 msgstr "Скло (непомітний)"
 
 #: package/contents/ui/ConfigAppearance.qml:111
-#: package/contents/ui/FullView.qml:1128
+#: package/contents/ui/FullView.qml:1129
 msgid "Filled"
 msgstr "Заливка"
 
 #: package/contents/ui/ConfigAppearance.qml:112
-#: package/contents/ui/FullView.qml:1129
+#: package/contents/ui/FullView.qml:1130
 msgid "Outline (accent colour)"
 msgstr "Контур (колір акценту)"
 
 #: package/contents/ui/ConfigAppearance.qml:118
-msgid "Glass: subtly see-through · Filled: solid surface · Outline: only a frame in the accent colour"
-msgstr "Скло: злегка прозорі · Заливка: непрозора поверхня · Контур: лише рамка акцентного кольору"
+msgid ""
+"Glass: subtly see-through · Filled: solid surface · Outline: only a frame in"
+" the accent colour"
+msgstr ""
+"Скло: злегка прозорі · Заливка: непрозора поверхня · Контур: лише рамка "
+"акцентного кольору"
 
 #: package/contents/ui/ConfigAppearance.qml:122
 msgid "Size:"
@@ -356,8 +463,14 @@ msgid "Background opacity:"
 msgstr "Непрозорість тла:"
 
 #: package/contents/ui/ConfigAppearance.qml:144
-msgid "Only on the desktop. The less background, the more solid the tiles get, so values stay readable on any wallpaper – “Tile opacity” sets how solid they are at 0 %. 100 % background is the normal Plasma background."
-msgstr "Лише на стільниці. Що менше тла, то щільнішими стають плитки, тож значення лишаються читабельними на будь-яких шпалерах; «Непрозорість плиток» задає їхню щільність при 0 %. 100 % тла — звичайне тло Plasma."
+msgid ""
+"Only on the desktop. The less background, the more solid the tiles get, so "
+"values stay readable on any wallpaper – “Tile opacity” sets how solid they "
+"are at 0 %. 100 % background is the normal Plasma background."
+msgstr ""
+"Лише на стільниці. Що менше тла, то щільнішими стають плитки, тож значення "
+"лишаються читабельними на будь-яких шпалерах; «Непрозорість плиток» задає "
+"їхню щільність при 0 %. 100 % тла — звичайне тло Plasma."
 
 #: package/contents/ui/ConfigAppearance.qml:148
 msgid "Tile opacity:"
@@ -365,8 +478,12 @@ msgstr "Непрозорість плиток:"
 
 #: package/contents/ui/ConfigAppearance.qml:159
 #, no-javascript-format
-msgid "How solid the tiles get when the background is faded out completely. Only available below 100 % background."
-msgstr "Наскільки непрозорими стають плитки, коли тло повністю приховано. Доступно лише за тла нижче 100 %."
+msgid ""
+"How solid the tiles get when the background is faded out completely. Only "
+"available below 100 % background."
+msgstr ""
+"Наскільки непрозорими стають плитки, коли тло повністю приховано. Доступно "
+"лише за тла нижче 100 %."
 
 #: package/contents/ui/ConfigAppearance.qml:163
 msgid "Tooltips:"
@@ -377,8 +494,11 @@ msgid "Show details when the mouse pointer rests on a tile"
 msgstr "Показувати подробиці, коли вказівник миші зупиняється на плитці"
 
 #: package/contents/ui/ConfigAppearance.qml:170
-msgid "The tooltip shows the full name, the current values and a short explanation of the tile."
-msgstr "Підказка показує повну назву, поточні значення та коротке пояснення плитки."
+msgid ""
+"The tooltip shows the full name, the current values and a short explanation "
+"of the tile."
+msgstr ""
+"Підказка показує повну назву, поточні значення та коротке пояснення плитки."
 
 #: package/contents/ui/ConfigAppearance.qml:174
 msgid "Tooltip delay:"
@@ -399,8 +519,11 @@ msgid "Immediately"
 msgstr "Одразу"
 
 #: package/contents/ui/ConfigAppearance.qml:188
-msgid "How long the mouse pointer has to rest on a tile before its tooltip appears."
-msgstr "Як довго вказівник миші має залишатися над плиткою, перш ніж з'явиться її підказка."
+msgid ""
+"How long the mouse pointer has to rest on a tile before its tooltip appears."
+msgstr ""
+"Як довго вказівник миші має залишатися над плиткою, перш ніж з'явиться її "
+"підказка."
 
 #: package/contents/ui/ConfigAppearance.qml:192
 msgid "Tooltip duration:"
@@ -412,8 +535,12 @@ msgid "Unlimited"
 msgstr "Без обмеження"
 
 #: package/contents/ui/ConfigAppearance.qml:208
-msgid "“Unlimited”: the tooltip stays as long as the mouse pointer rests on the tile."
-msgstr "«Без обмеження»: підказка лишається, доки вказівник миші перебуває на плитці."
+msgid ""
+"“Unlimited”: the tooltip stays as long as the mouse pointer rests on the "
+"tile."
+msgstr ""
+"«Без обмеження»: підказка лишається, доки вказівник миші перебуває на "
+"плитці."
 
 #: package/contents/ui/ConfigAppearance.qml:212
 msgid "Highlight moved tile:"
@@ -421,38 +548,46 @@ msgstr "Підсвічування переміщеної плитки:"
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/ResetHandler.qml:30
+#: package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "Вимк."
 
 #: package/contents/ui/ConfigAppearance.qml:221
-msgid "In “Edit tiles”: how long a tile flashes at its new place after it was moved."
-msgstr "У режимі «Редагувати плитки»: як довго плитка блимає на новому місці після переміщення."
+msgid ""
+"In “Edit tiles”: how long a tile flashes at its new place after it was "
+"moved."
+msgstr ""
+"У режимі «Редагувати плитки»: як довго плитка блимає на новому місці після "
+"переміщення."
 
 #: package/contents/ui/ConfigAppearance.qml:225
 msgid "Fade out removed tile:"
 msgstr "Згасання видаленої плитки:"
 
 #: package/contents/ui/ConfigAppearance.qml:234
-msgid "In “Edit tiles”: how long a removed tile (× or Delete) turns red and fades out before the others move up. “Off”: it disappears at once."
-msgstr "У «Редагувати плитки»: як довго видалена плитка (× або Delete) червоніє й згасає, перш ніж решта зсунеться. «Вимк.»: зникає одразу."
+msgid ""
+"In “Edit tiles”: how long a removed tile (× or Delete) turns red and fades "
+"out before the others move up. “Off”: it disappears at once."
+msgstr ""
+"У «Редагувати плитки»: як довго видалена плитка (× або Delete) червоніє й "
+"згасає, перш ніж решта зсунеться. «Вимк.»: зникає одразу."
 
 #: package/contents/ui/ConfigAppearance.qml:239
 msgid "Sections per graphics card:"
 msgstr "Розділи для кожної відеокарти:"
 
 #: package/contents/ui/ConfigAppearance.qml:246
-#: package/contents/ui/FullView.qml:1138
+#: package/contents/ui/FullView.qml:1139
 msgid "From two graphics cards"
 msgstr "Від двох відеокарт"
 
 #: package/contents/ui/ConfigAppearance.qml:247
-#: package/contents/ui/FullView.qml:1139
+#: package/contents/ui/FullView.qml:1140
 msgid "Always (even with one card)"
 msgstr "Завжди (навіть з однією картою)"
 
 #: package/contents/ui/ConfigAppearance.qml:248
-#: package/contents/ui/FullView.qml:1140
+#: package/contents/ui/FullView.qml:1141
 msgid "Never (several cards: coloured edge)"
 msgstr "Ніколи (кілька карт: кольорова кромка)"
 
@@ -461,8 +596,11 @@ msgid "Every graphics card gets its own heading, its tiles below it."
 msgstr "Кожна відеокарта отримує власний заголовок, під ним — її плитки."
 
 #: package/contents/ui/ConfigAppearance.qml:262
-msgid "Move, remove or add tiles right in the widget: right-click → “Edit tiles”."
-msgstr "Переміщуйте, видаляйте або додавайте плитки прямо у віджеті: правий клік → «Редагувати плитки»."
+msgid ""
+"Move, remove or add tiles right in the widget: right-click → “Edit tiles”."
+msgstr ""
+"Переміщуйте, видаляйте або додавайте плитки прямо у віджеті: правий клік → "
+"«Редагувати плитки»."
 
 #: package/contents/ui/ConfigAppearance.qml:268
 msgid "Update:"
@@ -473,8 +611,12 @@ msgid "every %1 s"
 msgstr "кожні %1 с"
 
 #: package/contents/ui/ConfigAppearance.qml:278
-msgid "How often the values are read. Shorter looks smoother but costs a little more computing time."
-msgstr "Як часто зчитуються значення. Частіше — плавніше, але потребує трохи більше обчислювального часу."
+msgid ""
+"How often the values are read. Shorter looks smoother but costs a little "
+"more computing time."
+msgstr ""
+"Як часто зчитуються значення. Частіше — плавніше, але потребує трохи більше "
+"обчислювального часу."
 
 #: package/contents/ui/ConfigAppearance.qml:282
 msgid "History in graphs:"
@@ -501,8 +643,12 @@ msgid "Show mini rings"
 msgstr "Показувати міні-кільця"
 
 #: package/contents/ui/ConfigAppearance.qml:306
-msgid "Which sensors appear in the panel is set per entry on the “Sensors” page. The widget's background on the desktop can be switched in edit mode."
-msgstr "Які датчики з'являються на панелі, задається для кожного запису на сторінці «Датчики». Тло віджета на стільниці можна перемкнути в режимі редагування."
+msgid ""
+"Which sensors appear in the panel is set per entry on the “Sensors” page. "
+"The widget's background on the desktop can be switched in edit mode."
+msgstr ""
+"Які датчики з'являються на панелі, задається для кожного запису на сторінці "
+"«Датчики». Тло віджета на стільниці можна перемкнути в режимі редагування."
 
 #: package/contents/ui/ConfigAppearance.qml:313
 msgid "Show labels"
@@ -513,19 +659,33 @@ msgid "Shows the name of the sensor next to the value in the panel."
 msgstr "Показує назву датчика поруч зі значенням на панелі."
 
 #: package/contents/ui/ConfigAppearance.qml:343
-msgid "Only affects the settings on this page – your sensor tiles and notifications are kept."
-msgstr "Стосується лише налаштувань на цій сторінці – плитки датчиків і сповіщення зберігаються."
+msgid ""
+"Only affects the settings on this page – your sensor tiles and notifications"
+" are kept."
+msgstr ""
+"Стосується лише налаштувань на цій сторінці – плитки датчиків і сповіщення "
+"зберігаються."
 
 #: package/contents/ui/ConfigProfiles.qml:43
 msgid "Saved as “%1”."
 msgstr "Збережено як «%1»."
 
 #: package/contents/ui/ConfigProfiles.qml:48
-msgid "“%2” loaded. %1 tile belongs to a graphics card this computer does not have – it stays empty."
-msgid_plural "“%2” loaded. %1 tiles belong to a graphics card this computer does not have – they stay empty."
-msgstr[0] "«%2» завантажено. %1 плитка належить відеокарті, якої немає в цьому комп’ютері, — вона залишиться порожньою."
-msgstr[1] "«%2» завантажено. %1 плитки належать відеокарті, якої немає в цьому комп’ютері, — вони залишаться порожніми."
-msgstr[2] "«%2» завантажено. %1 плиток належать відеокарті, якої немає в цьому комп’ютері, — вони залишаться порожніми."
+msgid ""
+"“%2” loaded. %1 tile belongs to a graphics card this computer does not have "
+"– it stays empty."
+msgid_plural ""
+"“%2” loaded. %1 tiles belong to a graphics card this computer does not have "
+"– they stay empty."
+msgstr[0] ""
+"«%2» завантажено. %1 плитка належить відеокарті, якої немає в цьому "
+"комп’ютері, — вона залишиться порожньою."
+msgstr[1] ""
+"«%2» завантажено. %1 плитки належать відеокарті, якої немає в цьому "
+"комп’ютері, — вони залишаться порожніми."
+msgstr[2] ""
+"«%2» завантажено. %1 плиток належать відеокарті, якої немає в цьому "
+"комп’ютері, — вони залишаться порожніми."
 
 #: package/contents/ui/ConfigProfiles.qml:51
 msgid "“%1” loaded."
@@ -579,8 +739,12 @@ msgid "This profile runs commands"
 msgstr "Цей профіль виконує команди"
 
 #: package/contents/ui/ConfigProfiles.qml:148
-msgid "Some tiles in it run these shell commands on this computer every few seconds:"
-msgstr "Деякі плитки в ньому кожні кілька секунд виконують на цьому комп’ютері такі команди оболонки:"
+msgid ""
+"Some tiles in it run these shell commands on this computer every few "
+"seconds:"
+msgstr ""
+"Деякі плитки в ньому кожні кілька секунд виконують на цьому комп’ютері такі "
+"команди оболонки:"
 
 #: package/contents/ui/ConfigProfiles.qml:150
 msgid "Only import profiles from sources you trust."
@@ -611,15 +775,21 @@ msgid "Rename profile"
 msgstr "Перейменувати профіль"
 
 #: package/contents/ui/ConfigProfiles.qml:200
-msgid "A profile stores the current view: tiles and their order, appearance and notification settings. Loading a profile replaces the view at once – the previous one can be restored."
-msgstr "Профіль зберігає поточний вигляд: плитки та їхній порядок, оформлення й сповіщення. Завантаження профілю одразу замінює вигляд — попередній можна відновити."
+msgid ""
+"A profile stores the current view: tiles and their order, appearance and "
+"notification settings. Loading a profile replaces the view at once – the "
+"previous one can be restored."
+msgstr ""
+"Профіль зберігає поточний вигляд: плитки та їхній порядок, оформлення й "
+"сповіщення. Завантаження профілю одразу замінює вигляд — попередній можна "
+"відновити."
 
 #: package/contents/ui/ConfigProfiles.qml:213
 msgid "The view before the last profile was loaded can be restored."
 msgstr "Вигляд до останнього завантаження профілю можна відновити."
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1173
+#: package/contents/ui/FullView.qml:1174
 msgid "Undo profile change"
 msgstr "Скасувати зміну профілю"
 
@@ -691,26 +861,32 @@ msgid "Export all …"
 msgstr "Експортувати всі…"
 
 #: package/contents/ui/ConfigProfiles.qml:350
-msgid "Exported files can be imported on another computer. Tiles of a graphics card that computer does not have are moved to a card of the same maker; learned fan curves are not part of a profile."
-msgstr "Експортовані файли можна імпортувати на іншому комп’ютері. Плитки відеокарти, якої там немає, переносяться на карту того самого виробника; вивчені криві вентиляторів до профілю не входять."
+msgid ""
+"Exported files can be imported on another computer. Tiles of a graphics card"
+" that computer does not have are moved to a card of the same maker; learned "
+"fan curves are not part of a profile."
+msgstr ""
+"Експортовані файли можна імпортувати на іншому комп’ютері. Плитки "
+"відеокарти, якої там немає, переносяться на карту того самого виробника; "
+"вивчені криві вентиляторів до профілю не входять."
 
 #: package/contents/ui/ConfigSensors.qml:43
-#: package/contents/ui/FullView.qml:1234
+#: package/contents/ui/FullView.qml:1235
 msgid "Ring"
 msgstr "Кільце"
 
 #: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1239
+#: package/contents/ui/FullView.qml:1240
 msgid "Bar"
 msgstr "Смуга"
 
 #: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1244
+#: package/contents/ui/FullView.qml:1245
 msgid "History graph"
 msgstr "Графік історії"
 
 #: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1249
+#: package/contents/ui/FullView.qml:1250
 msgid "Value only"
 msgstr "Лише значення"
 
@@ -722,430 +898,494 @@ msgstr "Крива вентиляторів"
 msgid "New tile"
 msgstr "Нова плитка"
 
-#: package/contents/ui/ConfigSensors.qml:191
+#: package/contents/ui/ConfigSensors.qml:203
 msgid "Main card (%1)"
 msgstr "Основна карта (%1)"
 
-#: package/contents/ui/ConfigSensors.qml:198
+#: package/contents/ui/ConfigSensors.qml:210
 msgid "System overview"
 msgstr "Огляд системи"
 
-#: package/contents/ui/ConfigSensors.qml:199
-msgid "Default tiles for your hardware: graphics card, processor, memory, SSDs, fans"
-msgstr "Типові плитки для вашого обладнання: відеокарта, процесор, пам'ять, SSD, вентилятори"
+#: package/contents/ui/ConfigSensors.qml:211
+msgid ""
+"Default tiles for your hardware: graphics card, processor, memory, SSDs, "
+"fans"
+msgstr ""
+"Типові плитки для вашого обладнання: відеокарта, процесор, пам'ять, SSD, "
+"вентилятори"
 
-#: package/contents/ui/ConfigSensors.qml:202
+#: package/contents/ui/ConfigSensors.qml:214
 msgid "All graphics cards"
 msgstr "Усі відеокарти"
 
-#: package/contents/ui/ConfigSensors.qml:203
+#: package/contents/ui/ConfigSensors.qml:215
 msgid "One section per graphics card, plus comparison tiles and system"
-msgstr "Окремий розділ для кожної відеокарти, а також плитки порівняння та система"
+msgstr ""
+"Окремий розділ для кожної відеокарти, а також плитки порівняння та система"
 
-#: package/contents/ui/ConfigSensors.qml:206
+#: package/contents/ui/ConfigSensors.qml:218
 msgid "GPU focus"
 msgstr "Фокус на GPU"
 
-#: package/contents/ui/ConfigSensors.qml:207
+#: package/contents/ui/ConfigSensors.qml:219
 msgid "Only the selected graphics card, with all of its values"
 msgstr "Лише вибрана відеокарта з усіма її значеннями"
 
-#: package/contents/ui/ConfigSensors.qml:212
+#: package/contents/ui/ConfigSensors.qml:224
 msgid "Setup wizard"
 msgstr "Майстер налаштування"
 
-#: package/contents/ui/ConfigSensors.qml:261
-#: package/contents/ui/ConfigSensors.qml:741
-#: package/contents/ui/ConfigSensors.qml:745
+#: package/contents/ui/ConfigSensors.qml:273
+#: package/contents/ui/ConfigSensors.qml:763
+#: package/contents/ui/ConfigSensors.qml:767
 msgid "off"
 msgstr "вимк."
 
-#: package/contents/ui/ConfigSensors.qml:264
-#: package/contents/ui/ConfigSensors.qml:691
-#: package/contents/ui/ConfigSensors.qml:692
-#: package/contents/ui/ConfigSensors.qml:703
-#: package/contents/ui/ConfigSensors.qml:704
+#: package/contents/ui/ConfigSensors.qml:276
+#: package/contents/ui/ConfigSensors.qml:713
+#: package/contents/ui/ConfigSensors.qml:714
+#: package/contents/ui/ConfigSensors.qml:725
+#: package/contents/ui/ConfigSensors.qml:726
 msgid "auto"
 msgstr "авто"
 
-#: package/contents/ui/ConfigSensors.qml:288
+#: package/contents/ui/ConfigSensors.qml:300
 msgid "Layout:"
 msgstr "Макет:"
 
-#: package/contents/ui/ConfigSensors.qml:298
+#: package/contents/ui/ConfigSensors.qml:310
 msgid "(modified)"
 msgstr "(змінено)"
 
-#: package/contents/ui/ConfigSensors.qml:311
+#: package/contents/ui/ConfigSensors.qml:323
 msgid "Is loaded and unchanged."
 msgstr "Завантажено й не змінено."
 
-#: package/contents/ui/ConfigSensors.qml:312
+#: package/contents/ui/ConfigSensors.qml:324
 msgid "Clicking restores the template – your changes will be lost."
 msgstr "Клік відновлює шаблон – ваші зміни буде втрачено."
 
-#: package/contents/ui/ConfigSensors.qml:313
+#: package/contents/ui/ConfigSensors.qml:325
 msgid "Clicking replaces all tiles with this template."
 msgstr "Клік замінює всі плитки цим шаблоном."
 
-#: package/contents/ui/ConfigSensors.qml:335
+#: package/contents/ui/ConfigSensors.qml:347
 msgid "Created by the setup wizard – unchanged."
 msgstr "Створено майстром налаштування – не змінено."
 
-#: package/contents/ui/ConfigSensors.qml:336
+#: package/contents/ui/ConfigSensors.qml:348
 msgid "Template “%1” is loaded – unchanged."
 msgstr "Шаблон «%1» завантажено – не змінено."
 
-#: package/contents/ui/ConfigSensors.qml:338
+#: package/contents/ui/ConfigSensors.qml:350
 msgid "Customised: based on “%1”, tiles have been changed."
 msgstr "Змінено: на основі «%1», плитки було змінено."
 
-#: package/contents/ui/ConfigSensors.qml:339
+#: package/contents/ui/ConfigSensors.qml:351
 msgid "Custom layout."
 msgstr "Власний макет."
 
-#: package/contents/ui/ConfigSensors.qml:342
-msgid "A template replaces all tiles – “System overview” restores the default tiles for your hardware. The widget shows every change right away as a preview; it is saved only with “Apply”, “Cancel” keeps everything as it was."
-msgstr "Шаблон замінює всі плитки – «Огляд системи» відновлює типові плитки для вашого обладнання. Віджет одразу показує кожну зміну як попередній перегляд; зберігається вона лише після «Застосувати», «Скасувати» залишить усе як було."
+#: package/contents/ui/ConfigSensors.qml:354
+msgid ""
+"A template replaces all tiles – “System overview” restores the default tiles"
+" for your hardware. The widget shows every change right away as a preview; "
+"it is saved only with “Apply”, “Cancel” keeps everything as it was."
+msgstr ""
+"Шаблон замінює всі плитки – «Огляд системи» відновлює типові плитки для "
+"вашого обладнання. Віджет одразу показує кожну зміну як попередній перегляд;"
+" зберігається вона лише після «Застосувати», «Скасувати» залишить усе як "
+"було."
 
-#: package/contents/ui/ConfigSensors.qml:355
+#: package/contents/ui/ConfigSensors.qml:367
 msgid "Main card:"
 msgstr "Основна карта:"
 
-#: package/contents/ui/ConfigSensors.qml:355
-#: package/contents/ui/ConfigSensors.qml:507
+#: package/contents/ui/ConfigSensors.qml:367
+#: package/contents/ui/ConfigSensors.qml:522
 msgid "Graphics card:"
 msgstr "Відеокарта:"
 
-#: package/contents/ui/ConfigSensors.qml:365
+#: package/contents/ui/ConfigSensors.qml:377
 msgid "Searching …"
 msgstr "Пошук …"
 
-#: package/contents/ui/ConfigSensors.qml:365
+#: package/contents/ui/ConfigSensors.qml:377
 msgid "No supported graphics card found"
 msgstr "Підтримувану відеокарту не знайдено"
 
-#: package/contents/ui/ConfigSensors.qml:371
+#: package/contents/ui/ConfigSensors.qml:383
 msgid "Search again"
 msgstr "Шукати знову"
 
-#: package/contents/ui/ConfigSensors.qml:381
-msgid "GPU tiles without their own assignment show this card. Each tile can be set to another card below – or the “All graphics cards” layout (above) creates a separate section for each card."
-msgstr "Плитки GPU без власної прив'язки показують цю карту. Кожну плитку можна прив'язати до іншої карти нижче – або макет «Усі відеокарти» (вище) створить окремий розділ для кожної карти."
+#: package/contents/ui/ConfigSensors.qml:393
+msgid ""
+"GPU tiles without their own assignment show this card. Each tile can be set "
+"to another card below – or the “All graphics cards” layout (above) creates a"
+" separate section for each card."
+msgstr ""
+"Плитки GPU без власної прив'язки показують цю карту. Кожну плитку можна "
+"прив'язати до іншої карти нижче – або макет «Усі відеокарти» (вище) створить"
+" окремий розділ для кожної карти."
 
-#: package/contents/ui/ConfigSensors.qml:382
+#: package/contents/ui/ConfigSensors.qml:394
 msgid "All GPU tiles refer to this card."
 msgstr "Усі плитки GPU стосуються цієї карти."
 
-#: package/contents/ui/ConfigSensors.qml:388
+#: package/contents/ui/ConfigSensors.qml:400
 msgid "Start setup wizard"
 msgstr "Запустити майстер налаштування"
 
-#: package/contents/ui/ConfigSensors.qml:395
+#: package/contents/ui/ConfigSensors.qml:407
 msgid "Appears in the widget after “Apply”."
 msgstr "З'явиться у віджеті після «Застосувати»."
 
-#: package/contents/ui/ConfigSensors.qml:408
-msgid "Tiles can also be edited directly in the widget: right-click → “Edit tiles”."
-msgstr "Плитки також можна редагувати прямо у віджеті: правий клік → «Редагувати плитки»."
+#: package/contents/ui/ConfigSensors.qml:420
+msgid ""
+"Tiles can also be edited directly in the widget: right-click → “Edit tiles”."
+msgstr ""
+"Плитки також можна редагувати прямо у віджеті: правий клік → «Редагувати "
+"плитки»."
 
-#: package/contents/ui/ConfigSensors.qml:411
-msgid "Sources: system sensors (ksystemstats – CPU, fans, NVMe, RAM …), NVIDIA values directly from nvidia-smi, or a shell command. On AMD GPUs the VRAM temperature is listed under “amdgpu … mem”."
-msgstr "Джерела: системні датчики (ksystemstats – CPU, вентилятори, NVMe, RAM …), значення NVIDIA безпосередньо з nvidia-smi або команда оболонки. На GPU AMD температура VRAM вказана як «amdgpu … mem»."
+#: package/contents/ui/ConfigSensors.qml:423
+msgid ""
+"Sources: system sensors (ksystemstats – CPU, fans, NVMe, RAM …), NVIDIA "
+"values directly from nvidia-smi, or a shell command. On AMD GPUs the VRAM "
+"temperature is listed under “amdgpu … mem”."
+msgstr ""
+"Джерела: системні датчики (ksystemstats – CPU, вентилятори, NVMe, RAM …), "
+"значення NVIDIA безпосередньо з nvidia-smi або команда оболонки. На GPU AMD "
+"температура VRAM вказана як «amdgpu … mem»."
 
-#: package/contents/ui/ConfigSensors.qml:470
+#: package/contents/ui/ConfigSensors.qml:485
 msgid "Label (empty = automatic)"
 msgstr "Підпис (порожньо = автоматично)"
 
-#: package/contents/ui/ConfigSensors.qml:478
-#: package/contents/ui/FullView.qml:953
+#: package/contents/ui/ConfigSensors.qml:493
+#: package/contents/ui/FullView.qml:954
 msgid "Move up"
 msgstr "Вгору"
 
-#: package/contents/ui/ConfigSensors.qml:484
-#: package/contents/ui/FullView.qml:957
+#: package/contents/ui/ConfigSensors.qml:499
+#: package/contents/ui/FullView.qml:958
 msgid "Move down"
 msgstr "Вниз"
 
-#: package/contents/ui/ConfigSensors.qml:494
+#: package/contents/ui/ConfigSensors.qml:509
 msgid "Duplicate"
 msgstr "Дублювати"
 
-#: package/contents/ui/ConfigSensors.qml:499
+#: package/contents/ui/ConfigSensors.qml:514
 #: package/contents/ui/FullView.qml:656
 msgid "Remove"
 msgstr "Видалити"
 
-#: package/contents/ui/ConfigSensors.qml:520
+#: package/contents/ui/ConfigSensors.qml:535
 msgid "Not found (PCI %1)"
 msgstr "Не знайдено (PCI %1)"
 
-#: package/contents/ui/ConfigSensors.qml:524
-msgid "Which graphics card this tile shows. Not available while “Compare all cards” is on."
-msgstr "Яку відеокарту показує ця плитка. Недоступно, доки ввімкнено «Порівнювати всі карти»."
+#: package/contents/ui/ConfigSensors.qml:539
+msgid ""
+"Which graphics card this tile shows. Not available while “Compare all cards”"
+" is on."
+msgstr ""
+"Яку відеокарту показує ця плитка. Недоступно, доки ввімкнено «Порівнювати "
+"всі карти»."
 
-#: package/contents/ui/ConfigSensors.qml:527
+#: package/contents/ui/ConfigSensors.qml:542
 msgid "Compare all cards"
 msgstr "Порівнювати всі карти"
 
-#: package/contents/ui/ConfigSensors.qml:533
-msgid "Shows the value of every graphics card in this tile – ring: one arc per card, graph: one line per card, bar/value: one row per card."
-msgstr "Показує значення кожної відеокарти в цій плитці – кільце: одна дуга на карту, графік: одна лінія на карту, смуга/значення: один рядок на карту."
+#: package/contents/ui/ConfigSensors.qml:548
+msgid ""
+"Shows the value of every graphics card in this tile – ring: one arc per "
+"card, graph: one line per card, bar/value: one row per card."
+msgstr ""
+"Показує значення кожної відеокарти в цій плитці – кільце: одна дуга на "
+"карту, графік: одна лінія на карту, смуга/значення: один рядок на карту."
 
-#: package/contents/ui/ConfigSensors.qml:540
+#: package/contents/ui/ConfigSensors.qml:555
 msgid "Temperature (X):"
 msgstr "Температура (X):"
 
-#: package/contents/ui/ConfigSensors.qml:540
+#: package/contents/ui/ConfigSensors.qml:555
 #: package/contents/ui/SourceEditor.qml:19
 msgid "Source:"
 msgstr "Джерело:"
 
-#: package/contents/ui/ConfigSensors.qml:553
+#: package/contents/ui/ConfigSensors.qml:570
 msgid "Fan (Y):"
 msgstr "Вентилятор (Y):"
 
-#: package/contents/ui/ConfigSensors.qml:573
+#: package/contents/ui/ConfigSensors.qml:591
 msgid "Total value:"
 msgstr "Загальне значення:"
 
-#: package/contents/ui/ConfigSensors.qml:577
-#: package/contents/ui/ConfigSensors.qml:842
+#: package/contents/ui/ConfigSensors.qml:595
+#: package/contents/ui/ConfigSensors.qml:864
 msgid "none"
 msgstr "немає"
 
-#: package/contents/ui/ConfigSensors.qml:598
-msgid "Optional, e.g. “Total VRAM” → shows “1.0 / 10 GiB” and sets the maximum for bar/ring. NVIDIA values bring their total automatically."
-msgstr "Необов'язково, наприклад «Усього VRAM» → показує «1,0 / 10 ГіБ» і задає максимум для смуги/кільця. Значення NVIDIA містять загальне значення автоматично."
+#: package/contents/ui/ConfigSensors.qml:620
+msgid ""
+"Optional, e.g. “Total VRAM” → shows “1.0 / 10 GiB” and sets the maximum for "
+"bar/ring. NVIDIA values bring their total automatically."
+msgstr ""
+"Необов'язково, наприклад «Усього VRAM» → показує «1,0 / 10 ГіБ» і задає "
+"максимум для смуги/кільця. Значення NVIDIA містять загальне значення "
+"автоматично."
 
-#: package/contents/ui/ConfigSensors.qml:604
+#: package/contents/ui/ConfigSensors.qml:626
 msgid "Style:"
 msgstr "Стиль:"
 
-#: package/contents/ui/ConfigSensors.qml:625
-#: package/contents/ui/FullView.qml:1254
+#: package/contents/ui/ConfigSensors.qml:647
+#: package/contents/ui/FullView.qml:1255
 msgid "Double width"
 msgstr "Подвійна ширина"
 
-#: package/contents/ui/ConfigSensors.qml:631
+#: package/contents/ui/ConfigSensors.qml:653
 msgid "The tile takes two columns – good for graphs."
 msgstr "Плитка займає два стовпці — зручно для графіків."
 
-#: package/contents/ui/ConfigSensors.qml:634
+#: package/contents/ui/ConfigSensors.qml:656
 msgid "In panel"
 msgstr "На панелі"
 
-#: package/contents/ui/ConfigSensors.qml:640
+#: package/contents/ui/ConfigSensors.qml:662
 msgid "Also shows this value when the widget sits in a panel."
 msgstr "Показує це значення й тоді, коли віджет розташовано на панелі."
 
-#: package/contents/ui/ConfigSensors.qml:643
+#: package/contents/ui/ConfigSensors.qml:665
 msgid "Notify"
 msgstr "Сповіщати"
 
-#: package/contents/ui/ConfigSensors.qml:651
+#: package/contents/ui/ConfigSensors.qml:673
 msgid "Desktop notification when a threshold is exceeded"
 msgstr "Сповіщення на стільниці при перевищенні порогу"
 
-#: package/contents/ui/ConfigSensors.qml:658
+#: package/contents/ui/ConfigSensors.qml:680
 msgid "Accent colour"
 msgstr "Колір акценту"
 
-#: package/contents/ui/ConfigSensors.qml:664
+#: package/contents/ui/ConfigSensors.qml:686
 msgid "Automatic colour"
 msgstr "Автоматичний колір"
 
-#: package/contents/ui/ConfigSensors.qml:669
+#: package/contents/ui/ConfigSensors.qml:691
 msgid "Temperature axis:"
 msgstr "Вісь температури:"
 
-#: package/contents/ui/ConfigSensors.qml:669
+#: package/contents/ui/ConfigSensors.qml:691
 msgid "Range:"
 msgstr "Діапазон:"
 
-#: package/contents/ui/ConfigSensors.qml:672
+#: package/contents/ui/ConfigSensors.qml:694
 msgid "min %1, max %2"
 msgstr "мін. %1, макс. %2"
 
-#: package/contents/ui/ConfigSensors.qml:677
+#: package/contents/ui/ConfigSensors.qml:699
 msgid "Min"
 msgstr "Мін"
 
-#: package/contents/ui/ConfigSensors.qml:686
+#: package/contents/ui/ConfigSensors.qml:708
 msgid "Max"
 msgstr "Макс"
 
-#: package/contents/ui/ConfigSensors.qml:697
+#: package/contents/ui/ConfigSensors.qml:719
 msgid "Fan max"
 msgstr "Вентилятор макс"
 
-#: package/contents/ui/ConfigSensors.qml:711
-msgid "Range of ring and bar. Max “auto”: the total value or the maximum the source reports, otherwise 100."
-msgstr "Діапазон кільця та смуги. Макс. «авто»: загальне значення або максимум, який повідомляє джерело, інакше 100."
+#: package/contents/ui/ConfigSensors.qml:733
+msgid ""
+"Range of ring and bar. Max “auto”: the total value or the maximum the source"
+" reports, otherwise 100."
+msgstr ""
+"Діапазон кільця та смуги. Макс. «авто»: загальне значення або максимум, який"
+" повідомляє джерело, інакше 100."
 
-#: package/contents/ui/ConfigSensors.qml:715
-msgid "Top of the fan axis in the fan curve. “auto”: the maximum the source reports, otherwise 100."
-msgstr "Верхня межа осі вентилятора на кривій вентилятора. «авто»: максимум, який повідомляє джерело, інакше 100."
+#: package/contents/ui/ConfigSensors.qml:737
+msgid ""
+"Top of the fan axis in the fan curve. “auto”: the maximum the source "
+"reports, otherwise 100."
+msgstr ""
+"Верхня межа осі вентилятора на кривій вентилятора. «авто»: максимум, який "
+"повідомляє джерело, інакше 100."
 
-#: package/contents/ui/ConfigSensors.qml:720
+#: package/contents/ui/ConfigSensors.qml:742
 msgid "Warn above:"
 msgstr "Попереджати вище:"
 
-#: package/contents/ui/ConfigSensors.qml:724
-#: package/contents/ui/ConfigSensors.qml:799
+#: package/contents/ui/ConfigSensors.qml:746
+#: package/contents/ui/ConfigSensors.qml:821
 msgid "warning %1, critical %2"
 msgstr "попередження %1, критично %2"
 
-#: package/contents/ui/ConfigSensors.qml:778
+#: package/contents/ui/ConfigSensors.qml:800
 msgid "First field: warning (orange), second field: critical (red). 0 = off."
-msgstr "Перше поле: попередження (помаранчевий), друге поле: критичне (червоний). 0 = вимк."
+msgstr ""
+"Перше поле: попередження (помаранчевий), друге поле: критичне (червоний). 0 "
+"= вимк."
 
-#: package/contents/ui/ConfigSensors.qml:783
+#: package/contents/ui/ConfigSensors.qml:805
 #, no-javascript-format
 msgid "in % of the total value"
 msgstr "у % від загального значення"
 
-#: package/contents/ui/ConfigSensors.qml:790
+#: package/contents/ui/ConfigSensors.qml:812
 #, no-javascript-format
-msgid "The thresholds count as a share of the total value – e.g. 85 % of the installed memory. They then fit every computer, whatever its size."
-msgstr "Пороги вважаються часткою від загального значення – наприклад, 85 % встановленої пам'яті. Так вони підходять будь-якому комп'ютеру, незалежно від обсягу."
+msgid ""
+"The thresholds count as a share of the total value – e.g. 85 % of the "
+"installed memory. They then fit every computer, whatever its size."
+msgstr ""
+"Пороги вважаються часткою від загального значення – наприклад, 85 % "
+"встановленої пам'яті. Так вони підходять будь-якому комп'ютеру, незалежно "
+"від обсягу."
 
-#: package/contents/ui/ConfigSensors.qml:795
+#: package/contents/ui/ConfigSensors.qml:817
 msgid "Warn below:"
 msgstr "Попереджати нижче:"
 
-#: package/contents/ui/ConfigSensors.qml:835
+#: package/contents/ui/ConfigSensors.qml:857
 msgid "For values that must not drop, e.g. battery or supply voltages."
-msgstr "Для значень, які не повинні падати, наприклад напруга батарейки або блока живлення."
+msgstr ""
+"Для значень, які не повинні падати, наприклад напруга батарейки або блока "
+"живлення."
 
-#: package/contents/ui/ConfigSensors.qml:840
+#: package/contents/ui/ConfigSensors.qml:862
 msgid "Reference curve:"
 msgstr "Опорна крива:"
 
-#: package/contents/ui/ConfigSensors.qml:858
-msgid "Optional: points “temperature:fan”, drawn dashed – e.g. your curve from GreenWithEnvy or CoolerControl. The solid line is learned by the widget from the measurements."
-msgstr "Необов'язково: точки «температура:вентилятор», малюються пунктиром – наприклад, ваша крива з GreenWithEnvy або CoolerControl. Суцільну лінію віджет будує сам за вимірюваннями."
+#: package/contents/ui/ConfigSensors.qml:880
+msgid ""
+"Optional: points “temperature:fan”, drawn dashed – e.g. your curve from "
+"GreenWithEnvy or CoolerControl. The solid line is learned by the widget from"
+" the measurements."
+msgstr ""
+"Необов'язково: точки «температура:вентилятор», малюються пунктиром – "
+"наприклад, ваша крива з GreenWithEnvy або CoolerControl. Суцільну лінію "
+"віджет будує сам за вимірюваннями."
 
-#: package/contents/ui/ConfigSensors.qml:871
+#: package/contents/ui/ConfigSensors.qml:894
 msgid "Add sensor"
 msgstr "Додати датчик"
 
-#: package/contents/ui/ConfigSensors.qml:876
+#: package/contents/ui/ConfigSensors.qml:899
 msgid "Template …"
 msgstr "Шаблон …"
 
-#: package/contents/ui/ConfigSensors.qml:883
-#: package/contents/ui/FullView.qml:1390
+#: package/contents/ui/ConfigSensors.qml:906
+#: package/contents/ui/FullView.qml:1391
 msgid "Mainboard & other sensors"
 msgstr "Материнська плата та інші датчики"
 
-#: package/contents/ui/ConfigSensors.qml:908
+#: package/contents/ui/ConfigSensors.qml:931
 msgid "GPU comparison: temperature (ring)"
 msgstr "Порівняння GPU: температура (кільце)"
 
-#: package/contents/ui/ConfigSensors.qml:910
+#: package/contents/ui/ConfigSensors.qml:933
 #: package/contents/ui/Hardware.js:316 package/contents/ui/Hardware.js:321
 #: package/contents/ui/Hardware.js:475 package/contents/ui/Hardware.js:482
 #: package/contents/ui/Hardware.js:498 package/contents/ui/NvidiaKeys.js:22
 msgid "GPU temperature"
 msgstr "Температура GPU"
 
-#: package/contents/ui/ConfigSensors.qml:913
+#: package/contents/ui/ConfigSensors.qml:936
 msgid "GPU comparison: load (graph)"
 msgstr "Порівняння GPU: навантаження (графік)"
 
-#: package/contents/ui/ConfigSensors.qml:915
+#: package/contents/ui/ConfigSensors.qml:938
 #: package/contents/ui/Hardware.js:317 package/contents/ui/Hardware.js:322
 #: package/contents/ui/Hardware.js:478 package/contents/ui/Hardware.js:485
 #: package/contents/ui/Hardware.js:491 package/contents/ui/Hardware.js:499
-#: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:127
-#: package/contents/ui/SourceEditor.qml:79
+#: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:136
+#: package/contents/ui/SourceEditor.qml:83
 msgid "GPU load"
 msgstr "Навантаження GPU"
 
-#: package/contents/ui/ConfigSensors.qml:918
+#: package/contents/ui/ConfigSensors.qml:941
 msgid "GPU comparison: power (bar)"
 msgstr "Порівняння GPU: споживання (смуга)"
 
-#: package/contents/ui/ConfigSensors.qml:920
+#: package/contents/ui/ConfigSensors.qml:943
 #: package/contents/ui/Hardware.js:318 package/contents/ui/Hardware.js:323
 #: package/contents/ui/Hardware.js:479 package/contents/ui/Hardware.js:486
 #: package/contents/ui/Hardware.js:493
 msgid "GPU power"
 msgstr "Споживання GPU"
 
-#: package/contents/ui/ConfigSensors.qml:922
+#: package/contents/ui/ConfigSensors.qml:945
 #: package/contents/ui/Hardware.js:513 package/contents/ui/Hardware.js:523
 msgid "GPU fan curve"
 msgstr "Крива вентиляторів GPU"
 
-#: package/contents/ui/ConfigSensors.qml:923
+#: package/contents/ui/ConfigSensors.qml:946
 msgid "VRAM temperature (gddr6, NVIDIA)"
 msgstr "Температура VRAM (gddr6, NVIDIA)"
 
-#: package/contents/ui/ConfigSensors.qml:923
+#: package/contents/ui/ConfigSensors.qml:946
 #: package/contents/ui/Hardware.js:477 package/contents/ui/Hardware.js:484
 msgid "VRAM temperature"
 msgstr "Температура VRAM"
 
-#: package/contents/ui/ConfigSensors.qml:924
+#: package/contents/ui/ConfigSensors.qml:947
 msgid "VRAM used / total (NVIDIA)"
 msgstr "VRAM зайнято / усього (NVIDIA)"
 
-#: package/contents/ui/ConfigSensors.qml:924
+#: package/contents/ui/ConfigSensors.qml:947
 #: package/contents/ui/Hardware.js:319 package/contents/ui/Hardware.js:324
 #: package/contents/ui/Hardware.js:480 package/contents/ui/Hardware.js:487
 #: package/contents/ui/Hardware.js:500 package/contents/ui/NvidiaKeys.js:38
 msgid "VRAM used"
 msgstr "VRAM зайнято"
 
-#: package/contents/ui/ConfigSensors.qml:925
+#: package/contents/ui/ConfigSensors.qml:948
 msgid "GPU throttling (NVIDIA)"
 msgstr "Тротлінг GPU (NVIDIA)"
 
-#: package/contents/ui/ConfigSensors.qml:925
-#: package/contents/ui/Hardware.js:519 package/contents/ui/NvidiaKeys.js:42
+#: package/contents/ui/ConfigSensors.qml:948
+#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:533
+#: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:136
 msgid "Throttling"
 msgstr "Тротлінг"
 
-#: package/contents/ui/ConfigSensors.qml:926
+#: package/contents/ui/ConfigSensors.qml:949
 msgid "CPU temperature (max.)"
 msgstr "Температура CPU (макс.)"
 
-#: package/contents/ui/ConfigSensors.qml:926
-#: package/contents/ui/Hardware.js:546
+#: package/contents/ui/ConfigSensors.qml:949
+#: package/contents/ui/Hardware.js:548
 msgid "CPU temperature"
 msgstr "Температура CPU"
 
-#: package/contents/ui/ConfigSensors.qml:927
+#: package/contents/ui/ConfigSensors.qml:950
 msgid "CPU power (power service)"
 msgstr "Споживання ЦП (служба споживання)"
 
-#: package/contents/ui/ConfigSensors.qml:927
-#: package/contents/ui/Hardware.js:548
+#: package/contents/ui/ConfigSensors.qml:950
+#: package/contents/ui/Hardware.js:550
 msgid "CPU power"
 msgstr "Споживання ЦП"
 
-#: package/contents/ui/ConfigSensors.qml:928
+#: package/contents/ui/ConfigSensors.qml:951
 msgid "CPU usage (graph)"
 msgstr "Використання CPU (графік)"
 
-#: package/contents/ui/ConfigSensors.qml:928
-#: package/contents/ui/Hardware.js:549
+#: package/contents/ui/ConfigSensors.qml:951
+#: package/contents/ui/Hardware.js:551
 msgid "CPU load"
 msgstr "Навантаження CPU"
 
-#: package/contents/ui/ConfigSensors.qml:929
-#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:553
+#: package/contents/ui/ConfigSensors.qml:952
+#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:555
 msgid "Memory"
 msgstr "Пам'ять"
 
-#: package/contents/ui/ConfigSensors.qml:930
+#: package/contents/ui/ConfigSensors.qml:953
 msgid "Network download"
 msgstr "Завантаження з мережі"
 
-#: package/contents/ui/ConfigSensors.qml:930
-#: package/contents/ui/Hardware.js:571
+#: package/contents/ui/ConfigSensors.qml:953
+#: package/contents/ui/Hardware.js:573
 msgid "Download"
 msgstr "Завантаження"
 
@@ -1158,219 +1398,391 @@ msgid "%1-SSD · Temperature"
 msgstr "SSD %1 · Температура"
 
 #: package/contents/ui/Explain.js:31
-msgid "Shows how fast the graphics card fans spin at which temperature. The widget learns the line from the measurements; the dot is the current state."
-msgstr "Показує, наскільки швидко обертаються вентилятори відеокарти за тієї чи іншої температури. Лінію віджет будує за вимірюваннями; точка – поточний стан."
+msgid ""
+"Shows how fast the graphics card fans spin at which temperature. The widget "
+"learns the line from the measurements; the dot is the current state."
+msgstr ""
+"Показує, наскільки швидко обертаються вентилятори відеокарти за тієї чи "
+"іншої температури. Лінію віджет будує за вимірюваннями; точка – поточний "
+"стан."
 
 #: package/contents/ui/Explain.js:33
-msgid "Current power draw of the graphics built into the processor. Near 0 W when idle, a few to about 15 W under load."
-msgstr "Поточне споживання графіки, вбудованої в процесор. У простої майже 0 Вт, під навантаженням від кількох до приблизно 15 Вт."
+msgid ""
+"Current power draw of the graphics built into the processor. Near 0 W when "
+"idle, a few to about 15 W under load."
+msgstr ""
+"Поточне споживання графіки, вбудованої в процесор. У простої майже 0 Вт, під"
+" навантаженням від кількох до приблизно 15 Вт."
 
 #: package/contents/ui/Explain.js:35
-msgid "Current power draw of the processor, averaged over one second. Low when idle, much higher under full load – the maximum depends on the processor."
-msgstr "Поточне споживання процесора, усереднене за одну секунду. Низьке в простої, значно вище під повним навантаженням – максимум залежить від процесора."
+msgid ""
+"Current power draw of the processor, averaged over one second. Low when "
+"idle, much higher under full load – the maximum depends on the processor."
+msgstr ""
+"Поточне споживання процесора, усереднене за одну секунду. Низьке в простої, "
+"значно вище під повним навантаженням – максимум залежить від процесора."
 
 #: package/contents/ui/Explain.js:37
-msgid "How busy the 3D and compute unit of the graphics built into the processor is – games, desktop effects, browsers. Only programs of your user are counted."
-msgstr "Навантаження 3D- та обчислювального блока графіки, вбудованої в процесор, – ігри, ефекти стільниці, браузери. Враховуються лише програми вашого користувача."
+msgid ""
+"How busy the 3D and compute unit of the graphics built into the processor is"
+" – games, desktop effects, browsers. Only programs of your user are counted."
+msgstr ""
+"Навантаження 3D- та обчислювального блока графіки, вбудованої в процесор, – "
+"ігри, ефекти стільниці, браузери. Враховуються лише програми вашого "
+"користувача."
 
 #: package/contents/ui/Explain.js:39
-msgid "How busy the video unit of the graphics built into the processor is – playing, recording or converting videos. Only programs of your user are counted."
-msgstr "Навантаження відеоблока графіки, вбудованої в процесор, – відтворення, запис або перетворення відео. Враховуються лише програми вашого користувача."
+msgid ""
+"How busy the video unit of the graphics built into the processor is – "
+"playing, recording or converting videos. Only programs of your user are "
+"counted."
+msgstr ""
+"Навантаження відеоблока графіки, вбудованої в процесор, – відтворення, запис"
+" або перетворення відео. Враховуються лише програми вашого користувача."
 
 #: package/contents/ui/Explain.js:41
-msgid "Graphics built into the processor have no memory of their own – they use part of the main memory. This shows how much the programs using them occupy right now."
-msgstr "Графіка, вбудована в процесор, не має власної пам’яті – вона використовує частину оперативної пам’яті. Показує, скільки зараз займають програми, що її використовують."
+msgid ""
+"Graphics built into the processor have no memory of their own – they use "
+"part of the main memory. This shows how much the programs using them occupy "
+"right now."
+msgstr ""
+"Графіка, вбудована в процесор, не має власної пам’яті – вона використовує "
+"частину оперативної пам’яті. Показує, скільки зараз займають програми, що її"
+" використовують."
 
 #: package/contents/ui/Explain.js:43
-msgid "Current clock of the graphics built into the processor. 0 MHz means it is asleep – normal when it has nothing to do."
-msgstr "Поточна частота графіки, вбудованої в процесор. 0 МГц означає, що вона спить, – це нормально, коли їй нічого робити."
+msgid ""
+"Shows whether and why the graphics built into the processor is currently "
+"running below its possible clock."
+msgstr ""
+"Показує, чи працює вбудована в процесор графіка зараз нижче можливої частоти"
+" і чому."
 
 #: package/contents/ui/Explain.js:45
-msgid "How busy the graphics built into the processor is. Measured as the share of time it is not asleep to save power – a good estimate, not an exact value."
-msgstr "Навантаження графіки, вбудованої в процесор. Вимірюється як частка часу, коли вона не перебуває в енергоощадному сні, – добра оцінка, а не точне значення."
+msgid ""
+"Current clock of the graphics built into the processor. 0 MHz means it is "
+"asleep – normal when it has nothing to do."
+msgstr ""
+"Поточна частота графіки, вбудованої в процесор. 0 МГц означає, що вона "
+"спить, – це нормально, коли їй нічого робити."
 
 #: package/contents/ui/Explain.js:47
-msgid "Link between graphics card and mainboard: generation (Gen) and number of data lanes (×). When idle the card often drops to a lower generation to save power – that is normal."
-msgstr "З'єднання відеокарти з материнською платою: покоління (Gen) і кількість ліній даних (×). У простої карта часто переходить на нижче покоління для економії енергії – це нормально."
+msgid ""
+"How busy the graphics built into the processor is. Measured as the share of "
+"time it is not asleep to save power – a good estimate, not an exact value."
+msgstr ""
+"Навантаження графіки, вбудованої в процесор. Вимірюється як частка часу, "
+"коли вона не перебуває в енергоощадному сні, – добра оцінка, а не точне "
+"значення."
 
-#: package/contents/ui/Explain.js:51
-msgid "Temperature of the graphics memory (VRAM). It usually runs hotter than the graphics chip – 80–95 °C under load is common."
-msgstr "Температура відеопам'яті (VRAM). Зазвичай вона гарячіша за графічний чип – під навантаженням 80–95 °C – звичайна справа."
+#: package/contents/ui/Explain.js:49
+msgid ""
+"Link between graphics card and mainboard: generation (Gen) and number of "
+"data lanes (×). When idle the card often drops to a lower generation to save"
+" power – that is normal."
+msgstr ""
+"З'єднання відеокарти з материнською платою: покоління (Gen) і кількість "
+"ліній даних (×). У простої карта часто переходить на нижче покоління для "
+"економії енергії – це нормально."
 
 #: package/contents/ui/Explain.js:53
-msgid "Hottest spot on the graphics chip. Usually 10–20 °C above the GPU temperature."
-msgstr "Найгарячіша точка графічного чипа. Зазвичай на 10–20 °C вища за температуру GPU."
+msgid ""
+"Temperature of the graphics memory (VRAM). It usually runs hotter than the "
+"graphics chip – 80–95 °C under load is common."
+msgstr ""
+"Температура відеопам'яті (VRAM). Зазвичай вона гарячіша за графічний чип – "
+"під навантаженням 80–95 °C – звичайна справа."
 
 #: package/contents/ui/Explain.js:55
+msgid ""
+"Hottest spot on the graphics chip. Usually 10–20 °C above the GPU "
+"temperature."
+msgstr ""
+"Найгарячіша точка графічного чипа. Зазвичай на 10–20 °C вища за температуру "
+"GPU."
+
+#: package/contents/ui/Explain.js:57
 msgid "Temperature of the graphics chip. 60–80 °C under load is normal."
 msgstr "Температура графічного чипа. Під навантаженням 60–80 °C – норма."
 
-#: package/contents/ui/Explain.js:57
-msgid "Measured speed of the graphics card fans in revolutions per minute. 0 when idle is normal for cards that switch their fans off – if the card wants them to turn and they do not, the tile turns red."
-msgstr "Виміряна швидкість вентиляторів відеокарти в обертах за хвилину. 0 у простої — норма для карт, що вимикають вентилятори; якщо карта вимагає обертання, а вентилятори стоять, плитка стає червоною."
-
 #: package/contents/ui/Explain.js:59
-msgid "Speed of the graphics card fans. 0 when idle is normal – many cards switch the fans off completely then."
-msgstr "Швидкість вентиляторів відеокарти. 0 у простої – це нормально: багато карт тоді повністю вимикають вентилятори."
+msgid ""
+"Measured speed of the graphics card fans in revolutions per minute. 0 when "
+"idle is normal for cards that switch their fans off – if the card wants them"
+" to turn and they do not, the tile turns red."
+msgstr ""
+"Виміряна швидкість вентиляторів відеокарти в обертах за хвилину. 0 у простої"
+" — норма для карт, що вимикають вентилятори; якщо карта вимагає обертання, а"
+" вентилятори стоять, плитка стає червоною."
 
 #: package/contents/ui/Explain.js:61
-msgid "How busy the graphics chip is right now. 95–100 % while gaming is normal and desired."
-msgstr "Наскільки зараз зайнятий графічний чип. В іграх 95–100 % – це нормально й бажано."
+msgid ""
+"Speed of the graphics card fans. 0 when idle is normal – many cards switch "
+"the fans off completely then."
+msgstr ""
+"Швидкість вентиляторів відеокарти. 0 у простої – це нормально: багато карт "
+"тоді повністю вимикають вентилятори."
 
 #: package/contents/ui/Explain.js:63
-msgid "Current power draw of the graphics card. The second value is its power limit – when it reaches it, it lowers its clock (see Throttling)."
-msgstr "Поточне енергоспоживання відеокарти. Друге значення – її ліміт потужності: досягнувши його, карта знижує частоту (див. Тротлінг)."
+msgid ""
+"How busy the graphics chip is right now. 95–100 % while gaming is normal and"
+" desired."
+msgstr ""
+"Наскільки зараз зайнятий графічний чип. В іграх 95–100 % – це нормально й "
+"бажано."
 
 #: package/contents/ui/Explain.js:65
-msgid "Maximum allowed power draw of the graphics card. Above it, the card lowers its clock."
-msgstr "Максимально допустиме енергоспоживання відеокарти. Вище нього карта знижує частоту."
+msgid ""
+"Current power draw of the graphics card. The second value is its power limit"
+" – when it reaches it, it lowers its clock (see Throttling)."
+msgstr ""
+"Поточне енергоспоживання відеокарти. Друге значення – її ліміт потужності: "
+"досягнувши його, карта знижує частоту (див. Тротлінг)."
 
 #: package/contents/ui/Explain.js:67
-msgid "Graphics memory (VRAM) for textures, images and compute data. When it is full, games have to fall back to slower system memory – that can cause stutter."
-msgstr "Відеопам'ять (VRAM) для текстур, зображень і обчислювальних даних. Коли вона заповнена, іграм доводиться використовувати повільнішу системну пам'ять – можливі підгальмовування."
+msgid ""
+"Maximum allowed power draw of the graphics card. Above it, the card lowers "
+"its clock."
+msgstr ""
+"Максимально допустиме енергоспоживання відеокарти. Вище нього карта знижує "
+"частоту."
 
 #: package/contents/ui/Explain.js:69
+msgid ""
+"Graphics memory (VRAM) for textures, images and compute data. When it is "
+"full, games have to fall back to slower system memory – that can cause "
+"stutter."
+msgstr ""
+"Відеопам'ять (VRAM) для текстур, зображень і обчислювальних даних. Коли вона"
+" заповнена, іграм доводиться використовувати повільнішу системну пам'ять – "
+"можливі підгальмовування."
+
+#: package/contents/ui/Explain.js:71
 msgid "Share of time in which the graphics memory is being read or written."
 msgstr "Частка часу, протягом якого відеопам'ять читається або записується."
 
-#: package/contents/ui/Explain.js:71
-msgid "Current clock of the graphics chip. It changes constantly: high under load, low when idle. The second value is the maximum clock."
-msgstr "Поточна частота графічного чипа. Вона постійно змінюється: висока під навантаженням, низька у простої. Друге значення – максимальна частота."
-
 #: package/contents/ui/Explain.js:73
-msgid "Clock of the graphics memory. When idle the card lowers it a lot to save power."
-msgstr "Частота відеопам'яті. У простої карта сильно її знижує для економії енергії."
+msgid ""
+"Current clock of the graphics chip. It changes constantly: high under load, "
+"low when idle. The second value is the maximum clock."
+msgstr ""
+"Поточна частота графічного чипа. Вона постійно змінюється: висока під "
+"навантаженням, низька у простої. Друге значення – максимальна частота."
 
 #: package/contents/ui/Explain.js:75
+msgid ""
+"Clock of the graphics memory. When idle the card lowers it a lot to save "
+"power."
+msgstr ""
+"Частота відеопам'яті. У простої карта сильно її знижує для економії енергії."
+
+#: package/contents/ui/Explain.js:77
 msgid "Clock of the video units that encode and decode videos."
 msgstr "Частота відеоблоків, які кодують і декодують відео."
 
-#: package/contents/ui/Explain.js:77
-msgid "Load of the video encoder (NVENC). Active when recording the screen, streaming or exporting video, e.g. with OBS."
-msgstr "Навантаження відеокодера (NVENC). Активний під час запису екрана, стримінгу або експорту відео, наприклад в OBS."
-
 #: package/contents/ui/Explain.js:79
-msgid "Load of the video decoder (NVDEC). Active when playing videos, e.g. on YouTube or in a video player."
-msgstr "Навантаження відеодекодера (NVDEC). Активний під час відтворення відео, наприклад на YouTube або у відеоплеєрі."
+msgid ""
+"Load of the video encoder (NVENC). Active when recording the screen, "
+"streaming or exporting video, e.g. with OBS."
+msgstr ""
+"Навантаження відеокодера (NVENC). Активний під час запису екрана, стримінгу "
+"або експорту відео, наприклад в OBS."
 
 #: package/contents/ui/Explain.js:81
-msgid "Power state of the graphics card: P0 is full performance, P8 and above is idle power saving."
-msgstr "Енергетичний стан відеокарти: P0 – повна продуктивність, починаючи з P8 – енергозбереження у простої."
+msgid ""
+"Load of the video decoder (NVDEC). Active when playing videos, e.g. on "
+"YouTube or in a video player."
+msgstr ""
+"Навантаження відеодекодера (NVDEC). Активний під час відтворення відео, "
+"наприклад на YouTube або у відеоплеєрі."
 
 #: package/contents/ui/Explain.js:83
-msgid "Shows whether and why the graphics card is currently running below its possible clock."
+msgid ""
+"Power state of the graphics card: P0 is full performance, P8 and above is "
+"idle power saving."
+msgstr ""
+"Енергетичний стан відеокарти: P0 – повна продуктивність, починаючи з P8 – "
+"енергозбереження у простої."
+
+#: package/contents/ui/Explain.js:85
+msgid ""
+"Shows whether and why the graphics card is currently running below its "
+"possible clock."
 msgstr "Показує, чи працює відеокарта зараз нижче можливої частоти і чому."
 
-#: package/contents/ui/Explain.js:87
-msgid "Temperature of the hottest processor core. 60–85 °C under load is normal."
-msgstr "Температура найгарячішого ядра процесора. Під навантаженням 60–85 °C – норма."
-
 #: package/contents/ui/Explain.js:89
+msgid ""
+"Temperature of the hottest processor core. 60–85 °C under load is normal."
+msgstr ""
+"Температура найгарячішого ядра процесора. Під навантаженням 60–85 °C – "
+"норма."
+
+#: package/contents/ui/Explain.js:91
 msgid "Combined usage of all processor cores."
 msgstr "Сумарне навантаження всіх ядер процесора."
 
-#: package/contents/ui/Explain.js:91
-msgid "Used system memory (RAM). When it runs low, the system swaps to disk and becomes noticeably slower."
-msgstr "Зайнята оперативна пам'ять (RAM). Коли її бракує, система використовує диск і помітно сповільнюється."
-
 #: package/contents/ui/Explain.js:93
-msgid "Used disk space. Above 90 % it is time to clean up – very full SSDs get slower."
-msgstr "Зайняте місце на диску. При заповненні понад 90 % час навести лад – сильно заповнені SSD працюють повільніше."
+msgid ""
+"Used system memory (RAM). When it runs low, the system swaps to disk and "
+"becomes noticeably slower."
+msgstr ""
+"Зайнята оперативна пам'ять (RAM). Коли її бракує, система використовує диск "
+"і помітно сповільнюється."
 
 #: package/contents/ui/Explain.js:95
-msgid "Temperature of the SSD. Up to about 70 °C is fine; above that it slows down to protect itself."
-msgstr "Температура SSD. Приблизно до 70 °C – без проблем; вище він сповільнюється для самозахисту."
+msgid ""
+"Used disk space. Above 90 % it is time to clean up – very full SSDs get "
+"slower."
+msgstr ""
+"Зайняте місце на диску. При заповненні понад 90 % час навести лад – сильно "
+"заповнені SSD працюють повільніше."
 
 #: package/contents/ui/Explain.js:97
-msgid "Speed of this fan in revolutions per minute. 0 means it is standing still – intended for some fans when idle."
-msgstr "Швидкість цього вентилятора в обертах за хвилину. 0 означає, що він стоїть – для деяких вентиляторів у простої це задумано."
+msgid ""
+"Temperature of the SSD. Up to about 70 °C is fine; above that it slows down "
+"to protect itself."
+msgstr ""
+"Температура SSD. Приблизно до 70 °C – без проблем; вище він сповільнюється "
+"для самозахисту."
 
 #: package/contents/ui/Explain.js:99
-msgid "Voltage of the button cell on the mainboard (usually a CR2032). It keeps the BIOS settings and the clock while the computer is unplugged. New about 3.0–3.3 V; below about 2.9 V it should be replaced soon, below 2.7 V settings and time may get lost."
-msgstr "Напруга батарейки-таблетки на материнській платі (зазвичай CR2032). Вона зберігає налаштування BIOS і час, поки комп’ютер відключено від мережі. Нова – близько 3,0–3,3 В; нижче приблизно 2,9 В її скоро треба замінити, нижче 2,7 В налаштування й час можуть скинутися."
+msgid ""
+"Speed of this fan in revolutions per minute. 0 means it is standing still – "
+"intended for some fans when idle."
+msgstr ""
+"Швидкість цього вентилятора в обертах за хвилину. 0 означає, що він стоїть –"
+" для деяких вентиляторів у простої це задумано."
 
-#: package/contents/ui/Explain.js:102
-#, no-javascript-format
-msgid "Voltage of a supply line of the power supply, measured by the mainboard. It should stay within about ±5 % of its nominal value. Mainboard measurements are often off by a few percent – a steady small deviation is harmless, sudden drops under load point to a weak power supply."
-msgstr "Напруга лінії блока живлення, виміряна материнською платою. Вона має залишатися в межах приблизно ±5 % від номіналу. Материнські плати часто помиляються на кілька відсотків – стале невелике відхилення нешкідливе, різкі просідання під навантаженням вказують на слабкий блок живлення."
+#: package/contents/ui/Explain.js:101
+msgid ""
+"Voltage of the button cell on the mainboard (usually a CR2032). It keeps the"
+" BIOS settings and the clock while the computer is unplugged. New about "
+"3.0–3.3 V; below about 2.9 V it should be replaced soon, below 2.7 V "
+"settings and time may get lost."
+msgstr ""
+"Напруга батарейки-таблетки на материнській платі (зазвичай CR2032). Вона "
+"зберігає налаштування BIOS і час, поки комп’ютер відключено від мережі. Нова"
+" – близько 3,0–3,3 В; нижче приблизно 2,9 В її скоро треба замінити, нижче "
+"2,7 В налаштування й час можуть скинутися."
 
 #: package/contents/ui/Explain.js:104
-msgid "Voltage measured by the mainboard. Processor and memory voltages change with load and BIOS settings."
-msgstr "Напруга, виміряна материнською платою. Напруги процесора й пам’яті змінюються з навантаженням і налаштуваннями BIOS."
+#, no-javascript-format
+msgid ""
+"Voltage of a supply line of the power supply, measured by the mainboard. It "
+"should stay within about ±5 % of its nominal value. Mainboard measurements "
+"are often off by a few percent – a steady small deviation is harmless, "
+"sudden drops under load point to a weak power supply."
+msgstr ""
+"Напруга лінії блока живлення, виміряна материнською платою. Вона має "
+"залишатися в межах приблизно ±5 % від номіналу. Материнські плати часто "
+"помиляються на кілька відсотків – стале невелике відхилення нешкідливе, "
+"різкі просідання під навантаженням вказують на слабкий блок живлення."
 
 #: package/contents/ui/Explain.js:106
-msgid "Temperature of the processor or one of its cores. 30–50 °C when idle and up to 80–90 °C under full load is normal."
-msgstr "Температура процесора або одного з його ядер. 30–50 °C у простої та до 80–90 °C під повним навантаженням – норма."
+msgid ""
+"Voltage measured by the mainboard. Processor and memory voltages change with"
+" load and BIOS settings."
+msgstr ""
+"Напруга, виміряна материнською платою. Напруги процесора й пам’яті "
+"змінюються з навантаженням і налаштуваннями BIOS."
 
 #: package/contents/ui/Explain.js:108
-msgid "Temperature on the mainboard – a good indicator of the heat inside the case. 30–45 °C is common."
-msgstr "Температура на материнській платі – хороший показник тепла всередині корпусу. Зазвичай 30–45 °C."
+msgid ""
+"Temperature of the processor or one of its cores. 30–50 °C when idle and up "
+"to 80–90 °C under full load is normal."
+msgstr ""
+"Температура процесора або одного з його ядер. 30–50 °C у простої та до 80–90"
+" °C під повним навантаженням – норма."
 
 #: package/contents/ui/Explain.js:110
+msgid ""
+"Temperature on the mainboard – a good indicator of the heat inside the case."
+" 30–45 °C is common."
+msgstr ""
+"Температура на материнській платі – хороший показник тепла всередині "
+"корпусу. Зазвичай 30–45 °C."
+
+#: package/contents/ui/Explain.js:112
 msgid "Temperature reported by this sensor chip."
 msgstr "Температура, яку повідомляє цей датчик."
 
-#: package/contents/ui/Explain.js:112
+#: package/contents/ui/Explain.js:114
 msgid "Amount of data currently being received over all network connections."
 msgstr "Обсяг даних, що зараз надходять через усі мережеві з'єднання."
 
-#: package/contents/ui/Explain.js:114
+#: package/contents/ui/Explain.js:116
 msgid "Amount of data currently being sent over all network connections."
 msgstr "Обсяг даних, що зараз надсилаються через усі мережеві з'єднання."
 
-#: package/contents/ui/Explain.js:121
+#: package/contents/ui/Explain.js:123
 msgid "The card has reached its power limit – normal under load."
 msgstr "Карта досягла ліміту потужності – нормально під навантаженням."
 
-#: package/contents/ui/Explain.js:122
-msgid "The card holds its target temperature and clocks a little lower to do so. More airflow in the case helps."
-msgstr "Карта утримує цільову температуру і для цього трохи знижує частоту. Допомагає кращий потік повітря в корпусі."
-
-#: package/contents/ui/Explain.js:123
-msgid "The card is too hot and slows down heavily. Check the cooling: dust, fans, case ventilation."
-msgstr "Карта надто гаряча і сильно сповільнюється. Перевірте охолодження: пил, вентилятори, вентиляцію корпусу."
-
 #: package/contents/ui/Explain.js:124
-msgid "The hardware is slowing down – usually due to overheating or a power supply problem."
-msgstr "Обладнання сповільнюється – зазвичай через перегрів або проблему з живленням."
+msgid ""
+"The card holds its target temperature and clocks a little lower to do so. "
+"More airflow in the case helps."
+msgstr ""
+"Карта утримує цільову температуру і для цього трохи знижує частоту. "
+"Допомагає кращий потік повітря в корпусі."
 
 #: package/contents/ui/Explain.js:125
+msgid ""
+"The card is too hot and slows down heavily. Check the cooling: dust, fans, "
+"case ventilation."
+msgstr ""
+"Карта надто гаряча і сильно сповільнюється. Перевірте охолодження: пил, "
+"вентилятори, вентиляцію корпусу."
+
+#: package/contents/ui/Explain.js:126
+msgid ""
+"The hardware is slowing down – usually due to overheating or a power supply "
+"problem."
+msgstr ""
+"Обладнання сповільнюється – зазвичай через перегрів або проблему з "
+"живленням."
+
+#: package/contents/ui/Explain.js:127
 msgid "The power supply reports a problem – check the PSU and power cables."
 msgstr "Живлення повідомляє про проблему – перевірте блок живлення й кабелі."
 
-#: package/contents/ui/Explain.js:126
+#: package/contents/ui/Explain.js:128
 msgid "The clock has been limited by a program or a setting."
 msgstr "Частоту обмежено програмою або налаштуванням."
 
-#: package/contents/ui/Explain.js:127
-msgid "The clock is synced to other graphics cards (only common in data centres)."
-msgstr "Частота вирівнюється за іншими відеокартами (зазвичай лише в центрах обробки даних)."
+#: package/contents/ui/Explain.js:129
+msgid ""
+"The clock is synced to other graphics cards (only common in data centres)."
+msgstr ""
+"Частота вирівнюється за іншими відеокартами (зазвичай лише в центрах обробки"
+" даних)."
 
-#: package/contents/ui/Explain.js:128
+#: package/contents/ui/Explain.js:130
 msgid "Limited by the display output clock."
 msgstr "Обмежено частотою виведення зображення."
 
-#: package/contents/ui/Explain.js:129
+#: package/contents/ui/Explain.js:131
 msgid "Nothing to do – the card clocks down to save power."
 msgstr "Нічого робити – карта знижує частоту для економії енергії."
 
-#: package/contents/ui/Explain.js:130
+#: package/contents/ui/Explain.js:132
 msgid "The card runs freely, without throttling."
 msgstr "Карта працює вільно, без тротлінгу."
 
-#: package/contents/ui/Explain.js:145
+#: package/contents/ui/Explain.js:147
 msgid "Full performance."
 msgstr "Повна продуктивність."
 
-#: package/contents/ui/Explain.js:146
+#: package/contents/ui/Explain.js:148
 msgid "High performance – typical under load or for compute tasks."
-msgstr "Висока продуктивність – типово під навантаженням або під час обчислень."
+msgstr ""
+"Висока продуктивність – типово під навантаженням або під час обчислень."
 
-#: package/contents/ui/Explain.js:147
+#: package/contents/ui/Explain.js:149
 msgid "Medium level."
 msgstr "Середній рівень."
 
-#: package/contents/ui/Explain.js:148
+#: package/contents/ui/Explain.js:150
 msgid "Power saving – the card has little to do right now."
 msgstr "Енергозбереження – у карти зараз мало роботи."
 
@@ -1403,8 +1815,15 @@ msgid "System"
 msgstr "Система"
 
 #: package/contents/ui/FullView.qml:571
-msgid "Should Hardware Tiles look for new versions once a week? It then connects to github.com – GitHub sees your IP address, as with any website visit; nothing else is sent. You can change this any time in the settings."
-msgstr "Перевіряти наявність нових версій Hardware Tiles раз на тиждень? Для цього виконується підключення до github.com – GitHub бачить вашу IP-адресу, як під час будь-якого відвідування сайту; більше нічого не надсилається. Це можна змінити будь-коли в налаштуваннях."
+msgid ""
+"Should Hardware Tiles look for new versions once a week? It then connects to"
+" github.com – GitHub sees your IP address, as with any website visit; "
+"nothing else is sent. You can change this any time in the settings."
+msgstr ""
+"Перевіряти наявність нових версій Hardware Tiles раз на тиждень? Для цього "
+"виконується підключення до github.com – GitHub бачить вашу IP-адресу, як під"
+" час будь-якого відвідування сайту; більше нічого не надсилається. Це можна "
+"змінити будь-коли в налаштуваннях."
 
 #: package/contents/ui/FullView.qml:572
 msgid "Hardware Tiles %1 is available (installed: %2)."
@@ -1423,16 +1842,28 @@ msgid "Hardware moved – the tiles now follow it: %1"
 msgstr "Обладнання переставлено – плитки тепер слідують за ним: %1"
 
 #: package/contents/ui/FullView.qml:615
-msgid "Identical devices cannot be told apart – please check that each section shows the right one."
-msgstr "Однакові пристрої неможливо розрізнити – перевірте, що кожен розділ показує потрібний."
+msgid ""
+"Identical devices cannot be told apart – please check that each section "
+"shows the right one."
+msgstr ""
+"Однакові пристрої неможливо розрізнити – перевірте, що кожен розділ показує "
+"потрібний."
 
 #: package/contents/ui/FullView.qml:620
-msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. Move the tiles to the new card?"
-msgstr "Відеокарту замінено? %1 (PCI %2) більше не знайдено, %3 (PCI %4) – нова. Перенести плитки на нову карту?"
+msgid ""
+"Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. "
+"Move the tiles to the new card?"
+msgstr ""
+"Відеокарту замінено? %1 (PCI %2) більше не знайдено, %3 (PCI %4) – нова. "
+"Перенести плитки на нову карту?"
 
 #: package/contents/ui/FullView.qml:622
-msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. It reports other values – make new tiles for it?"
-msgstr "Відеокарту замінено? %1 (PCI %2) більше не знайдено, %3 (PCI %4) – нова. Вона повідомляє інші значення – створити для неї нові плитки?"
+msgid ""
+"Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. "
+"It reports other values – make new tiles for it?"
+msgstr ""
+"Відеокарту замінено? %1 (PCI %2) більше не знайдено, %3 (PCI %4) – нова. "
+"Вона повідомляє інші значення – створити для неї нові плитки?"
 
 #: package/contents/ui/FullView.qml:625
 msgid "New graphics card found: %1 (PCI %2). Add tiles for it?"
@@ -1444,7 +1875,8 @@ msgstr "Знайдено новий SSD: %1. Додати для нього пл
 
 #: package/contents/ui/FullView.qml:629
 msgid "Graphics card no longer found: %2 (PCI %3). Remove its tile?"
-msgid_plural "Graphics card no longer found: %2 (PCI %3). Remove its %1 tiles?"
+msgid_plural ""
+"Graphics card no longer found: %2 (PCI %3). Remove its %1 tiles?"
 msgstr[0] "Відеокарту більше не знайдено: %2 (PCI %3). Видалити її %1 плитку?"
 msgstr[1] "Відеокарту більше не знайдено: %2 (PCI %3). Видалити її %1 плитки?"
 msgstr[2] "Відеокарту більше не знайдено: %2 (PCI %3). Видалити її %1 плиток?"
@@ -1494,11 +1926,19 @@ msgid "Keep"
 msgstr "Залишити"
 
 #: package/contents/ui/FullView.qml:682
-msgid "Drag a tile or use its arrows to move it within its section. Keyboard: the arrow keys choose a tile, Space picks it up and puts it down again – on “+” it opens the list. × or Delete removes a tile, + adds one. Changes are saved at once; Esc ends editing."
-msgstr "Перетягніть плитку або скористайтеся її стрілками, щоб перемістити її в межах розділу. Клавіатура: клавіші зі стрілками вибирають плитку, Пробіл бере її і знову кладе, а на «+» відкриває список. × або Delete видаляє плитку, + додає нову. Зміни зберігаються одразу; Esc завершує редагування."
+msgid ""
+"Drag a tile or use its arrows to move it within its section. Keyboard: the "
+"arrow keys choose a tile, Space picks it up and puts it down again – on “+” "
+"it opens the list. × or Delete removes a tile, + adds one. Changes are saved"
+" at once; Esc ends editing."
+msgstr ""
+"Перетягніть плитку або скористайтеся її стрілками, щоб перемістити її в "
+"межах розділу. Клавіатура: клавіші зі стрілками вибирають плитку, Пробіл "
+"бере її і знову кладе, а на «+» відкриває список. × або Delete видаляє "
+"плитку, + додає нову. Зміни зберігаються одразу; Esc завершує редагування."
 
-#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1067
-#: package/contents/ui/main.qml:614
+#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1068
+#: package/contents/ui/main.qml:618
 msgid "Restore “%1”"
 msgstr "Відновити «%1»"
 
@@ -1506,108 +1946,110 @@ msgstr "Відновити «%1»"
 msgid "Done"
 msgstr "Готово"
 
-#: package/contents/ui/FullView.qml:961
+#: package/contents/ui/FullView.qml:962
 msgid "Move left"
 msgstr "Вліво"
 
-#: package/contents/ui/FullView.qml:965
+#: package/contents/ui/FullView.qml:966
 msgid "Move right"
 msgstr "Вправо"
 
-#: package/contents/ui/FullView.qml:979 package/contents/ui/FullView.qml:999
+#: package/contents/ui/FullView.qml:980 package/contents/ui/FullView.qml:1000
 msgid "Remove tile"
 msgstr "Видалити плитку"
 
-#: package/contents/ui/FullView.qml:1061 package/contents/ui/main.qml:608
+#: package/contents/ui/FullView.qml:1062 package/contents/ui/main.qml:612
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Доступний Hardware Tiles %1 – відкрити сторінку завантаження"
 
-#: package/contents/ui/FullView.qml:1073
+#: package/contents/ui/FullView.qml:1074
 msgid "Finish editing"
 msgstr "Завершити редагування"
 
-#: package/contents/ui/FullView.qml:1073
+#: package/contents/ui/FullView.qml:1074
 msgid "Edit tiles"
 msgstr "Редагувати плитки"
 
-#: package/contents/ui/FullView.qml:1085 package/contents/ui/main.qml:626
+#: package/contents/ui/FullView.qml:1086 package/contents/ui/main.qml:630
 msgid "Restore original arrangement"
 msgstr "Відновити початкове розташування"
 
-#: package/contents/ui/FullView.qml:1091 package/contents/ui/main.qml:632
+#: package/contents/ui/FullView.qml:1092 package/contents/ui/main.qml:636
 msgid "Straighten widget (rotated by %1°)"
 msgstr "Вирівняти віджет (повернуто на %1°)"
 
-#: package/contents/ui/FullView.qml:1097
+#: package/contents/ui/FullView.qml:1098
 msgid "Configure Hardware Tiles …"
 msgstr "Налаштувати Hardware Tiles …"
 
-#: package/contents/ui/FullView.qml:1124
+#: package/contents/ui/FullView.qml:1125
 msgid "Tile style"
 msgstr "Стиль плиток"
 
-#: package/contents/ui/FullView.qml:1135
+#: package/contents/ui/FullView.qml:1136
 msgid "Sections per graphics card"
 msgstr "Розділи для кожної відеокарти"
 
-#: package/contents/ui/FullView.qml:1150
+#: package/contents/ui/FullView.qml:1151
 msgid "Profile"
 msgstr "Профіль"
 
-#: package/contents/ui/FullView.qml:1153
+#: package/contents/ui/FullView.qml:1154
 msgid "No profiles saved yet"
 msgstr "Профілів ще немає"
 
-#: package/contents/ui/FullView.qml:1163
+#: package/contents/ui/FullView.qml:1164
 msgid "changed"
 msgstr "змінено"
 
-#: package/contents/ui/FullView.qml:1179
+#: package/contents/ui/FullView.qml:1180
 msgid "Manage profiles …"
 msgstr "Керування профілями…"
 
-#: package/contents/ui/FullView.qml:1190
+#: package/contents/ui/FullView.qml:1191
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
-msgstr "Порада: довге натискання на порожньому місці – перемістити, змінити розмір, видалити віджет"
+msgstr ""
+"Порада: довге натискання на порожньому місці – перемістити, змінити розмір, "
+"видалити віджет"
 
-#: package/contents/ui/FullView.qml:1221
+#: package/contents/ui/FullView.qml:1222
 msgid "Edit in settings …"
 msgstr "Змінити в налаштуваннях …"
 
-#: package/contents/ui/FullView.qml:1270 package/contents/ui/FullView.qml:1410
-#: package/contents/ui/main.qml:654
+#: package/contents/ui/FullView.qml:1271 package/contents/ui/FullView.qml:1411
+#: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1367
+#: package/contents/ui/FullView.qml:1368
 msgid "Suggestions for your hardware"
 msgstr "Пропозиції для вашого обладнання"
 
-#: package/contents/ui/FullView.qml:1367
+#: package/contents/ui/FullView.qml:1368
 msgid "No further suggestions"
 msgstr "Інших пропозицій немає"
 
-#: package/contents/ui/FullView.qml:1396
+#: package/contents/ui/FullView.qml:1397
 msgid "Own tile …"
 msgstr "Власна плитка …"
 
-#: package/contents/ui/FullView.qml:1582
+#: package/contents/ui/FullView.qml:1583
 msgid "No sensors configured"
 msgstr "Датчики не налаштовано"
 
-#: package/contents/ui/FullView.qml:1588
+#: package/contents/ui/FullView.qml:1589
 msgid "Configure …"
 msgstr "Налаштувати …"
 
-#: package/contents/ui/GpuSectionHeader.qml:134
+#: package/contents/ui/GpuSectionHeader.qml:136
 msgid "PCI address: %1"
 msgstr "Адреса PCI: %1"
 
-#: package/contents/ui/GpuSectionHeader.qml:134
+#: package/contents/ui/GpuSectionHeader.qml:136
 msgid "Driver: %1"
 msgstr "Драйвер: %1"
 
-#: package/contents/ui/GpuSectionHeader.qml:140
+#: package/contents/ui/GpuSectionHeader.qml:142
 msgid "PCIe link: %1"
 msgstr "З'єднання PCIe: %1"
 
@@ -1617,20 +2059,44 @@ msgid "Fan %1"
 msgstr "Вентилятор %1"
 
 #: package/contents/ui/Hardware.js:273
-msgid "No fan sensors were found. Hardware Tiles can set up the sensor support for you: it installs the package “%1” and detects the sensor chip of your mainboard. You will be asked for your password."
-msgstr "Датчики вентиляторів не знайдено. Hardware Tiles може налаштувати підтримку датчиків за вас: встановить пакунок «%1» і визначить чип датчиків вашої материнської плати. Буде запитано ваш пароль."
+msgid ""
+"No fan sensors were found. Hardware Tiles can set up the sensor support for "
+"you: it installs the package “%1” and detects the sensor chip of your "
+"mainboard. You will be asked for your password."
+msgstr ""
+"Датчики вентиляторів не знайдено. Hardware Tiles може налаштувати підтримку "
+"датчиків за вас: встановить пакунок «%1» і визначить чип датчиків вашої "
+"материнської плати. Буде запитано ваш пароль."
 
 #: package/contents/ui/Hardware.js:275
-msgid "No fan sensors were found. Hardware Tiles can detect the sensor chip of your mainboard and load its driver. You will be asked for your password."
-msgstr "Датчики вентиляторів не знайдено. Hardware Tiles може визначити чип датчиків вашої материнської плати й завантажити його драйвер. Буде запитано ваш пароль."
+msgid ""
+"No fan sensors were found. Hardware Tiles can detect the sensor chip of your"
+" mainboard and load its driver. You will be asked for your password."
+msgstr ""
+"Датчики вентиляторів не знайдено. Hardware Tiles може визначити чип датчиків"
+" вашої материнської плати й завантажити його драйвер. Буде запитано ваш "
+"пароль."
 
 #: package/contents/ui/Hardware.js:278
-msgid "No fan sensors were found. On this system, programs are installed differently (image-based system): add “lm-sensors”, run “sudo sensors-detect” once and restart – more in the README under “Mainboard sensors”."
-msgstr "Датчики вентиляторів не знайдено. У цій системі програми встановлюються інакше (система на основі образу): додайте «lm-sensors», один раз виконайте «sudo sensors-detect» і перезапустіть комп'ютер – докладніше в README, розділ «Mainboard sensors»."
+msgid ""
+"No fan sensors were found. On this system, programs are installed "
+"differently (image-based system): add “lm-sensors”, run “sudo sensors-"
+"detect” once and restart – more in the README under “Mainboard sensors”."
+msgstr ""
+"Датчики вентиляторів не знайдено. У цій системі програми встановлюються "
+"інакше (система на основі образу): додайте «lm-sensors», один раз виконайте "
+"«sudo sensors-detect» і перезапустіть комп'ютер – докладніше в README, "
+"розділ «Mainboard sensors»."
 
 #: package/contents/ui/Hardware.js:279
-msgid "No fan sensors were found. Install “lm-sensors” with your software center, run “sudo sensors-detect” once and restart – more in the README under “Mainboard sensors”."
-msgstr "Датчики вентиляторів не знайдено. Встановіть «lm-sensors» через центр програм, один раз виконайте «sudo sensors-detect» і перезапустіть комп'ютер – докладніше в README, розділ «Mainboard sensors»."
+msgid ""
+"No fan sensors were found. Install “lm-sensors” with your software center, "
+"run “sudo sensors-detect” once and restart – more in the README under "
+"“Mainboard sensors”."
+msgstr ""
+"Датчики вентиляторів не знайдено. Встановіть «lm-sensors» через центр "
+"програм, один раз виконайте «sudo sensors-detect» і перезапустіть комп'ютер "
+"– докладніше в README, розділ «Mainboard sensors»."
 
 #: package/contents/ui/Hardware.js:288
 msgid "Graphics card – details"
@@ -1666,7 +2132,8 @@ msgstr "Материнська плата й вентилятори"
 
 #: package/contents/ui/Hardware.js:292
 msgid "Case temperature, fan speeds, mainboard battery"
-msgstr "Температура корпусу, швидкість вентиляторів, батарейка материнської плати"
+msgstr ""
+"Температура корпусу, швидкість вентиляторів, батарейка материнської плати"
 
 #: package/contents/ui/Hardware.js:293
 msgid "Network"
@@ -1682,7 +2149,8 @@ msgstr "Порівняння GPU"
 
 #: package/contents/ui/Hardware.js:295
 msgid "Temperature, load, power and VRAM of all cards in shared tiles"
-msgstr "Температура, навантаження, споживання та VRAM усіх карт у спільних плитках"
+msgstr ""
+"Температура, навантаження, споживання та VRAM усіх карт у спільних плитках"
 
 #: package/contents/ui/Hardware.js:332
 msgid "Mainboard battery"
@@ -1721,7 +2189,7 @@ msgid "Voltage %1"
 msgstr "Напруга %1"
 
 #: package/contents/ui/Hardware.js:415 package/contents/ui/NvidiaKeys.js:68
-#: package/contents/ui/Reader.qml:72
+#: package/contents/ui/Reader.qml:80
 msgid "RPM"
 msgstr "об/хв"
 
@@ -1742,7 +2210,7 @@ msgid "GPU hotspot"
 msgstr "Хотспот GPU"
 
 #: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:522
-#: package/contents/ui/Hardware.js:537
+#: package/contents/ui/Hardware.js:539
 msgid "GPU fan"
 msgstr "Вентилятор GPU"
 
@@ -1755,9 +2223,9 @@ msgid "GPU fan %1"
 msgstr "Вентилятор GPU %1"
 
 #: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
-#: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:538
-#: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:127
-#: package/contents/ui/SourceEditor.qml:79
+#: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:540
+#: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
+#: package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "Частота GPU"
 
@@ -1778,34 +2246,34 @@ msgstr "Декодування відео"
 msgid "Performance level"
 msgstr "Рівень продуктивності"
 
-#: package/contents/ui/Hardware.js:529 package/contents/ui/Reader.qml:127
-#: package/contents/ui/SourceEditor.qml:80
+#: package/contents/ui/Hardware.js:529 package/contents/ui/Reader.qml:136
+#: package/contents/ui/SourceEditor.qml:84
 msgid "3D load"
 msgstr "Навантаження 3D"
 
-#: package/contents/ui/Hardware.js:530 package/contents/ui/Reader.qml:127
-#: package/contents/ui/SourceEditor.qml:80
+#: package/contents/ui/Hardware.js:530 package/contents/ui/Reader.qml:136
+#: package/contents/ui/SourceEditor.qml:84
 msgid "Video load"
 msgstr "Навантаження відео"
 
-#: package/contents/ui/Hardware.js:531 package/contents/ui/Reader.qml:127
-#: package/contents/ui/SourceEditor.qml:81
+#: package/contents/ui/Hardware.js:531 package/contents/ui/Reader.qml:136
+#: package/contents/ui/SourceEditor.qml:85
 msgid "Graphics memory"
 msgstr "Графічна пам’ять"
 
-#: package/contents/ui/Hardware.js:541
+#: package/contents/ui/Hardware.js:543
 msgid "Graphics card · PCIe"
 msgstr "Відеокарта · PCIe"
 
-#: package/contents/ui/Hardware.js:559
+#: package/contents/ui/Hardware.js:561
 msgid "Disk used"
 msgstr "Зайнято на диску"
 
-#: package/contents/ui/Hardware.js:564
+#: package/contents/ui/Hardware.js:566
 msgid "Case temperature"
 msgstr "Температура корпусу"
 
-#: package/contents/ui/Hardware.js:572
+#: package/contents/ui/Hardware.js:574
 msgid "Upload"
 msgstr "Вивантаження"
 
@@ -1821,14 +2289,14 @@ msgstr "Відеокарта %1 (не знайдено)"
 msgid "Graphics card %1"
 msgstr "Відеокарта %1"
 
-#: package/contents/ui/main.qml:515
+#: package/contents/ui/main.qml:519
 msgid "Undo last move (%1 step)"
 msgid_plural "Undo last move (%1 steps)"
 msgstr[0] "Скасувати останнє переміщення (%1 крок)"
 msgstr[1] "Скасувати останнє переміщення (%1 кроки)"
 msgstr[2] "Скасувати останнє переміщення (%1 кроків)"
 
-#: package/contents/ui/main.qml:515
+#: package/contents/ui/main.qml:519
 msgid "Undo last move"
 msgstr "Скасувати останнє переміщення"
 
@@ -1869,6 +2337,7 @@ msgid "Power draw"
 msgstr "Споживання"
 
 #: package/contents/ui/NvidiaKeys.js:34 package/contents/ui/NvidiaKeys.js:69
+#: package/contents/ui/Reader.qml:369
 msgid "Power limit"
 msgstr "Ліміт потужності"
 
@@ -1888,15 +2357,15 @@ msgstr "VRAM усього"
 msgid "Performance level (P-state)"
 msgstr "Рівень продуктивності (P-state)"
 
-#: package/contents/ui/NvidiaKeys.js:69
+#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:372
 msgid "Hardware slowdown"
 msgstr "Апаратне сповільнення"
 
-#: package/contents/ui/NvidiaKeys.js:69
+#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:371
 msgid "Temperature target"
 msgstr "Цільова температура"
 
-#: package/contents/ui/NvidiaKeys.js:69
+#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:370
 msgid "Overheating!"
 msgstr "Перегрів!"
 
@@ -1936,162 +2405,181 @@ msgstr "Енергозбереження"
 msgid "Idle"
 msgstr "Простій"
 
-#: package/contents/ui/NvidiaKeys.js:110
+#: package/contents/ui/NvidiaKeys.js:110 package/contents/ui/Reader.qml:373
 msgid "None"
 msgstr "Немає"
 
-#: package/contents/ui/Reader.qml:42
+#: package/contents/ui/Reader.qml:50
 msgid "In use by: %1"
 msgstr "Використовується: %1"
 
-#: package/contents/ui/Reader.qml:43
+#: package/contents/ui/Reader.qml:51
 msgid "Opened, but idle: %1"
 msgstr "Відкрито, але неактивно: %1"
 
-#: package/contents/ui/Reader.qml:66
+#: package/contents/ui/Reader.qml:74
 #, no-javascript-format
 msgid "The fan is not turning, although the card wants %1 %."
 msgstr "Вентилятор не обертається, хоча карта вимагає %1 %."
 
-#: package/contents/ui/Reader.qml:68
+#: package/contents/ui/Reader.qml:76
 #, no-javascript-format
 msgid "Fan %1 is not turning, although the card wants %2 %."
 msgstr "Вентилятор %1 не обертається, хоча карта вимагає %2 %."
 
-#: package/contents/ui/Reader.qml:69
+#: package/contents/ui/Reader.qml:77
 msgid "Fans %1 are not turning, although the card wants them to."
 msgstr "Вентилятори %1 не обертаються, хоча карта цього вимагає."
 
-#: package/contents/ui/Reader.qml:74
+#: package/contents/ui/Reader.qml:82
 msgid "Fan %1 runs much slower than fan %2 (%3 instead of %4)."
-msgstr "Вентилятор %1 обертається значно повільніше за вентилятор %2 (%3 замість %4)."
+msgstr ""
+"Вентилятор %1 обертається значно повільніше за вентилятор %2 (%3 замість "
+"%4)."
 
-#: package/contents/ui/Reader.qml:88
+#: package/contents/ui/Reader.qml:96
 msgid "Fan %1: %2"
 msgstr "Вентилятор %1: %2"
 
-#: package/contents/ui/Reader.qml:103
+#: package/contents/ui/Reader.qml:111
 msgid "PCIe device %1 on slot port %2"
 msgstr "Пристрій PCIe %1 на порту слота %2"
 
-#: package/contents/ui/Reader.qml:104
+#: package/contents/ui/Reader.qml:112
 msgid "PCIe link"
 msgstr "З'єднання PCIe"
 
-#: package/contents/ui/Reader.qml:105
-msgid "Current clock of the graphics built into the processor (from the kernel driver)"
+#: package/contents/ui/Reader.qml:113
+msgid ""
+"Throttling of the graphics built into the processor (from the kernel driver)"
+msgstr "Зниження частоти вбудованої в процесор графіки (від драйвера ядра)"
+
+#: package/contents/ui/Reader.qml:114
+msgid ""
+"Current clock of the graphics built into the processor (from the kernel "
+"driver)"
 msgstr "Поточна частота графіки, вбудованої в процесор (драйвер ядра)"
 
-#: package/contents/ui/Reader.qml:106
+#: package/contents/ui/Reader.qml:115
 msgid "Main memory used by programs on the graphics built into the processor"
-msgstr "Оперативна пам’ять, зайнята програмами на графіці, вбудованій у процесор"
+msgstr ""
+"Оперативна пам’ять, зайнята програмами на графіці, вбудованій у процесор"
 
-#: package/contents/ui/Reader.qml:107
+#: package/contents/ui/Reader.qml:116
 msgid "3D and compute unit of the graphics built into the processor"
 msgstr "3D- та обчислювальний блок графіки, вбудованої в процесор"
 
-#: package/contents/ui/Reader.qml:108
-msgid "Video unit (encoding/decoding) of the graphics built into the processor"
+#: package/contents/ui/Reader.qml:117
+msgid ""
+"Video unit (encoding/decoding) of the graphics built into the processor"
 msgstr "Відеоблок (кодування/декодування) графіки, вбудованої в процесор"
 
-#: package/contents/ui/Reader.qml:109
+#: package/contents/ui/Reader.qml:118
 msgid "Unit “%1” of the graphics built into the processor"
 msgstr "Блок «%1» графіки, вбудованої в процесор"
 
-#: package/contents/ui/Reader.qml:110
+#: package/contents/ui/Reader.qml:119
 msgid "Load of the graphics built into the processor (from the kernel driver)"
 msgstr "Навантаження графіки, вбудованої в процесор (драйвер ядра)"
 
-#: package/contents/ui/Reader.qml:117
+#: package/contents/ui/Reader.qml:126
 msgid "Memory temperature (VRAM), measured by the gddr6 service"
 msgstr "Температура пам'яті (VRAM), вимірюється службою gddr6"
 
-#: package/contents/ui/Reader.qml:118
+#: package/contents/ui/Reader.qml:127
 msgid "Graphics card PCI %1"
 msgstr "Відеокарта PCI %1"
 
-#: package/contents/ui/Reader.qml:120
+#: package/contents/ui/Reader.qml:129
 msgid "Power draw of the graphics built into the processor"
 msgstr "Споживання графіки, вбудованої в процесор"
 
-#: package/contents/ui/Reader.qml:121
+#: package/contents/ui/Reader.qml:130
 msgid "Power draw of the processor cores"
 msgstr "Споживання ядер процесора"
 
-#: package/contents/ui/Reader.qml:122
+#: package/contents/ui/Reader.qml:131
 msgid "Power draw of the memory"
 msgstr "Споживання пам’яті"
 
-#: package/contents/ui/Reader.qml:123
+#: package/contents/ui/Reader.qml:132
 msgid "Power draw of the whole processor"
 msgstr "Споживання всього процесора"
 
-#: package/contents/ui/Reader.qml:124
-msgid "measured by the processor, published by the Hardware Tiles power service"
-msgstr "вимірюється процесором, публікується службою споживання Hardware Tiles"
+#: package/contents/ui/Reader.qml:133
+msgid ""
+"measured by the processor, published by the Hardware Tiles power service"
+msgstr ""
+"вимірюється процесором, публікується службою споживання Hardware Tiles"
 
-#: package/contents/ui/Reader.qml:125
+#: package/contents/ui/Reader.qml:134
 msgid "Shell command: %1"
 msgstr "Команда оболонки: %1"
 
-#: package/contents/ui/Reader.qml:127
+#: package/contents/ui/Reader.qml:136
 msgid "PCIe"
 msgstr "PCIe"
 
-#: package/contents/ui/Reader.qml:245
+#: package/contents/ui/Reader.qml:255
 msgid "Gen %1 ×%2"
 msgstr "Gen %1 ×%2"
 
-#: package/contents/ui/Reader.qml:261 package/contents/ui/SetupWizard.qml:39
+#: package/contents/ui/Reader.qml:271 package/contents/ui/SetupWizard.qml:39
 msgid "Built into CPU"
 msgstr "Вбудована в ЦП"
 
-#: package/contents/ui/Reader.qml:262 package/contents/ui/SetupWizard.qml:40
+#: package/contents/ui/Reader.qml:272 package/contents/ui/SetupWizard.qml:40
 msgctxt "graphics without PCIe link, built into the mainboard"
 msgid "Built in"
 msgstr "Вбудована"
 
-#: package/contents/ui/Reader.qml:262
+#: package/contents/ui/Reader.qml:272
 msgid "No link"
 msgstr "Немає з'єднання"
 
-#: package/contents/ui/Reader.qml:263
+#: package/contents/ui/Reader.qml:273
 msgid "Gen %1 · max %2 ×%3"
 msgstr "Gen %1 · макс. %2 ×%3"
 
-#: package/contents/ui/Reader.qml:266
+#: package/contents/ui/Reader.qml:276
 msgid "Graphics built into the processor – uses the main memory, no PCIe slot"
-msgstr "Графіка, вбудована в процесор, – використовує оперативну пам’ять, без слота PCIe"
+msgstr ""
+"Графіка, вбудована в процесор, – використовує оперативну пам’ять, без слота "
+"PCIe"
 
-#: package/contents/ui/Reader.qml:267
-msgid "Graphics built into the mainboard – uses the main memory, not connected via PCIe"
-msgstr "Графіка, вбудована в материнську плату, – використовує оперативну пам’ять, без підключення PCIe"
+#: package/contents/ui/Reader.qml:277
+msgid ""
+"Graphics built into the mainboard – uses the main memory, not connected via "
+"PCIe"
+msgstr ""
+"Графіка, вбудована в материнську плату, – використовує оперативну пам’ять, "
+"без підключення PCIe"
 
-#: package/contents/ui/Reader.qml:271
+#: package/contents/ui/Reader.qml:281
 msgid "Only ×%1 of ×%2 possible lanes – check contact/slot"
 msgstr "Лише ×%1 з ×%2 можливих ліній – перевірте контакт/слот"
 
-#: package/contents/ui/Reader.qml:273
+#: package/contents/ui/Reader.qml:283
 msgid "Max. %1 · currently power saving"
 msgstr "Макс. %1 · зараз енергозбереження"
 
-#: package/contents/ui/Reader.qml:275
+#: package/contents/ui/Reader.qml:285
 msgid "Maximum for this slot"
 msgstr "Максимум для цього слота"
 
-#: package/contents/ui/Reader.qml:276
+#: package/contents/ui/Reader.qml:286
 msgid "Card %1 · slot %2"
 msgstr "Карта %1 · слот %2"
 
-#: package/contents/ui/ResetHandler.qml:30
+#: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr "Увімк."
 
-#: package/contents/ui/ResetHandler.qml:52
+#: package/contents/ui/ResetHandler.qml:62
 msgid "Restore default (%1)"
 msgstr "Відновити типове значення (%1)"
 
-#: package/contents/ui/ResetHandler.qml:52
+#: package/contents/ui/ResetHandler.qml:62
 msgid "Restore default"
 msgstr "Відновити типове значення"
 
@@ -2105,35 +2593,65 @@ msgstr "Налаштування підтримки датчиків … це м
 
 #: package/contents/ui/SensorSetup.qml:49
 msgid "Done – sensor driver loaded (%1). The fans are now offered."
-msgstr "Готово – драйвер датчиків завантажено (%1). Тепер вентилятори доступні."
+msgstr ""
+"Готово – драйвер датчиків завантажено (%1). Тепер вентилятори доступні."
 
 #: package/contents/ui/SensorSetup.qml:50
-msgid "Sensor driver loaded (%1), but no fan reports a speed yet. Fans that stand still appear once they spin."
-msgstr "Драйвер датчиків завантажено (%1), але жоден вентилятор поки не повідомляє швидкість. Зупинені вентилятори з'являться, щойно почнуть обертатися."
+msgid ""
+"Sensor driver loaded (%1), but no fan reports a speed yet. Fans that stand "
+"still appear once they spin."
+msgstr ""
+"Драйвер датчиків завантажено (%1), але жоден вентилятор поки не повідомляє "
+"швидкість. Зупинені вентилятори з'являться, щойно почнуть обертатися."
 
 #: package/contents/ui/SensorSetup.qml:52
-msgid "No supported sensor chip was found. Some mainboards need an extra driver – see the instructions."
-msgstr "Підтримуваний чип датчиків не знайдено. Деяким материнським платам потрібен додатковий драйвер – див. інструкцію."
+msgid ""
+"No supported sensor chip was found. Some mainboards need an extra driver – "
+"see the instructions."
+msgstr ""
+"Підтримуваний чип датчиків не знайдено. Деяким материнським платам потрібен "
+"додатковий драйвер – див. інструкцію."
 
 #: package/contents/ui/SensorSetup.qml:55
-msgid "The installation did not work. Please install “%1” with your software center and try again."
-msgstr "Встановлення не вдалося. Встановіть «%1» через центр програм і спробуйте ще раз."
+msgid ""
+"The installation did not work. Please install “%1” with your software center"
+" and try again."
+msgstr ""
+"Встановлення не вдалося. Встановіть «%1» через центр програм і спробуйте ще "
+"раз."
 
 #: package/contents/ui/SensorSetup.qml:61
-msgid "The password prompt needs the program “pkexec”, which is not installed. Hardware Tiles can install the package “%1” for you – KDE asks for the password."
-msgstr "Для запиту пароля потрібна програма «pkexec», але її не встановлено. Hardware Tiles може встановити пакунок «%1» – KDE запитає пароль."
+msgid ""
+"The password prompt needs the program “pkexec”, which is not installed. "
+"Hardware Tiles can install the package “%1” for you – KDE asks for the "
+"password."
+msgstr ""
+"Для запиту пароля потрібна програма «pkexec», але її не встановлено. "
+"Hardware Tiles може встановити пакунок «%1» – KDE запитає пароль."
 
 #: package/contents/ui/SensorSetup.qml:64
-msgid "The password prompt needs the program “pkexec”, which is not installed. Install the package “%1” (in a terminal: %2) and try again."
-msgstr "Для запиту пароля потрібна програма «pkexec», але її не встановлено. Встановіть пакунок «%1» (у терміналі: %2) і спробуйте ще раз."
+msgid ""
+"The password prompt needs the program “pkexec”, which is not installed. "
+"Install the package “%1” (in a terminal: %2) and try again."
+msgstr ""
+"Для запиту пароля потрібна програма «pkexec», але її не встановлено. "
+"Встановіть пакунок «%1» (у терміналі: %2) і спробуйте ще раз."
 
 #: package/contents/ui/SensorSetup.qml:65
-msgid "The password prompt needs the program “pkexec”, which is not installed. Install the package “%1” and try again."
-msgstr "Для запиту пароля потрібна програма «pkexec», але її не встановлено. Встановіть пакунок «%1» і спробуйте ще раз."
+msgid ""
+"The password prompt needs the program “pkexec”, which is not installed. "
+"Install the package “%1” and try again."
+msgstr ""
+"Для запиту пароля потрібна програма «pkexec», але її не встановлено. "
+"Встановіть пакунок «%1» і спробуйте ще раз."
 
 #: package/contents/ui/SensorSetup.qml:68
-msgid "“%1” could not be installed. Please install it with your software center and try again."
-msgstr "Не вдалося встановити «%1». Встановіть його через центр програм і спробуйте ще раз."
+msgid ""
+"“%1” could not be installed. Please install it with your software center and"
+" try again."
+msgstr ""
+"Не вдалося встановити «%1». Встановіть його через центр програм і спробуйте "
+"ще раз."
 
 #: package/contents/ui/SensorSetup.qml:69
 msgid "Message: %1"
@@ -2159,85 +2677,89 @@ msgstr "Встановити «%1»"
 msgid "Open instructions"
 msgstr "Відкрити інструкцію"
 
-#: package/contents/ui/SensorSource.qml:64
+#: package/contents/ui/SensorSource.qml:67
 msgid "Swap space: %1 / %2"
 msgstr "Простір підкачки (swap): %1 / %2"
 
-#: package/contents/ui/SensorSource.qml:65
+#: package/contents/ui/SensorSource.qml:68
 msgid "Swap space: none set up"
 msgstr "Простір підкачки (swap): не налаштовано"
 
-#: package/contents/ui/SensorSource.qml:98
+#: package/contents/ui/SensorSource.qml:102
 msgid "Command"
 msgstr "Команда"
 
-#: package/contents/ui/SensorSource.qml:141
+#: package/contents/ui/SensorSource.qml:145
 msgid "Fan not turning"
 msgstr "Вентилятор не обертається"
 
-#: package/contents/ui/SensorSource.qml:307
+#: package/contents/ui/SensorSource.qml:316
 msgid "%1: fan running slowly"
 msgstr "%1: вентилятор обертається надто повільно"
 
-#: package/contents/ui/SensorSource.qml:308
+#: package/contents/ui/SensorSource.qml:317
 msgid "Its bearing may be stiff, or dust slows it down."
 msgstr "Можливо, туго йде підшипник або заважає пил."
 
-#: package/contents/ui/SensorSource.qml:313
-#: package/contents/ui/SensorSource.qml:319
+#: package/contents/ui/SensorSource.qml:322
+#: package/contents/ui/SensorSource.qml:328
 msgid "%1: fan not turning"
 msgstr "%1: вентилятор не обертається"
 
-#: package/contents/ui/SensorSource.qml:314
-#: package/contents/ui/SensorSource.qml:321
+#: package/contents/ui/SensorSource.qml:323
+#: package/contents/ui/SensorSource.qml:330
 msgid "Check whether something blocks it or a cable came loose."
 msgstr "Перевірте, чи ніщо його не блокує і чи не від'єднався кабель."
 
-#: package/contents/ui/SensorSource.qml:320
-msgid "Only %1 – below the critical threshold of %2. The fan has stopped or is about to."
-msgstr "Лише %1 – нижче критичного порогу %2. Вентилятор зупинився або ось-ось зупиниться."
+#: package/contents/ui/SensorSource.qml:329
+msgid ""
+"Only %1 – below the critical threshold of %2. The fan has stopped or is "
+"about to."
+msgstr ""
+"Лише %1 – нижче критичного порогу %2. Вентилятор зупинився або ось-ось "
+"зупиниться."
 
-#: package/contents/ui/SensorSource.qml:326
+#: package/contents/ui/SensorSource.qml:335
 msgid "%1 critical: %2"
 msgstr "%1 – критично: %2"
 
-#: package/contents/ui/SensorSource.qml:327
+#: package/contents/ui/SensorSource.qml:336
 msgid "Below the critical threshold of %1."
 msgstr "Нижче критичного порогу %1."
 
-#: package/contents/ui/SensorSource.qml:327
+#: package/contents/ui/SensorSource.qml:336
 msgid "Critical threshold of %1 exceeded."
 msgstr "Перевищено критичний поріг %1."
 
-#: package/contents/ui/SensorSource.qml:332
+#: package/contents/ui/SensorSource.qml:341
 msgid "%1 low: %2"
 msgstr "%1 низько: %2"
 
-#: package/contents/ui/SensorSource.qml:332
+#: package/contents/ui/SensorSource.qml:341
 msgid "%1 high: %2"
 msgstr "%1 – високо: %2"
 
-#: package/contents/ui/SensorSource.qml:333
+#: package/contents/ui/SensorSource.qml:342
 msgid "Below the warning threshold of %1."
 msgstr "Нижче порогу попередження %1."
 
-#: package/contents/ui/SensorSource.qml:333
+#: package/contents/ui/SensorSource.qml:342
 msgid "Warning threshold of %1 exceeded."
 msgstr "Перевищено поріг попередження %1."
 
-#: package/contents/ui/SensorSource.qml:338
+#: package/contents/ui/SensorSource.qml:347
 msgid "%1 back to normal: %2"
 msgstr "%1 знову в нормі: %2"
 
-#: package/contents/ui/SensorSource.qml:339
+#: package/contents/ui/SensorSource.qml:348
 msgid "The fans are running normally again."
 msgstr "Вентилятори знову працюють нормально."
 
-#: package/contents/ui/SensorSource.qml:340
+#: package/contents/ui/SensorSource.qml:349
 msgid "The value is above the threshold again."
 msgstr "Значення знову вище порогу."
 
-#: package/contents/ui/SensorSource.qml:340
+#: package/contents/ui/SensorSource.qml:349
 msgid "The value is below the threshold again."
 msgstr "Значення знову нижче порогу."
 
@@ -2245,55 +2767,63 @@ msgstr "Значення знову нижче порогу."
 msgid "Fan %1 at %2"
 msgstr "Вентилятор %1 при %2"
 
-#: package/contents/ui/SensorTile.qml:167
-msgid "Fan stop: the card has switched its fans off because it is cool enough. That is intended."
-msgstr "Вентилятор зупинено: карта вимкнула вентилятори, бо достатньо холодна. Так і задумано."
+#: package/contents/ui/SensorTile.qml:163
+msgid "Highest since start: %1"
+msgstr "Максимум від запуску: %1"
 
-#: package/contents/ui/SensorTile.qml:172
+#: package/contents/ui/SensorTile.qml:169
+msgid ""
+"Fan stop: the card has switched its fans off because it is cool enough. That"
+" is intended."
+msgstr ""
+"Вентилятор зупинено: карта вимкнула вентилятори, бо достатньо холодна. Так і"
+" задумано."
+
+#: package/contents/ui/SensorTile.qml:174
 msgid "Now: %1"
 msgstr "Зараз: %1"
 
-#: package/contents/ui/SensorTile.qml:189
+#: package/contents/ui/SensorTile.qml:191
 msgid "Critical – below the threshold of %1."
 msgstr "Критично – нижче порогу %1."
 
-#: package/contents/ui/SensorTile.qml:190
+#: package/contents/ui/SensorTile.qml:192
 msgid "Low – below the warning threshold of %1."
 msgstr "Низько – нижче порогу попередження %1."
 
-#: package/contents/ui/SensorTile.qml:192
+#: package/contents/ui/SensorTile.qml:194
 msgid "In the normal range between %1 and %2."
 msgstr "У нормальному діапазоні між %1 і %2."
 
-#: package/contents/ui/SensorTile.qml:194
+#: package/contents/ui/SensorTile.qml:196
 msgid "In the normal range · warning below %1, critical below %2."
 msgstr "У нормальному діапазоні · попередження нижче %1, критично нижче %2."
 
-#: package/contents/ui/SensorTile.qml:195
+#: package/contents/ui/SensorTile.qml:197
 msgid "In the normal range · warning below %1."
 msgstr "У нормальному діапазоні · попередження нижче %1."
 
-#: package/contents/ui/SensorTile.qml:195
+#: package/contents/ui/SensorTile.qml:197
 msgid "In the normal range · critical below %1."
 msgstr "У нормальному діапазоні · критично нижче %1."
 
-#: package/contents/ui/SensorTile.qml:197
+#: package/contents/ui/SensorTile.qml:199
 msgid "Critical – above the threshold of %1."
 msgstr "Критично – вище порогу %1."
 
-#: package/contents/ui/SensorTile.qml:198
+#: package/contents/ui/SensorTile.qml:200
 msgid "Elevated – above the warning threshold of %1."
 msgstr "Підвищено – вище порогу попередження %1."
 
-#: package/contents/ui/SensorTile.qml:199
+#: package/contents/ui/SensorTile.qml:201
 msgid "In the normal range · warning from %1, critical from %2."
 msgstr "У нормі · попередження від %1, критично від %2."
 
-#: package/contents/ui/SensorTile.qml:200
+#: package/contents/ui/SensorTile.qml:202
 msgid "In the normal range · warning from %1."
 msgstr "У нормі · попередження від %1."
 
-#: package/contents/ui/SensorTile.qml:200
+#: package/contents/ui/SensorTile.qml:202
 msgid "In the normal range · critical from %1."
 msgstr "У нормі · критично від %1."
 
@@ -2314,8 +2844,11 @@ msgid "Which graphics card should the widget show?"
 msgstr "Яку відеокарту має показувати віджет?"
 
 #: package/contents/ui/SetupWizard.qml:160
-msgid "You can choose several cards – each then gets its own colour-coded section."
-msgstr "Можна вибрати кілька карт – кожна отримає власний розділ із кольоровою позначкою."
+msgid ""
+"You can choose several cards – each then gets its own colour-coded section."
+msgstr ""
+"Можна вибрати кілька карт – кожна отримає власний розділ із кольоровою "
+"позначкою."
 
 #: package/contents/ui/SetupWizard.qml:161
 msgid "All tile values will then refer to this card."
@@ -2326,16 +2859,26 @@ msgid "Searching for graphics cards …"
 msgstr "Пошук відеокарт …"
 
 #: package/contents/ui/SetupWizard.qml:177
-msgid "No supported graphics card found. You can still continue and show CPU, RAM & co."
-msgstr "Підтримувану відеокарту не знайдено. Можна все одно продовжити й показувати CPU, RAM тощо."
+msgid ""
+"No supported graphics card found. You can still continue and show CPU, RAM &"
+" co."
+msgstr ""
+"Підтримувану відеокарту не знайдено. Можна все одно продовжити й показувати "
+"CPU, RAM тощо."
 
 #: package/contents/ui/SetupWizard.qml:238
 msgid "PCI %1 · driver %2"
 msgstr "PCI %1 · драйвер %2"
 
 #: package/contents/ui/SetupWizard.qml:270
-msgid "Note: the VRAM temperature of NVIDIA cards needs the gddr6 service (instructions: folder “gddr6-service” in the Hardware Tiles directory). Without it this tile is left out."
-msgstr "Примітка: для температури VRAM карт NVIDIA потрібна служба gddr6 (інструкція: тека «gddr6-service» у каталозі Hardware Tiles). Без неї ця плитка не показується."
+msgid ""
+"Note: the VRAM temperature of NVIDIA cards needs the gddr6 service "
+"(instructions: folder “gddr6-service” in the Hardware Tiles directory). "
+"Without it this tile is left out."
+msgstr ""
+"Примітка: для температури VRAM карт NVIDIA потрібна служба gddr6 "
+"(інструкція: тека «gddr6-service» у каталозі Hardware Tiles). Без неї ця "
+"плитка не показується."
 
 #: package/contents/ui/SetupWizard.qml:282
 msgid "What should be shown besides the graphics card?"
@@ -2355,7 +2898,8 @@ msgstr "Немає відеокарти"
 
 #: package/contents/ui/SetupWizard.qml:335
 msgid "one section per card with temperatures, load, power, VRAM, PCIe"
-msgstr "по розділу на карту з температурами, навантаженням, споживанням, VRAM, PCIe"
+msgstr ""
+"по розділу на карту з температурами, навантаженням, споживанням, VRAM, PCIe"
 
 #: package/contents/ui/SetupWizard.qml:339
 msgid "the driver reports no measured values"
@@ -2370,11 +2914,18 @@ msgid "Graphics cards – details (for each card)"
 msgstr "Відеокарти – подробиці (для кожної карти)"
 
 #: package/contents/ui/SetupWizard.qml:369
-msgid "Results in %1 tile – you can change the arrangement and details at any time later."
-msgid_plural "Results in %1 tiles – you can change the arrangement and details at any time later."
-msgstr[0] "Вийде %1 плитка – розташування й деталі можна змінити пізніше будь-коли."
-msgstr[1] "Вийде %1 плитки – розташування й деталі можна змінити пізніше будь-коли."
-msgstr[2] "Вийде %1 плиток – розташування й деталі можна змінити пізніше будь-коли."
+msgid ""
+"Results in %1 tile – you can change the arrangement and details at any time "
+"later."
+msgid_plural ""
+"Results in %1 tiles – you can change the arrangement and details at any time"
+" later."
+msgstr[0] ""
+"Вийде %1 плитка – розташування й деталі можна змінити пізніше будь-коли."
+msgstr[1] ""
+"Вийде %1 плитки – розташування й деталі можна змінити пізніше будь-коли."
+msgstr[2] ""
+"Вийде %1 плиток – розташування й деталі можна змінити пізніше будь-коли."
 
 #: package/contents/ui/SetupWizard.qml:388
 msgid "Back"
@@ -2412,36 +2963,40 @@ msgstr "Команда оболонки"
 msgid "Sensor:"
 msgstr "Датчик:"
 
-#: package/contents/ui/SourceEditor.qml:61
-#: package/contents/ui/SourceEditor.qml:74
+#: package/contents/ui/SourceEditor.qml:65
+#: package/contents/ui/SourceEditor.qml:78
 msgid "Value:"
 msgstr "Значення:"
 
-#: package/contents/ui/SourceEditor.qml:69
-#: package/contents/ui/SourceEditor.qml:85
+#: package/contents/ui/SourceEditor.qml:73
+#: package/contents/ui/SourceEditor.qml:89
 msgid "Please choose …"
 msgstr "Виберіть …"
 
-#: package/contents/ui/SourceEditor.qml:90
+#: package/contents/ui/SourceEditor.qml:94
 msgid "Device:"
 msgstr "Пристрій:"
 
-#: package/contents/ui/SourceEditor.qml:97
+#: package/contents/ui/SourceEditor.qml:101
 msgid "automatic (first graphics card)"
 msgstr "автоматично (перша відеокарта)"
 
-#: package/contents/ui/SourceEditor.qml:102
-msgid "Optionally a PCI address like “02:00.0” (see lspci). Shows the actual link together with the maximum the card and slot support."
-msgstr "Необов'язково: адреса PCI, наприклад «02:00.0» (див. lspci). Показує фактичне з'єднання та максимум, який підтримують карта й слот."
+#: package/contents/ui/SourceEditor.qml:106
+msgid ""
+"Optionally a PCI address like “02:00.0” (see lspci). Shows the actual link "
+"together with the maximum the card and slot support."
+msgstr ""
+"Необов'язково: адреса PCI, наприклад «02:00.0» (див. lspci). Показує "
+"фактичне з'єднання та максимум, який підтримують карта й слот."
 
-#: package/contents/ui/SourceEditor.qml:107
+#: package/contents/ui/SourceEditor.qml:111
 msgid "Command:"
 msgstr "Команда:"
 
-#: package/contents/ui/SourceEditor.qml:120
+#: package/contents/ui/SourceEditor.qml:124
 msgid "Unit"
 msgstr "Одиниця"
 
-#: package/contents/ui/TileValue.qml:19
+#: package/contents/ui/TileValue.qml:21
 msgid "Fan stop"
 msgstr "Вентилятор зупинено"

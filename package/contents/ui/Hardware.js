@@ -529,6 +529,8 @@ function buildOne(gpu, opts, hw) {
                 bars.push({ label: tr("3D load"), source: "igpu", key: "render", style: "bar", max: 100 });
                 bars.push({ label: tr("Video load"), source: "igpu", key: "video", style: "bar", max: 100 });
                 values.push({ label: tr("Graphics memory"), source: "igpu", key: "memory", style: "value", notify: false });
+                if (gpu.caps && gpu.caps.throttle)
+                    values.push({ label: tr("Throttling"), source: "igpu", key: "throttle", style: "value", warn: 1, notify: false });
             } else {
                 // radeon / nouveau: fan from the card's hwmon chip, if it has one. These
                 // older cards keep their fan running all the time (no idle fan stop like

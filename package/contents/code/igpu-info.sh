@@ -28,11 +28,24 @@ if [ -n "$card" ]; then                 # i915
     act=$(r "$card/gt_act_freq_mhz")
     max=$(r "$card/gt_RP0_freq_mhz")
     [ "$max" -gt 0 ] 2>/dev/null || max=$(r "$card/gt_max_freq_mhz")
+    t=$card/gt/gt0; tp=throttle_reason_
 else                                    # xe
     g=$d/tile0/gt0
     idle=$(r "$g/gtidle/idle_residency_ms")
     act=$(r "$g/freq0/act_freq")
     max=$(r "$g/freq0/rp0_freq")
     [ "$max" -gt 0 ] 2>/dev/null || max=$(r "$g/freq0/max_freq")
+    t=$g/freq0/throttle; tp=reason_
 fi
-echo "$idle $act $max"
+# why the clock is held down – only Intel graphics from the 11th generation on
+# report it. Bits: 1 PL1, 2 PL2, 4 PL4 (power limits), 8 thermal, 16 prochot,
+# 32 ratl (running average thermal limit), 64/128 voltage regulator; -1 unknown
+thr=-1
+if [ -e "$t/${tp}status" ] || [ -e "$t/status" ]; then
+    thr=0; b=1
+    for x in pl1 pl2 pl4 thermal prochot ratl vr_thermalert vr_tdc; do
+        [ "$(r "$t/$tp$x")" = 1 ] && thr=$((thr + b))
+        b=$((b * 2))
+    done
+fi
+echo "$idle $act $max $thr"

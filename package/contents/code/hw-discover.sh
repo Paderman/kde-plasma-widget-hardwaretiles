@@ -66,6 +66,10 @@ for d in /sys/bus/pci/devices/*; do
         [ -e "$d/mem_info_vram_total" ] && caps="$caps,vram"
         [ -e "$d/pp_dpm_sclk" ] && caps="$caps,sclk"
         [ -e "$d/pp_dpm_mclk" ] && caps="$caps,mclk"
+        # Intel graphics from the 11th generation on: why the clock is held down
+        for t in "$d"/drm/card*/gt/gt0/throttle_reason_status "$d"/tile0/gt0/freq0/throttle/status; do
+            [ -e "$t" ] && { caps="$caps,throttle"; break; }
+        done
         # no PCIe link at all: graphics in the chipset behind a plain PCI bridge
         [ -e "$d/current_link_width" ] || caps="$caps,nopcie"
         echo "GPUCAP$T$addr$T${caps#,}"

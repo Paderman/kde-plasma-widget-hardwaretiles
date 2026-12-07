@@ -159,6 +159,8 @@ Rectangle {
                 lines.push(card.src.formatted + (card.src.totalText ? " / " + card.src.totalText
                                                                    + "  (" + card.src.percentOf(card.src.value) + " %)" : ""));
                 if (card.src.swapText) lines.push(card.src.swapText);
+                if (!card.src.isText && !isNaN(card.src.peak))
+                    lines.push(i18n("Highest since start: %1", card.src.reader.format(card.src.peak)));
             }
             if (card.src.detailText) lines.push(card.src.detailText);
             if (card.src.reader.clientsText) lines.push(card.src.reader.clientsText);

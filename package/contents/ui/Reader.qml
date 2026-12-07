@@ -40,8 +40,9 @@ Item {
     readonly property bool isIgpu: source === "igpu"
     readonly property bool igpuClock: isIgpu && key === "clock"
     readonly property bool igpuMemory: isIgpu && key === "memory"
+    readonly property bool igpuThrottle: isIgpu && key === "throttle"
     // values from the per-program statistics (engine loads, memory)
-    readonly property bool igpuFromClients: isIgpu && key !== "load" && key !== "clock"
+    readonly property bool igpuFromClients: isIgpu && key !== "load" && key !== "clock" && key !== "throttle"
     // tooltip: which programs use the graphics right now (igpu tiles only)
     readonly property string clientsText: {
         if (!isIgpu) return "";
@@ -109,7 +110,8 @@ Item {
     readonly property string name: isPcie ? (pcie.ok ? (pcie.gpuName ? pcie.gpuName + (pcie.gpuInfo ? " (" + pcie.gpuInfo + ")" : "") + "\n" : "")
                                                       + i18n("PCIe device %1 on slot port %2", pcie.device, pcie.port)
                                                     : i18n("PCIe link"))
-        : isIgpu ? (igpuClock ? i18n("Current clock of the graphics built into the processor (from the kernel driver)")
+        : isIgpu ? (igpuThrottle ? i18n("Throttling of the graphics built into the processor (from the kernel driver)")
+                  : igpuClock ? i18n("Current clock of the graphics built into the processor (from the kernel driver)")
                   : igpuMemory ? i18n("Main memory used by programs on the graphics built into the processor")
                   : key === "render" ? i18n("3D and compute unit of the graphics built into the processor")
                   : key === "video" ? i18n("Video unit (encoding/decoding) of the graphics built into the processor")
@@ -131,17 +133,17 @@ Item {
                       + "\n" + i18n("measured by the processor, published by the Hardware Tiles power service");
         return i18n("Shell command: %1", command.length > 60 ? command.slice(0, 57) + "…" : command);
     }
-    readonly property string shortName: isPcie ? i18n("PCIe") : isIgpu ? (igpuClock ? i18n("GPU clock") : igpuMemory ? i18n("Graphics memory") : key === "render" ? i18n("3D load") : key === "video" ? i18n("Video load") : i18n("GPU load")) : isCommand ? "" : isNvidia ? i18n(nvMeta.label) : (sensor.shortName || sensor.name || "")
+    readonly property string shortName: isPcie ? i18n("PCIe") : isIgpu ? (igpuThrottle ? i18n("Throttling") : igpuClock ? i18n("GPU clock") : igpuMemory ? i18n("Graphics memory") : key === "render" ? i18n("3D load") : key === "video" ? i18n("Video load") : i18n("GPU load")) : isCommand ? "" : isNvidia ? i18n(nvMeta.label) : (sensor.shortName || sensor.name || "")
 
     // maximum reported by the source itself (0 = unknown)
     readonly property real sourceMax: isPcie ? pcie.possibleWidth
-        : isIgpu ? (igpuClock ? igpu.max : igpuMemory ? 0 : 100)
+        : isIgpu ? (igpuClock ? igpu.max : igpuMemory ? 0 : igpuThrottle ? 1 : 100)
         : isSensor && sensor.maximum > 0 ? sensor.maximum
         : isNvidia && nvMeta.max ? nvMeta.max : 0
     // key of an nvidia field that is the natural maximum (e.g. memory.total)
     readonly property string nvMaxKey: isNvidia && nvMeta.maxKey ? nvMeta.maxKey : ""
 
-    readonly property string effUnit: isCommand ? unit : isNvidia ? (nvMeta.nvml ? i18n(nvMeta.unit) : (nvMeta.unit || "")) : isIgpu ? (igpuClock ? "MHz" : igpuMemory ? "MiB" : "%") : ""
+    readonly property string effUnit: isCommand ? unit : isNvidia ? (nvMeta.nvml ? i18n(nvMeta.unit) : (nvMeta.unit || "")) : isIgpu ? (igpuClock ? "MHz" : igpuMemory ? "MiB" : igpuThrottle ? "" : "%") : ""
 
     // unit text of a ksystemstats value, taken from its formatted string ("52 °C" -> "°C")
     readonly property string sensorUnit: {
@@ -169,10 +171,11 @@ Item {
         if (!valid) return "–";
         if (isPcie) return pcie.text;
         if (isNvidia && nvDecoded.text) return nvDecoded.text;
+        if (igpuThrottle) return igpu.text;
         return format(value);
     }
     // texts like "P2" or "Power-Limit" are shown as-is
-    readonly property bool isText: isPcie || (isNvidia && nvDecoded.text !== "")
+    readonly property bool isText: isPcie || (isNvidia && nvDecoded.text !== "") || igpuThrottle
     // extra line under the value (e.g. PCIe: what card and slot can do)
     readonly property string detail: isPcie ? pcie.detail : fanText
     readonly property bool integrated: isPcie && pcie.integrated
@@ -343,6 +346,7 @@ Item {
         id: igpu
         property real value: NaN
         property real max: 0
+        property string text: ""
         property real prevIdle: -1
         property real prevTime: 0
     }
@@ -357,7 +361,18 @@ Item {
             if (f.length < 3 || f.some(isNaN)) { igpu.value = NaN; return; }
             const idle = f[0], act = f[1], max = f[2];
             if (max > 0) igpu.max = max;
-            if (reader.igpuClock) {
+            if (reader.igpuThrottle) {
+                // same words as the NVIDIA throttling tile; -1: the driver does not tell
+                const bits = f.length > 3 ? f[3] : -1;
+                if (bits < 0) { igpu.value = NaN; igpu.text = ""; return; }
+                const names = [];
+                if (bits & 7) names.push(i18n("Power limit"));
+                if (bits & 24) names.push(i18n("Overheating!"));
+                if (bits & 32) names.push(i18n("Temperature target"));
+                if (bits & 192) names.push(i18n("Hardware slowdown"));
+                igpu.text = names.length ? names.join(", ") : i18n("None");
+                igpu.value = names.length ? 1 : 0;
+            } else if (reader.igpuClock) {
                 igpu.value = act >= 0 ? act : NaN;
             } else if (idle >= 0) {
                 const dt = now - igpu.prevTime;

@@ -379,7 +379,12 @@ Item {
 
     // deferred, so dependent bindings (formatted, level …) are up to date
     onAlertTargetChanged: Qt.callLater(evaluateAlert)
-    onValueChanged: Qt.callLater(evaluateAlert)
+    onValueChanged: {
+        Qt.callLater(evaluateAlert);
+        if (valid && !isText && !(value <= peak)) peak = value;
+    }
+    // highest value since the widget started (tooltip) – no real limit, just what was measured
+    property real peak: NaN
     onNotifyAllowedChanged: Qt.callLater(evaluateAlert)
 
     Timer {
