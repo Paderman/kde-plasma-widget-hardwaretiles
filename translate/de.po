@@ -2032,7 +2032,7 @@ msgstr "In den Einstellungen bearbeiten …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:137 package/contents/ui/HwInfo.js:308
+#: package/contents/ui/HardwareInfo.qml:149 package/contents/ui/HwInfo.js:308
 #: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -2079,68 +2079,89 @@ msgid "Click for all details of the card"
 msgstr "Klicken für alle Details der Karte"
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:137
-#: package/contents/ui/HardwareInfo.qml:200
+#: package/contents/ui/HardwareInfo.qml:149
+#: package/contents/ui/HardwareInfo.qml:244
 msgid "Hardware information"
 msgstr "Hardware-Informationen"
 
-#: package/contents/ui/HardwareInfo.qml:124
+#: package/contents/ui/HardwareInfo.qml:138
 msgid "Saving …"
 msgstr "Wird gespeichert …"
 
-#: package/contents/ui/HardwareInfo.qml:136
+#: package/contents/ui/HardwareInfo.qml:148
 msgid "Device"
 msgstr "Gerät"
 
-#: package/contents/ui/HardwareInfo.qml:136
+#: package/contents/ui/HardwareInfo.qml:148
 msgid "Property"
 msgstr "Eigenschaft"
 
-#: package/contents/ui/HardwareInfo.qml:136
+#: package/contents/ui/HardwareInfo.qml:148
 msgid "Value"
 msgstr "Wert"
 
-#: package/contents/ui/HardwareInfo.qml:151
+#: package/contents/ui/HardwareInfo.qml:163
 msgid "Saved: %1"
 msgstr "Gespeichert: %1"
 
-#: package/contents/ui/HardwareInfo.qml:151
+#: package/contents/ui/HardwareInfo.qml:163
 msgid "Could not save the file"
 msgstr "Die Datei konnte nicht gespeichert werden"
 
-#: package/contents/ui/HardwareInfo.qml:159
+#: package/contents/ui/HardwareInfo.qml:171
 msgid "Save hardware information"
 msgstr "Hardware-Informationen speichern"
 
-#: package/contents/ui/HardwareInfo.qml:161
+#: package/contents/ui/HardwareInfo.qml:173
 msgid "Text file (*.txt)"
 msgstr "Textdatei (*.txt)"
 
-#: package/contents/ui/HardwareInfo.qml:161
+#: package/contents/ui/HardwareInfo.qml:173
 msgid "CSV table (*.csv)"
 msgstr "CSV-Tabelle (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:277
+#: package/contents/ui/HardwareInfo.qml:249
+msgid "Only differences"
+msgstr "Nur Unterschiede"
+
+#: package/contents/ui/HardwareInfo.qml:256
+msgid "List"
+msgstr "Liste"
+
+#: package/contents/ui/HardwareInfo.qml:263
+msgid "Comparison table"
+msgstr "Vergleichstabelle"
+
+#: package/contents/ui/HardwareInfo.qml:268
+msgid "Properties side by side – on a graphics card's tab all graphics cards"
+msgstr ""
+"Eigenschaften nebeneinander – im Reiter einer Grafikkarte alle Grafikkarten"
+
+#: package/contents/ui/HardwareInfo.qml:436
+msgid "No differences"
+msgstr "Keine Unterschiede"
+
+#: package/contents/ui/HardwareInfo.qml:436
 msgid "No information found"
 msgstr "Keine Informationen gefunden"
 
-#: package/contents/ui/HardwareInfo.qml:286
+#: package/contents/ui/HardwareInfo.qml:445
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "Beim Öffnen des Fensters aus dem System gelesen – ohne Seriennummern."
 
-#: package/contents/ui/HardwareInfo.qml:293
+#: package/contents/ui/HardwareInfo.qml:452
 msgid "Save as …"
 msgstr "Speichern unter …"
 
-#: package/contents/ui/HardwareInfo.qml:296
+#: package/contents/ui/HardwareInfo.qml:455
 msgid "hardware-information"
 msgstr "hardware-informationen"
 
-#: package/contents/ui/HardwareInfo.qml:302
+#: package/contents/ui/HardwareInfo.qml:461
 msgid "Copied"
 msgstr "Kopiert"
 
-#: package/contents/ui/HardwareInfo.qml:302
+#: package/contents/ui/HardwareInfo.qml:461
 msgid "Copy"
 msgstr "Kopieren"
 

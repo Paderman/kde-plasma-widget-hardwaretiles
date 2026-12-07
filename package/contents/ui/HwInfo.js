@@ -338,3 +338,44 @@ function asCsv(sections, sep, heads) {
     });
     return "﻿" + lines.join("\r\n") + "\r\n";
 }
+
+// ---- comparison table: sections = [{ title, rows }] -> one column per section,
+// one row per property (in the order they first appear). A property that a
+// section lacks stays empty; "differs" marks rows whose values are not all equal.
+function table(sections) {
+    var labels = [], seen = {};
+    sections.forEach(function (s) {
+        s.rows.forEach(function (r) {
+            if (r.head || seen[r.label]) return;
+            seen[r.label] = true;
+            labels.push(r.label);
+        });
+    });
+    var rows = labels.map(function (l) {
+        var values = sections.map(function (s) {
+            // a property can occur twice in one section (e.g. two NVMe drives)
+            return s.rows.filter(function (r) { return !r.head && r.label === l; })
+                         .map(function (r) { return r.value; }).join("\n");
+        });
+        var differs = sections.length > 1 && values.some(function (v) { return v !== values[0]; });
+        return { label: l, values: values, differs: differs };
+    });
+    return { columns: sections.map(function (s) { return s.title; }), rows: rows };
+}
+
+// the table as aligned plain text (clipboard); "–" for a missing value
+function tableText(t) {
+    var head = [""].concat(t.columns);
+    var lines = [head].concat(t.rows.map(function (r) {
+        return [r.label].concat(r.values.map(function (v) { return (v || "–").split("\n").join(", "); }));
+    }));
+    var w = head.map(function (_, c) {
+        // long cells (hints) overflow instead of widening the whole column
+        return Math.min(50, Math.max.apply(null, lines.map(function (l) { return String(l[c]).length; })));
+    });
+    return lines.map(function (l) {
+        return l.map(function (cell, c) {
+            return c === l.length - 1 ? cell : cell + new Array(Math.max(0, w[c] - String(cell).length) + 3).join(" ");
+        }).join("");
+    }).join("\n");
+}

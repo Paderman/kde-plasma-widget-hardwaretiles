@@ -2026,7 +2026,7 @@ msgstr "Змінити в налаштуваннях …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:137 package/contents/ui/HwInfo.js:308
+#: package/contents/ui/HardwareInfo.qml:149 package/contents/ui/HwInfo.js:308
 #: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -2074,68 +2074,88 @@ msgid "Click for all details of the card"
 msgstr "Натисніть, щоб побачити всі відомості про карту"
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:137
-#: package/contents/ui/HardwareInfo.qml:200
+#: package/contents/ui/HardwareInfo.qml:149
+#: package/contents/ui/HardwareInfo.qml:244
 msgid "Hardware information"
 msgstr "Відомості про обладнання"
 
-#: package/contents/ui/HardwareInfo.qml:124
+#: package/contents/ui/HardwareInfo.qml:138
 msgid "Saving …"
 msgstr "Збереження …"
 
-#: package/contents/ui/HardwareInfo.qml:136
+#: package/contents/ui/HardwareInfo.qml:148
 msgid "Device"
 msgstr "Пристрій"
 
-#: package/contents/ui/HardwareInfo.qml:136
+#: package/contents/ui/HardwareInfo.qml:148
 msgid "Property"
 msgstr "Параметр"
 
-#: package/contents/ui/HardwareInfo.qml:136
+#: package/contents/ui/HardwareInfo.qml:148
 msgid "Value"
 msgstr "Значення"
 
-#: package/contents/ui/HardwareInfo.qml:151
+#: package/contents/ui/HardwareInfo.qml:163
 msgid "Saved: %1"
 msgstr "Збережено: %1"
 
-#: package/contents/ui/HardwareInfo.qml:151
+#: package/contents/ui/HardwareInfo.qml:163
 msgid "Could not save the file"
 msgstr "Не вдалося зберегти файл"
 
-#: package/contents/ui/HardwareInfo.qml:159
+#: package/contents/ui/HardwareInfo.qml:171
 msgid "Save hardware information"
 msgstr "Зберегти відомості про обладнання"
 
-#: package/contents/ui/HardwareInfo.qml:161
+#: package/contents/ui/HardwareInfo.qml:173
 msgid "Text file (*.txt)"
 msgstr "Текстовий файл (*.txt)"
 
-#: package/contents/ui/HardwareInfo.qml:161
+#: package/contents/ui/HardwareInfo.qml:173
 msgid "CSV table (*.csv)"
 msgstr "Таблиця CSV (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:277
+#: package/contents/ui/HardwareInfo.qml:249
+msgid "Only differences"
+msgstr "Лише відмінності"
+
+#: package/contents/ui/HardwareInfo.qml:256
+msgid "List"
+msgstr "Список"
+
+#: package/contents/ui/HardwareInfo.qml:263
+msgid "Comparison table"
+msgstr "Таблиця порівняння"
+
+#: package/contents/ui/HardwareInfo.qml:268
+msgid "Properties side by side – on a graphics card's tab all graphics cards"
+msgstr "Параметри поруч – на вкладці відеокарти порівнюються всі відеокарти"
+
+#: package/contents/ui/HardwareInfo.qml:436
+msgid "No differences"
+msgstr "Відмінностей немає"
+
+#: package/contents/ui/HardwareInfo.qml:436
 msgid "No information found"
 msgstr "Відомостей не знайдено"
 
-#: package/contents/ui/HardwareInfo.qml:286
+#: package/contents/ui/HardwareInfo.qml:445
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "Зчитано із системи під час відкриття вікна – без серійних номерів."
 
-#: package/contents/ui/HardwareInfo.qml:293
+#: package/contents/ui/HardwareInfo.qml:452
 msgid "Save as …"
 msgstr "Зберегти як …"
 
-#: package/contents/ui/HardwareInfo.qml:296
+#: package/contents/ui/HardwareInfo.qml:455
 msgid "hardware-information"
 msgstr "vidomosti-pro-obladnannya"
 
-#: package/contents/ui/HardwareInfo.qml:302
+#: package/contents/ui/HardwareInfo.qml:461
 msgid "Copied"
 msgstr "Скопійовано"
 
-#: package/contents/ui/HardwareInfo.qml:302
+#: package/contents/ui/HardwareInfo.qml:461
 msgid "Copy"
 msgstr "Копіювати"
 

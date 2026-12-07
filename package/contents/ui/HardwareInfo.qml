@@ -78,7 +78,7 @@ Window {
         pending = cmd + " #" + Date.now();
         exec.connectSource(pending);
     }
-    onCurrentChanged: if (visible) load()
+    onCurrentChanged: if (visible) { load(); refreshTable(); }
 
     readonly property var fmt: ({
         num: (v, d) => Number(v).toLocaleString(Qt.locale(), "f", d || 0),
@@ -92,15 +92,37 @@ Window {
         connectedSources: []
         onNewData: (source, data) => {
             disconnectSource(source);
-            if (info.exportJob && source in info.exportJob.wait) { info.exportPart(source, String(data["stdout"] || "")); return; }
+            const job = info.jobs.find(j => source in j.wait);
+            if (job) { info.jobPart(job, source, String(data["stdout"] || "")); return; }
             if (source !== info.pending) return;   // an older request (other tab)
             info.loading = false;
             info.rows = info.rowsFor(info.current, String(data["stdout"] || ""));
         }
     }
 
+    // ---- several devices at once (export, comparison table) -----------------
+    property var jobs: []             // [{ wait: {source: key}, results: {key: text}, left, done }]
+    function fetchMany(keys, done) {
+        const job = { wait: {}, results: {}, left: 0, done: done };
+        keys.forEach(k => {
+            const c = commandFor(k);
+            if (!c) return;
+            job.wait[c + " #many" + Date.now()] = k;
+            job.left++;
+        });
+        if (!job.left) { done({}); return; }
+        jobs = jobs.concat([job]);
+        Object.keys(job.wait).forEach(src => exec.connectSource(src));
+    }
+    function jobPart(job, source, out) {
+        job.results[job.wait[source]] = out;
+        if (--job.left > 0) return;
+        jobs = jobs.filter(j => j !== job);
+        job.done(job.results);
+    }
+
     // ---- export: all devices into one TXT or CSV file -----------------------
-    property var exportJob: null      // { file, csv, wait: {source: key}, results: {key: text}, left }
+    property bool exporting: false
     property string status: ""
     function rowsFor(key, out) {
         if (key === "system") return HwInfo.systemRows(out, fmt, UpdateCheck.current);
@@ -112,25 +134,15 @@ Window {
         return HwInfo.gpuRows(out, fmt);
     }
     function exportAll(file, csv) {
-        const job = { file: file, csv: csv, wait: {}, results: {}, left: 0 };
-        devices.forEach(d => {
-            const c = commandFor(d.key);
-            if (!c) return;
-            job.wait[c + " #export" + Date.now()] = d.key;
-            job.left++;
-        });
-        if (!job.left) return;
-        exportJob = job;
+        exporting = true;
         status = i18n("Saving …");
-        Object.keys(job.wait).forEach(src => exec.connectSource(src));
+        fetchMany(devices.map(d => d.key), results => writeExport(file, csv, results));
     }
-    function exportPart(source, out) {
-        const job = exportJob;
-        job.results[job.wait[source]] = out;
-        if (--job.left > 0) return;
-        exportJob = null;
-        const sections = devices.filter(d => d.key in job.results)
-                                .map(d => ({ title: d.title, rows: rowsFor(d.key, job.results[d.key]) }));
+    function writeExport(file, csv, results) {
+        exporting = false;
+        const job = { file: file, csv: csv };
+        const sections = devices.filter(d => d.key in results)
+                                .map(d => ({ title: d.title, rows: rowsFor(d.key, results[d.key]) }));
         const stamp = new Date().toLocaleString(Qt.locale(), Locale.ShortFormat);
         const text = job.csv
             ? HwInfo.asCsv(sections, Qt.locale().decimalPoint === "," ? ";" : ",", [i18n("Device"), i18n("Property"), i18n("Value")])
@@ -169,10 +181,42 @@ Window {
         }
     }
 
+    // ---- comparison table ----------------------------------------------------
+    // one column per graphics card (on a card's tab: all cards) or per monitor
+    property bool tableMode: false
+    property bool diffOnly: false
+    property var compareSections: []  // all graphics cards, loaded for the table
+    property bool compareLoading: false
+    property int compareToken: 0
+    function isGpuKey(k) { return k !== "" && k !== "system" && k !== "monitors"; }
+    readonly property var gpuKeys: devices.filter(d => isGpuKey(d.key)).map(d => d.key)
+    function refreshTable() {
+        if (!tableMode || !visible || !isGpuKey(current) || gpuKeys.length < 2) return;
+        if (compareSections.length) return;    // the cards do not change while the window is open
+        const token = ++compareToken;
+        compareLoading = true;
+        const keys = gpuKeys;
+        fetchMany(keys, results => {
+            if (token !== compareToken) return;
+            compareSections = keys.filter(k => k in results).map(k => ({
+                key: k, title: (devices.find(d => d.key === k) || {}).title || k, rows: rowsFor(k, results[k]) }));
+            compareLoading = false;
+        });
+    }
+    onTableModeChanged: refreshTable()
+    onVisibleChanged: if (!visible) { compareSections = []; compareToken++; compareLoading = false; }
+    readonly property bool comparingGpus: tableMode && isGpuKey(current) && gpuKeys.length > 1
+    // the sections the table shows: all cards, or the current tab split at its headings
+    readonly property var tableSections: comparingGpus ? compareSections : scroll.sections
+    readonly property var tableData: HwInfo.table(tableSections)
+    readonly property var tableRows: diffOnly ? tableData.rows.filter(r => r.differs) : tableData.rows
+
     // clipboard: QML has no direct access – a hidden text field copies its text
     TextEdit { id: clip; visible: false }
     function copyAll() {
-        clip.text = HwInfo.asText(currentTitle, rows);
+        clip.text = tableMode && tableData.columns.length > 1
+                  ? HwInfo.tableText({ columns: tableData.columns, rows: tableRows })
+                  : HwInfo.asText(currentTitle, rows);
         clip.selectAll();
         clip.copy();
         copied = true;
@@ -199,6 +243,29 @@ Window {
                 level: 3
                 text: i18n("Hardware information")
                 elide: Text.ElideRight
+            }
+            QQC2.CheckBox {
+                visible: info.tableMode && info.tableData.columns.length > 1
+                text: i18n("Only differences")
+                checked: info.diffOnly
+                onToggled: info.diffOnly = checked
+            }
+            // list (as on spec pages) or comparison table
+            QQC2.ToolButton {
+                icon.name: "view-list-details"
+                text: i18n("List")
+                checkable: true
+                checked: !info.tableMode
+                onClicked: { info.tableMode = false; checked = Qt.binding(() => !info.tableMode); }
+            }
+            QQC2.ToolButton {
+                icon.name: "table"
+                text: i18n("Comparison table")
+                checkable: true
+                checked: info.tableMode
+                onClicked: { info.tableMode = true; checked = Qt.binding(() => info.tableMode); }
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.text: i18n("Properties side by side – on a graphics card's tab all graphics cards")
             }
         }
 
@@ -229,7 +296,7 @@ Window {
                 // the content size is set: with more than one child the ScrollView
                 // would not take it from the grid, and nothing could be scrolled
                 contentWidth: availableWidth
-                contentHeight: sectionsGrid.implicitHeight
+                contentHeight: info.tableMode ? tableGrid.implicitHeight : sectionsGrid.implicitHeight
                 QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
 
                 // the rows split at their heading rows (one per monitor); without
@@ -249,8 +316,64 @@ Window {
                 readonly property int sectionColumns: Math.max(1, Math.min(sections.length,
                                                       Math.floor(availableWidth / (info.u * 26))))
 
+                // comparison table: a header row with the columns, then one row per
+                // property with a thin rule under it; equal values are dimmed
+                GridLayout {
+                    id: tableGrid
+                    visible: info.tableMode
+                    width: scroll.availableWidth
+                    readonly property int cols: info.tableData.columns.length
+                    columns: 1 + cols
+                    columnSpacing: info.u
+                    rowSpacing: Math.round(Kirigami.Units.smallSpacing * 0.75)
+                    Repeater {
+                        model: {
+                            if (!info.tableMode) return [];
+                            const n = tableGrid.cols, cells = [{ kind: "corner", text: "" }];
+                            const cur = info.comparingGpus ? info.tableSections.findIndex(s => s.key === info.current) : -1;
+                            info.tableData.columns.forEach((t, i) => cells.push({ kind: "title", text: t, mark: i === cur }));
+                            cells.push({ kind: "rule", span: 1 + n });
+                            info.tableRows.forEach(r => {
+                                cells.push({ kind: "label", text: r.label });
+                                r.values.forEach(v => cells.push({ kind: "value", text: v || "–", dim: n > 1 && !r.differs, empty: !v }));
+                                cells.push({ kind: "rule", span: 1 + n, faint: true });
+                            });
+                            return cells;
+                        }
+                        delegate: Loader {
+                            required property var modelData
+                            Layout.alignment: Qt.AlignTop
+                            Layout.columnSpan: modelData.span || 1
+                            Layout.fillWidth: modelData.kind !== "label" && modelData.kind !== "corner"
+                            Layout.preferredWidth: modelData.kind === "value" || modelData.kind === "title" ? info.u * 10 : -1
+                            Layout.maximumWidth: modelData.kind === "label" ? info.u * 12 : -1
+                            sourceComponent: modelData.kind === "rule" ? ruleCell : textCell
+                            Component {
+                                id: ruleCell
+                                Rectangle {
+                                    implicitHeight: 1
+                                    color: Kirigami.Theme.textColor
+                                    opacity: modelData.faint ? 0.08 : 0.25
+                                }
+                            }
+                            Component {
+                                id: textCell
+                                Kirigami.SelectableLabel {
+                                    text: modelData.text
+                                    wrapMode: Text.Wrap
+                                    font.weight: modelData.kind === "title" ? Font.Bold : Font.Normal
+                                    color: modelData.mark ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+                                    opacity: modelData.kind === "label" ? 0.7 : modelData.empty ? 0.35 : modelData.dim ? 0.55 : 1
+                                    font.features: { "tnum": 1 }
+                                }
+                            }
+                        }
+                    }
+                }
+
                 GridLayout {
                     id: sectionsGrid
+                    visible: !info.tableMode
                     width: scroll.availableWidth
                     columns: scroll.sectionColumns
                     columnSpacing: info.u * 1.5
@@ -304,13 +427,13 @@ Window {
             }
             QQC2.BusyIndicator {
                 anchors.centerIn: parent
-                running: info.loading
+                running: info.loading || (info.comparingGpus && info.compareLoading)
                 visible: running
             }
             QQC2.Label {
                 anchors.centerIn: parent
-                visible: !info.loading && info.rows.length === 0
-                text: i18n("No information found")
+                visible: !info.loading && (info.rows.length === 0 || (info.tableMode && info.diffOnly && info.tableRows.length === 0))
+                text: info.rows.length ? i18n("No differences") : i18n("No information found")
                 opacity: 0.6
             }
         }
@@ -327,7 +450,7 @@ Window {
             QQC2.Button {
                 icon.name: "document-save-as"
                 text: i18n("Save as …")
-                enabled: info.devices.length > 0 && !info.exportJob
+                enabled: info.devices.length > 0 && !info.exporting
                 onClicked: {
                     saveDialog.selectedFile = saveDialog.currentFolder + "/" + i18n("hardware-information") + ".txt";
                     saveDialog.open();
