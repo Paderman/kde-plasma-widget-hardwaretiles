@@ -35,7 +35,8 @@ als Ringe, Balken und Verlaufsgraphen.
   Gerät: Das Widget fragt, ob es die Kacheln hinzufügen, umstellen oder entfernen soll
 - **Hardware-Informationen**: Ein Klick auf den Abschnittskopf einer Karte (oder auf „System“) zeigt Treiber,
   Grafik-BIOS, Speicher, Höchsttakte, Leistungsgrenze, PCIe-Verbindung von Karte und Steckplatz, Resizable BAR und
-  angeschlossene Monitore – bzw. Prozessor, Mainboard, BIOS und Laufwerke. „Kopieren“ legt es in die Zwischenablage,
+  angeschlossene Monitore – bzw. Prozessor, Mainboard, BIOS und Laufwerke. Ein Reiter „Monitore“ zeigt
+  Hersteller, Modell, Größe, Pixeldichte, Auflösung und Bildwiederholrate, Skalierung, Drehung, HDR und Baujahr. „Kopieren“ legt es in die Zwischenablage,
   „Speichern unter …“ schreibt alle Geräte in eine TXT- oder CSV-Datei – für Foren und Fehlerberichte (ohne
   Seriennummern). Ist Resizable BAR aus, nennt ein Hinweis die wahrscheinliche Ursache (z. B. CSM noch aktiv)
 - **Lüfterkurve**, die aus echten Messwerten lernt und Neustarts übersteht

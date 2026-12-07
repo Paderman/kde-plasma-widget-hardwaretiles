@@ -43,6 +43,12 @@ Window {
     // `current` may still hold the previous device's command
     function commandFor(key) {
         const script = Qt.resolvedUrl("../code/hw-info.sh").toString().replace(/^file:\/\//, "");
+        // monitors: KDE's display settings as JSON, then the EDID facts.
+        // kscreen-doctor waits forever without a display connection (e.g. a
+        // QT_QPA_PLATFORM=offscreen inherited) – normal platform and a time limit,
+        // at worst the EDID facts remain
+        if (key === "monitors")
+            return "env -u QT_QPA_PLATFORM timeout 5 kscreen-doctor -j 2>/dev/null; echo; echo '#EDID'; sh '" + script + "' monitors";
         const arg = key === "system" ? "system"
                   : /^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(key) ? key : "";
         return arg ? "sh '" + script + "' " + arg : "";
@@ -87,9 +93,7 @@ Window {
             if (info.exportJob && source in info.exportJob.wait) { info.exportPart(source, String(data["stdout"] || "")); return; }
             if (source !== info.pending) return;   // an older request (other tab)
             info.loading = false;
-            const out = String(data["stdout"] || "");
-            info.rows = info.current === "system" ? HwInfo.systemRows(out, info.fmt, UpdateCheck.current)
-                                                  : HwInfo.gpuRows(out, info.fmt);
+            info.rows = info.rowsFor(info.current, String(data["stdout"] || ""));
         }
     }
 
@@ -97,7 +101,13 @@ Window {
     property var exportJob: null      // { file, csv, wait: {source: key}, results: {key: text}, left }
     property string status: ""
     function rowsFor(key, out) {
-        return key === "system" ? HwInfo.systemRows(out, fmt, UpdateCheck.current) : HwInfo.gpuRows(out, fmt);
+        if (key === "system") return HwInfo.systemRows(out, fmt, UpdateCheck.current);
+        if (key === "monitors") {
+            const names = {};
+            devices.forEach(d => names[d.key] = d.title);
+            return HwInfo.monitorRows(out, fmt, names);
+        }
+        return HwInfo.gpuRows(out, fmt);
     }
     function exportAll(file, csv) {
         const job = { file: file, csv: csv, wait: {}, results: {}, left: 0 };
@@ -178,7 +188,7 @@ Window {
         RowLayout {
             Layout.fillWidth: true
             Kirigami.Icon {
-                source: info.current === "system" ? "computer" : "video-display"
+                source: info.current === "system" ? "computer" : info.current === "monitors" ? "preferences-desktop-display" : "video-display"
                 implicitWidth: Kirigami.Units.iconSizes.medium
                 implicitHeight: implicitWidth
             }
@@ -224,8 +234,12 @@ Window {
                     // label and value as two cells of the grid
                     model: {
                         const cells = [];
-                        for (let i = 0; i < info.rows.length; ++i)
-                            cells.push({ text: info.rows[i].label, head: true }, { text: info.rows[i].value, head: false });
+                        for (let i = 0; i < info.rows.length; ++i) {
+                            const r = info.rows[i];
+                            // a heading row (one monitor) spans both columns
+                            if (r.head) cells.push({ text: r.label, head: false, section: true, first: i === 0 });
+                            else cells.push({ text: r.label, head: true }, { text: r.value, head: false });
+                        }
                         return cells;
                     }
                     Kirigami.SelectableLabel {
@@ -233,8 +247,11 @@ Window {
                         Layout.alignment: Qt.AlignTop
                         Layout.fillWidth: !modelData.head
                         Layout.maximumWidth: modelData.head ? info.u * 12 : -1
+                        Layout.columnSpan: modelData.section ? 2 : 1
+                        Layout.topMargin: modelData.section && !modelData.first ? info.u * 0.6 : 0
                         text: modelData.text
                         wrapMode: Text.Wrap
+                        font.weight: modelData.section ? Font.Bold : Font.Normal
                         opacity: modelData.head ? 0.7 : 1
                         font.features: { "tnum": 1 }
                     }

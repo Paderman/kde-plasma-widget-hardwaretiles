@@ -547,7 +547,7 @@ msgstr "Destacar bloco movido:"
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:190 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "Desligado"
 
@@ -1981,6 +1981,10 @@ msgstr "Endireitar o widget (girado em %1°)"
 msgid "Hardware information …"
 msgstr "Informações do hardware …"
 
+#: package/contents/ui/FullView.qml:1108
+msgid "Monitors"
+msgstr "Monitores"
+
 #: package/contents/ui/FullView.qml:1114
 msgid "Configure Hardware Tiles …"
 msgstr "Configurar Hardware Tiles …"
@@ -2021,7 +2025,7 @@ msgstr "Editar nas configurações …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:125 package/contents/ui/HwInfo.js:158
+#: package/contents/ui/HardwareInfo.qml:135 package/contents/ui/HwInfo.js:234
 #: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -2068,68 +2072,68 @@ msgid "Click for all details of the card"
 msgstr "Clique para ver todos os detalhes da placa"
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:125
-#: package/contents/ui/HardwareInfo.qml:188
+#: package/contents/ui/HardwareInfo.qml:135
+#: package/contents/ui/HardwareInfo.qml:198
 msgid "Hardware information"
 msgstr "Informações do hardware"
 
-#: package/contents/ui/HardwareInfo.qml:112
+#: package/contents/ui/HardwareInfo.qml:122
 msgid "Saving …"
 msgstr "Salvando …"
 
-#: package/contents/ui/HardwareInfo.qml:124
+#: package/contents/ui/HardwareInfo.qml:134
 msgid "Device"
 msgstr "Dispositivo"
 
-#: package/contents/ui/HardwareInfo.qml:124
+#: package/contents/ui/HardwareInfo.qml:134
 msgid "Property"
 msgstr "Propriedade"
 
-#: package/contents/ui/HardwareInfo.qml:124
+#: package/contents/ui/HardwareInfo.qml:134
 msgid "Value"
 msgstr "Valor"
 
-#: package/contents/ui/HardwareInfo.qml:139
+#: package/contents/ui/HardwareInfo.qml:149
 msgid "Saved: %1"
 msgstr "Salvo: %1"
 
-#: package/contents/ui/HardwareInfo.qml:139
+#: package/contents/ui/HardwareInfo.qml:149
 msgid "Could not save the file"
 msgstr "Não foi possível salvar o arquivo"
 
-#: package/contents/ui/HardwareInfo.qml:147
+#: package/contents/ui/HardwareInfo.qml:157
 msgid "Save hardware information"
 msgstr "Salvar informações do hardware"
 
-#: package/contents/ui/HardwareInfo.qml:149
+#: package/contents/ui/HardwareInfo.qml:159
 msgid "Text file (*.txt)"
 msgstr "Arquivo de texto (*.txt)"
 
-#: package/contents/ui/HardwareInfo.qml:149
+#: package/contents/ui/HardwareInfo.qml:159
 msgid "CSV table (*.csv)"
 msgstr "Tabela CSV (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:251
+#: package/contents/ui/HardwareInfo.qml:268
 msgid "No information found"
 msgstr "Nenhuma informação encontrada"
 
-#: package/contents/ui/HardwareInfo.qml:260
+#: package/contents/ui/HardwareInfo.qml:277
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "Lido do sistema ao abrir a janela – sem números de série."
 
-#: package/contents/ui/HardwareInfo.qml:267
+#: package/contents/ui/HardwareInfo.qml:284
 msgid "Save as …"
 msgstr "Salvar como …"
 
-#: package/contents/ui/HardwareInfo.qml:270
+#: package/contents/ui/HardwareInfo.qml:287
 msgid "hardware-information"
 msgstr "informacoes-hardware"
 
-#: package/contents/ui/HardwareInfo.qml:276
+#: package/contents/ui/HardwareInfo.qml:293
 msgid "Copied"
 msgstr "Copiado"
 
-#: package/contents/ui/HardwareInfo.qml:276
+#: package/contents/ui/HardwareInfo.qml:293
 msgid "Copy"
 msgstr "Copiar"
 
@@ -2187,7 +2191,7 @@ msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "Ventoinhas e curva, clocks, limitação, codificação de vídeo …"
 
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
-#: package/contents/ui/HwInfo.js:127
+#: package/contents/ui/HwInfo.js:203
 msgid "Processor"
 msgstr "Processador"
 
@@ -2236,11 +2240,11 @@ msgstr ""
 msgid "Mainboard battery"
 msgstr "Bateria da placa-mãe"
 
-#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:135
+#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:211
 msgid "Mainboard"
 msgstr "Placa-mãe"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:151
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:227
 msgid "SSD"
 msgstr "SSD"
 
@@ -2304,7 +2308,7 @@ msgstr "Ventoinha da GPU %1"
 
 #: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
 #: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:540
-#: package/contents/ui/HwInfo.js:76 package/contents/ui/NvidiaKeys.js:35
+#: package/contents/ui/HwInfo.js:78 package/contents/ui/NvidiaKeys.js:35
 #: package/contents/ui/Reader.qml:136 package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "Clock da GPU"
@@ -2357,108 +2361,109 @@ msgstr "Temperatura do gabinete"
 msgid "Upload"
 msgstr "Upload"
 
-#: package/contents/ui/HwInfo.js:63
+#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:158
 msgid "Model"
 msgstr "Modelo"
 
-#: package/contents/ui/HwInfo.js:64
+#: package/contents/ui/HwInfo.js:66
 msgid "Chip"
 msgstr "Chip"
 
-#: package/contents/ui/HwInfo.js:66
+#: package/contents/ui/HwInfo.js:68
 msgid "Card made by"
 msgstr "Fabricante da placa"
 
-#: package/contents/ui/HwInfo.js:67
+#: package/contents/ui/HwInfo.js:69
 msgid "Device ID"
 msgstr "ID do dispositivo"
 
-#: package/contents/ui/HwInfo.js:69
+#: package/contents/ui/HwInfo.js:71
 msgid "Driver"
 msgstr "Driver"
 
-#: package/contents/ui/HwInfo.js:70
+#: package/contents/ui/HwInfo.js:72
 msgid "Linux kernel %1"
 msgstr "Kernel Linux %1"
 
-#: package/contents/ui/HwInfo.js:71
+#: package/contents/ui/HwInfo.js:73
 msgid "Graphics BIOS"
 msgstr "BIOS de vídeo"
 
-#: package/contents/ui/HwInfo.js:72 package/contents/ui/HwInfo.js:73
+#: package/contents/ui/HwInfo.js:74 package/contents/ui/HwInfo.js:75
 msgid "Video memory"
 msgstr "Memória de vídeo"
 
-#: package/contents/ui/HwInfo.js:73
+#: package/contents/ui/HwInfo.js:75
 msgid "Uses part of the main memory"
 msgstr "Usa parte da memória principal"
 
-#: package/contents/ui/HwInfo.js:74
+#: package/contents/ui/HwInfo.js:76
 msgid "Highest GPU clock"
 msgstr "Clock máximo da GPU"
 
-#: package/contents/ui/HwInfo.js:75
+#: package/contents/ui/HwInfo.js:77
 msgid "Highest memory clock"
 msgstr "Clock máximo da memória"
 
-#: package/contents/ui/HwInfo.js:76
+#: package/contents/ui/HwInfo.js:78
 msgid "%1 to %2 MHz"
 msgstr "%1 a %2 MHz"
 
-#: package/contents/ui/HwInfo.js:80
+#: package/contents/ui/HwInfo.js:82
 msgid "default %1"
 msgstr "padrão %1"
 
-#: package/contents/ui/HwInfo.js:81
+#: package/contents/ui/HwInfo.js:83
 msgid "can be raised to %1"
 msgstr "pode ser elevado a %1"
 
-#: package/contents/ui/HwInfo.js:82 package/contents/ui/NvidiaKeys.js:34
+#: package/contents/ui/HwInfo.js:84 package/contents/ui/NvidiaKeys.js:34
 #: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:369
 msgid "Power limit"
 msgstr "Limite de potência"
 
-#: package/contents/ui/HwInfo.js:88
+#: package/contents/ui/HwInfo.js:90
 msgid "card can do %1"
 msgstr "a placa suporta %1"
 
-#: package/contents/ui/HwInfo.js:89
+#: package/contents/ui/HwInfo.js:91
 msgid "slot can do %1"
 msgstr "o slot suporta %1"
 
-#: package/contents/ui/HwInfo.js:90 package/contents/ui/Reader.qml:112
+#: package/contents/ui/HwInfo.js:92 package/contents/ui/Reader.qml:112
 msgid "PCIe link"
 msgstr "Conexão PCIe"
 
-#: package/contents/ui/HwInfo.js:95
+#: package/contents/ui/HwInfo.js:97
 msgid "Resizable BAR"
 msgstr "Resizable BAR"
 
-#: package/contents/ui/HwInfo.js:95 package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:97 package/contents/ui/HwInfo.js:190
+#: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr "Ligado"
 
-#: package/contents/ui/HwInfo.js:96
+#: package/contents/ui/HwInfo.js:98
 msgid "Off – the processor sees %1 of the video memory at a time"
 msgstr "Desligado – o processador vê %1 da memória de vídeo por vez"
 
-#: package/contents/ui/HwInfo.js:97
+#: package/contents/ui/HwInfo.js:99
 msgid "Hint"
 msgstr "Dica"
 
-#: package/contents/ui/HwInfo.js:101
+#: package/contents/ui/HwInfo.js:103
 msgid "Monitor on %1"
 msgstr "Monitor em %1"
 
-#: package/contents/ui/HwInfo.js:101
+#: package/contents/ui/HwInfo.js:103
 msgid "connected"
 msgstr "conectado"
 
-#: package/contents/ui/HwInfo.js:104
+#: package/contents/ui/HwInfo.js:106
 msgid "Free outputs"
 msgstr "Saídas livres"
 
-#: package/contents/ui/HwInfo.js:111
+#: package/contents/ui/HwInfo.js:113
 msgid ""
 "The card itself does not offer a larger window – a newer graphics BIOS from "
 "the card maker may add Resizable BAR."
@@ -2466,11 +2471,11 @@ msgstr ""
 "A própria placa não oferece uma janela maior – um BIOS de vídeo mais novo do"
 " fabricante pode adicionar o Resizable BAR."
 
-#: package/contents/ui/HwInfo.js:112
+#: package/contents/ui/HwInfo.js:114
 msgid "The card can use up to %1."
 msgstr "A placa pode usar até %1."
 
-#: package/contents/ui/HwInfo.js:114
+#: package/contents/ui/HwInfo.js:116
 msgid ""
 "The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: "
 "switch off CSM in the mainboard BIOS and start the system in UEFI mode."
@@ -2478,7 +2483,7 @@ msgstr ""
 "O sistema inicia no modo BIOS antigo (CSM). O Resizable BAR precisa de UEFI:"
 " desative o CSM no BIOS da placa-mãe e inicie o sistema no modo UEFI."
 
-#: package/contents/ui/HwInfo.js:116
+#: package/contents/ui/HwInfo.js:118
 msgid ""
 "“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together "
 "with “Re-Size BAR Support”, and switch off CSM."
@@ -2486,7 +2491,7 @@ msgstr ""
 "“Above 4G Decoding” está desligado. Ative-o no BIOS da placa-mãe, junto com "
 "“Re-Size BAR Support”, e desative o CSM."
 
-#: package/contents/ui/HwInfo.js:118
+#: package/contents/ui/HwInfo.js:120
 msgid ""
 "To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM "
 "off in the mainboard BIOS."
@@ -2494,7 +2499,7 @@ msgstr ""
 "Para ativar: no BIOS da placa-mãe, “Above 4G Decoding” e “Re-Size BAR "
 "Support” ligados e CSM desligado."
 
-#: package/contents/ui/HwInfo.js:119
+#: package/contents/ui/HwInfo.js:121
 msgid ""
 "“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is "
 "probably still enabled – Resizable BAR only works with CSM switched off (in "
@@ -2504,63 +2509,135 @@ msgstr ""
 "CSM provavelmente ainda está ativo – o Resizable BAR só funciona com o CSM "
 "desligado (no BIOS da placa-mãe, geralmente em “Boot”)."
 
-#: package/contents/ui/HwInfo.js:130
+#: package/contents/ui/HwInfo.js:150
+msgid "%1 × %2 at %3 Hz"
+msgstr "%1 × %2 a %3 Hz"
+
+#: package/contents/ui/HwInfo.js:155
+msgid "primary monitor"
+msgstr "monitor principal"
+
+#: package/contents/ui/HwInfo.js:157
+msgid "Manufacturer"
+msgstr "Fabricante"
+
+#: package/contents/ui/HwInfo.js:159
+msgid "Connected to"
+msgstr "Conectado a"
+
+#: package/contents/ui/HwInfo.js:160
+msgid "State"
+msgstr "Estado"
+
+#: package/contents/ui/HwInfo.js:160
+msgid "switched off"
+msgstr "desligado"
+
+#: package/contents/ui/HwInfo.js:172
+msgid "Screen size"
+msgstr "Tamanho da tela"
+
+#: package/contents/ui/HwInfo.js:175
+msgid "Pixel density"
+msgstr "Densidade de pixels"
+
+#: package/contents/ui/HwInfo.js:177
+msgid "Resolution"
+msgstr "Resolução"
+
+#: package/contents/ui/HwInfo.js:179
+msgid "Native resolution"
+msgstr "Resolução nativa"
+
+#: package/contents/ui/HwInfo.js:186
+msgid "Highest refresh rate"
+msgstr "Taxa de atualização máxima"
+
+#: package/contents/ui/HwInfo.js:187
+msgid "Scale"
+msgstr "Escala"
+
+#: package/contents/ui/HwInfo.js:189
+msgid "Rotation"
+msgstr "Rotação"
+
+#: package/contents/ui/HwInfo.js:189
+msgid "%1°"
+msgstr "%1°"
+
+#: package/contents/ui/HwInfo.js:190
+msgid "HDR"
+msgstr "HDR"
+
+#: package/contents/ui/HwInfo.js:190
+msgid "wide colour gamut"
+msgstr "gama de cores ampla"
+
+#: package/contents/ui/HwInfo.js:193
+msgid "Manufactured"
+msgstr "Fabricado"
+
+#: package/contents/ui/HwInfo.js:193
+msgid "week %1 of %2"
+msgstr "semana %1 de %2"
+
+#: package/contents/ui/HwInfo.js:206
 msgid "Cores"
 msgstr "Núcleos"
 
-#: package/contents/ui/HwInfo.js:130
+#: package/contents/ui/HwInfo.js:206
 msgid "%1 cores, %2 threads"
 msgstr "%1 núcleos, %2 threads"
 
-#: package/contents/ui/HwInfo.js:132
+#: package/contents/ui/HwInfo.js:208
 msgid "Highest processor clock"
 msgstr "Clock máximo do processador"
 
-#: package/contents/ui/HwInfo.js:133
+#: package/contents/ui/HwInfo.js:209
 msgid "Microcode"
 msgstr "Microcódigo"
 
-#: package/contents/ui/HwInfo.js:134
+#: package/contents/ui/HwInfo.js:210
 msgid "Main memory"
 msgstr "Memória principal"
 
-#: package/contents/ui/HwInfo.js:141
+#: package/contents/ui/HwInfo.js:217
 msgid "BIOS"
 msgstr "BIOS"
 
-#: package/contents/ui/HwInfo.js:141
+#: package/contents/ui/HwInfo.js:217
 msgid "from %1"
 msgstr "de %1"
 
-#: package/contents/ui/HwInfo.js:146 package/contents/ui/HwInfo.js:152
+#: package/contents/ui/HwInfo.js:222 package/contents/ui/HwInfo.js:228
 msgid "firmware %1"
 msgstr "firmware %1"
 
-#: package/contents/ui/HwInfo.js:147
+#: package/contents/ui/HwInfo.js:223
 msgid "drive can do %1"
 msgstr "a unidade suporta %1"
 
-#: package/contents/ui/HwInfo.js:148
+#: package/contents/ui/HwInfo.js:224
 msgid "NVMe drive"
 msgstr "Unidade NVMe"
 
-#: package/contents/ui/HwInfo.js:151
+#: package/contents/ui/HwInfo.js:227
 msgid "hard disk"
 msgstr "disco rígido"
 
-#: package/contents/ui/HwInfo.js:153
+#: package/contents/ui/HwInfo.js:229
 msgid "SATA drive"
 msgstr "Unidade SATA"
 
-#: package/contents/ui/HwInfo.js:155
+#: package/contents/ui/HwInfo.js:231
 msgid "Operating system"
 msgstr "Sistema operacional"
 
-#: package/contents/ui/HwInfo.js:156
+#: package/contents/ui/HwInfo.js:232
 msgid "Linux kernel"
 msgstr "Kernel Linux"
 
-#: package/contents/ui/HwInfo.js:157
+#: package/contents/ui/HwInfo.js:233
 msgid "Plasma"
 msgstr "Plasma"
 

@@ -487,9 +487,9 @@ msgstr "突出显示移动的磁贴："
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:190 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
-msgstr "关"
+msgstr "关闭"
 
 #: package/contents/ui/ConfigAppearance.qml:221
 msgid ""
@@ -1759,6 +1759,10 @@ msgstr "将小部件摆正（已旋转 %1°）"
 msgid "Hardware information …"
 msgstr "硬件信息 …"
 
+#: package/contents/ui/FullView.qml:1108
+msgid "Monitors"
+msgstr "显示器"
+
 #: package/contents/ui/FullView.qml:1114
 msgid "Configure Hardware Tiles …"
 msgstr "配置 Hardware Tiles …"
@@ -1797,7 +1801,7 @@ msgstr "在设置中编辑 …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:125 package/contents/ui/HwInfo.js:158
+#: package/contents/ui/HardwareInfo.qml:135 package/contents/ui/HwInfo.js:234
 #: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -1843,68 +1847,68 @@ msgid "Click for all details of the card"
 msgstr "点击查看显卡的全部详细信息"
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:125
-#: package/contents/ui/HardwareInfo.qml:188
+#: package/contents/ui/HardwareInfo.qml:135
+#: package/contents/ui/HardwareInfo.qml:198
 msgid "Hardware information"
 msgstr "硬件信息"
 
-#: package/contents/ui/HardwareInfo.qml:112
+#: package/contents/ui/HardwareInfo.qml:122
 msgid "Saving …"
 msgstr "正在保存 …"
 
-#: package/contents/ui/HardwareInfo.qml:124
+#: package/contents/ui/HardwareInfo.qml:134
 msgid "Device"
 msgstr "设备"
 
-#: package/contents/ui/HardwareInfo.qml:124
+#: package/contents/ui/HardwareInfo.qml:134
 msgid "Property"
 msgstr "属性"
 
-#: package/contents/ui/HardwareInfo.qml:124
+#: package/contents/ui/HardwareInfo.qml:134
 msgid "Value"
 msgstr "值"
 
-#: package/contents/ui/HardwareInfo.qml:139
+#: package/contents/ui/HardwareInfo.qml:149
 msgid "Saved: %1"
 msgstr "已保存：%1"
 
-#: package/contents/ui/HardwareInfo.qml:139
+#: package/contents/ui/HardwareInfo.qml:149
 msgid "Could not save the file"
 msgstr "无法保存文件"
 
-#: package/contents/ui/HardwareInfo.qml:147
+#: package/contents/ui/HardwareInfo.qml:157
 msgid "Save hardware information"
 msgstr "保存硬件信息"
 
-#: package/contents/ui/HardwareInfo.qml:149
+#: package/contents/ui/HardwareInfo.qml:159
 msgid "Text file (*.txt)"
 msgstr "文本文件 (*.txt)"
 
-#: package/contents/ui/HardwareInfo.qml:149
+#: package/contents/ui/HardwareInfo.qml:159
 msgid "CSV table (*.csv)"
 msgstr "CSV 表格 (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:251
+#: package/contents/ui/HardwareInfo.qml:268
 msgid "No information found"
 msgstr "未找到信息"
 
-#: package/contents/ui/HardwareInfo.qml:260
+#: package/contents/ui/HardwareInfo.qml:277
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "打开窗口时从系统读取——不含序列号。"
 
-#: package/contents/ui/HardwareInfo.qml:267
+#: package/contents/ui/HardwareInfo.qml:284
 msgid "Save as …"
 msgstr "另存为 …"
 
-#: package/contents/ui/HardwareInfo.qml:270
+#: package/contents/ui/HardwareInfo.qml:287
 msgid "hardware-information"
 msgstr "hardware-information"
 
-#: package/contents/ui/HardwareInfo.qml:276
+#: package/contents/ui/HardwareInfo.qml:293
 msgid "Copied"
 msgstr "已复制"
 
-#: package/contents/ui/HardwareInfo.qml:276
+#: package/contents/ui/HardwareInfo.qml:293
 msgid "Copy"
 msgstr "复制"
 
@@ -1953,7 +1957,7 @@ msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "风扇与曲线、频率、降频、视频编码 …"
 
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
-#: package/contents/ui/HwInfo.js:127
+#: package/contents/ui/HwInfo.js:203
 msgid "Processor"
 msgstr "处理器"
 
@@ -2001,11 +2005,11 @@ msgstr "所有显卡的温度、负载、功耗和显存显示在共同磁贴中
 msgid "Mainboard battery"
 msgstr "主板电池"
 
-#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:135
+#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:211
 msgid "Mainboard"
 msgstr "主板"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:151
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:227
 msgid "SSD"
 msgstr "SSD"
 
@@ -2069,7 +2073,7 @@ msgstr "GPU 风扇 %1"
 
 #: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
 #: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:540
-#: package/contents/ui/HwInfo.js:76 package/contents/ui/NvidiaKeys.js:35
+#: package/contents/ui/HwInfo.js:78 package/contents/ui/NvidiaKeys.js:35
 #: package/contents/ui/Reader.qml:136 package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "GPU 频率"
@@ -2122,138 +2126,139 @@ msgstr "机箱温度"
 msgid "Upload"
 msgstr "上传"
 
-#: package/contents/ui/HwInfo.js:63
+#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:158
 msgid "Model"
 msgstr "型号"
 
-#: package/contents/ui/HwInfo.js:64
+#: package/contents/ui/HwInfo.js:66
 msgid "Chip"
 msgstr "芯片"
 
-#: package/contents/ui/HwInfo.js:66
+#: package/contents/ui/HwInfo.js:68
 msgid "Card made by"
 msgstr "显卡厂商"
 
-#: package/contents/ui/HwInfo.js:67
+#: package/contents/ui/HwInfo.js:69
 msgid "Device ID"
 msgstr "设备 ID"
 
-#: package/contents/ui/HwInfo.js:69
+#: package/contents/ui/HwInfo.js:71
 msgid "Driver"
 msgstr "驱动"
 
-#: package/contents/ui/HwInfo.js:70
+#: package/contents/ui/HwInfo.js:72
 msgid "Linux kernel %1"
 msgstr "Linux 内核 %1"
 
-#: package/contents/ui/HwInfo.js:71
+#: package/contents/ui/HwInfo.js:73
 msgid "Graphics BIOS"
 msgstr "显卡 BIOS"
 
-#: package/contents/ui/HwInfo.js:72 package/contents/ui/HwInfo.js:73
+#: package/contents/ui/HwInfo.js:74 package/contents/ui/HwInfo.js:75
 msgid "Video memory"
 msgstr "显存"
 
-#: package/contents/ui/HwInfo.js:73
+#: package/contents/ui/HwInfo.js:75
 msgid "Uses part of the main memory"
 msgstr "使用部分主内存"
 
-#: package/contents/ui/HwInfo.js:74
+#: package/contents/ui/HwInfo.js:76
 msgid "Highest GPU clock"
 msgstr "GPU 最高频率"
 
-#: package/contents/ui/HwInfo.js:75
+#: package/contents/ui/HwInfo.js:77
 msgid "Highest memory clock"
 msgstr "显存最高频率"
 
-#: package/contents/ui/HwInfo.js:76
+#: package/contents/ui/HwInfo.js:78
 msgid "%1 to %2 MHz"
 msgstr "%1 至 %2 MHz"
 
-#: package/contents/ui/HwInfo.js:80
+#: package/contents/ui/HwInfo.js:82
 msgid "default %1"
 msgstr "默认 %1"
 
-#: package/contents/ui/HwInfo.js:81
+#: package/contents/ui/HwInfo.js:83
 msgid "can be raised to %1"
 msgstr "可提高到 %1"
 
-#: package/contents/ui/HwInfo.js:82 package/contents/ui/NvidiaKeys.js:34
+#: package/contents/ui/HwInfo.js:84 package/contents/ui/NvidiaKeys.js:34
 #: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:369
 msgid "Power limit"
 msgstr "功耗上限"
 
-#: package/contents/ui/HwInfo.js:88
+#: package/contents/ui/HwInfo.js:90
 msgid "card can do %1"
 msgstr "显卡支持 %1"
 
-#: package/contents/ui/HwInfo.js:89
+#: package/contents/ui/HwInfo.js:91
 msgid "slot can do %1"
 msgstr "插槽支持 %1"
 
-#: package/contents/ui/HwInfo.js:90 package/contents/ui/Reader.qml:112
+#: package/contents/ui/HwInfo.js:92 package/contents/ui/Reader.qml:112
 msgid "PCIe link"
 msgstr "PCIe 连接"
 
-#: package/contents/ui/HwInfo.js:95
+#: package/contents/ui/HwInfo.js:97
 msgid "Resizable BAR"
 msgstr "Resizable BAR"
 
-#: package/contents/ui/HwInfo.js:95 package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:97 package/contents/ui/HwInfo.js:190
+#: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr "开"
 
-#: package/contents/ui/HwInfo.js:96
+#: package/contents/ui/HwInfo.js:98
 msgid "Off – the processor sees %1 of the video memory at a time"
 msgstr "关闭——处理器每次只能看到 %1 显存"
 
-#: package/contents/ui/HwInfo.js:97
+#: package/contents/ui/HwInfo.js:99
 msgid "Hint"
 msgstr "提示"
 
-#: package/contents/ui/HwInfo.js:101
+#: package/contents/ui/HwInfo.js:103
 msgid "Monitor on %1"
 msgstr "%1 上的显示器"
 
-#: package/contents/ui/HwInfo.js:101
+#: package/contents/ui/HwInfo.js:103
 msgid "connected"
 msgstr "已连接"
 
-#: package/contents/ui/HwInfo.js:104
+#: package/contents/ui/HwInfo.js:106
 msgid "Free outputs"
 msgstr "空闲输出"
 
-#: package/contents/ui/HwInfo.js:111
+#: package/contents/ui/HwInfo.js:113
 msgid ""
 "The card itself does not offer a larger window – a newer graphics BIOS from "
 "the card maker may add Resizable BAR."
 msgstr "显卡本身不支持更大的窗口——显卡厂商提供的新版显卡 BIOS 可能会加入 Resizable BAR。"
 
-#: package/contents/ui/HwInfo.js:112
+#: package/contents/ui/HwInfo.js:114
 msgid "The card can use up to %1."
 msgstr "显卡最多可使用 %1。"
 
-#: package/contents/ui/HwInfo.js:114
+#: package/contents/ui/HwInfo.js:116
 msgid ""
 "The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: "
 "switch off CSM in the mainboard BIOS and start the system in UEFI mode."
 msgstr ""
 "系统以旧的 BIOS 模式（CSM）启动。Resizable BAR 需要 UEFI：请在主板 BIOS 中关闭 CSM，并以 UEFI 模式启动系统。"
 
-#: package/contents/ui/HwInfo.js:116
+#: package/contents/ui/HwInfo.js:118
 msgid ""
 "“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together "
 "with “Re-Size BAR Support”, and switch off CSM."
 msgstr ""
 "“Above 4G Decoding”已关闭。请在主板 BIOS 中将其与“Re-Size BAR Support”一起开启，并关闭 CSM。"
 
-#: package/contents/ui/HwInfo.js:118
+#: package/contents/ui/HwInfo.js:120
 msgid ""
 "To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM "
 "off in the mainboard BIOS."
 msgstr "开启方法：在主板 BIOS 中开启“Above 4G Decoding”和“Re-Size BAR Support”，并关闭 CSM。"
 
-#: package/contents/ui/HwInfo.js:119
+#: package/contents/ui/HwInfo.js:121
 msgid ""
 "“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is "
 "probably still enabled – Resizable BAR only works with CSM switched off (in "
@@ -2262,63 +2267,135 @@ msgstr ""
 "“Above 4G Decoding”已开启。如果“Re-Size BAR Support”也已开启，CSM 可能仍处于启用状态——Resizable "
 "BAR 只能在关闭 CSM 时工作（主板 BIOS 中，通常位于“Boot”下）。"
 
-#: package/contents/ui/HwInfo.js:130
+#: package/contents/ui/HwInfo.js:150
+msgid "%1 × %2 at %3 Hz"
+msgstr "%1 × %2，%3 Hz"
+
+#: package/contents/ui/HwInfo.js:155
+msgid "primary monitor"
+msgstr "主显示器"
+
+#: package/contents/ui/HwInfo.js:157
+msgid "Manufacturer"
+msgstr "制造商"
+
+#: package/contents/ui/HwInfo.js:159
+msgid "Connected to"
+msgstr "连接到"
+
+#: package/contents/ui/HwInfo.js:160
+msgid "State"
+msgstr "状态"
+
+#: package/contents/ui/HwInfo.js:160
+msgid "switched off"
+msgstr "已关闭"
+
+#: package/contents/ui/HwInfo.js:172
+msgid "Screen size"
+msgstr "屏幕尺寸"
+
+#: package/contents/ui/HwInfo.js:175
+msgid "Pixel density"
+msgstr "像素密度"
+
+#: package/contents/ui/HwInfo.js:177
+msgid "Resolution"
+msgstr "分辨率"
+
+#: package/contents/ui/HwInfo.js:179
+msgid "Native resolution"
+msgstr "原生分辨率"
+
+#: package/contents/ui/HwInfo.js:186
+msgid "Highest refresh rate"
+msgstr "最高刷新率"
+
+#: package/contents/ui/HwInfo.js:187
+msgid "Scale"
+msgstr "缩放"
+
+#: package/contents/ui/HwInfo.js:189
+msgid "Rotation"
+msgstr "旋转"
+
+#: package/contents/ui/HwInfo.js:189
+msgid "%1°"
+msgstr "%1°"
+
+#: package/contents/ui/HwInfo.js:190
+msgid "HDR"
+msgstr "HDR"
+
+#: package/contents/ui/HwInfo.js:190
+msgid "wide colour gamut"
+msgstr "广色域"
+
+#: package/contents/ui/HwInfo.js:193
+msgid "Manufactured"
+msgstr "生产日期"
+
+#: package/contents/ui/HwInfo.js:193
+msgid "week %1 of %2"
+msgstr "%2 年第 %1 周"
+
+#: package/contents/ui/HwInfo.js:206
 msgid "Cores"
 msgstr "核心"
 
-#: package/contents/ui/HwInfo.js:130
+#: package/contents/ui/HwInfo.js:206
 msgid "%1 cores, %2 threads"
 msgstr "%1 核心，%2 线程"
 
-#: package/contents/ui/HwInfo.js:132
+#: package/contents/ui/HwInfo.js:208
 msgid "Highest processor clock"
 msgstr "处理器最高频率"
 
-#: package/contents/ui/HwInfo.js:133
+#: package/contents/ui/HwInfo.js:209
 msgid "Microcode"
 msgstr "微码"
 
-#: package/contents/ui/HwInfo.js:134
+#: package/contents/ui/HwInfo.js:210
 msgid "Main memory"
 msgstr "主内存"
 
-#: package/contents/ui/HwInfo.js:141
+#: package/contents/ui/HwInfo.js:217
 msgid "BIOS"
 msgstr "BIOS"
 
-#: package/contents/ui/HwInfo.js:141
+#: package/contents/ui/HwInfo.js:217
 msgid "from %1"
 msgstr "日期 %1"
 
-#: package/contents/ui/HwInfo.js:146 package/contents/ui/HwInfo.js:152
+#: package/contents/ui/HwInfo.js:222 package/contents/ui/HwInfo.js:228
 msgid "firmware %1"
 msgstr "固件 %1"
 
-#: package/contents/ui/HwInfo.js:147
+#: package/contents/ui/HwInfo.js:223
 msgid "drive can do %1"
 msgstr "驱动器支持 %1"
 
-#: package/contents/ui/HwInfo.js:148
+#: package/contents/ui/HwInfo.js:224
 msgid "NVMe drive"
 msgstr "NVMe 驱动器"
 
-#: package/contents/ui/HwInfo.js:151
+#: package/contents/ui/HwInfo.js:227
 msgid "hard disk"
 msgstr "机械硬盘"
 
-#: package/contents/ui/HwInfo.js:153
+#: package/contents/ui/HwInfo.js:229
 msgid "SATA drive"
 msgstr "SATA 驱动器"
 
-#: package/contents/ui/HwInfo.js:155
+#: package/contents/ui/HwInfo.js:231
 msgid "Operating system"
 msgstr "操作系统"
 
-#: package/contents/ui/HwInfo.js:156
+#: package/contents/ui/HwInfo.js:232
 msgid "Linux kernel"
 msgstr "Linux 内核"
 
-#: package/contents/ui/HwInfo.js:157
+#: package/contents/ui/HwInfo.js:233
 msgid "Plasma"
 msgstr "Plasma"
 

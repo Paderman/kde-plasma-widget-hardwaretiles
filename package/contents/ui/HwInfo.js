@@ -16,6 +16,8 @@ function tr(s) {
     for (var i = 0; i < a.length; ++i) s = s.split("%" + (i + 1)).join(String(a[i]));
     return s;
 }
+// numbers that are no amounts (years, pixels) go to tr() as strings: KDE's
+// i18n formats number arguments itself ("2,022")
 var _num = function (v, d) { return Number(v).toFixed(d || 0); };
 var _date = function (y, m, d) { return y + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d; };
 // one decimal only where it says something: 62.5 GiB, but 24 GiB, 2 TB
@@ -119,6 +121,80 @@ function rebarHint(bar, can, uefi, above) {
     return t + tr("“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is probably still enabled – Resizable BAR only works with CSM switched off (in the mainboard BIOS, often under Boot).");
 }
 
+// common names of aspect ratios
+function aspect(w, h) {
+    if (!w || !h) return "";
+    if (w < h) { var t = w; w = h; h = t; }
+    var r = w / h, best = "", diff = 1;
+    [["4:3", 4 / 3], ["5:4", 5 / 4], ["16:10", 16 / 10], ["16:9", 16 / 9], ["21:9", 64 / 27], ["32:9", 32 / 9]]
+        .forEach(function (a) { var d = Math.abs(r - a[1]) / a[1]; if (d < diff) { diff = d; best = a[0]; } });
+    return diff < 0.04 ? best : "";
+}
+
+// connected monitors: the output of "kscreen-doctor -j" (KDE's own display
+// settings: mode, scale, rotation, HDR, size in mm), the line "#EDID", then
+// the "mon" lines of hw-info.sh (maker, model, year). gpuTitles: {addr: name}
+function monitorRows(text, fmt, gpuTitles) {
+    setup(fmt);
+    var parts = String(text || "").split("\n#EDID\n");
+    var ks = null;
+    try { ks = JSON.parse(parts.length > 1 ? parts[0] : "{}"); } catch (e) { ks = null; }
+    var edid = {};
+    (parse(parts.length > 1 ? parts[1] : parts[0]).mon || []).forEach(function (m) { edid[m[0]] = m; });
+    var outs = ks && ks.outputs ? ks.outputs.filter(function (o) { return o.connected; }) : [];
+    outs.sort(function (a, b) { return (a.priority || 99) - (b.priority || 99); });
+    // without KDE's display settings: what the EDID tells
+    if (!outs.length) outs = Object.keys(edid).map(function (k) { return { name: k }; });
+    var rows = [];
+    function add(l, v) { if (v) rows.push({ label: l, value: v }); }
+    function res(m) { return m && m.size ? tr("%1 × %2 at %3 Hz", String(m.size.width), String(m.size.height), _num(Math.round(m.refreshRate || 0), 0)) : ""; }
+    outs.forEach(function (o) {
+        var e = edid[o.name] || [];
+        var model = e[4] || "", maker = e[3] || "", code = e[2] || "";
+        var title = model || (maker ? maker + " " : "") + o.name;
+        if (outs.length > 1 && o.priority === 1) title += " – " + tr("primary monitor");
+        rows.push({ label: title, value: "", head: true });
+        add(tr("Manufacturer"), maker ? maker + (code ? " (" + code + ")" : "") : code);
+        add(tr("Model"), model);
+        add(tr("Connected to"), [gpuTitles && gpuTitles[e[1]] || "", o.name].filter(function (x) { return !!x; }).join(" · "));
+        if (o.enabled === false) add(tr("State"), tr("switched off"));
+        // size: KDE's value in mm, else the EDID's in cm
+        var wmm = o.sizeMM ? o.sizeMM.width : (Number(e[7]) || 0) * 10;
+        var hmm = o.sizeMM ? o.sizeMM.height : (Number(e[8]) || 0) * 10;
+        var modes = o.modes || [];
+        var cur = modes.filter(function (m) { return m.id === o.currentModeId; })[0];
+        var pref = modes.filter(function (m) { return (o.preferredModes || []).indexOf(m.id) >= 0; })[0] || cur;
+        if (wmm > 0 && hmm > 0) {
+            var inch = Math.sqrt(wmm * wmm + hmm * hmm) / 25.4;
+            var ar = pref && pref.size ? aspect(pref.size.width, pref.size.height) : aspect(wmm, hmm);
+            // as sold: 34″, but 23.8″
+            var inchText = _num(inch, Math.abs(inch - Math.round(inch)) < 0.25 ? 0 : 1);
+            add(tr("Screen size"), inchText + "″ (" + _num(inch * 2.54, 0) + " cm)" + (ar ? " · " + ar : "")
+                                   + " · " + _num(wmm, 0) + " × " + _num(hmm, 0) + " mm");
+            if (pref && pref.size)
+                add(tr("Pixel density"), _num(Math.sqrt(Math.pow(pref.size.width, 2) + Math.pow(pref.size.height, 2)) / inch, 0) + " ppi");
+        }
+        add(tr("Resolution"), res(cur));
+        if (pref && cur && pref.size && cur.size && (pref.size.width !== cur.size.width || pref.size.height !== cur.size.height))
+            add(tr("Native resolution"), pref.size.width + " × " + pref.size.height);
+        // highest refresh rate at the native resolution
+        var top = 0;
+        modes.forEach(function (m) {
+            if (pref && pref.size && m.size && m.size.width === pref.size.width && m.size.height === pref.size.height)
+                top = Math.max(top, m.refreshRate || 0);
+        });
+        if (top > 0) add(tr("Highest refresh rate"), _num(Math.round(top), 0) + " Hz");
+        if (o.scale) add(tr("Scale"), _num(Math.round(o.scale * 100), 0) + " %");
+        var rot = { 2: 90, 4: 180, 8: 270 }[o.rotation];
+        if (rot) add(tr("Rotation"), tr("%1°", String(rot)));
+        if (o.hdr !== undefined) add(tr("HDR"), (o.hdr ? tr("On") : tr("Off")) + (o.wcg ? " · " + tr("wide colour gamut") : ""));
+        var y = Number(e[5]) || 0, w = Number(e[6]) || 0;
+        // week 255: the year is the model year
+        if (y > 1990) add(tr("Manufactured"), w > 0 && w < 54 ? tr("week %1 of %2", String(w), String(y)) : String(y));
+    });
+    return rows;
+}
+
 // processor, memory, mainboard, drives, software
 function systemRows(text, fmt, version) {
     setup(fmt);
@@ -162,10 +238,11 @@ function systemRows(text, fmt, version) {
 // plain text for the clipboard (forums, bug reports)
 function asText(title, rows) {
     var w = 0;
-    rows.forEach(function (r) { w = Math.max(w, r.label.length); });
+    rows.forEach(function (r) { if (!r.head) w = Math.max(w, r.label.length); });
     return title + "\n" + rows.map(function (r) {
+        if (r.head) return "\n  " + r.label;
         return "  " + r.label + ":" + new Array(w - r.label.length + 2).join(" ") + r.value;
-    }).join("\n");
+    }).join("\n").replace(/^\n/, "");
 }
 
 // ---- export of all devices: sections = [{ title, rows }]
@@ -179,7 +256,11 @@ function asCsv(sections, sep, heads) {
     function q(v) { return '"' + String(v).split('"').join('""') + '"'; }
     var lines = [heads.map(q).join(sep)];
     sections.forEach(function (s) {
-        s.rows.forEach(function (r) { lines.push([s.title, r.label, r.value].map(q).join(sep)); });
+        var sub = "";   // a heading row (one monitor) names the device of the rows below it
+        s.rows.forEach(function (r) {
+            if (r.head) { sub = r.label; return; }
+            lines.push([sub ? s.title + " · " + sub : s.title, r.label, r.value].map(q).join(sep));
+        });
     });
     return "﻿" + lines.join("\r\n") + "\r\n";
 }

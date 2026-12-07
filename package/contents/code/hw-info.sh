@@ -78,6 +78,28 @@ if [ "$1" = system ]; then
     exit 0
 fi
 
+# connected monitors from their EDID: maker code and name, model name, year
+# and week of manufacture, size in cm. Never the serial number (bytes 12–15
+# and descriptor 0xFF are not read).
+if [ "$1" = monitors ]; then
+    for c in /sys/bus/pci/devices/*/drm/card*/card*-*; do
+        [ "$(r "$c/status")" = connected ] || continue
+        name=${c##*/}; name=${name#card*-}
+        p=${c%/drm/*}; p=${p##*/}
+        set -- $(od -An -tu1 -v "$c/edid" 2>/dev/null | tr -s ' \n' '  ' | awk '{
+            if (NF < 128) exit
+            id = $9 * 256 + $10
+            a = int(id / 1024) % 32; b = int(id / 32) % 32; c = id % 32
+            printf "%c%c%c %d %d %d %d\n", a + 64, b + 64, c + 64, $18 + 1990, $17, $22, $23
+        }')
+        [ $# -ge 5 ] || { out mon "$name$T$p"; continue; }
+        maker=""
+        [ -r /usr/share/hwdata/pnp.ids ] && maker=$(grep -m1 "^$1$T" /usr/share/hwdata/pnp.ids | cut -f2)
+        out mon "$name$T$p$T$1$T$maker$T$(edidname "$c/edid")$T$2$T$3$T$4$T$5"
+    done
+    exit 0
+fi
+
 dev=$1
 case $dev in ????:*) ;; *) dev=0000:$dev ;; esac
 d=/sys/bus/pci/devices/$dev

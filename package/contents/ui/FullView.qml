@@ -1105,7 +1105,7 @@ Item {
     readonly property var infoDevices: Hardware.supportedGpus(root.hardware.hw).map(g => {
         const s = root.shownGpus.find(x => x.addr === g.addr);
         return { key: g.addr, title: s ? s.tag : Hardware.gpuTag(g) };
-    }).concat([{ key: "system", title: i18n("System") }])
+    }).concat([{ key: "monitors", title: i18n("Monitors") }, { key: "system", title: i18n("System") }])
     HardwareInfo {
         id: hwInfo
         devices: full.infoDevices
