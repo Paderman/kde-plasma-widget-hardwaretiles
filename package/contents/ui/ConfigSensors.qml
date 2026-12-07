@@ -123,6 +123,18 @@ KCM.SimpleKCM {
         jumpTimer.lastY = -1;
         jumpTimer.start();
     }
+    // The tile cards are made one at a time once the page shows: made all at once,
+    // a deck of 40 tiles kept the settings window from opening for about 2 s (a
+    // Loader's "asynchronous" did not help – Plasma only shows the window when all
+    // of them are done). Between two steps the window can draw and take input.
+    property int builtCards: 4
+    Timer {
+        interval: 1
+        repeat: true
+        running: page.width > 0 && page.builtCards < itemsModel.count
+        onTriggered: page.builtCards += 1
+    }
+
     // index of the tile to scroll to / that flashes briefly (-1 = none)
     property int flashIndex: -1
     // The cards above the target still grow while the page builds up (they are
@@ -447,10 +459,9 @@ KCM.SimpleKCM {
                     Behavior on opacity { NumberAnimation { duration: 600 } }
                 }
 
-                // The first cards are made at once, the others in the background: made all at
-                // once, a deck of 40 tiles kept the settings window from opening for seconds.
+                // made a few at a time (see builtCards)
                 contentItem: Loader {
-                asynchronous: cardDelegate.index >= 4
+                active: cardDelegate.index < page.builtCards
                 sourceComponent: ColumnLayout {
                     spacing: Kirigami.Units.smallSpacing
 
