@@ -832,7 +832,7 @@ Item {
                         title: entry.modelData.title
                         info: entry.modelData.info
                         clickable: !full.editing && (addr !== "" || entry.modelData.group === "~system")
-                        onInfoRequested: hwInfo.show(addr || "system")
+                        onInfoRequested: hwInfo.openFor(addr || "system")
                         accent: Hardware.gpuColor(entry.modelData.slot, root.lightTheme)
                         addr: entry.modelData.addr || ""
                         shell: root.shell
@@ -1099,7 +1099,7 @@ Item {
     component InfoItem: QQC2.MenuItem {
         text: i18n("Hardware information …")
         icon.name: "documentinfo"
-        onTriggered: hwInfo.show(root.gpu ? root.gpu.addr : "system")
+        onTriggered: hwInfo.openFor(root.gpu ? root.gpu.addr : "system")
     }
     // graphics cards (as named in the widget) and the system
     readonly property var infoDevices: Hardware.supportedGpus(root.hardware.hw).map(g => {

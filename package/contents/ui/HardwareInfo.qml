@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import QtQuick
+import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
@@ -13,13 +14,18 @@ import "UpdateCheck.js" as UpdateCheck
 // graphics BIOS, memory, limits, PCIe, monitors …). The facts are read only
 // when the window is opened (hw-info.sh); "Copy" puts them on the clipboard
 // as plain text – for forums and bug reports. No serial numbers.
-QQC2.Popup {
+// A normal window, not a popup: under Wayland a popup belongs to the window
+// that has the focus – opened from the context menu it was closed together
+// with the menu. A window also stays open while one looks elsewhere.
+Window {
     id: info
-    // own window: the compositor keeps it on screen, also from a panel popup
-    popupType: QQC2.Popup.Window
-    focus: true
-    closePolicy: QQC2.Popup.CloseOnEscape | QQC2.Popup.CloseOnPressOutside
-    padding: Kirigami.Units.largeSpacing
+    flags: Qt.Dialog
+    title: i18n("Hardware information") + " – " + i18n("Hardware Tiles")
+    color: Kirigami.Theme.backgroundColor
+    Kirigami.Theme.colorSet: Kirigami.Theme.Window
+    Kirigami.Theme.inherit: false
+    minimumWidth: Math.round(u * 22)
+    minimumHeight: Math.round(u * 12)
 
     property var devices: []          // [{ key: PCI address | "system", title }]
     property string current: ""
@@ -38,10 +44,16 @@ QQC2.Popup {
         return arg ? "sh '" + script + "' " + arg : "";
     }
 
-    function show(key) {
+    function openFor(key) {
         current = devices.some(d => d.key === key) ? key : (devices.length ? devices[0].key : "");
         load();
-        open();
+        if (!visible) {
+            width = Math.round(u * 36);
+            height = Math.round(u * 28);
+        }
+        show();
+        raise();
+        requestActivate();
     }
     function load() {
         rows = [];
@@ -51,7 +63,7 @@ QQC2.Popup {
         // a new source string each time: the engine would otherwise hand back the old result
         exec.connectSource(command + " #" + Date.now());
     }
-    onCurrentChanged: if (opened) load()
+    onCurrentChanged: if (visible) load()
 
     readonly property var fmt: ({
         num: (v, d) => Number(v).toLocaleString(Qt.locale(), "f", d || 0),
@@ -84,7 +96,11 @@ QQC2.Popup {
     }
     Timer { id: copiedTimer; interval: 2500; onTriggered: info.copied = false }
 
-    contentItem: ColumnLayout {
+    Shortcut { sequences: [StandardKey.Cancel]; onActivated: info.close() }
+
+    ColumnLayout {
+        anchors.fill: parent
+        anchors.margins: Kirigami.Units.largeSpacing * 2
         spacing: Kirigami.Units.largeSpacing
 
         RowLayout {
@@ -99,14 +115,6 @@ QQC2.Popup {
                 level: 3
                 text: i18n("Hardware information")
                 elide: Text.ElideRight
-            }
-            QQC2.ToolButton {
-                icon.name: "window-close"
-                display: QQC2.AbstractButton.IconOnly
-                text: i18n("Close")
-                onClicked: info.close()
-                QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.text: text
             }
         }
 
@@ -130,8 +138,7 @@ QQC2.Popup {
         QQC2.ScrollView {
             id: scroll
             Layout.fillWidth: true
-            Layout.preferredWidth: Math.min(info.u * 36, Math.max(info.u * 24, grid.implicitWidth + info.u))
-            Layout.preferredHeight: Math.min(info.u * 22, Math.max(info.u * 6, grid.implicitHeight))
+            Layout.fillHeight: true
             contentWidth: availableWidth
             QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
 
