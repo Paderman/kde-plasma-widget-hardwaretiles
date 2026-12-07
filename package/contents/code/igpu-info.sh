@@ -15,7 +15,8 @@ case $dev in ????:*) ;; *) dev=0000:$dev ;; esac
 d=/sys/bus/pci/devices/$dev
 [ -e "$d" ] || { echo "-1 -1 0"; exit 1; }
 
-r() { v=$(cat "$1" 2>/dev/null); echo "${v:--1}"; }
+# read with the shell itself – this runs at every update, a "cat" per value cost more
+r() { v=""; { read -r v < "$1"; } 2>/dev/null; echo "${v:--1}"; }
 
 card=""
 for c in "$d"/drm/card*; do

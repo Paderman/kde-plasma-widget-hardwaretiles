@@ -295,6 +295,7 @@ Rectangle {
                     tile: card
                     big: Math.round(card.u * 1.35)
                     maxWidth: barCol.width
+                    slack: card.pad * 0.5
                 }
                 Item { Layout.fillWidth: true }
                 QQC2.Label {
@@ -450,6 +451,7 @@ Rectangle {
                 tile: card
                 big: Math.round(card.u * (card.ready && card.src.detailText && !valueCol.compact ? 1.45 : 1.7))
                 maxWidth: valueCol.width
+                slack: card.pad * 0.5
             }
             QQC2.Label {
                 Layout.fillWidth: true

@@ -161,8 +161,13 @@ Item {
     }
     readonly property string numberText: parts[0]
     readonly property string unitText: parts[1]
-    // "/ 10 GiB" when a reference maximum exists
-    readonly property string totalText: hasRef && !isText ? ref.formatted : ""
+    // "/ 10 GiB" when a reference maximum exists; Intel graphics clock: its highest
+    // clock from the kernel driver, without the unit like the NVIDIA clocks
+    // ("350 MHz / 1,200", as "1,770 MHz / 2,115")
+    readonly property string totalText: isText ? ""
+        : hasRef ? ref.formatted
+        : main.igpuClock && main.sourceMax > 0 ? Math.round(main.sourceMax).toLocaleString(Qt.locale(), "f", 0)
+        : ""
 
     readonly property alias history: hist
 
