@@ -229,39 +229,75 @@ Window {
                 // the content size is set: with more than one child the ScrollView
                 // would not take it from the grid, and nothing could be scrolled
                 contentWidth: availableWidth
-                contentHeight: grid.implicitHeight
+                contentHeight: sectionsGrid.implicitHeight
                 QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
 
+                // the rows split at their heading rows (one per monitor); without
+                // headings one untitled section
+                readonly property var sections: {
+                    const out = [];
+                    let cur = null;
+                    for (let i = 0; i < info.rows.length; ++i) {
+                        const r = info.rows[i];
+                        if (r.head || !cur) { cur = { title: r.head ? r.label : "", rows: [] }; out.push(cur); }
+                        if (!r.head) cur.rows.push(r);
+                    }
+                    return out;
+                }
+                // a wide window shows the sections side by side, like spec pages on
+                // the web: one column per ~26 grid units
+                readonly property int sectionColumns: Math.max(1, Math.min(sections.length,
+                                                      Math.floor(availableWidth / (info.u * 26))))
+
                 GridLayout {
-                    id: grid
+                    id: sectionsGrid
                     width: scroll.availableWidth
-                    columns: 2
-                    columnSpacing: info.u
-                    rowSpacing: Math.round(Kirigami.Units.smallSpacing * 1.5)
+                    columns: scroll.sectionColumns
+                    columnSpacing: info.u * 1.5
+                    rowSpacing: info.u
+                    uniformCellWidths: true
                     Repeater {
-                        // label and value as two cells of the grid
-                        model: {
-                            const cells = [];
-                            for (let i = 0; i < info.rows.length; ++i) {
-                                const r = info.rows[i];
-                                // a heading row (one monitor) spans both columns
-                                if (r.head) cells.push({ text: r.label, head: false, section: true, first: i === 0 });
-                                else cells.push({ text: r.label, head: true }, { text: r.value, head: false });
-                            }
-                            return cells;
-                        }
-                        Kirigami.SelectableLabel {
+                        model: scroll.sections
+                        ColumnLayout {
+                            id: section
                             required property var modelData
                             Layout.alignment: Qt.AlignTop
-                            Layout.fillWidth: !modelData.head
-                            Layout.maximumWidth: modelData.head ? info.u * 12 : -1
-                            Layout.columnSpan: modelData.section ? 2 : 1
-                            Layout.topMargin: modelData.section && !modelData.first ? info.u * 0.6 : 0
-                            text: modelData.text
-                            wrapMode: Text.Wrap
-                            font.weight: modelData.section ? Font.Bold : Font.Normal
-                            opacity: modelData.head ? 0.7 : 1
-                            font.features: { "tnum": 1 }
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 1
+                            spacing: Math.round(Kirigami.Units.smallSpacing * 1.5)
+                            Kirigami.SelectableLabel {
+                                Layout.fillWidth: true
+                                visible: text !== ""
+                                text: section.modelData.title
+                                wrapMode: Text.Wrap
+                                font.weight: Font.Bold
+                            }
+                            GridLayout {
+                                Layout.fillWidth: true
+                                columns: 2
+                                columnSpacing: info.u
+                                rowSpacing: Math.round(Kirigami.Units.smallSpacing * 1.5)
+                                Repeater {
+                                    // label and value as two cells of the grid
+                                    model: {
+                                        const cells = [];
+                                        const rs = section.modelData.rows;
+                                        for (let i = 0; i < rs.length; ++i)
+                                            cells.push({ text: rs[i].label, head: true }, { text: rs[i].value, head: false });
+                                        return cells;
+                                    }
+                                    Kirigami.SelectableLabel {
+                                        required property var modelData
+                                        Layout.alignment: Qt.AlignTop
+                                        Layout.fillWidth: !modelData.head
+                                        Layout.maximumWidth: modelData.head ? info.u * 12 : -1
+                                        text: modelData.text
+                                        wrapMode: Text.Wrap
+                                        opacity: modelData.head ? 0.7 : 1
+                                        font.features: { "tnum": 1 }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
