@@ -26,8 +26,10 @@ Window {
     color: Kirigami.Theme.backgroundColor
     Kirigami.Theme.colorSet: Kirigami.Theme.Window
     Kirigami.Theme.inherit: false
-    minimumWidth: Math.round(u * 22)
-    minimumHeight: Math.round(u * 12)
+    // small enough for a laptop, large enough that the labels keep one line
+    // and several rows stay in view
+    minimumWidth: Math.round(u * 30)
+    minimumHeight: Math.round(u * 20)
 
     property var devices: []          // [{ key: PCI address | "system", title }]
     property string current: ""
@@ -59,8 +61,8 @@ Window {
         current = devices.some(d => d.key === key) ? key : (devices.length ? devices[0].key : "");
         load();
         if (!visible) {
-            width = Math.round(u * 36);
-            height = Math.round(u * 28);
+            width = Math.round(u * 40);
+            height = Math.round(u * 32);
         }
         show();
         raise();
@@ -217,43 +219,50 @@ Window {
             }
         }
 
-        QQC2.ScrollView {
-            id: scroll
+        Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            contentWidth: availableWidth
-            QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
 
-            GridLayout {
-                id: grid
-                width: scroll.availableWidth
-                columns: 2
-                columnSpacing: info.u
-                rowSpacing: Math.round(Kirigami.Units.smallSpacing * 1.5)
-                Repeater {
-                    // label and value as two cells of the grid
-                    model: {
-                        const cells = [];
-                        for (let i = 0; i < info.rows.length; ++i) {
-                            const r = info.rows[i];
-                            // a heading row (one monitor) spans both columns
-                            if (r.head) cells.push({ text: r.label, head: false, section: true, first: i === 0 });
-                            else cells.push({ text: r.label, head: true }, { text: r.value, head: false });
+            QQC2.ScrollView {
+                id: scroll
+                anchors.fill: parent
+                // the content size is set: with more than one child the ScrollView
+                // would not take it from the grid, and nothing could be scrolled
+                contentWidth: availableWidth
+                contentHeight: grid.implicitHeight
+                QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
+
+                GridLayout {
+                    id: grid
+                    width: scroll.availableWidth
+                    columns: 2
+                    columnSpacing: info.u
+                    rowSpacing: Math.round(Kirigami.Units.smallSpacing * 1.5)
+                    Repeater {
+                        // label and value as two cells of the grid
+                        model: {
+                            const cells = [];
+                            for (let i = 0; i < info.rows.length; ++i) {
+                                const r = info.rows[i];
+                                // a heading row (one monitor) spans both columns
+                                if (r.head) cells.push({ text: r.label, head: false, section: true, first: i === 0 });
+                                else cells.push({ text: r.label, head: true }, { text: r.value, head: false });
+                            }
+                            return cells;
                         }
-                        return cells;
-                    }
-                    Kirigami.SelectableLabel {
-                        required property var modelData
-                        Layout.alignment: Qt.AlignTop
-                        Layout.fillWidth: !modelData.head
-                        Layout.maximumWidth: modelData.head ? info.u * 12 : -1
-                        Layout.columnSpan: modelData.section ? 2 : 1
-                        Layout.topMargin: modelData.section && !modelData.first ? info.u * 0.6 : 0
-                        text: modelData.text
-                        wrapMode: Text.Wrap
-                        font.weight: modelData.section ? Font.Bold : Font.Normal
-                        opacity: modelData.head ? 0.7 : 1
-                        font.features: { "tnum": 1 }
+                        Kirigami.SelectableLabel {
+                            required property var modelData
+                            Layout.alignment: Qt.AlignTop
+                            Layout.fillWidth: !modelData.head
+                            Layout.maximumWidth: modelData.head ? info.u * 12 : -1
+                            Layout.columnSpan: modelData.section ? 2 : 1
+                            Layout.topMargin: modelData.section && !modelData.first ? info.u * 0.6 : 0
+                            text: modelData.text
+                            wrapMode: Text.Wrap
+                            font.weight: modelData.section ? Font.Bold : Font.Normal
+                            opacity: modelData.head ? 0.7 : 1
+                            font.features: { "tnum": 1 }
+                        }
                     }
                 }
             }

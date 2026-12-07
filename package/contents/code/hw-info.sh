@@ -96,6 +96,16 @@ if [ "$1" = monitors ]; then
         maker=""
         [ -r /usr/share/hwdata/pnp.ids ] && maker=$(grep -m1 "^$1$T" /usr/share/hwdata/pnp.ids | cut -f2)
         out mon "$name$T$p$T$1$T$maker$T$(edidname "$c/edid")$T$2$T$3$T$4$T$5"
+        # the whole EDID as hex for the details (range, colour depth, HDR) –
+        # with the serial number (bytes 12–15) and serial/text descriptors
+        # (0xFF, 0xFE) zeroed
+        out edid "$name$T$(od -An -tu1 -v "$c/edid" 2>/dev/null | tr -s ' \n' '  ' | awk '{
+            for (i = 13; i <= 16; i++) $i = 0
+            for (o = 55; o <= 109; o += 18)
+                if ($(o) == 0 && $(o+1) == 0 && ($(o+3) == 255 || $(o+3) == 254))
+                    for (i = o + 5; i < o + 18; i++) $i = 0
+            s = ""; for (i = 1; i <= NF; i++) s = s sprintf("%02x", $i); print s
+        }')"
     done
     exit 0
 fi

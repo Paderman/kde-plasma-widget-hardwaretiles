@@ -548,7 +548,7 @@ msgstr "Підсвічування переміщеної плитки:"
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/HwInfo.js:190 package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:250 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "Вимк."
 
@@ -2026,7 +2026,7 @@ msgstr "Змінити в налаштуваннях …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:135 package/contents/ui/HwInfo.js:234
+#: package/contents/ui/HardwareInfo.qml:137 package/contents/ui/HwInfo.js:308
 #: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -2074,68 +2074,68 @@ msgid "Click for all details of the card"
 msgstr "Натисніть, щоб побачити всі відомості про карту"
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:135
-#: package/contents/ui/HardwareInfo.qml:198
+#: package/contents/ui/HardwareInfo.qml:137
+#: package/contents/ui/HardwareInfo.qml:200
 msgid "Hardware information"
 msgstr "Відомості про обладнання"
 
-#: package/contents/ui/HardwareInfo.qml:122
+#: package/contents/ui/HardwareInfo.qml:124
 msgid "Saving …"
 msgstr "Збереження …"
 
-#: package/contents/ui/HardwareInfo.qml:134
+#: package/contents/ui/HardwareInfo.qml:136
 msgid "Device"
 msgstr "Пристрій"
 
-#: package/contents/ui/HardwareInfo.qml:134
+#: package/contents/ui/HardwareInfo.qml:136
 msgid "Property"
 msgstr "Параметр"
 
-#: package/contents/ui/HardwareInfo.qml:134
+#: package/contents/ui/HardwareInfo.qml:136
 msgid "Value"
 msgstr "Значення"
 
-#: package/contents/ui/HardwareInfo.qml:149
+#: package/contents/ui/HardwareInfo.qml:151
 msgid "Saved: %1"
 msgstr "Збережено: %1"
 
-#: package/contents/ui/HardwareInfo.qml:149
+#: package/contents/ui/HardwareInfo.qml:151
 msgid "Could not save the file"
 msgstr "Не вдалося зберегти файл"
 
-#: package/contents/ui/HardwareInfo.qml:157
+#: package/contents/ui/HardwareInfo.qml:159
 msgid "Save hardware information"
 msgstr "Зберегти відомості про обладнання"
 
-#: package/contents/ui/HardwareInfo.qml:159
+#: package/contents/ui/HardwareInfo.qml:161
 msgid "Text file (*.txt)"
 msgstr "Текстовий файл (*.txt)"
 
-#: package/contents/ui/HardwareInfo.qml:159
+#: package/contents/ui/HardwareInfo.qml:161
 msgid "CSV table (*.csv)"
 msgstr "Таблиця CSV (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:268
+#: package/contents/ui/HardwareInfo.qml:277
 msgid "No information found"
 msgstr "Відомостей не знайдено"
 
-#: package/contents/ui/HardwareInfo.qml:277
+#: package/contents/ui/HardwareInfo.qml:286
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "Зчитано із системи під час відкриття вікна – без серійних номерів."
 
-#: package/contents/ui/HardwareInfo.qml:284
+#: package/contents/ui/HardwareInfo.qml:293
 msgid "Save as …"
 msgstr "Зберегти як …"
 
-#: package/contents/ui/HardwareInfo.qml:287
+#: package/contents/ui/HardwareInfo.qml:296
 msgid "hardware-information"
 msgstr "vidomosti-pro-obladnannya"
 
-#: package/contents/ui/HardwareInfo.qml:293
+#: package/contents/ui/HardwareInfo.qml:302
 msgid "Copied"
 msgstr "Скопійовано"
 
-#: package/contents/ui/HardwareInfo.qml:293
+#: package/contents/ui/HardwareInfo.qml:302
 msgid "Copy"
 msgstr "Копіювати"
 
@@ -2193,7 +2193,7 @@ msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "Вентилятори й крива, частоти, тротлінг, кодування відео …"
 
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
-#: package/contents/ui/HwInfo.js:203
+#: package/contents/ui/HwInfo.js:277
 msgid "Processor"
 msgstr "Процесор"
 
@@ -2243,11 +2243,11 @@ msgstr ""
 msgid "Mainboard battery"
 msgstr "Батарейка материнської плати"
 
-#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:211
+#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:285
 msgid "Mainboard"
 msgstr "Материнська плата"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:227
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:301
 msgid "SSD"
 msgstr "SSD"
 
@@ -2364,7 +2364,7 @@ msgstr "Температура корпусу"
 msgid "Upload"
 msgstr "Вивантаження"
 
-#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:158
+#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:209
 msgid "Model"
 msgstr "Модель"
 
@@ -2441,7 +2441,7 @@ msgstr "З'єднання PCIe"
 msgid "Resizable BAR"
 msgstr "Resizable BAR"
 
-#: package/contents/ui/HwInfo.js:97 package/contents/ui/HwInfo.js:190
+#: package/contents/ui/HwInfo.js:97 package/contents/ui/HwInfo.js:250
 #: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr "Увімк."
@@ -2513,135 +2513,215 @@ msgstr ""
 "імовірно, ще активний CSM – Resizable BAR працює лише з вимкненим CSM (у "
 "BIOS материнської плати, часто в розділі «Boot»)."
 
-#: package/contents/ui/HwInfo.js:150
+#: package/contents/ui/HwInfo.js:201
 msgid "%1 × %2 at %3 Hz"
 msgstr "%1 × %2 за %3 Гц"
 
-#: package/contents/ui/HwInfo.js:155
+#: package/contents/ui/HwInfo.js:206
 msgid "primary monitor"
 msgstr "основний монітор"
 
-#: package/contents/ui/HwInfo.js:157
+#: package/contents/ui/HwInfo.js:208
 msgid "Manufacturer"
 msgstr "Виробник"
 
-#: package/contents/ui/HwInfo.js:159
+#: package/contents/ui/HwInfo.js:210
 msgid "Connected to"
 msgstr "Підключено до"
 
-#: package/contents/ui/HwInfo.js:160
+#: package/contents/ui/HwInfo.js:211
 msgid "State"
 msgstr "Стан"
 
-#: package/contents/ui/HwInfo.js:160
+#: package/contents/ui/HwInfo.js:211
 msgid "switched off"
 msgstr "вимкнено"
 
-#: package/contents/ui/HwInfo.js:172
+#: package/contents/ui/HwInfo.js:223
 msgid "Screen size"
 msgstr "Розмір екрана"
 
-#: package/contents/ui/HwInfo.js:175
+#: package/contents/ui/HwInfo.js:226
 msgid "Pixel density"
 msgstr "Щільність пікселів"
 
-#: package/contents/ui/HwInfo.js:177
+#: package/contents/ui/HwInfo.js:228
 msgid "Resolution"
 msgstr "Роздільність"
 
-#: package/contents/ui/HwInfo.js:179
+#: package/contents/ui/HwInfo.js:230
 msgid "Native resolution"
 msgstr "Рідна роздільність"
 
-#: package/contents/ui/HwInfo.js:186
+#: package/contents/ui/HwInfo.js:237
 msgid "Highest refresh rate"
 msgstr "Макс. частота оновлення"
 
-#: package/contents/ui/HwInfo.js:187
+#: package/contents/ui/HwInfo.js:239
+msgid "Refresh rate range"
+msgstr "Діапазон частот оновлення"
+
+#: package/contents/ui/HwInfo.js:240
+msgid "Variable refresh rate"
+msgstr "Змінна частота оновлення"
+
+#: package/contents/ui/HwInfo.js:242
+msgid "digital"
+msgstr "цифровий"
+
+#: package/contents/ui/HwInfo.js:242
+msgid "analogue"
+msgstr "аналоговий"
+
+#: package/contents/ui/HwInfo.js:244 package/contents/ui/HwInfo.js:261
+msgid "%1 bits per colour"
+msgstr "%1 біт на колір"
+
+#: package/contents/ui/HwInfo.js:245
+msgid "Input"
+msgstr "Вхід"
+
+#: package/contents/ui/HwInfo.js:247
 msgid "Scale"
 msgstr "Масштаб"
 
-#: package/contents/ui/HwInfo.js:189
+#: package/contents/ui/HwInfo.js:249
 msgid "Rotation"
 msgstr "Поворот"
 
-#: package/contents/ui/HwInfo.js:189
+#: package/contents/ui/HwInfo.js:249
 msgid "%1°"
 msgstr "%1°"
 
-#: package/contents/ui/HwInfo.js:190
+#: package/contents/ui/HwInfo.js:250
 msgid "HDR"
 msgstr "HDR"
 
-#: package/contents/ui/HwInfo.js:190
+#: package/contents/ui/HwInfo.js:250
 msgid "wide colour gamut"
 msgstr "розширене колірне охоплення"
 
-#: package/contents/ui/HwInfo.js:193
+#: package/contents/ui/HwInfo.js:254
+msgid "up to %1 cd/m²"
+msgstr "до %1 кд/м²"
+
+#: package/contents/ui/HwInfo.js:255
+msgid "darkest %1 cd/m²"
+msgstr "мінімум %1 кд/м²"
+
+#: package/contents/ui/HwInfo.js:256
+msgid "HDR capability"
+msgstr "Можливості HDR"
+
+#: package/contents/ui/HwInfo.js:258
+msgid "Colour space"
+msgstr "Колірний простір"
+
+#: package/contents/ui/HwInfo.js:259
+msgid "SDR brightness in HDR mode"
+msgstr "Яскравість SDR у режимі HDR"
+
+#: package/contents/ui/HwInfo.js:259
+msgid "%1 cd/m²"
+msgstr "%1 кд/м²"
+
+#: package/contents/ui/HwInfo.js:260
+msgid "Brightness"
+msgstr "Яскравість"
+
+#: package/contents/ui/HwInfo.js:261
+msgid "Highest colour depth"
+msgstr "Макс. глибина кольору"
+
+#: package/contents/ui/HwInfo.js:262
+msgid "RGB range"
+msgstr "Діапазон RGB"
+
+#: package/contents/ui/HwInfo.js:262
+msgid "automatic"
+msgstr "автоматично"
+
+#: package/contents/ui/HwInfo.js:262
+msgid "full"
+msgstr "повний"
+
+#: package/contents/ui/HwInfo.js:262
+msgid "limited"
+msgstr "обмежений"
+
+#: package/contents/ui/HwInfo.js:263
+msgid "Colour profile"
+msgstr "Колірний профіль"
+
+#: package/contents/ui/HwInfo.js:264
+msgid "Gamma"
+msgstr "Гамма"
+
+#: package/contents/ui/HwInfo.js:267
 msgid "Manufactured"
 msgstr "Виготовлено"
 
-#: package/contents/ui/HwInfo.js:193
+#: package/contents/ui/HwInfo.js:267
 msgid "week %1 of %2"
 msgstr "тиждень %1 %2 р."
 
-#: package/contents/ui/HwInfo.js:206
+#: package/contents/ui/HwInfo.js:280
 msgid "Cores"
 msgstr "Ядра"
 
-#: package/contents/ui/HwInfo.js:206
+#: package/contents/ui/HwInfo.js:280
 msgid "%1 cores, %2 threads"
 msgstr "%1 ядер, %2 потоків"
 
-#: package/contents/ui/HwInfo.js:208
+#: package/contents/ui/HwInfo.js:282
 msgid "Highest processor clock"
 msgstr "Макс. частота процесора"
 
-#: package/contents/ui/HwInfo.js:209
+#: package/contents/ui/HwInfo.js:283
 msgid "Microcode"
 msgstr "Мікрокод"
 
-#: package/contents/ui/HwInfo.js:210
+#: package/contents/ui/HwInfo.js:284
 msgid "Main memory"
 msgstr "Оперативна пам’ять"
 
-#: package/contents/ui/HwInfo.js:217
+#: package/contents/ui/HwInfo.js:291
 msgid "BIOS"
 msgstr "BIOS"
 
-#: package/contents/ui/HwInfo.js:217
+#: package/contents/ui/HwInfo.js:291
 msgid "from %1"
 msgstr "від %1"
 
-#: package/contents/ui/HwInfo.js:222 package/contents/ui/HwInfo.js:228
+#: package/contents/ui/HwInfo.js:296 package/contents/ui/HwInfo.js:302
 msgid "firmware %1"
 msgstr "прошивка %1"
 
-#: package/contents/ui/HwInfo.js:223
+#: package/contents/ui/HwInfo.js:297
 msgid "drive can do %1"
 msgstr "накопичувач підтримує %1"
 
-#: package/contents/ui/HwInfo.js:224
+#: package/contents/ui/HwInfo.js:298
 msgid "NVMe drive"
 msgstr "Накопичувач NVMe"
 
-#: package/contents/ui/HwInfo.js:227
+#: package/contents/ui/HwInfo.js:301
 msgid "hard disk"
 msgstr "жорсткий диск"
 
-#: package/contents/ui/HwInfo.js:229
+#: package/contents/ui/HwInfo.js:303
 msgid "SATA drive"
 msgstr "Накопичувач SATA"
 
-#: package/contents/ui/HwInfo.js:231
+#: package/contents/ui/HwInfo.js:305
 msgid "Operating system"
 msgstr "Операційна система"
 
-#: package/contents/ui/HwInfo.js:232
+#: package/contents/ui/HwInfo.js:306
 msgid "Linux kernel"
 msgstr "Ядро Linux"
 
-#: package/contents/ui/HwInfo.js:233
+#: package/contents/ui/HwInfo.js:307
 msgid "Plasma"
 msgstr "Plasma"
 

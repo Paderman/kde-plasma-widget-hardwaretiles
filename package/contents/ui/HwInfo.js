@@ -131,6 +131,55 @@ function aspect(w, h) {
     return diff < 0.04 ? best : "";
 }
 
+// facts from an EDID (hex): input, colour depth, refresh range, gamma, HDR,
+// colour space, HDMI variable refresh rate. Only what the monitor reports.
+function edidFacts(hex) {
+    var b = [];
+    for (var i = 0; i + 1 < (hex || "").length; i += 2) b.push(parseInt(hex.substr(i, 2), 16));
+    var f = {};
+    if (b.length < 128 || b[0] !== 0 || b[1] !== 255) return f;
+    f.digital = (b[20] & 0x80) !== 0;
+    if (f.digital && b[18] === 1 && b[19] >= 4) {   // EDID 1.4: depth and interface
+        f.depth = [0, 6, 8, 10, 12, 14, 16, 0][(b[20] >> 4) & 7];
+        f.iface = { 1: "DVI", 2: "HDMI", 3: "HDMI", 4: "MDDI", 5: "DisplayPort" }[b[20] & 15] || "";
+    }
+    if (b[23] !== 255) f.gamma = (b[23] + 100) / 100;
+    for (var o = 54; o <= 108; o += 18) {
+        if (b[o] === 0 && b[o + 1] === 0 && b[o + 3] === 0xFD) {   // display range limits
+            var fl = b[o + 4];
+            f.vmin = b[o + 5] + (fl & 1 ? 255 : 0);
+            f.vmax = b[o + 6] + (fl & 2 ? 255 : 0);
+        }
+    }
+    // CTA-861 extensions: data block collection up to the first detailed timing
+    for (var x = 128; x + 127 < b.length; x += 128) {
+        if (b[x] !== 0x02) continue;
+        var end = x + (b[x + 2] || 4), p = x + 4;
+        while (p < end && p < x + 127) {
+            var tag = b[p] >> 5, len = b[p] & 31;
+            if (tag === 7 && len >= 2) {
+                var et = b[p + 1];
+                if (et === 5 && (b[p + 2] & 0xE0)) f.bt2020 = true;           // colorimetry
+                if (et === 6) {                                              // HDR static metadata
+                    var eotf = b[p + 2];
+                    f.hdr = [];
+                    if (eotf & 4) f.hdr.push("HDR10");
+                    if (eotf & 8) f.hdr.push("HLG");
+                    if (len >= 4 && b[p + 4]) f.maxLum = 50 * Math.pow(2, b[p + 4] / 32);
+                    if (len >= 6 && f.maxLum) f.minLum = f.maxLum * Math.pow(b[p + 6] / 255, 2) / 100;
+                }
+            }
+            // HDMI Forum block (HDMI 2.x): range of the variable refresh rate
+            if (tag === 3 && len >= 10 && b[p + 1] === 0xD8 && b[p + 2] === 0x5D && b[p + 3] === 0xC4) {
+                var vmin = b[p + 9] & 0x3F, vmax = ((b[p + 9] & 0xC0) << 2) | b[p + 10];
+                if (vmin && vmax > vmin) { f.vrrMin = vmin; f.vrrMax = vmax; }
+            }
+            p += len + 1;
+        }
+    }
+    return f;
+}
+
 // connected monitors: the output of "kscreen-doctor -j" (KDE's own display
 // settings: mode, scale, rotation, HDR, size in mm), the line "#EDID", then
 // the "mon" lines of hw-info.sh (maker, model, year). gpuTitles: {addr: name}
@@ -139,8 +188,10 @@ function monitorRows(text, fmt, gpuTitles) {
     var parts = String(text || "").split("\n#EDID\n");
     var ks = null;
     try { ks = JSON.parse(parts.length > 1 ? parts[0] : "{}"); } catch (e) { ks = null; }
-    var edid = {};
-    (parse(parts.length > 1 ? parts[1] : parts[0]).mon || []).forEach(function (m) { edid[m[0]] = m; });
+    var edid = {}, raw = {};
+    var ef = parse(parts.length > 1 ? parts[1] : parts[0]);
+    (ef.mon || []).forEach(function (m) { edid[m[0]] = m; });
+    (ef.edid || []).forEach(function (m) { raw[m[0]] = edidFacts(m[1]); });
     var outs = ks && ks.outputs ? ks.outputs.filter(function (o) { return o.connected; }) : [];
     outs.sort(function (a, b) { return (a.priority || 99) - (b.priority || 99); });
     // without KDE's display settings: what the EDID tells
@@ -184,10 +235,33 @@ function monitorRows(text, fmt, gpuTitles) {
                 top = Math.max(top, m.refreshRate || 0);
         });
         if (top > 0) add(tr("Highest refresh rate"), _num(Math.round(top), 0) + " Hz");
+        var x = raw[o.name] || {};
+        if (x.vmin && x.vmax) add(tr("Refresh rate range"), _num(x.vmin, 0) + "–" + _num(x.vmax, 0) + " Hz");
+        if (x.vrrMin) add(tr("Variable refresh rate"), _num(x.vrrMin, 0) + "–" + _num(x.vrrMax, 0) + " Hz");
+        if (x.digital !== undefined) {
+            var inp = [x.digital ? tr("digital") : tr("analogue")];
+            if (x.iface) inp.push(x.iface);
+            if (x.depth) inp.push(tr("%1 bits per colour", String(x.depth)));
+            add(tr("Input"), inp.join(" · "));
+        }
         if (o.scale) add(tr("Scale"), _num(Math.round(o.scale * 100), 0) + " %");
         var rot = { 2: 90, 4: 180, 8: 270 }[o.rotation];
         if (rot) add(tr("Rotation"), tr("%1°", String(rot)));
         if (o.hdr !== undefined) add(tr("HDR"), (o.hdr ? tr("On") : tr("Off")) + (o.wcg ? " · " + tr("wide colour gamut") : ""));
+        // what the monitor says it can do in HDR – brightness in cd/m² (nits)
+        if (x.hdr && x.hdr.length) {
+            var hd = [x.hdr.join(", ")];
+            if (x.maxLum) hd.push(tr("up to %1 cd/m²", _num(Math.round(x.maxLum), 0))
+                                  + (x.minLum ? " (" + tr("darkest %1 cd/m²", _num(x.minLum, 2)) + ")" : ""));
+            add(tr("HDR capability"), hd.join(" · "));
+        }
+        if (x.bt2020) add(tr("Colour space"), "BT.2020");
+        if (o.hdr && o["sdr-brightness"]) add(tr("SDR brightness in HDR mode"), tr("%1 cd/m²", _num(o["sdr-brightness"], 0)));
+        if (o.brightness !== undefined && o.brightness < 1) add(tr("Brightness"), _num(Math.round(o.brightness * 100), 0) + " %");
+        if (o.maxBpc > 0) add(tr("Highest colour depth"), tr("%1 bits per colour", String(o.maxBpc)));
+        if (o.rgbRange !== undefined) add(tr("RGB range"), [tr("automatic"), tr("full"), tr("limited")][o.rgbRange] || "");
+        if (o.iccProfilePath) add(tr("Colour profile"), String(o.iccProfilePath).split("/").pop());
+        if (x.gamma) add(tr("Gamma"), _num(x.gamma, 1));
         var y = Number(e[5]) || 0, w = Number(e[6]) || 0;
         // week 255: the year is the model year
         if (y > 1990) add(tr("Manufactured"), w > 0 && w < 54 ? tr("week %1 of %2", String(w), String(y)) : String(y));
