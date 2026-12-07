@@ -71,7 +71,10 @@ if [ "$1" = system ]; then
         out distro "$p"
     fi
     out kernel "$(uname -r)"
-    out plasma "$(plasmashell --version 2>/dev/null | awk '{ print $NF }')"
+    # from the session file – starting plasmashell --version would need a display
+    pv=$(sed -n 's/^X-KDE-PluginInfo-Version=//p' /usr/share/wayland-sessions/plasma*.desktop \
+         /usr/share/xsessions/plasma*.desktop 2>/dev/null | head -n1)
+    out plasma "$pv"
     exit 0
 fi
 
