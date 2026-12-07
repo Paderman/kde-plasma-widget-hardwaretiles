@@ -90,8 +90,11 @@ function gpuRows(text, fmt) {
         add(tr("PCIe link"), lt + (extra.length ? " (" + extra.join(", ") + ")" : ""));
     }
     if (one(f, "rebar")) {
-        var on = one(f, "rebar", 0) === "1";
-        add(tr("Resizable BAR"), on ? tr("On") : tr("Off – the processor sees %1 of the video memory at a time", mib(one(f, "rebar", 1))));
+        var rb = f.rebar[0];
+        var on = rb[0] === "1";
+        add(tr("Resizable BAR"), on ? tr("On") + " · " + mib(rb[1])
+                                    : tr("Off – the processor sees %1 of the video memory at a time", mib(rb[1])));
+        if (!on) add(tr("Hint"), rebarHint(Number(rb[1]) || 0, Number(rb[2]) || 0, rb[3], rb[4]));
     }
     var outs = f.output || [];
     outs.filter(function (o) { return o[1] === "1"; }).forEach(function (o) {
@@ -100,6 +103,20 @@ function gpuRows(text, fmt) {
     var free = outs.filter(function (o) { return o[1] !== "1"; }).map(function (o) { return o[0]; });
     if (free.length) add(tr("Free outputs"), free.join(", "));
     return rows;
+}
+
+// why Resizable BAR is off: bar/can in MiB (can 0 = unknown), uefi/above "1"/"0"/""
+function rebarHint(bar, can, uefi, above) {
+    if (can > 0 && can <= bar)
+        return tr("The card itself does not offer a larger window – a newer graphics BIOS from the card maker may add Resizable BAR.");
+    var t = can > 0 ? tr("The card can use up to %1.", mib(can)) + " " : "";
+    if (uefi === "0")
+        return t + tr("The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: switch off CSM in the mainboard BIOS and start the system in UEFI mode.");
+    if (above === "0")
+        return t + tr("“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together with “Re-Size BAR Support”, and switch off CSM.");
+    if (above !== "1")
+        return t + tr("To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM off in the mainboard BIOS.");
+    return t + tr("“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is probably still enabled – Resizable BAR only works with CSM switched off (in the mainboard BIOS, often under Boot).");
 }
 
 // processor, memory, mainboard, drives, software

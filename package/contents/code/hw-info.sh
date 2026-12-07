@@ -130,15 +130,30 @@ if [ -e "$d/max_link_width" ]; then
     [ -n "$cur" ] && out pcie "$cur$T$(link "$d" max)$T$(link "$(readlink -f "$d/..")" max)"
 fi
 
-# Resizable BAR: the largest memory window of the card covers all of its memory
+# Resizable BAR: the largest memory window of the card covers all of its memory.
+# Also: the largest size the card offers (resourceN_resize, a bit mask of
+# 2^n MiB; readable without root), whether the system starts with UEFI and
+# whether the window lies above 4 GiB ("Above 4G Decoding") – so the window
+# can say why it is off.
 if [ "${vram:-0}" -gt 0 ] 2>/dev/null; then
-    bar=0
+    bar=0; idx=0; i=0; addr=0
     while read -r a b _; do
-        [ "$((b))" -gt 0 ] 2>/dev/null || continue
-        s=$(( (b - a + 1) / 1048576 ))
-        [ "$s" -gt "$bar" ] && bar=$s
+        if [ "$((b))" -gt 0 ] 2>/dev/null; then
+            s=$(( (b - a + 1) / 1048576 ))
+            [ "$s" -gt "$bar" ] && { bar=$s; idx=$i; addr=$((a)); }
+        fi
+        i=$((i + 1))
     done < "$d/resource"
-    [ "$bar" -gt 0 ] && out rebar "$([ "$bar" -ge "$vram" ] && echo 1 || echo 0)$T$bar"
+    if [ "$bar" -gt 0 ]; then
+        mask=$(r "$d/resource${idx}_resize"); can=0
+        if [ -n "$mask" ]; then
+            m=$((0x${mask#0x})); n=0
+            while [ "$m" -gt 0 ]; do [ $((m & 1)) = 1 ] && can=$((1 << n)); m=$((m >> 1)); n=$((n + 1)); done
+        fi
+        uefi=0; [ -d /sys/firmware/efi ] && uefi=1
+        above=0; [ "$addr" -ge 4294967296 ] && above=1
+        out rebar "$([ "$bar" -ge "$vram" ] && echo 1 || echo 0)$T$bar$T$can$T$uefi$T$above"
+    fi
 fi
 
 # display outputs and connected monitors
