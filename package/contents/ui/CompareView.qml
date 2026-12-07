@@ -142,8 +142,8 @@ ColumnLayout {
                         id: bb
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.round(cv.u * 0.38)
-                        property real shown: row.modelData.src && isFinite(row.modelData.src.fraction) ? row.modelData.src.fraction : 0
-                        Behavior on shown { NumberAnimation { duration: 700; easing.type: Easing.OutCubic } }
+                        SmoothValue { id: rowSmooth; to: row.modelData.src ? row.modelData.src.fraction : 0 }
+                        readonly property real shown: rowSmooth.value
                         Rectangle {
                             anchors.fill: parent
                             radius: height / 2

@@ -17,6 +17,7 @@ Item {
     property int interval: 1500
     property int historyLength: 60
     property var nvidia: null
+    property var shell: null           // ShellCache of the widget
 
     readonly property bool isCurve: cfg.style === "curve"
 
@@ -30,6 +31,7 @@ Item {
         unit: src.cfg.unit || ""
         interval: src.interval
         nvidia: src.nvidia
+        shell: src.shell
         gpuIndex: src.cfg.nvIndex === undefined ? 0 : src.cfg.nvIndex
         gpuAddr: src.cfg.gpuAddr || ""
     }
@@ -42,6 +44,7 @@ Item {
         key: src.cfg.refSensorId ? "" : main.nvMaxKey
         interval: Math.max(src.interval, 5000)
         nvidia: src.nvidia
+        shell: src.shell
         gpuIndex: src.cfg.nvIndex === undefined ? 0 : src.cfg.nvIndex
     }
     // memory tiles: swap usage for the tooltip
@@ -74,6 +77,7 @@ Item {
         unit: src.cfg.yUnit || ""
         interval: src.interval
         nvidia: src.nvidia
+        shell: src.shell
         gpuIndex: src.cfg.nvIndex === undefined ? 0 : src.cfg.nvIndex
     }
     readonly property alias reader: main

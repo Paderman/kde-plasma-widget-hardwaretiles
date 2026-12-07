@@ -17,6 +17,7 @@ Item {
     property string addr: ""          // PCI address of the card ("" = no card, e.g. "System")
     property string driver: ""
     property int interval: 1500
+    property var shell: null           // ShellCache of the widget (shares the PCIe query with the tile)
     property color accent: Kirigami.Theme.highlightColor
     property real u: Kirigami.Units.gridUnit
     // background opacity of the widget (0…1): below 1 the header text gets a
@@ -37,6 +38,7 @@ Item {
         source: "pcie"
         key: hdr.addr
         interval: hdr.interval
+        shell: hdr.shell
     }
     readonly property bool hasLink: addr !== "" && link.valid
     readonly property bool linkWarn: hasLink && link.forcedLevel > 0

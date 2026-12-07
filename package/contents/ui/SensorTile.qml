@@ -313,8 +313,8 @@ Rectangle {
                 id: barBox
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.round(card.u * 0.5)
-                property real shown: card.ready && isFinite(card.src.fraction) ? card.src.fraction : 0
-                Behavior on shown { NumberAnimation { duration: 700; easing.type: Easing.OutCubic } }
+                SmoothValue { id: barSmooth; to: card.ready ? card.src.fraction : 0 }
+                readonly property real shown: barSmooth.value
 
                 Rectangle {
                     anchors.fill: parent

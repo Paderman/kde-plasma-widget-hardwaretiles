@@ -26,6 +26,13 @@ Item {
     property string unit: ""
     property int interval: 1500
     property var nvidia: null
+    // shared runner for the helper scripts (ShellCache) – the same script for the
+    // same card runs once for all tiles and headers; null = each reader runs its own
+    property var shell: null
+    function runShell(ds, cmd, maxAge, cb) {
+        if (shell) shell.run(cmd, maxAge, cb);
+        else ds.connectSource(cmd);
+    }
     property int gpuIndex: 0          // nvidia-smi index of the card (-1 = card not found)
     property string gpuAddr: ""       // PCI address of the card (source "igpu")
 
@@ -281,7 +288,10 @@ Item {
         id: pcieExec
         engine: "executable"
         connectedSources: []
-        onNewData: (source, data) => {
+        onNewData: (source, data) => { disconnectSource(source); reader.onPcie(data); }
+    }
+    property bool pcieNamed: false      // the device names came already (they never change)
+    function onPcie(data) {
             const lines = String(data["stdout"] || "").trim().split("\n");
             const f = (lines[0] || "").trim().split(/\s+/);
             const names = {};
@@ -289,7 +299,10 @@ Item {
                 const m = l.match(/^(\w+):\s*(.*)$/);
                 if (m) names[m[1]] = m[2].trim();
             });
-            pcie.setNames(names.Vendor || "", names.Device || "", names.SVendor || "");
+            if (names.Device || names.Vendor) {
+                pcie.setNames(names.Vendor || "", names.Device || "", names.SVendor || "");
+                reader.pcieNamed = true;
+            }
             if (data["exit code"] === 0 && f.length >= 8) {
                 pcie.device = f[0].replace(/^0000:/, "");
                 pcie.curSpeed = parseFloat(f[1]) || 0;
@@ -304,8 +317,6 @@ Item {
             } else {
                 pcie.ok = false;
             }
-            disconnectSource(source);
-        }
     }
     Timer {
         running: reader.enabled_ && reader.isPcie
@@ -318,7 +329,9 @@ Item {
             // only a real PCI address (e.g. "02:00.0" or "0000:02:00.0"), otherwise auto-detect
             const k = (reader.key || "").trim();
             const addr = /^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(k) ? k : "";
-            pcieExec.connectSource("sh '" + script + "' " + addr);
+            // lspci (the names) only until they came – it costs more than the rest
+            const cmd = "sh '" + script + "' " + (addr || "auto") + (reader.pcieNamed ? "" : " names");
+            reader.runShell(pcieExec, cmd, interval - 500, d => reader.onPcie(d));
         }
     }
 
@@ -337,10 +350,10 @@ Item {
         id: igpuExec
         engine: "executable"
         connectedSources: []
-        onNewData: (source, data) => {
-            disconnectSource(source);
+        onNewData: (source, data) => { disconnectSource(source); reader.onIgpu(data, Date.now()); }
+    }
+    function onIgpu(data, now) {
             const f = String(data["stdout"] || "").trim().split(/\s+/).map(Number);
-            const now = Date.now();
             if (f.length < 3 || f.some(isNaN)) { igpu.value = NaN; return; }
             const idle = f[0], act = f[1], max = f[2];
             if (max > 0) igpu.max = max;
@@ -355,7 +368,6 @@ Item {
             } else {
                 igpu.value = NaN;
             }
-        }
     }
     Timer {
         running: reader.enabled_ && reader.isIgpu && !reader.igpuFromClients && reader.gpuAddr !== ""
@@ -366,7 +378,7 @@ Item {
             const script = Qt.resolvedUrl("../code/igpu-info.sh").toString().replace(/^file:\/\//, "");
             const a = reader.gpuAddr.trim();
             if (!/^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(a)) return;
-            igpuExec.connectSource("sh '" + script + "' " + a);
+            reader.runShell(igpuExec, "sh '" + script + "' " + a, interval - 500, (d, t) => reader.onIgpu(d, t));
         }
     }
 
@@ -387,10 +399,11 @@ Item {
         id: igcExec
         engine: "executable"
         connectedSources: []
-        onNewData: (source, data) => {
-            disconnectSource(source);
+        onNewData: (source, data) => { disconnectSource(source); reader.onClients(data, Date.now()); }
+    }
+    function onClients(data, now) {
             if (data["exit code"] !== 0) { igc.value = NaN; return; }
-            const now = Date.now(), dt = now - igc.prevTime;
+            const dt = now - igc.prevTime;
             const cur = {}, mem = {}, prog = {};
             String(data["stdout"] || "").split("\n").forEach(line => {
                 const f = line.trim().split(/\s+/);
@@ -431,7 +444,6 @@ Item {
             igc.idle = Object.keys(idl).filter(n => !act[n]).sort();
             igc.prev = cur;
             igc.prevTime = now;
-        }
     }
     Timer {
         running: reader.enabled_ && reader.isIgpu && !reader.igpuClock && reader.gpuAddr !== ""
@@ -443,7 +455,7 @@ Item {
             const script = Qt.resolvedUrl("../code/igpu-clients.sh").toString().replace(/^file:\/\//, "");
             const a = reader.gpuAddr.trim();
             if (!/^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(a)) return;
-            igcExec.connectSource("sh '" + script + "' " + a);
+            reader.runShell(igcExec, "sh '" + script + "' " + a, interval - 500, (d, t) => reader.onClients(d, t));
         }
     }
 

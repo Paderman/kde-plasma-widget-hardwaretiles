@@ -268,6 +268,9 @@ PlasmoidItem {
     }
 
     // ---- data sources, keyed by tile id ------------------------------------
+    // helper scripts shared by all tiles and section headers (see ShellCache)
+    ShellCache { id: shellCache }
+    readonly property alias shell: shellCache
     property var sourceMap: ({})
     property int sourcesRevision: 0
 
@@ -284,6 +287,7 @@ PlasmoidItem {
                 s = sourceComponent.createObject(root, {
                     cfg: it,
                     nvidia: nvidia,
+                    shell: shellCache,
                     lightTheme: Qt.binding(() => root.lightTheme),
                     interval: Qt.binding(() => root.interval),
                     historyLength: Qt.binding(() => Plasmoid.configuration.historyLength),

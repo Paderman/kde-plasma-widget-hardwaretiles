@@ -833,6 +833,7 @@ Item {
                         info: entry.modelData.info
                         accent: Hardware.gpuColor(entry.modelData.slot, root.lightTheme)
                         addr: entry.modelData.addr || ""
+                        shell: root.shell
                         driver: entry.modelData.driver || ""
                         interval: root.interval
                         u: full.u

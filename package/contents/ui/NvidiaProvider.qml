@@ -163,8 +163,10 @@ QtObject {
     }
     property var _fanTimer: Timer {
         running: provider.fansActive
-        // no python3 or a driver without the library: try again only now and then
-        interval: provider.fanFailures >= 3 ? 60000 : provider.interval
+        // no python3 or a driver without the library: try again only now and then.
+        // Every 3 s at most: each run starts python (about 35 ms of CPU), and fan
+        // speeds change slowly – the alarms wait 15 s and longer anyway
+        interval: provider.fanFailures >= 3 ? 60000 : Math.max(provider.interval, 3000)
         repeat: true
         triggeredOnStart: true
         onTriggered: provider._fanExec.connectSource("python3 -I '" + provider.fanScript + "'")

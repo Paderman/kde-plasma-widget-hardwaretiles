@@ -21,8 +21,8 @@ Item {
     readonly property real _r: (Math.min(width, height) - thickness) / 2 - (glow ? thickness * 0.4 : 0)
     readonly property real _start: 90 + (360 - sweep) / 2
 
-    property real _shown: isFinite(fraction) ? fraction : 0   // NaN would stick in the animation
-    Behavior on _shown { NumberAnimation { duration: 700; easing.type: Easing.OutCubic } }
+    SmoothValue { id: smooth; to: ring.fraction }
+    readonly property real _shown: smooth.value
     Behavior on color { ColorAnimation { duration: 400 } }
 
     Shape {
