@@ -18,6 +18,9 @@ Item {
     property string driver: ""
     property int interval: 1500
     property var shell: null           // ShellCache of the widget (shares the PCIe query with the tile)
+    // a click opens the hardware information window (cards and "System")
+    property bool clickable: false
+    signal infoRequested()
     property color accent: Kirigami.Theme.highlightColor
     property real u: Kirigami.Units.gridUnit
     // background opacity of the widget (0…1): below 1 the header text gets a
@@ -125,13 +128,23 @@ Item {
         }
     }
 
+    TapHandler {
+        enabled: hdr.clickable
+        onTapped: hdr.infoRequested()
+    }
+    HoverHandler {
+        enabled: hdr.clickable
+        cursorShape: Qt.PointingHandCursor
+    }
+
     // details of the card (native Plasma tooltip)
     TipArea {
         anchors.fill: parent
-        wanted: hdr.addr !== ""
-        mainText: link.subtitle || hdr.title
+        wanted: hdr.addr !== "" || hdr.clickable
+        mainText: hdr.addr === "" ? hdr.title : (link.subtitle || hdr.title)
         subText: {
             const lines = [];
+            if (hdr.addr === "") return i18n("Click for details about processor, memory, mainboard and drives");
             if (link.subtitleInfo) lines.push(link.subtitleInfo);
             lines.push(i18n("PCI address: %1", hdr.addr.replace(/^0000:/, "")) + (hdr.driver ? "  ·  " + i18n("Driver: %1", hdr.driver) : ""));
             if (hdr.hasLink) {
@@ -145,6 +158,7 @@ Item {
                     if (n.length > 1) lines.push(n[n.length - 1]);
                 }
             }
+            if (hdr.clickable) lines.push("", i18n("Click for all details of the card"));
             return lines.join("\n");
         }
         textFormat: Text.PlainText

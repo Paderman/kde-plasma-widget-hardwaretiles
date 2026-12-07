@@ -21,11 +21,11 @@ msgstr ""
 msgid "Sensors"
 msgstr "Датчики"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1262
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1278
 msgid "Notifications"
 msgstr "Сповіщення"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1231
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1247
 msgid "Appearance"
 msgstr "Вигляд"
 
@@ -428,17 +428,17 @@ msgid "Tile style:"
 msgstr "Стиль плиток:"
 
 #: package/contents/ui/ConfigAppearance.qml:110
-#: package/contents/ui/FullView.qml:1128
+#: package/contents/ui/FullView.qml:1144
 msgid "Glass (subtle)"
 msgstr "Скло (непомітний)"
 
 #: package/contents/ui/ConfigAppearance.qml:111
-#: package/contents/ui/FullView.qml:1129
+#: package/contents/ui/FullView.qml:1145
 msgid "Filled"
 msgstr "Заливка"
 
 #: package/contents/ui/ConfigAppearance.qml:112
-#: package/contents/ui/FullView.qml:1130
+#: package/contents/ui/FullView.qml:1146
 msgid "Outline (accent colour)"
 msgstr "Контур (колір акценту)"
 
@@ -577,17 +577,17 @@ msgid "Sections per graphics card:"
 msgstr "Розділи для кожної відеокарти:"
 
 #: package/contents/ui/ConfigAppearance.qml:246
-#: package/contents/ui/FullView.qml:1139
+#: package/contents/ui/FullView.qml:1155
 msgid "From two graphics cards"
 msgstr "Від двох відеокарт"
 
 #: package/contents/ui/ConfigAppearance.qml:247
-#: package/contents/ui/FullView.qml:1140
+#: package/contents/ui/FullView.qml:1156
 msgid "Always (even with one card)"
 msgstr "Завжди (навіть з однією картою)"
 
 #: package/contents/ui/ConfigAppearance.qml:248
-#: package/contents/ui/FullView.qml:1141
+#: package/contents/ui/FullView.qml:1157
 msgid "Never (several cards: coloured edge)"
 msgstr "Ніколи (кілька карт: кольорова кромка)"
 
@@ -789,7 +789,7 @@ msgid "The view before the last profile was loaded can be restored."
 msgstr "Вигляд до останнього завантаження профілю можна відновити."
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1174
+#: package/contents/ui/FullView.qml:1190
 msgid "Undo profile change"
 msgstr "Скасувати зміну профілю"
 
@@ -871,22 +871,22 @@ msgstr ""
 "вивчені криві вентиляторів до профілю не входять."
 
 #: package/contents/ui/ConfigSensors.qml:43
-#: package/contents/ui/FullView.qml:1235
+#: package/contents/ui/FullView.qml:1251
 msgid "Ring"
 msgstr "Кільце"
 
 #: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1240
+#: package/contents/ui/FullView.qml:1256
 msgid "Bar"
 msgstr "Смуга"
 
 #: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1245
+#: package/contents/ui/FullView.qml:1261
 msgid "History graph"
 msgstr "Графік історії"
 
 #: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1250
+#: package/contents/ui/FullView.qml:1266
 msgid "Value only"
 msgstr "Лише значення"
 
@@ -1061,12 +1061,12 @@ msgid "Label (empty = automatic)"
 msgstr "Підпис (порожньо = автоматично)"
 
 #: package/contents/ui/ConfigSensors.qml:493
-#: package/contents/ui/FullView.qml:954
+#: package/contents/ui/FullView.qml:956
 msgid "Move up"
 msgstr "Вгору"
 
 #: package/contents/ui/ConfigSensors.qml:499
-#: package/contents/ui/FullView.qml:958
+#: package/contents/ui/FullView.qml:960
 msgid "Move down"
 msgstr "Вниз"
 
@@ -1139,7 +1139,7 @@ msgid "Style:"
 msgstr "Стиль:"
 
 #: package/contents/ui/ConfigSensors.qml:647
-#: package/contents/ui/FullView.qml:1255
+#: package/contents/ui/FullView.qml:1271
 msgid "Double width"
 msgstr "Подвійна ширина"
 
@@ -1274,7 +1274,7 @@ msgid "Template …"
 msgstr "Шаблон …"
 
 #: package/contents/ui/ConfigSensors.qml:906
-#: package/contents/ui/FullView.qml:1391
+#: package/contents/ui/FullView.qml:1408
 msgid "Mainboard & other sensors"
 msgstr "Материнська плата та інші датчики"
 
@@ -1810,7 +1810,7 @@ msgstr "Збір точок вимірювання …"
 msgid "Comparison"
 msgstr "Порівняння"
 
-#: package/contents/ui/FullView.qml:157
+#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1108
 msgid "System"
 msgstr "Система"
 
@@ -1937,7 +1937,7 @@ msgstr ""
 "бере її і знову кладе, а на «+» відкриває список. × або Delete видаляє "
 "плитку, + додає нову. Зміни зберігаються одразу; Esc завершує редагування."
 
-#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1068
+#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1070
 #: package/contents/ui/main.qml:618
 msgid "Restore “%1”"
 msgstr "Відновити «%1»"
@@ -1946,112 +1946,150 @@ msgstr "Відновити «%1»"
 msgid "Done"
 msgstr "Готово"
 
-#: package/contents/ui/FullView.qml:962
+#: package/contents/ui/FullView.qml:964
 msgid "Move left"
 msgstr "Вліво"
 
-#: package/contents/ui/FullView.qml:966
+#: package/contents/ui/FullView.qml:968
 msgid "Move right"
 msgstr "Вправо"
 
-#: package/contents/ui/FullView.qml:980 package/contents/ui/FullView.qml:1000
+#: package/contents/ui/FullView.qml:982 package/contents/ui/FullView.qml:1002
 msgid "Remove tile"
 msgstr "Видалити плитку"
 
-#: package/contents/ui/FullView.qml:1062 package/contents/ui/main.qml:612
+#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:612
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Доступний Hardware Tiles %1 – відкрити сторінку завантаження"
 
-#: package/contents/ui/FullView.qml:1074
+#: package/contents/ui/FullView.qml:1076
 msgid "Finish editing"
 msgstr "Завершити редагування"
 
-#: package/contents/ui/FullView.qml:1074
+#: package/contents/ui/FullView.qml:1076
 msgid "Edit tiles"
 msgstr "Редагувати плитки"
 
-#: package/contents/ui/FullView.qml:1086 package/contents/ui/main.qml:630
+#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:630
 msgid "Restore original arrangement"
 msgstr "Відновити початкове розташування"
 
-#: package/contents/ui/FullView.qml:1092 package/contents/ui/main.qml:636
+#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:636
 msgid "Straighten widget (rotated by %1°)"
 msgstr "Вирівняти віджет (повернуто на %1°)"
 
-#: package/contents/ui/FullView.qml:1098
+#: package/contents/ui/FullView.qml:1100
+msgid "Hardware information …"
+msgstr "Відомості про обладнання …"
+
+#: package/contents/ui/FullView.qml:1114
 msgid "Configure Hardware Tiles …"
 msgstr "Налаштувати Hardware Tiles …"
 
-#: package/contents/ui/FullView.qml:1125
+#: package/contents/ui/FullView.qml:1141
 msgid "Tile style"
 msgstr "Стиль плиток"
 
-#: package/contents/ui/FullView.qml:1136
+#: package/contents/ui/FullView.qml:1152
 msgid "Sections per graphics card"
 msgstr "Розділи для кожної відеокарти"
 
-#: package/contents/ui/FullView.qml:1151
+#: package/contents/ui/FullView.qml:1167
 msgid "Profile"
 msgstr "Профіль"
 
-#: package/contents/ui/FullView.qml:1154
+#: package/contents/ui/FullView.qml:1170
 msgid "No profiles saved yet"
 msgstr "Профілів ще немає"
 
-#: package/contents/ui/FullView.qml:1164
+#: package/contents/ui/FullView.qml:1180
 msgid "changed"
 msgstr "змінено"
 
-#: package/contents/ui/FullView.qml:1180
+#: package/contents/ui/FullView.qml:1196
 msgid "Manage profiles …"
 msgstr "Керування профілями…"
 
-#: package/contents/ui/FullView.qml:1191
+#: package/contents/ui/FullView.qml:1207
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
 msgstr ""
 "Порада: довге натискання на порожньому місці – перемістити, змінити розмір, "
 "видалити віджет"
 
-#: package/contents/ui/FullView.qml:1222
+#: package/contents/ui/FullView.qml:1238
 msgid "Edit in settings …"
 msgstr "Змінити в налаштуваннях …"
 
-#: package/contents/ui/FullView.qml:1271 package/contents/ui/FullView.qml:1411
-#: package/contents/ui/main.qml:660
+#: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
+#: package/contents/ui/HwInfo.js:141 package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1368
+#: package/contents/ui/FullView.qml:1385
 msgid "Suggestions for your hardware"
 msgstr "Пропозиції для вашого обладнання"
 
-#: package/contents/ui/FullView.qml:1368
+#: package/contents/ui/FullView.qml:1385
 msgid "No further suggestions"
 msgstr "Інших пропозицій немає"
 
-#: package/contents/ui/FullView.qml:1397
+#: package/contents/ui/FullView.qml:1414
 msgid "Own tile …"
 msgstr "Власна плитка …"
 
-#: package/contents/ui/FullView.qml:1583
+#: package/contents/ui/FullView.qml:1601
 msgid "No sensors configured"
 msgstr "Датчики не налаштовано"
 
-#: package/contents/ui/FullView.qml:1589
+#: package/contents/ui/FullView.qml:1607
 msgid "Configure …"
 msgstr "Налаштувати …"
 
-#: package/contents/ui/GpuSectionHeader.qml:136
+#: package/contents/ui/GpuSectionHeader.qml:147
+msgid "Click for details about processor, memory, mainboard and drives"
+msgstr ""
+"Натисніть, щоб побачити подробиці про процесор, пам’ять, материнську плату й"
+" накопичувачі"
+
+#: package/contents/ui/GpuSectionHeader.qml:149
 msgid "PCI address: %1"
 msgstr "Адреса PCI: %1"
 
-#: package/contents/ui/GpuSectionHeader.qml:136
+#: package/contents/ui/GpuSectionHeader.qml:149
 msgid "Driver: %1"
 msgstr "Драйвер: %1"
 
-#: package/contents/ui/GpuSectionHeader.qml:142
+#: package/contents/ui/GpuSectionHeader.qml:155
 msgid "PCIe link: %1"
 msgstr "З'єднання PCIe: %1"
+
+#: package/contents/ui/GpuSectionHeader.qml:161
+msgid "Click for all details of the card"
+msgstr "Натисніть, щоб побачити всі відомості про карту"
+
+#: package/contents/ui/HardwareInfo.qml:100
+msgid "Hardware information"
+msgstr "Відомості про обладнання"
+
+#: package/contents/ui/HardwareInfo.qml:106
+msgid "Close"
+msgstr "Закрити"
+
+#: package/contents/ui/HardwareInfo.qml:172
+msgid "No information found"
+msgstr "Відомостей не знайдено"
+
+#: package/contents/ui/HardwareInfo.qml:181
+msgid "Read from the system when the window opens – without serial numbers."
+msgstr "Зчитано із системи під час відкриття вікна – без серійних номерів."
+
+#: package/contents/ui/HardwareInfo.qml:188
+msgid "Copied"
+msgstr "Скопійовано"
+
+#: package/contents/ui/HardwareInfo.qml:188
+msgid "Copy"
+msgstr "Копіювати"
 
 #: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:415
 #: package/contents/ui/Hardware.js:416
@@ -2107,6 +2145,7 @@ msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "Вентилятори й крива, частоти, тротлінг, кодування відео …"
 
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
+#: package/contents/ui/HwInfo.js:110
 msgid "Processor"
 msgstr "Процесор"
 
@@ -2156,11 +2195,11 @@ msgstr ""
 msgid "Mainboard battery"
 msgstr "Батарейка материнської плати"
 
-#: package/contents/ui/Hardware.js:350
+#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:118
 msgid "Mainboard"
 msgstr "Материнська плата"
 
-#: package/contents/ui/Hardware.js:352
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:134
 msgid "SSD"
 msgstr "SSD"
 
@@ -2224,8 +2263,8 @@ msgstr "Вентилятор GPU %1"
 
 #: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
 #: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:540
-#: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:83
+#: package/contents/ui/HwInfo.js:76 package/contents/ui/NvidiaKeys.js:35
+#: package/contents/ui/Reader.qml:136 package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "Частота GPU"
 
@@ -2276,6 +2315,163 @@ msgstr "Температура корпусу"
 #: package/contents/ui/Hardware.js:574
 msgid "Upload"
 msgstr "Вивантаження"
+
+#: package/contents/ui/HwInfo.js:63
+msgid "Model"
+msgstr "Модель"
+
+#: package/contents/ui/HwInfo.js:64
+msgid "Chip"
+msgstr "Чип"
+
+#: package/contents/ui/HwInfo.js:66
+msgid "Card made by"
+msgstr "Виробник карти"
+
+#: package/contents/ui/HwInfo.js:67
+msgid "Device ID"
+msgstr "ID пристрою"
+
+#: package/contents/ui/HwInfo.js:69
+msgid "Driver"
+msgstr "Драйвер"
+
+#: package/contents/ui/HwInfo.js:70
+msgid "Linux kernel %1"
+msgstr "Ядро Linux %1"
+
+#: package/contents/ui/HwInfo.js:71
+msgid "Graphics BIOS"
+msgstr "BIOS відеокарти"
+
+#: package/contents/ui/HwInfo.js:72 package/contents/ui/HwInfo.js:73
+msgid "Video memory"
+msgstr "Відеопам’ять"
+
+#: package/contents/ui/HwInfo.js:73
+msgid "Uses part of the main memory"
+msgstr "Використовує частину оперативної пам’яті"
+
+#: package/contents/ui/HwInfo.js:74
+msgid "Highest GPU clock"
+msgstr "Макс. частота GPU"
+
+#: package/contents/ui/HwInfo.js:75
+msgid "Highest memory clock"
+msgstr "Макс. частота пам’яті"
+
+#: package/contents/ui/HwInfo.js:76
+msgid "%1 to %2 MHz"
+msgstr "від %1 до %2 МГц"
+
+#: package/contents/ui/HwInfo.js:80
+msgid "default %1"
+msgstr "типово %1"
+
+#: package/contents/ui/HwInfo.js:81
+msgid "can be raised to %1"
+msgstr "можна підняти до %1"
+
+#: package/contents/ui/HwInfo.js:82 package/contents/ui/NvidiaKeys.js:34
+#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:369
+msgid "Power limit"
+msgstr "Ліміт потужності"
+
+#: package/contents/ui/HwInfo.js:88
+msgid "card can do %1"
+msgstr "карта підтримує %1"
+
+#: package/contents/ui/HwInfo.js:89
+msgid "slot can do %1"
+msgstr "слот підтримує %1"
+
+#: package/contents/ui/HwInfo.js:90 package/contents/ui/Reader.qml:112
+msgid "PCIe link"
+msgstr "З'єднання PCIe"
+
+#: package/contents/ui/HwInfo.js:94
+msgid "Resizable BAR"
+msgstr "Resizable BAR"
+
+#: package/contents/ui/HwInfo.js:94 package/contents/ui/ResetHandler.qml:33
+msgid "On"
+msgstr "Увімк."
+
+#: package/contents/ui/HwInfo.js:94
+msgid "Off – the processor sees %1 of the video memory at a time"
+msgstr "Вимк. – процесор бачить одночасно %1 відеопам’яті"
+
+#: package/contents/ui/HwInfo.js:98
+msgid "Monitor on %1"
+msgstr "Монітор на %1"
+
+#: package/contents/ui/HwInfo.js:98
+msgid "connected"
+msgstr "підключено"
+
+#: package/contents/ui/HwInfo.js:101
+msgid "Free outputs"
+msgstr "Вільні виходи"
+
+#: package/contents/ui/HwInfo.js:113
+msgid "Cores"
+msgstr "Ядра"
+
+#: package/contents/ui/HwInfo.js:113
+msgid "%1 cores, %2 threads"
+msgstr "%1 ядер, %2 потоків"
+
+#: package/contents/ui/HwInfo.js:115
+msgid "Highest processor clock"
+msgstr "Макс. частота процесора"
+
+#: package/contents/ui/HwInfo.js:116
+msgid "Microcode"
+msgstr "Мікрокод"
+
+#: package/contents/ui/HwInfo.js:117
+msgid "Main memory"
+msgstr "Оперативна пам’ять"
+
+#: package/contents/ui/HwInfo.js:124
+msgid "BIOS"
+msgstr "BIOS"
+
+#: package/contents/ui/HwInfo.js:124
+msgid "from %1"
+msgstr "від %1"
+
+#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:135
+msgid "firmware %1"
+msgstr "прошивка %1"
+
+#: package/contents/ui/HwInfo.js:130
+msgid "drive can do %1"
+msgstr "накопичувач підтримує %1"
+
+#: package/contents/ui/HwInfo.js:131
+msgid "NVMe drive"
+msgstr "Накопичувач NVMe"
+
+#: package/contents/ui/HwInfo.js:134
+msgid "hard disk"
+msgstr "жорсткий диск"
+
+#: package/contents/ui/HwInfo.js:136
+msgid "SATA drive"
+msgstr "Накопичувач SATA"
+
+#: package/contents/ui/HwInfo.js:138
+msgid "Operating system"
+msgstr "Операційна система"
+
+#: package/contents/ui/HwInfo.js:139
+msgid "Linux kernel"
+msgstr "Ядро Linux"
+
+#: package/contents/ui/HwInfo.js:140
+msgid "Plasma"
+msgstr "Plasma"
 
 #: package/contents/ui/main.qml:81
 msgid "Graphics card"
@@ -2335,11 +2531,6 @@ msgstr "Декодування відео (NVDEC)"
 #: package/contents/ui/NvidiaKeys.js:33
 msgid "Power draw"
 msgstr "Споживання"
-
-#: package/contents/ui/NvidiaKeys.js:34 package/contents/ui/NvidiaKeys.js:69
-#: package/contents/ui/Reader.qml:369
-msgid "Power limit"
-msgstr "Ліміт потужності"
 
 #: package/contents/ui/NvidiaKeys.js:37
 msgid "Video clock"
@@ -2444,10 +2635,6 @@ msgstr "Вентилятор %1: %2"
 #: package/contents/ui/Reader.qml:111
 msgid "PCIe device %1 on slot port %2"
 msgstr "Пристрій PCIe %1 на порту слота %2"
-
-#: package/contents/ui/Reader.qml:112
-msgid "PCIe link"
-msgstr "З'єднання PCIe"
 
 #: package/contents/ui/Reader.qml:113
 msgid ""
@@ -2570,10 +2757,6 @@ msgstr "Максимум для цього слота"
 #: package/contents/ui/Reader.qml:286
 msgid "Card %1 · slot %2"
 msgstr "Карта %1 · слот %2"
-
-#: package/contents/ui/ResetHandler.qml:33
-msgid "On"
-msgstr "Увімк."
 
 #: package/contents/ui/ResetHandler.qml:62
 msgid "Restore default (%1)"

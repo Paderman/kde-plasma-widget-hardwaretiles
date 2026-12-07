@@ -21,11 +21,11 @@ msgstr ""
 msgid "Sensors"
 msgstr "Capteurs"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1262
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1278
 msgid "Notifications"
 msgstr "Notifications"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1231
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1247
 msgid "Appearance"
 msgstr "Apparence"
 
@@ -431,17 +431,17 @@ msgid "Tile style:"
 msgstr "Style des tuiles :"
 
 #: package/contents/ui/ConfigAppearance.qml:110
-#: package/contents/ui/FullView.qml:1128
+#: package/contents/ui/FullView.qml:1144
 msgid "Glass (subtle)"
 msgstr "Verre (discret)"
 
 #: package/contents/ui/ConfigAppearance.qml:111
-#: package/contents/ui/FullView.qml:1129
+#: package/contents/ui/FullView.qml:1145
 msgid "Filled"
 msgstr "Plein"
 
 #: package/contents/ui/ConfigAppearance.qml:112
-#: package/contents/ui/FullView.qml:1130
+#: package/contents/ui/FullView.qml:1146
 msgid "Outline (accent colour)"
 msgstr "Contour (couleur d'accent)"
 
@@ -585,17 +585,17 @@ msgid "Sections per graphics card:"
 msgstr "Sections par carte graphique :"
 
 #: package/contents/ui/ConfigAppearance.qml:246
-#: package/contents/ui/FullView.qml:1139
+#: package/contents/ui/FullView.qml:1155
 msgid "From two graphics cards"
 msgstr "À partir de deux cartes graphiques"
 
 #: package/contents/ui/ConfigAppearance.qml:247
-#: package/contents/ui/FullView.qml:1140
+#: package/contents/ui/FullView.qml:1156
 msgid "Always (even with one card)"
 msgstr "Toujours (même avec une seule carte)"
 
 #: package/contents/ui/ConfigAppearance.qml:248
-#: package/contents/ui/FullView.qml:1141
+#: package/contents/ui/FullView.qml:1157
 msgid "Never (several cards: coloured edge)"
 msgstr "Jamais (plusieurs cartes : bord coloré)"
 
@@ -795,7 +795,7 @@ msgid "The view before the last profile was loaded can be restored."
 msgstr "La vue d’avant le dernier chargement de profil peut être restaurée."
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1174
+#: package/contents/ui/FullView.qml:1190
 msgid "Undo profile change"
 msgstr "Annuler le changement de profil"
 
@@ -877,22 +877,22 @@ msgstr ""
 "du profil."
 
 #: package/contents/ui/ConfigSensors.qml:43
-#: package/contents/ui/FullView.qml:1235
+#: package/contents/ui/FullView.qml:1251
 msgid "Ring"
 msgstr "Anneau"
 
 #: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1240
+#: package/contents/ui/FullView.qml:1256
 msgid "Bar"
 msgstr "Barre"
 
 #: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1245
+#: package/contents/ui/FullView.qml:1261
 msgid "History graph"
 msgstr "Graphique d'historique"
 
 #: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1250
+#: package/contents/ui/FullView.qml:1266
 msgid "Value only"
 msgstr "Valeur seule"
 
@@ -1069,12 +1069,12 @@ msgid "Label (empty = automatic)"
 msgstr "Libellé (vide = automatique)"
 
 #: package/contents/ui/ConfigSensors.qml:493
-#: package/contents/ui/FullView.qml:954
+#: package/contents/ui/FullView.qml:956
 msgid "Move up"
 msgstr "Monter"
 
 #: package/contents/ui/ConfigSensors.qml:499
-#: package/contents/ui/FullView.qml:958
+#: package/contents/ui/FullView.qml:960
 msgid "Move down"
 msgstr "Descendre"
 
@@ -1148,7 +1148,7 @@ msgid "Style:"
 msgstr "Style :"
 
 #: package/contents/ui/ConfigSensors.qml:647
-#: package/contents/ui/FullView.qml:1255
+#: package/contents/ui/FullView.qml:1271
 msgid "Double width"
 msgstr "Double largeur"
 
@@ -1284,7 +1284,7 @@ msgid "Template …"
 msgstr "Modèle …"
 
 #: package/contents/ui/ConfigSensors.qml:906
-#: package/contents/ui/FullView.qml:1391
+#: package/contents/ui/FullView.qml:1408
 msgid "Mainboard & other sensors"
 msgstr "Carte mère et autres capteurs"
 
@@ -1833,7 +1833,7 @@ msgstr "Collecte des points de mesure …"
 msgid "Comparison"
 msgstr "Comparaison"
 
-#: package/contents/ui/FullView.qml:157
+#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1108
 msgid "System"
 msgstr "Système"
 
@@ -1963,7 +1963,7 @@ msgstr ""
 "une tuile, + en ajoute une. Les modifications sont enregistrées aussitôt ; "
 "Échap termine l’édition."
 
-#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1068
+#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1070
 #: package/contents/ui/main.qml:618
 msgid "Restore “%1”"
 msgstr "Restaurer « %1 »"
@@ -1972,112 +1972,151 @@ msgstr "Restaurer « %1 »"
 msgid "Done"
 msgstr "Terminé"
 
-#: package/contents/ui/FullView.qml:962
+#: package/contents/ui/FullView.qml:964
 msgid "Move left"
 msgstr "Déplacer à gauche"
 
-#: package/contents/ui/FullView.qml:966
+#: package/contents/ui/FullView.qml:968
 msgid "Move right"
 msgstr "Déplacer à droite"
 
-#: package/contents/ui/FullView.qml:980 package/contents/ui/FullView.qml:1000
+#: package/contents/ui/FullView.qml:982 package/contents/ui/FullView.qml:1002
 msgid "Remove tile"
 msgstr "Supprimer la tuile"
 
-#: package/contents/ui/FullView.qml:1062 package/contents/ui/main.qml:612
+#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:612
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 est disponible – ouvrir la page de téléchargement"
 
-#: package/contents/ui/FullView.qml:1074
+#: package/contents/ui/FullView.qml:1076
 msgid "Finish editing"
 msgstr "Terminer la modification"
 
-#: package/contents/ui/FullView.qml:1074
+#: package/contents/ui/FullView.qml:1076
 msgid "Edit tiles"
 msgstr "Modifier les tuiles"
 
-#: package/contents/ui/FullView.qml:1086 package/contents/ui/main.qml:630
+#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:630
 msgid "Restore original arrangement"
 msgstr "Restaurer la disposition d'origine"
 
-#: package/contents/ui/FullView.qml:1092 package/contents/ui/main.qml:636
+#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:636
 msgid "Straighten widget (rotated by %1°)"
 msgstr "Redresser le widget (tourné de %1°)"
 
-#: package/contents/ui/FullView.qml:1098
+#: package/contents/ui/FullView.qml:1100
+msgid "Hardware information …"
+msgstr "Informations matérielles …"
+
+#: package/contents/ui/FullView.qml:1114
 msgid "Configure Hardware Tiles …"
 msgstr "Configurer Hardware Tiles …"
 
-#: package/contents/ui/FullView.qml:1125
+#: package/contents/ui/FullView.qml:1141
 msgid "Tile style"
 msgstr "Style des tuiles"
 
-#: package/contents/ui/FullView.qml:1136
+#: package/contents/ui/FullView.qml:1152
 msgid "Sections per graphics card"
 msgstr "Sections par carte graphique"
 
-#: package/contents/ui/FullView.qml:1151
+#: package/contents/ui/FullView.qml:1167
 msgid "Profile"
 msgstr "Profil"
 
-#: package/contents/ui/FullView.qml:1154
+#: package/contents/ui/FullView.qml:1170
 msgid "No profiles saved yet"
 msgstr "Aucun profil enregistré"
 
-#: package/contents/ui/FullView.qml:1164
+#: package/contents/ui/FullView.qml:1180
 msgid "changed"
 msgstr "modifié"
 
-#: package/contents/ui/FullView.qml:1180
+#: package/contents/ui/FullView.qml:1196
 msgid "Manage profiles …"
 msgstr "Gérer les profils …"
 
-#: package/contents/ui/FullView.qml:1191
+#: package/contents/ui/FullView.qml:1207
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
 msgstr ""
 "Astuce : appui long sur un espace vide – déplacer, redimensionner, supprimer"
 " le widget"
 
-#: package/contents/ui/FullView.qml:1222
+#: package/contents/ui/FullView.qml:1238
 msgid "Edit in settings …"
 msgstr "Modifier dans les paramètres …"
 
-#: package/contents/ui/FullView.qml:1271 package/contents/ui/FullView.qml:1411
-#: package/contents/ui/main.qml:660
+#: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
+#: package/contents/ui/HwInfo.js:141 package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1368
+#: package/contents/ui/FullView.qml:1385
 msgid "Suggestions for your hardware"
 msgstr "Suggestions pour votre matériel"
 
-#: package/contents/ui/FullView.qml:1368
+#: package/contents/ui/FullView.qml:1385
 msgid "No further suggestions"
 msgstr "Aucune autre suggestion"
 
-#: package/contents/ui/FullView.qml:1397
+#: package/contents/ui/FullView.qml:1414
 msgid "Own tile …"
 msgstr "Tuile personnalisée …"
 
-#: package/contents/ui/FullView.qml:1583
+#: package/contents/ui/FullView.qml:1601
 msgid "No sensors configured"
 msgstr "Aucun capteur configuré"
 
-#: package/contents/ui/FullView.qml:1589
+#: package/contents/ui/FullView.qml:1607
 msgid "Configure …"
 msgstr "Configurer …"
 
-#: package/contents/ui/GpuSectionHeader.qml:136
+#: package/contents/ui/GpuSectionHeader.qml:147
+msgid "Click for details about processor, memory, mainboard and drives"
+msgstr ""
+"Cliquer pour les détails du processeur, de la mémoire, de la carte mère et "
+"des disques"
+
+#: package/contents/ui/GpuSectionHeader.qml:149
 msgid "PCI address: %1"
 msgstr "Adresse PCI : %1"
 
-#: package/contents/ui/GpuSectionHeader.qml:136
+#: package/contents/ui/GpuSectionHeader.qml:149
 msgid "Driver: %1"
 msgstr "Pilote : %1"
 
-#: package/contents/ui/GpuSectionHeader.qml:142
+#: package/contents/ui/GpuSectionHeader.qml:155
 msgid "PCIe link: %1"
 msgstr "Liaison PCIe : %1"
+
+#: package/contents/ui/GpuSectionHeader.qml:161
+msgid "Click for all details of the card"
+msgstr "Cliquer pour tous les détails de la carte"
+
+#: package/contents/ui/HardwareInfo.qml:100
+msgid "Hardware information"
+msgstr "Informations matérielles"
+
+#: package/contents/ui/HardwareInfo.qml:106
+msgid "Close"
+msgstr "Fermer"
+
+#: package/contents/ui/HardwareInfo.qml:172
+msgid "No information found"
+msgstr "Aucune information trouvée"
+
+#: package/contents/ui/HardwareInfo.qml:181
+msgid "Read from the system when the window opens – without serial numbers."
+msgstr ""
+"Lu depuis le système à l’ouverture de la fenêtre – sans numéros de série."
+
+#: package/contents/ui/HardwareInfo.qml:188
+msgid "Copied"
+msgstr "Copié"
+
+#: package/contents/ui/HardwareInfo.qml:188
+msgid "Copy"
+msgstr "Copier"
 
 #: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:415
 #: package/contents/ui/Hardware.js:416
@@ -2134,6 +2173,7 @@ msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "Ventilateurs et courbe, fréquences, bridage, encodage vidéo …"
 
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
+#: package/contents/ui/HwInfo.js:110
 msgid "Processor"
 msgstr "Processeur"
 
@@ -2184,11 +2224,11 @@ msgstr ""
 msgid "Mainboard battery"
 msgstr "Pile de la carte mère"
 
-#: package/contents/ui/Hardware.js:350
+#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:118
 msgid "Mainboard"
 msgstr "Carte mère"
 
-#: package/contents/ui/Hardware.js:352
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:134
 msgid "SSD"
 msgstr "SSD"
 
@@ -2252,8 +2292,8 @@ msgstr "Ventilateur GPU %1"
 
 #: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
 #: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:540
-#: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:83
+#: package/contents/ui/HwInfo.js:76 package/contents/ui/NvidiaKeys.js:35
+#: package/contents/ui/Reader.qml:136 package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "Fréquence GPU"
 
@@ -2304,6 +2344,163 @@ msgstr "Température du boîtier"
 #: package/contents/ui/Hardware.js:574
 msgid "Upload"
 msgstr "Envoi"
+
+#: package/contents/ui/HwInfo.js:63
+msgid "Model"
+msgstr "Modèle"
+
+#: package/contents/ui/HwInfo.js:64
+msgid "Chip"
+msgstr "Puce"
+
+#: package/contents/ui/HwInfo.js:66
+msgid "Card made by"
+msgstr "Fabricant de la carte"
+
+#: package/contents/ui/HwInfo.js:67
+msgid "Device ID"
+msgstr "ID du périphérique"
+
+#: package/contents/ui/HwInfo.js:69
+msgid "Driver"
+msgstr "Pilote"
+
+#: package/contents/ui/HwInfo.js:70
+msgid "Linux kernel %1"
+msgstr "Noyau Linux %1"
+
+#: package/contents/ui/HwInfo.js:71
+msgid "Graphics BIOS"
+msgstr "BIOS graphique"
+
+#: package/contents/ui/HwInfo.js:72 package/contents/ui/HwInfo.js:73
+msgid "Video memory"
+msgstr "Mémoire vidéo"
+
+#: package/contents/ui/HwInfo.js:73
+msgid "Uses part of the main memory"
+msgstr "Utilise une partie de la mémoire principale"
+
+#: package/contents/ui/HwInfo.js:74
+msgid "Highest GPU clock"
+msgstr "Fréquence max. du GPU"
+
+#: package/contents/ui/HwInfo.js:75
+msgid "Highest memory clock"
+msgstr "Fréquence max. de la mémoire"
+
+#: package/contents/ui/HwInfo.js:76
+msgid "%1 to %2 MHz"
+msgstr "%1 à %2 MHz"
+
+#: package/contents/ui/HwInfo.js:80
+msgid "default %1"
+msgstr "par défaut %1"
+
+#: package/contents/ui/HwInfo.js:81
+msgid "can be raised to %1"
+msgstr "peut monter à %1"
+
+#: package/contents/ui/HwInfo.js:82 package/contents/ui/NvidiaKeys.js:34
+#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:369
+msgid "Power limit"
+msgstr "Limite de puissance"
+
+#: package/contents/ui/HwInfo.js:88
+msgid "card can do %1"
+msgstr "la carte gère %1"
+
+#: package/contents/ui/HwInfo.js:89
+msgid "slot can do %1"
+msgstr "le slot gère %1"
+
+#: package/contents/ui/HwInfo.js:90 package/contents/ui/Reader.qml:112
+msgid "PCIe link"
+msgstr "Liaison PCIe"
+
+#: package/contents/ui/HwInfo.js:94
+msgid "Resizable BAR"
+msgstr "Resizable BAR"
+
+#: package/contents/ui/HwInfo.js:94 package/contents/ui/ResetHandler.qml:33
+msgid "On"
+msgstr "Activé"
+
+#: package/contents/ui/HwInfo.js:94
+msgid "Off – the processor sees %1 of the video memory at a time"
+msgstr "Désactivé – le processeur voit %1 de la mémoire vidéo à la fois"
+
+#: package/contents/ui/HwInfo.js:98
+msgid "Monitor on %1"
+msgstr "Écran sur %1"
+
+#: package/contents/ui/HwInfo.js:98
+msgid "connected"
+msgstr "connecté"
+
+#: package/contents/ui/HwInfo.js:101
+msgid "Free outputs"
+msgstr "Sorties libres"
+
+#: package/contents/ui/HwInfo.js:113
+msgid "Cores"
+msgstr "Cœurs"
+
+#: package/contents/ui/HwInfo.js:113
+msgid "%1 cores, %2 threads"
+msgstr "%1 cœurs, %2 threads"
+
+#: package/contents/ui/HwInfo.js:115
+msgid "Highest processor clock"
+msgstr "Fréquence max. du processeur"
+
+#: package/contents/ui/HwInfo.js:116
+msgid "Microcode"
+msgstr "Microcode"
+
+#: package/contents/ui/HwInfo.js:117
+msgid "Main memory"
+msgstr "Mémoire principale"
+
+#: package/contents/ui/HwInfo.js:124
+msgid "BIOS"
+msgstr "BIOS"
+
+#: package/contents/ui/HwInfo.js:124
+msgid "from %1"
+msgstr "du %1"
+
+#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:135
+msgid "firmware %1"
+msgstr "firmware %1"
+
+#: package/contents/ui/HwInfo.js:130
+msgid "drive can do %1"
+msgstr "le disque gère %1"
+
+#: package/contents/ui/HwInfo.js:131
+msgid "NVMe drive"
+msgstr "Disque NVMe"
+
+#: package/contents/ui/HwInfo.js:134
+msgid "hard disk"
+msgstr "disque dur"
+
+#: package/contents/ui/HwInfo.js:136
+msgid "SATA drive"
+msgstr "Disque SATA"
+
+#: package/contents/ui/HwInfo.js:138
+msgid "Operating system"
+msgstr "Système d’exploitation"
+
+#: package/contents/ui/HwInfo.js:139
+msgid "Linux kernel"
+msgstr "Noyau Linux"
+
+#: package/contents/ui/HwInfo.js:140
+msgid "Plasma"
+msgstr "Plasma"
 
 #: package/contents/ui/main.qml:81
 msgid "Graphics card"
@@ -2362,11 +2559,6 @@ msgstr "Décodage vidéo (NVDEC)"
 #: package/contents/ui/NvidiaKeys.js:33
 msgid "Power draw"
 msgstr "Consommation"
-
-#: package/contents/ui/NvidiaKeys.js:34 package/contents/ui/NvidiaKeys.js:69
-#: package/contents/ui/Reader.qml:369
-msgid "Power limit"
-msgstr "Limite de puissance"
 
 #: package/contents/ui/NvidiaKeys.js:37
 msgid "Video clock"
@@ -2471,10 +2663,6 @@ msgstr "Ventilateur %1 : %2"
 #: package/contents/ui/Reader.qml:111
 msgid "PCIe device %1 on slot port %2"
 msgstr "Périphérique PCIe %1 sur le port du slot %2"
-
-#: package/contents/ui/Reader.qml:112
-msgid "PCIe link"
-msgstr "Liaison PCIe"
 
 #: package/contents/ui/Reader.qml:113
 msgid ""
@@ -2600,10 +2788,6 @@ msgstr "Maximum pour ce slot"
 #: package/contents/ui/Reader.qml:286
 msgid "Card %1 · slot %2"
 msgstr "Carte %1 · slot %2"
-
-#: package/contents/ui/ResetHandler.qml:33
-msgid "On"
-msgstr "Activé"
 
 #: package/contents/ui/ResetHandler.qml:62
 msgid "Restore default (%1)"

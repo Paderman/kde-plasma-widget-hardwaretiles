@@ -33,6 +33,10 @@ als Ringe, Balken und Verlaufsgraphen.
 - **Erkennt Umbauten**: Grafikkarte in einen anderen Steckplatz gesteckt, oder SSDs, deren PCI-Adresse sich dadurch
   geändert hat – die Kacheln folgen von selbst (mit Rückgängig). Neue oder getauschte Karte, neue SSD oder ausgebautes
   Gerät: Das Widget fragt, ob es die Kacheln hinzufügen, umstellen oder entfernen soll
+- **Hardware-Informationen**: Ein Klick auf den Abschnittskopf einer Karte (oder auf „System“) zeigt Treiber,
+  Grafik-BIOS, Speicher, Höchsttakte, Leistungsgrenze, PCIe-Verbindung von Karte und Steckplatz, Resizable BAR und
+  angeschlossene Monitore – bzw. Prozessor, Mainboard, BIOS und Laufwerke. „Kopieren“ legt alles für Foren und
+  Fehlerberichte in die Zwischenablage (ohne Seriennummern)
 - **Lüfterkurve**, die aus echten Messwerten lernt und Neustarts übersteht
 - **Gemessene GPU-Lüfterdrehzahl** (U/min, je Lüfter) – steht ein Lüfter still, obwohl die Karte ihn
   braucht, wird die Kachel rot; dreht er deutlich langsamer als die anderen, orange – jeweils mit einer Benachrichtigung.

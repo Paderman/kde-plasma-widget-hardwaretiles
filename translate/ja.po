@@ -21,11 +21,11 @@ msgstr ""
 msgid "Sensors"
 msgstr "センサー"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1262
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1278
 msgid "Notifications"
 msgstr "通知"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1231
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1247
 msgid "Appearance"
 msgstr "外観"
 
@@ -383,17 +383,17 @@ msgid "Tile style:"
 msgstr "タイルのスタイル:"
 
 #: package/contents/ui/ConfigAppearance.qml:110
-#: package/contents/ui/FullView.qml:1128
+#: package/contents/ui/FullView.qml:1144
 msgid "Glass (subtle)"
 msgstr "ガラス(控えめ)"
 
 #: package/contents/ui/ConfigAppearance.qml:111
-#: package/contents/ui/FullView.qml:1129
+#: package/contents/ui/FullView.qml:1145
 msgid "Filled"
 msgstr "塗りつぶし"
 
 #: package/contents/ui/ConfigAppearance.qml:112
-#: package/contents/ui/FullView.qml:1130
+#: package/contents/ui/FullView.qml:1146
 msgid "Outline (accent colour)"
 msgstr "枠線(アクセントカラー)"
 
@@ -520,17 +520,17 @@ msgid "Sections per graphics card:"
 msgstr "グラフィックカードごとのセクション:"
 
 #: package/contents/ui/ConfigAppearance.qml:246
-#: package/contents/ui/FullView.qml:1139
+#: package/contents/ui/FullView.qml:1155
 msgid "From two graphics cards"
 msgstr "グラフィックカードが 2 枚以上のとき"
 
 #: package/contents/ui/ConfigAppearance.qml:247
-#: package/contents/ui/FullView.qml:1140
+#: package/contents/ui/FullView.qml:1156
 msgid "Always (even with one card)"
 msgstr "常に(1 枚でも)"
 
 #: package/contents/ui/ConfigAppearance.qml:248
-#: package/contents/ui/FullView.qml:1141
+#: package/contents/ui/FullView.qml:1157
 msgid "Never (several cards: coloured edge)"
 msgstr "表示しない(複数枚: 色付きの縁)"
 
@@ -708,7 +708,7 @@ msgid "The view before the last profile was loaded can be restored."
 msgstr "最後にプロファイルを読み込む前の表示に戻せます。"
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1174
+#: package/contents/ui/FullView.qml:1190
 msgid "Undo profile change"
 msgstr "プロファイルの変更を元に戻す"
 
@@ -786,22 +786,22 @@ msgstr ""
 "エクスポートしたファイルは別のコンピューターでインポートできます。そのコンピューターにないグラフィックカードのタイルは同じメーカーのカードに移ります。学習したファンカーブはプロファイルに含まれません。"
 
 #: package/contents/ui/ConfigSensors.qml:43
-#: package/contents/ui/FullView.qml:1235
+#: package/contents/ui/FullView.qml:1251
 msgid "Ring"
 msgstr "リング"
 
 #: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1240
+#: package/contents/ui/FullView.qml:1256
 msgid "Bar"
 msgstr "バー"
 
 #: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1245
+#: package/contents/ui/FullView.qml:1261
 msgid "History graph"
 msgstr "履歴グラフ"
 
 #: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1250
+#: package/contents/ui/FullView.qml:1266
 msgid "Value only"
 msgstr "値のみ"
 
@@ -967,12 +967,12 @@ msgid "Label (empty = automatic)"
 msgstr "ラベル(空欄 = 自動)"
 
 #: package/contents/ui/ConfigSensors.qml:493
-#: package/contents/ui/FullView.qml:954
+#: package/contents/ui/FullView.qml:956
 msgid "Move up"
 msgstr "上へ"
 
 #: package/contents/ui/ConfigSensors.qml:499
-#: package/contents/ui/FullView.qml:958
+#: package/contents/ui/FullView.qml:960
 msgid "Move down"
 msgstr "下へ"
 
@@ -1041,7 +1041,7 @@ msgid "Style:"
 msgstr "スタイル:"
 
 #: package/contents/ui/ConfigSensors.qml:647
-#: package/contents/ui/FullView.qml:1255
+#: package/contents/ui/FullView.qml:1271
 msgid "Double width"
 msgstr "2 倍幅"
 
@@ -1164,7 +1164,7 @@ msgid "Template …"
 msgstr "テンプレート …"
 
 #: package/contents/ui/ConfigSensors.qml:906
-#: package/contents/ui/FullView.qml:1391
+#: package/contents/ui/FullView.qml:1408
 msgid "Mainboard & other sensors"
 msgstr "マザーボードとその他のセンサー"
 
@@ -1626,7 +1626,7 @@ msgstr "測定点を収集中 …"
 msgid "Comparison"
 msgstr "比較"
 
-#: package/contents/ui/FullView.qml:157
+#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1108
 msgid "System"
 msgstr "システム"
 
@@ -1743,7 +1743,7 @@ msgstr ""
 "タイルをドラッグするか矢印ボタンで、セクション内で移動できます。キーボード：矢印キーでタイルを選び、スペースで持ち上げ、もう一度押すと置きます。「+」の上ではリストを開きます。×"
 " または Delete でタイルを削除、+ で追加します。変更はすぐに保存されます。Esc で編集を終了します。"
 
-#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1068
+#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1070
 #: package/contents/ui/main.qml:618
 msgid "Restore “%1”"
 msgstr "「%1」を復元"
@@ -1752,110 +1752,146 @@ msgstr "「%1」を復元"
 msgid "Done"
 msgstr "完了"
 
-#: package/contents/ui/FullView.qml:962
+#: package/contents/ui/FullView.qml:964
 msgid "Move left"
 msgstr "左へ"
 
-#: package/contents/ui/FullView.qml:966
+#: package/contents/ui/FullView.qml:968
 msgid "Move right"
 msgstr "右へ"
 
-#: package/contents/ui/FullView.qml:980 package/contents/ui/FullView.qml:1000
+#: package/contents/ui/FullView.qml:982 package/contents/ui/FullView.qml:1002
 msgid "Remove tile"
 msgstr "タイルを削除"
 
-#: package/contents/ui/FullView.qml:1062 package/contents/ui/main.qml:612
+#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:612
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 が利用可能です – ダウンロードページを開く"
 
-#: package/contents/ui/FullView.qml:1074
+#: package/contents/ui/FullView.qml:1076
 msgid "Finish editing"
 msgstr "編集を終了"
 
-#: package/contents/ui/FullView.qml:1074
+#: package/contents/ui/FullView.qml:1076
 msgid "Edit tiles"
 msgstr "タイルを編集"
 
-#: package/contents/ui/FullView.qml:1086 package/contents/ui/main.qml:630
+#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:630
 msgid "Restore original arrangement"
 msgstr "元の配置に戻す"
 
-#: package/contents/ui/FullView.qml:1092 package/contents/ui/main.qml:636
+#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:636
 msgid "Straighten widget (rotated by %1°)"
 msgstr "ウィジェットをまっすぐに戻す（%1° 回転中）"
 
-#: package/contents/ui/FullView.qml:1098
+#: package/contents/ui/FullView.qml:1100
+msgid "Hardware information …"
+msgstr "ハードウェア情報 …"
+
+#: package/contents/ui/FullView.qml:1114
 msgid "Configure Hardware Tiles …"
 msgstr "Hardware Tiles を設定 …"
 
-#: package/contents/ui/FullView.qml:1125
+#: package/contents/ui/FullView.qml:1141
 msgid "Tile style"
 msgstr "タイルのスタイル"
 
-#: package/contents/ui/FullView.qml:1136
+#: package/contents/ui/FullView.qml:1152
 msgid "Sections per graphics card"
 msgstr "グラフィックカードごとのセクション"
 
-#: package/contents/ui/FullView.qml:1151
+#: package/contents/ui/FullView.qml:1167
 msgid "Profile"
 msgstr "プロファイル"
 
-#: package/contents/ui/FullView.qml:1154
+#: package/contents/ui/FullView.qml:1170
 msgid "No profiles saved yet"
 msgstr "保存済みのプロファイルはありません"
 
-#: package/contents/ui/FullView.qml:1164
+#: package/contents/ui/FullView.qml:1180
 msgid "changed"
 msgstr "変更あり"
 
-#: package/contents/ui/FullView.qml:1180
+#: package/contents/ui/FullView.qml:1196
 msgid "Manage profiles …"
 msgstr "プロファイルを管理…"
 
-#: package/contents/ui/FullView.qml:1191
+#: package/contents/ui/FullView.qml:1207
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
 msgstr "ヒント: 空いている場所を長押し – ウィジェットの移動・サイズ変更・削除"
 
-#: package/contents/ui/FullView.qml:1222
+#: package/contents/ui/FullView.qml:1238
 msgid "Edit in settings …"
 msgstr "設定で編集 …"
 
-#: package/contents/ui/FullView.qml:1271 package/contents/ui/FullView.qml:1411
-#: package/contents/ui/main.qml:660
+#: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
+#: package/contents/ui/HwInfo.js:141 package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1368
+#: package/contents/ui/FullView.qml:1385
 msgid "Suggestions for your hardware"
 msgstr "お使いのハードウェア向けの候補"
 
-#: package/contents/ui/FullView.qml:1368
+#: package/contents/ui/FullView.qml:1385
 msgid "No further suggestions"
 msgstr "これ以上の候補はありません"
 
-#: package/contents/ui/FullView.qml:1397
+#: package/contents/ui/FullView.qml:1414
 msgid "Own tile …"
 msgstr "カスタムタイル …"
 
-#: package/contents/ui/FullView.qml:1583
+#: package/contents/ui/FullView.qml:1601
 msgid "No sensors configured"
 msgstr "センサーが設定されていません"
 
-#: package/contents/ui/FullView.qml:1589
+#: package/contents/ui/FullView.qml:1607
 msgid "Configure …"
 msgstr "設定 …"
 
-#: package/contents/ui/GpuSectionHeader.qml:136
+#: package/contents/ui/GpuSectionHeader.qml:147
+msgid "Click for details about processor, memory, mainboard and drives"
+msgstr "クリックするとプロセッサー、メモリ、マザーボード、ドライブの詳細を表示"
+
+#: package/contents/ui/GpuSectionHeader.qml:149
 msgid "PCI address: %1"
 msgstr "PCI アドレス: %1"
 
-#: package/contents/ui/GpuSectionHeader.qml:136
+#: package/contents/ui/GpuSectionHeader.qml:149
 msgid "Driver: %1"
 msgstr "ドライバー: %1"
 
-#: package/contents/ui/GpuSectionHeader.qml:142
+#: package/contents/ui/GpuSectionHeader.qml:155
 msgid "PCIe link: %1"
 msgstr "PCIe 接続: %1"
+
+#: package/contents/ui/GpuSectionHeader.qml:161
+msgid "Click for all details of the card"
+msgstr "クリックするとカードの詳細をすべて表示"
+
+#: package/contents/ui/HardwareInfo.qml:100
+msgid "Hardware information"
+msgstr "ハードウェア情報"
+
+#: package/contents/ui/HardwareInfo.qml:106
+msgid "Close"
+msgstr "閉じる"
+
+#: package/contents/ui/HardwareInfo.qml:172
+msgid "No information found"
+msgstr "情報が見つかりません"
+
+#: package/contents/ui/HardwareInfo.qml:181
+msgid "Read from the system when the window opens – without serial numbers."
+msgstr "ウィンドウを開いたときにシステムから読み取ります（シリアル番号は含みません）。"
+
+#: package/contents/ui/HardwareInfo.qml:188
+msgid "Copied"
+msgstr "コピーしました"
+
+#: package/contents/ui/HardwareInfo.qml:188
+msgid "Copy"
+msgstr "コピー"
 
 #: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:415
 #: package/contents/ui/Hardware.js:416
@@ -1907,6 +1943,7 @@ msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "ファンとカーブ、クロック、スロットリング、動画エンコード …"
 
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
+#: package/contents/ui/HwInfo.js:110
 msgid "Processor"
 msgstr "プロセッサー"
 
@@ -1954,11 +1991,11 @@ msgstr "全カードの温度、使用率、消費電力、VRAM を共通タイ�
 msgid "Mainboard battery"
 msgstr "マザーボード電池"
 
-#: package/contents/ui/Hardware.js:350
+#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:118
 msgid "Mainboard"
 msgstr "マザーボード"
 
-#: package/contents/ui/Hardware.js:352
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:134
 msgid "SSD"
 msgstr "SSD"
 
@@ -2022,8 +2059,8 @@ msgstr "GPU ファン %1"
 
 #: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
 #: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:540
-#: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:83
+#: package/contents/ui/HwInfo.js:76 package/contents/ui/NvidiaKeys.js:35
+#: package/contents/ui/Reader.qml:136 package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "GPU クロック"
 
@@ -2074,6 +2111,163 @@ msgstr "ケース温度"
 #: package/contents/ui/Hardware.js:574
 msgid "Upload"
 msgstr "送信"
+
+#: package/contents/ui/HwInfo.js:63
+msgid "Model"
+msgstr "モデル"
+
+#: package/contents/ui/HwInfo.js:64
+msgid "Chip"
+msgstr "チップ"
+
+#: package/contents/ui/HwInfo.js:66
+msgid "Card made by"
+msgstr "カードメーカー"
+
+#: package/contents/ui/HwInfo.js:67
+msgid "Device ID"
+msgstr "デバイス ID"
+
+#: package/contents/ui/HwInfo.js:69
+msgid "Driver"
+msgstr "ドライバー"
+
+#: package/contents/ui/HwInfo.js:70
+msgid "Linux kernel %1"
+msgstr "Linux カーネル %1"
+
+#: package/contents/ui/HwInfo.js:71
+msgid "Graphics BIOS"
+msgstr "グラフィックス BIOS"
+
+#: package/contents/ui/HwInfo.js:72 package/contents/ui/HwInfo.js:73
+msgid "Video memory"
+msgstr "ビデオメモリ"
+
+#: package/contents/ui/HwInfo.js:73
+msgid "Uses part of the main memory"
+msgstr "メインメモリの一部を使用"
+
+#: package/contents/ui/HwInfo.js:74
+msgid "Highest GPU clock"
+msgstr "GPU の最大クロック"
+
+#: package/contents/ui/HwInfo.js:75
+msgid "Highest memory clock"
+msgstr "メモリの最大クロック"
+
+#: package/contents/ui/HwInfo.js:76
+msgid "%1 to %2 MHz"
+msgstr "%1～%2 MHz"
+
+#: package/contents/ui/HwInfo.js:80
+msgid "default %1"
+msgstr "標準 %1"
+
+#: package/contents/ui/HwInfo.js:81
+msgid "can be raised to %1"
+msgstr "%1 まで引き上げ可能"
+
+#: package/contents/ui/HwInfo.js:82 package/contents/ui/NvidiaKeys.js:34
+#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:369
+msgid "Power limit"
+msgstr "電力制限"
+
+#: package/contents/ui/HwInfo.js:88
+msgid "card can do %1"
+msgstr "カードは %1 に対応"
+
+#: package/contents/ui/HwInfo.js:89
+msgid "slot can do %1"
+msgstr "スロットは %1 に対応"
+
+#: package/contents/ui/HwInfo.js:90 package/contents/ui/Reader.qml:112
+msgid "PCIe link"
+msgstr "PCIe 接続"
+
+#: package/contents/ui/HwInfo.js:94
+msgid "Resizable BAR"
+msgstr "Resizable BAR"
+
+#: package/contents/ui/HwInfo.js:94 package/contents/ui/ResetHandler.qml:33
+msgid "On"
+msgstr "オン"
+
+#: package/contents/ui/HwInfo.js:94
+msgid "Off – the processor sees %1 of the video memory at a time"
+msgstr "オフ – プロセッサーから一度に見えるビデオメモリは %1"
+
+#: package/contents/ui/HwInfo.js:98
+msgid "Monitor on %1"
+msgstr "%1 のモニター"
+
+#: package/contents/ui/HwInfo.js:98
+msgid "connected"
+msgstr "接続中"
+
+#: package/contents/ui/HwInfo.js:101
+msgid "Free outputs"
+msgstr "空き出力"
+
+#: package/contents/ui/HwInfo.js:113
+msgid "Cores"
+msgstr "コア"
+
+#: package/contents/ui/HwInfo.js:113
+msgid "%1 cores, %2 threads"
+msgstr "%1 コア、%2 スレッド"
+
+#: package/contents/ui/HwInfo.js:115
+msgid "Highest processor clock"
+msgstr "プロセッサーの最大クロック"
+
+#: package/contents/ui/HwInfo.js:116
+msgid "Microcode"
+msgstr "マイクロコード"
+
+#: package/contents/ui/HwInfo.js:117
+msgid "Main memory"
+msgstr "メインメモリ"
+
+#: package/contents/ui/HwInfo.js:124
+msgid "BIOS"
+msgstr "BIOS"
+
+#: package/contents/ui/HwInfo.js:124
+msgid "from %1"
+msgstr "%1 版"
+
+#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:135
+msgid "firmware %1"
+msgstr "ファームウェア %1"
+
+#: package/contents/ui/HwInfo.js:130
+msgid "drive can do %1"
+msgstr "ドライブは %1 に対応"
+
+#: package/contents/ui/HwInfo.js:131
+msgid "NVMe drive"
+msgstr "NVMe ドライブ"
+
+#: package/contents/ui/HwInfo.js:134
+msgid "hard disk"
+msgstr "ハードディスク"
+
+#: package/contents/ui/HwInfo.js:136
+msgid "SATA drive"
+msgstr "SATA ドライブ"
+
+#: package/contents/ui/HwInfo.js:138
+msgid "Operating system"
+msgstr "オペレーティングシステム"
+
+#: package/contents/ui/HwInfo.js:139
+msgid "Linux kernel"
+msgstr "Linux カーネル"
+
+#: package/contents/ui/HwInfo.js:140
+msgid "Plasma"
+msgstr "Plasma"
 
 #: package/contents/ui/main.qml:81
 msgid "Graphics card"
@@ -2131,11 +2325,6 @@ msgstr "動画デコード(NVDEC)"
 #: package/contents/ui/NvidiaKeys.js:33
 msgid "Power draw"
 msgstr "消費電力"
-
-#: package/contents/ui/NvidiaKeys.js:34 package/contents/ui/NvidiaKeys.js:69
-#: package/contents/ui/Reader.qml:369
-msgid "Power limit"
-msgstr "電力制限"
 
 #: package/contents/ui/NvidiaKeys.js:37
 msgid "Video clock"
@@ -2238,10 +2427,6 @@ msgstr "ファン %1: %2"
 #: package/contents/ui/Reader.qml:111
 msgid "PCIe device %1 on slot port %2"
 msgstr "スロットポート %2 の PCIe デバイス %1"
-
-#: package/contents/ui/Reader.qml:112
-msgid "PCIe link"
-msgstr "PCIe 接続"
 
 #: package/contents/ui/Reader.qml:113
 msgid ""
@@ -2358,10 +2543,6 @@ msgstr "このスロットの最大値"
 #: package/contents/ui/Reader.qml:286
 msgid "Card %1 · slot %2"
 msgstr "カード %1 · スロット %2"
-
-#: package/contents/ui/ResetHandler.qml:33
-msgid "On"
-msgstr "オン"
 
 #: package/contents/ui/ResetHandler.qml:62
 msgid "Restore default (%1)"

@@ -32,6 +32,10 @@ PCIe link and a self-learning fan curve – plus CPU, memory, SSDs and fans, as 
 - **Notices hardware changes**: a graphics card moved to another slot, or SSDs whose PCI address changed with it –
   the tiles follow them by themselves (with undo). A new or replaced card, a new SSD or a removed device:
   the widget asks whether to add, move or remove the tiles
+- **Hardware information**: a click on a card's section header (or on "System") shows driver, graphics BIOS,
+  memory, highest clocks, power limit, PCIe link of card and slot, Resizable BAR and connected monitors – or
+  processor, mainboard, BIOS and drives. "Copy" puts it all on the clipboard for forums and bug reports
+  (no serial numbers)
 - **Fan curve** that learns from real measurements and is kept across restarts
 - **Measured GPU fan speeds** (RPM, per fan) – if a fan stands still although the card needs it, the tile
   turns red; if it runs clearly slower than the others, orange – each with one notification.

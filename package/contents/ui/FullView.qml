@@ -831,6 +831,8 @@ Item {
                         }
                         title: entry.modelData.title
                         info: entry.modelData.info
+                        clickable: !full.editing && (addr !== "" || entry.modelData.group === "~system")
+                        onInfoRequested: hwInfo.show(addr || "system")
                         accent: Hardware.gpuColor(entry.modelData.slot, root.lightTheme)
                         addr: entry.modelData.addr || ""
                         shell: root.shell
@@ -1094,6 +1096,20 @@ Item {
         visible: root.rotated
         onTriggered: root.resetRotation()
     }
+    component InfoItem: QQC2.MenuItem {
+        text: i18n("Hardware information …")
+        icon.name: "documentinfo"
+        onTriggered: hwInfo.show(root.gpu ? root.gpu.addr : "system")
+    }
+    // graphics cards (as named in the widget) and the system
+    readonly property var infoDevices: Hardware.supportedGpus(root.hardware.hw).map(g => {
+        const s = root.shownGpus.find(x => x.addr === g.addr);
+        return { key: g.addr, title: s ? s.tag : Hardware.gpuTag(g) };
+    }).concat([{ key: "system", title: i18n("System") }])
+    HardwareInfo {
+        id: hwInfo
+        devices: full.infoDevices
+    }
     component ConfigureItem: QQC2.MenuItem {
         text: i18n("Configure Hardware Tiles …")
         icon.name: "configure"
@@ -1278,6 +1294,7 @@ Item {
         TileStyleMenu { }
         SectionsMenu { }
         ProfilesMenu { }
+        InfoItem { }
         ConfigureItem { }
         HandleHintItem { }
     }
@@ -1419,6 +1436,7 @@ Item {
         TileStyleMenu { }
         SectionsMenu { }
         ProfilesMenu { }
+        InfoItem { }
         ConfigureItem { }
         HandleHintItem { }
     }

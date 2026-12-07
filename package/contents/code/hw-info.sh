@@ -1,0 +1,152 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Paderman
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Facts for the hardware information window, one per line: key<TAB>value…
+#   hw-info.sh <PCI address>   a graphics card
+#   hw-info.sh system          processor, memory, mainboard, drives, software
+# Runs only when the window is opened. Needs no root rights and never prints
+# serial numbers (some mainboards put serial-like strings into the vendor
+# fields of the firmware tables – those fields are left out).
+
+T=$(printf '\t')
+r() { v=""; { read -r v < "$1"; } 2>/dev/null; printf '%s' "$v"; }
+out() { [ -n "$2" ] && printf '%s\t%s\n' "$1" "$2"; }
+trim() { printf '%s' "$1" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//'; }
+
+# PCIe link: "Gen 3 ×16" from "8.0 GT/s PCIe" and a width
+gen() {
+    case $1 in
+        2.5*) echo 1 ;; 5.0*|5\ *) echo 2 ;; 8.0*|8\ *) echo 3 ;; 16.0*|16\ *) echo 4 ;;
+        32.0*|32\ *) echo 5 ;; 64.0*|64\ *) echo 6 ;; *) echo "" ;;
+    esac
+}
+link() {   # <device dir> <prefix: current|max>
+    s=$(r "$1/$2_link_speed"); w=$(r "$1/$2_link_width")
+    g=$(gen "$s")
+    [ -n "$g" ] && [ -n "$w" ] && [ "$w" != 0 ] && echo "Gen $g ×$w"
+}
+
+# monitor name from the EDID (display descriptor 0xFC)
+edidname() {
+    od -An -tu1 -v "$1" 2>/dev/null | tr -s ' \n' '  ' | awk '{
+        for (o = 55; o <= 109; o += 18)
+            if ($(o) == 0 && $(o+1) == 0 && $(o+2) == 0 && $(o+3) == 252) {
+                s = ""
+                for (i = o + 5; i < o + 18; i++) { if ($(i) == 10) break; s = s sprintf("%c", $(i)) }
+                sub(/[ ]+$/, "", s); print s; exit
+            }
+    }'
+}
+
+if [ "$1" = system ]; then
+    m=$(grep -m1 '^model name' /proc/cpuinfo | cut -d: -f2-)
+    out cpu "$(trim "$m")"
+    c=$(grep -m1 '^cpu cores' /proc/cpuinfo | cut -d: -f2)
+    out cores "$(trim "$c")$T$(nproc 2>/dev/null)"
+    f=$(r /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq)
+    [ -n "$f" ] && out cpumax "$((f / 1000))"
+    mc=$(grep -m1 '^microcode' /proc/cpuinfo | cut -d: -f2)
+    out microcode "$(trim "$mc")"
+    out memory "$(awk '/^MemTotal:/ { print $2; exit }' /proc/meminfo)"
+    out board "$(r /sys/class/dmi/id/board_name)"
+    bv=$(r /sys/class/dmi/id/bios_version); bd=$(r /sys/class/dmi/id/bios_date)
+    out bios "$bv$T$bd$T$(r /sys/class/dmi/id/bios_vendor)"
+    for n in /sys/class/nvme/nvme*; do
+        [ -e "$n/model" ] || continue
+        s=0
+        for ns in "$n"/nvme*n*; do [ -e "$ns/size" ] && { s=$(r "$ns/size"); break; }; done
+        dev=$(readlink -f "$n/device")
+        out nvme "$(trim "$(r "$n/model")")$T$(trim "$(r "$n/firmware_rev")")$T$((s / 2048))$T$(link "$dev" current)$T$(link "$dev" max)"
+    done
+    for b in /sys/block/sd*; do
+        [ -e "$b/device/model" ] || continue
+        [ "$(r "$b/removable")" = 1 ] && continue
+        s=$(r "$b/size")
+        v=$(trim "$(r "$b/device/vendor")"); [ "$v" = ATA ] && v=""
+        out disk "$(trim "$v $(r "$b/device/model")")$T$(trim "$(r "$b/device/rev")")$T$((${s:-0} / 2048))$T$(r "$b/queue/rotational")"
+    done
+    if [ -r /etc/os-release ]; then
+        p=$(sed -n 's/^PRETTY_NAME=//p' /etc/os-release | tr -d '"')
+        out distro "$p"
+    fi
+    out kernel "$(uname -r)"
+    out plasma "$(plasmashell --version 2>/dev/null | awk '{ print $NF }')"
+    exit 0
+fi
+
+dev=$1
+case $dev in ????:*) ;; *) dev=0000:$dev ;; esac
+d=/sys/bus/pci/devices/$dev
+[ -e "$d" ] || exit 1
+
+# names from the PCI database
+if command -v lspci >/dev/null 2>&1; then
+    lspci -s "$dev" -vmm 2>/dev/null | while IFS="$T" read -r k v; do
+        case $k in
+            Vendor:) out vendor "$v" ;;
+            Device:) out device "$v" ;;
+            SVendor:) out board "$v" ;;
+        esac
+    done
+fi
+out ids "$(r "$d/vendor" | sed 's/^0x//'):$(r "$d/device" | sed 's/^0x//')"
+drv=$(readlink "$d/driver" 2>/dev/null); drv=${drv##*/}
+out driver "$drv"
+out kernel "$(uname -r)"
+
+vram=0
+if [ "$drv" = nvidia ] && command -v nvidia-smi >/dev/null 2>&1; then
+    nvidia-smi -i "$dev" --format=csv,noheader,nounits \
+        --query-gpu=name,driver_version,vbios_version,memory.total,clocks.max.gr,clocks.max.mem,power.default_limit,power.max_limit,power.limit 2>/dev/null |
+    awk -F', *' 'NF >= 9 {
+        printf "name\t%s\ndrvver\t%s\nvbios\t%s\nvram\t%s\nmaxclock\t%s\nmaxmem\t%s\npower\t%s\t%s\t%s\n", $1, $2, $3, $4, $5, $6, $9, $7, $8
+    }'
+    vram=$(nvidia-smi -i "$dev" --format=csv,noheader,nounits --query-gpu=memory.total 2>/dev/null)
+elif [ -e "$d/mem_info_vram_total" ]; then          # amdgpu
+    vram=$(( $(r "$d/mem_info_vram_total") / 1048576 ))
+    out vram "$vram"
+    out vbios "$(r "$d/vbios_version")"
+    sc=$(tail -n1 "$d/pp_dpm_sclk" 2>/dev/null | awk '{ print $2 }' | tr -dc 0-9)
+    mc=$(tail -n1 "$d/pp_dpm_mclk" 2>/dev/null | awk '{ print $2 }' | tr -dc 0-9)
+    out maxclock "$sc"; out maxmem "$mc"
+fi
+# Intel graphics in the processor: clock range from the kernel driver
+for c in "$d"/drm/card*; do
+    if [ -e "$c/gt_RP0_freq_mhz" ]; then
+        out clockrange "$(r "$c/gt_RPn_freq_mhz")$T$(r "$c/gt_RP0_freq_mhz")"; out shared 1; break
+    elif [ -e "$d/tile0/gt0/freq0/rp0_freq" ]; then
+        g=$d/tile0/gt0/freq0
+        out clockrange "$(r "$g/rpn_freq")$T$(r "$g/rp0_freq")"; out shared 1; break
+    fi
+done
+
+# PCIe link of the card and of the slot it sits in
+if [ -e "$d/max_link_width" ]; then
+    cur=$(link "$d" current)
+    [ -n "$cur" ] && out pcie "$cur$T$(link "$d" max)$T$(link "$(readlink -f "$d/..")" max)"
+fi
+
+# Resizable BAR: the largest memory window of the card covers all of its memory
+if [ "${vram:-0}" -gt 0 ] 2>/dev/null; then
+    bar=0
+    while read -r a b _; do
+        [ "$((b))" -gt 0 ] 2>/dev/null || continue
+        s=$(( (b - a + 1) / 1048576 ))
+        [ "$s" -gt "$bar" ] && bar=$s
+    done < "$d/resource"
+    [ "$bar" -gt 0 ] && out rebar "$([ "$bar" -ge "$vram" ] && echo 1 || echo 0)$T$bar"
+fi
+
+# display outputs and connected monitors
+for c in "$d"/drm/card*/card*-*; do
+    [ -e "$c/status" ] || continue
+    name=${c##*/}; name=${name#card*-}
+    st=$(r "$c/status")
+    if [ "$st" = connected ]; then
+        out output "$name${T}1$T$(edidname "$c/edid")$T$(head -n1 "$c/modes" 2>/dev/null)"
+    else
+        out output "$name${T}0"
+    fi
+done
+exit 0
