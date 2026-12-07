@@ -1796,7 +1796,8 @@ msgid "Edit in settings …"
 msgstr "在设置中编辑 …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
-#: package/contents/ui/HardwareInfo.qml:23 package/contents/ui/HwInfo.js:158
+#: package/contents/ui/HardwareInfo.qml:25
+#: package/contents/ui/HardwareInfo.qml:125 package/contents/ui/HwInfo.js:158
 #: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -1841,24 +1842,69 @@ msgstr "PCIe 连接:%1"
 msgid "Click for all details of the card"
 msgstr "点击查看显卡的全部详细信息"
 
-#: package/contents/ui/HardwareInfo.qml:23
-#: package/contents/ui/HardwareInfo.qml:121
+#: package/contents/ui/HardwareInfo.qml:25
+#: package/contents/ui/HardwareInfo.qml:125
+#: package/contents/ui/HardwareInfo.qml:188
 msgid "Hardware information"
 msgstr "硬件信息"
 
-#: package/contents/ui/HardwareInfo.qml:184
+#: package/contents/ui/HardwareInfo.qml:112
+msgid "Saving …"
+msgstr "正在保存 …"
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Device"
+msgstr "设备"
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Property"
+msgstr "属性"
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Value"
+msgstr "值"
+
+#: package/contents/ui/HardwareInfo.qml:139
+msgid "Saved: %1"
+msgstr "已保存：%1"
+
+#: package/contents/ui/HardwareInfo.qml:139
+msgid "Could not save the file"
+msgstr "无法保存文件"
+
+#: package/contents/ui/HardwareInfo.qml:147
+msgid "Save hardware information"
+msgstr "保存硬件信息"
+
+#: package/contents/ui/HardwareInfo.qml:149
+msgid "Text file (*.txt)"
+msgstr "文本文件 (*.txt)"
+
+#: package/contents/ui/HardwareInfo.qml:149
+msgid "CSV table (*.csv)"
+msgstr "CSV 表格 (*.csv)"
+
+#: package/contents/ui/HardwareInfo.qml:251
 msgid "No information found"
 msgstr "未找到信息"
 
-#: package/contents/ui/HardwareInfo.qml:193
+#: package/contents/ui/HardwareInfo.qml:260
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "打开窗口时从系统读取——不含序列号。"
 
-#: package/contents/ui/HardwareInfo.qml:200
+#: package/contents/ui/HardwareInfo.qml:267
+msgid "Save as …"
+msgstr "另存为 …"
+
+#: package/contents/ui/HardwareInfo.qml:270
+msgid "hardware-information"
+msgstr "hardware-information"
+
+#: package/contents/ui/HardwareInfo.qml:276
 msgid "Copied"
 msgstr "已复制"
 
-#: package/contents/ui/HardwareInfo.qml:200
+#: package/contents/ui/HardwareInfo.qml:276
 msgid "Copy"
 msgstr "复制"
 

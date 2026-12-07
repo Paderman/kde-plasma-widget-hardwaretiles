@@ -1575,7 +1575,8 @@ msgid "Edit in settings …"
 msgstr ""
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
-#: package/contents/ui/HardwareInfo.qml:23 package/contents/ui/HwInfo.js:158
+#: package/contents/ui/HardwareInfo.qml:25
+#: package/contents/ui/HardwareInfo.qml:125 package/contents/ui/HwInfo.js:158
 #: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr ""
@@ -1620,24 +1621,69 @@ msgstr ""
 msgid "Click for all details of the card"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:23
-#: package/contents/ui/HardwareInfo.qml:121
+#: package/contents/ui/HardwareInfo.qml:25
+#: package/contents/ui/HardwareInfo.qml:125
+#: package/contents/ui/HardwareInfo.qml:188
 msgid "Hardware information"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:184
+#: package/contents/ui/HardwareInfo.qml:112
+msgid "Saving …"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Device"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Property"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Value"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:139
+msgid "Saved: %1"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:139
+msgid "Could not save the file"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:147
+msgid "Save hardware information"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:149
+msgid "Text file (*.txt)"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:149
+msgid "CSV table (*.csv)"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:251
 msgid "No information found"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:193
+#: package/contents/ui/HardwareInfo.qml:260
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:200
+#: package/contents/ui/HardwareInfo.qml:267
+msgid "Save as …"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:270
+msgid "hardware-information"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:276
 msgid "Copied"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:200
+#: package/contents/ui/HardwareInfo.qml:276
 msgid "Copy"
 msgstr ""
 

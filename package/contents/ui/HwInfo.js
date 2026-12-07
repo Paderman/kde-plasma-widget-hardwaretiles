@@ -167,3 +167,19 @@ function asText(title, rows) {
         return "  " + r.label + ":" + new Array(w - r.label.length + 2).join(" ") + r.value;
     }).join("\n");
 }
+
+// ---- export of all devices: sections = [{ title, rows }]
+function asTextAll(heading, sections) {
+    return heading + "\n\n" + sections.map(function (s) { return asText(s.title, s.rows); }).join("\n\n") + "\n";
+}
+// CSV: one line per fact, every field quoted (RFC 4180). sep "," or ";" – the
+// latter where the comma is the decimal point, so spreadsheets split it right.
+// Starts with a byte order mark: without it Excel reads UTF-8 as Latin-1.
+function asCsv(sections, sep, heads) {
+    function q(v) { return '"' + String(v).split('"').join('""') + '"'; }
+    var lines = [heads.map(q).join(sep)];
+    sections.forEach(function (s) {
+        s.rows.forEach(function (r) { lines.push([s.title, r.label, r.value].map(q).join(sep)); });
+    });
+    return "﻿" + lines.join("\r\n") + "\r\n";
+}

@@ -2020,7 +2020,8 @@ msgid "Edit in settings …"
 msgstr "Editar nas configurações …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
-#: package/contents/ui/HardwareInfo.qml:23 package/contents/ui/HwInfo.js:158
+#: package/contents/ui/HardwareInfo.qml:25
+#: package/contents/ui/HardwareInfo.qml:125 package/contents/ui/HwInfo.js:158
 #: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -2066,24 +2067,69 @@ msgstr "Conexão PCIe: %1"
 msgid "Click for all details of the card"
 msgstr "Clique para ver todos os detalhes da placa"
 
-#: package/contents/ui/HardwareInfo.qml:23
-#: package/contents/ui/HardwareInfo.qml:121
+#: package/contents/ui/HardwareInfo.qml:25
+#: package/contents/ui/HardwareInfo.qml:125
+#: package/contents/ui/HardwareInfo.qml:188
 msgid "Hardware information"
 msgstr "Informações do hardware"
 
-#: package/contents/ui/HardwareInfo.qml:184
+#: package/contents/ui/HardwareInfo.qml:112
+msgid "Saving …"
+msgstr "Salvando …"
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Device"
+msgstr "Dispositivo"
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Property"
+msgstr "Propriedade"
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Value"
+msgstr "Valor"
+
+#: package/contents/ui/HardwareInfo.qml:139
+msgid "Saved: %1"
+msgstr "Salvo: %1"
+
+#: package/contents/ui/HardwareInfo.qml:139
+msgid "Could not save the file"
+msgstr "Não foi possível salvar o arquivo"
+
+#: package/contents/ui/HardwareInfo.qml:147
+msgid "Save hardware information"
+msgstr "Salvar informações do hardware"
+
+#: package/contents/ui/HardwareInfo.qml:149
+msgid "Text file (*.txt)"
+msgstr "Arquivo de texto (*.txt)"
+
+#: package/contents/ui/HardwareInfo.qml:149
+msgid "CSV table (*.csv)"
+msgstr "Tabela CSV (*.csv)"
+
+#: package/contents/ui/HardwareInfo.qml:251
 msgid "No information found"
 msgstr "Nenhuma informação encontrada"
 
-#: package/contents/ui/HardwareInfo.qml:193
+#: package/contents/ui/HardwareInfo.qml:260
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "Lido do sistema ao abrir a janela – sem números de série."
 
-#: package/contents/ui/HardwareInfo.qml:200
+#: package/contents/ui/HardwareInfo.qml:267
+msgid "Save as …"
+msgstr "Salvar como …"
+
+#: package/contents/ui/HardwareInfo.qml:270
+msgid "hardware-information"
+msgstr "informacoes-hardware"
+
+#: package/contents/ui/HardwareInfo.qml:276
 msgid "Copied"
 msgstr "Copiado"
 
-#: package/contents/ui/HardwareInfo.qml:200
+#: package/contents/ui/HardwareInfo.qml:276
 msgid "Copy"
 msgstr "Copiar"
 

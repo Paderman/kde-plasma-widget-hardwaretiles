@@ -2026,7 +2026,8 @@ msgid "Edit in settings …"
 msgstr "Изменить в настройках …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
-#: package/contents/ui/HardwareInfo.qml:23 package/contents/ui/HwInfo.js:158
+#: package/contents/ui/HardwareInfo.qml:25
+#: package/contents/ui/HardwareInfo.qml:125 package/contents/ui/HwInfo.js:158
 #: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -2073,24 +2074,69 @@ msgstr "Соединение PCIe: %1"
 msgid "Click for all details of the card"
 msgstr "Нажмите, чтобы увидеть все сведения о карте"
 
-#: package/contents/ui/HardwareInfo.qml:23
-#: package/contents/ui/HardwareInfo.qml:121
+#: package/contents/ui/HardwareInfo.qml:25
+#: package/contents/ui/HardwareInfo.qml:125
+#: package/contents/ui/HardwareInfo.qml:188
 msgid "Hardware information"
 msgstr "Сведения об оборудовании"
 
-#: package/contents/ui/HardwareInfo.qml:184
+#: package/contents/ui/HardwareInfo.qml:112
+msgid "Saving …"
+msgstr "Сохранение …"
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Device"
+msgstr "Устройство"
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Property"
+msgstr "Параметр"
+
+#: package/contents/ui/HardwareInfo.qml:124
+msgid "Value"
+msgstr "Значение"
+
+#: package/contents/ui/HardwareInfo.qml:139
+msgid "Saved: %1"
+msgstr "Сохранено: %1"
+
+#: package/contents/ui/HardwareInfo.qml:139
+msgid "Could not save the file"
+msgstr "Не удалось сохранить файл"
+
+#: package/contents/ui/HardwareInfo.qml:147
+msgid "Save hardware information"
+msgstr "Сохранить сведения об оборудовании"
+
+#: package/contents/ui/HardwareInfo.qml:149
+msgid "Text file (*.txt)"
+msgstr "Текстовый файл (*.txt)"
+
+#: package/contents/ui/HardwareInfo.qml:149
+msgid "CSV table (*.csv)"
+msgstr "Таблица CSV (*.csv)"
+
+#: package/contents/ui/HardwareInfo.qml:251
 msgid "No information found"
 msgstr "Сведения не найдены"
 
-#: package/contents/ui/HardwareInfo.qml:193
+#: package/contents/ui/HardwareInfo.qml:260
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "Считано из системы при открытии окна – без серийных номеров."
 
-#: package/contents/ui/HardwareInfo.qml:200
+#: package/contents/ui/HardwareInfo.qml:267
+msgid "Save as …"
+msgstr "Сохранить как …"
+
+#: package/contents/ui/HardwareInfo.qml:270
+msgid "hardware-information"
+msgstr "svedeniya-ob-oborudovanii"
+
+#: package/contents/ui/HardwareInfo.qml:276
 msgid "Copied"
 msgstr "Скопировано"
 
-#: package/contents/ui/HardwareInfo.qml:200
+#: package/contents/ui/HardwareInfo.qml:276
 msgid "Copy"
 msgstr "Копировать"
 

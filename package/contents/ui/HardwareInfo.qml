@@ -5,6 +5,8 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
+import QtQuick.Dialogs
+import QtCore
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasma5support as P5Support
 import "HwInfo.js" as HwInfo
@@ -82,11 +84,76 @@ Window {
         connectedSources: []
         onNewData: (source, data) => {
             disconnectSource(source);
+            if (info.exportJob && source in info.exportJob.wait) { info.exportPart(source, String(data["stdout"] || "")); return; }
             if (source !== info.pending) return;   // an older request (other tab)
             info.loading = false;
             const out = String(data["stdout"] || "");
             info.rows = info.current === "system" ? HwInfo.systemRows(out, info.fmt, UpdateCheck.current)
                                                   : HwInfo.gpuRows(out, info.fmt);
+        }
+    }
+
+    // ---- export: all devices into one TXT or CSV file -----------------------
+    property var exportJob: null      // { file, csv, wait: {source: key}, results: {key: text}, left }
+    property string status: ""
+    function rowsFor(key, out) {
+        return key === "system" ? HwInfo.systemRows(out, fmt, UpdateCheck.current) : HwInfo.gpuRows(out, fmt);
+    }
+    function exportAll(file, csv) {
+        const job = { file: file, csv: csv, wait: {}, results: {}, left: 0 };
+        devices.forEach(d => {
+            const c = commandFor(d.key);
+            if (!c) return;
+            job.wait[c + " #export" + Date.now()] = d.key;
+            job.left++;
+        });
+        if (!job.left) return;
+        exportJob = job;
+        status = i18n("Saving …");
+        Object.keys(job.wait).forEach(src => exec.connectSource(src));
+    }
+    function exportPart(source, out) {
+        const job = exportJob;
+        job.results[job.wait[source]] = out;
+        if (--job.left > 0) return;
+        exportJob = null;
+        const sections = devices.filter(d => d.key in job.results)
+                                .map(d => ({ title: d.title, rows: rowsFor(d.key, job.results[d.key]) }));
+        const stamp = new Date().toLocaleString(Qt.locale(), Locale.ShortFormat);
+        const text = job.csv
+            ? HwInfo.asCsv(sections, Qt.locale().decimalPoint === "," ? ";" : ",", [i18n("Device"), i18n("Property"), i18n("Value")])
+            : HwInfo.asTextAll(i18n("Hardware information") + " – " + i18n("Hardware Tiles") + " " + UpdateCheck.current + " – " + stamp, sections);
+        // QML cannot write files: the text goes base64-encoded through the shell
+        // (only [A-Za-z0-9+/=] in the command line), the path single-quoted
+        const path = "'" + job.file.split("'").join("'\\''") + "'";
+        writer.target = job.file;
+        writer.connectSource("printf '%s' '" + Qt.btoa(text) + "' | base64 -d > " + path + " #" + Date.now());
+    }
+    P5Support.DataSource {
+        id: writer
+        engine: "executable"
+        connectedSources: []
+        property string target: ""
+        onNewData: (source, data) => {
+            disconnectSource(source);
+            info.status = Number(data["exit code"]) === 0 ? i18n("Saved: %1", target) : i18n("Could not save the file");
+            statusTimer.restart();
+        }
+    }
+    Timer { id: statusTimer; interval: 6000; onTriggered: info.status = "" }
+
+    FileDialog {
+        id: saveDialog
+        title: i18n("Save hardware information")
+        fileMode: FileDialog.SaveFile
+        nameFilters: [i18n("Text file (*.txt)"), i18n("CSV table (*.csv)")]
+        currentFolder: StandardPaths.writableLocation(StandardPaths.DocumentsLocation)
+        onAccepted: {
+            let p = decodeURIComponent(selectedFile.toString().replace(/^file:\/\//, ""));
+            // the ending decides; without one the chosen file type
+            const csv = /\.csv$/i.test(p) || (!/\.txt$/i.test(p) && selectedNameFilter.index === 1);
+            if (!/\.(txt|csv)$/i.test(p)) p += csv ? ".csv" : ".txt";
+            info.exportAll(p, csv);
         }
     }
 
@@ -190,10 +257,19 @@ Window {
             Layout.fillWidth: true
             QQC2.Label {
                 Layout.fillWidth: true
-                text: i18n("Read from the system when the window opens – without serial numbers.")
+                text: info.status || i18n("Read from the system when the window opens – without serial numbers.")
                 font: Kirigami.Theme.smallFont
                 wrapMode: Text.Wrap
                 opacity: 0.6
+            }
+            QQC2.Button {
+                icon.name: "document-save-as"
+                text: i18n("Save as …")
+                enabled: info.devices.length > 0 && !info.exportJob
+                onClicked: {
+                    saveDialog.selectedFile = saveDialog.currentFolder + "/" + i18n("hardware-information") + ".txt";
+                    saveDialog.open();
+                }
             }
             QQC2.Button {
                 icon.name: info.copied ? "checkmark" : "edit-copy"

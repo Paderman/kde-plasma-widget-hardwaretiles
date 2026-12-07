@@ -35,8 +35,9 @@ als Ringe, Balken und Verlaufsgraphen.
   Gerät: Das Widget fragt, ob es die Kacheln hinzufügen, umstellen oder entfernen soll
 - **Hardware-Informationen**: Ein Klick auf den Abschnittskopf einer Karte (oder auf „System“) zeigt Treiber,
   Grafik-BIOS, Speicher, Höchsttakte, Leistungsgrenze, PCIe-Verbindung von Karte und Steckplatz, Resizable BAR und
-  angeschlossene Monitore – bzw. Prozessor, Mainboard, BIOS und Laufwerke. „Kopieren“ legt alles für Foren und
-  Fehlerberichte in die Zwischenablage (ohne Seriennummern)
+  angeschlossene Monitore – bzw. Prozessor, Mainboard, BIOS und Laufwerke. „Kopieren“ legt es in die Zwischenablage,
+  „Speichern unter …“ schreibt alle Geräte in eine TXT- oder CSV-Datei – für Foren und Fehlerberichte (ohne
+  Seriennummern). Ist Resizable BAR aus, nennt ein Hinweis die wahrscheinliche Ursache (z. B. CSM noch aktiv)
 - **Lüfterkurve**, die aus echten Messwerten lernt und Neustarts übersteht
 - **Gemessene GPU-Lüfterdrehzahl** (U/min, je Lüfter) – steht ein Lüfter still, obwohl die Karte ihn
   braucht, wird die Kachel rot; dreht er deutlich langsamer als die anderen, orange – jeweils mit einer Benachrichtigung.
