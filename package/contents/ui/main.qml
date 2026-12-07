@@ -638,7 +638,9 @@ PlasmoidItem {
 
     // background opacity (desktop): 100 % = the normal Plasma frame, below that the
     // widget draws its own background (FullView) – the Plasma frame has no opacity
-    readonly property int bgOpacity: Math.max(0, Math.min(100,
+    // The setup wizard always gets the normal background: on a see-through widget
+    // its texts would stand on the wallpaper. Afterwards the setting applies again.
+    readonly property int bgOpacity: needsSetup ? 100 : Math.max(0, Math.min(100,
         Number(setting("backgroundOpacity"))))
     // how solid tiles and headers get once the background is gone (0…1)
     readonly property real tileBacking: Math.max(0.5, Math.min(1,

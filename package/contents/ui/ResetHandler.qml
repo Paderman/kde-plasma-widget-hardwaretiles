@@ -23,9 +23,12 @@ Item {
     property string valueText: ""
 
     readonly property var control: parent
-    readonly property var def: page && keys.length ? page.defaults[keys[0]] : undefined
-    readonly property string shownText: {
+    // The menu and its texts are only made on a right click: a settings page has
+    // hundreds of these (19 per tile on the Sensors page) – made in advance, they
+    // made the settings window take seconds to open.
+    function defaultText() {
         if (valueText) return valueText;
+        const def = page && keys.length ? page.defaults[keys[0]] : undefined;
         if (def === undefined || !control) return "";
         if (typeof def === "boolean") return def ? i18n("On") : i18n("Off");
         if (control.textFromValue) return control.textFromValue(def, Qt.locale());
@@ -35,7 +38,6 @@ Item {
         }
         return String(def);
     }
-    readonly property bool atDefault: page ? page.isDefault(keys) : true
 
     TapHandler {
         acceptedButtons: Qt.MiddleButton
@@ -43,15 +45,24 @@ Item {
     }
     TapHandler {
         acceptedButtons: Qt.RightButton
-        onTapped: menu.popup()
+        onTapped: {
+            const m = menuComponent.createObject(rh, { shown: rh.defaultText(), atDefault: rh.page ? rh.page.isDefault(rh.keys) : true });
+            m.closed.connect(() => m.destroy());
+            m.popup();
+        }
     }
-    KeyMenu {
-        id: menu
-        QQC2.MenuItem {
-            icon.name: "edit-reset"
-            text: rh.shownText ? i18n("Restore default (%1)", rh.shownText) : i18n("Restore default")
-            enabled: !rh.atDefault
-            onTriggered: rh.page.resetKeys(rh.keys)
+    Component {
+        id: menuComponent
+        KeyMenu {
+            id: resetMenu
+            property string shown
+            property bool atDefault
+            QQC2.MenuItem {
+                icon.name: "edit-reset"
+                text: resetMenu.shown ? i18n("Restore default (%1)", resetMenu.shown) : i18n("Restore default")
+                enabled: !resetMenu.atDefault
+                onTriggered: rh.page.resetKeys(rh.keys)
+            }
         }
     }
 }

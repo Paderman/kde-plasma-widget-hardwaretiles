@@ -125,8 +125,8 @@ KCM.SimpleKCM {
     }
     // index of the tile to scroll to / that flashes briefly (-1 = none)
     property int flashIndex: -1
-    // The cards above the target still grow while the page builds up, so the
-    // position is set again a few times until it no longer changes.
+    // The cards above the target still grow while the page builds up (they are
+    // made in the background), so the position is set again until it no longer changes.
     Timer {
         id: jumpTimer
         property int target: -1
@@ -144,7 +144,7 @@ KCM.SimpleKCM {
                 if (Math.abs(y - lastY) < 1 && tries >= 2) return;   // settled
                 lastY = y;
             }
-            if (++tries < 12) restart();
+            if (++tries < 25) restart();
         }
     }
     Timer { id: flashTimer; interval: 2500; onTriggered: page.flashIndex = -1 }
@@ -447,7 +447,11 @@ KCM.SimpleKCM {
                     Behavior on opacity { NumberAnimation { duration: 600 } }
                 }
 
-                contentItem: ColumnLayout {
+                // The first cards are made at once, the others in the background: made all at
+                // once, a deck of 40 tiles kept the settings window from opening for seconds.
+                contentItem: Loader {
+                asynchronous: cardDelegate.index >= 4
+                sourceComponent: ColumnLayout {
                     spacing: Kirigami.Units.smallSpacing
 
                     // ---- title row
@@ -546,10 +550,12 @@ KCM.SimpleKCM {
                         onEdited: (field, value) => page.set(cardDelegate.index, field, value)
                     }
 
-                    // ---- fan (y axis) for curves
-                    SourceEditor {
+                    // ---- fan (y axis) for curves – only made for them
+                    Loader {
                         Layout.fillWidth: true
-                        visible: cardDelegate.isCurve
+                        active: cardDelegate.isCurve
+                        visible: active
+                        sourceComponent: SourceEditor {
                         title: i18n("Fan (Y):")
                         source: cardDelegate.model.ySource
                         sensorId: page.shown(cardDelegate.model.ySensorId, cardDelegate.model.gpu)
@@ -559,6 +565,7 @@ KCM.SimpleKCM {
                         onEdited: (field, value) => {
                             const map = { source: "ySource", sensorId: "ySensorId", key: "yKey", command: "yCommand", unit: "yUnit" };
                             page.set(cardDelegate.index, map[field], value);
+                        }
                         }
                     }
 
@@ -583,15 +590,19 @@ KCM.SimpleKCM {
                             spacing: 0
                             RowLayout {
                                 Layout.fillWidth: true
-                                Faces.Choices {
+                                // only for system sensors (each one loads the whole sensor list)
+                                Loader {
                                     Layout.fillWidth: true
-                                    supportsColors: false
-                                    labelsEditable: false
-                                    maxAllowedSensors: 1
-                                    selected: cardDelegate.model.refSensorId ? [page.shown(cardDelegate.model.refSensorId, cardDelegate.model.gpu)] : []
-                                    onSelectedChanged: {
-                                        const id = (selected && selected.length) ? selected[0] : "";
-                                        if (id !== page.shown(cardDelegate.model.refSensorId, cardDelegate.model.gpu)) page.set(cardDelegate.index, "refSensorId", id);
+                                    active: !cardDelegate.isCurve && (cardDelegate.model.source === "sensor" || !cardDelegate.model.source)
+                                    sourceComponent: Faces.Choices {
+                                        supportsColors: false
+                                        labelsEditable: false
+                                        maxAllowedSensors: 1
+                                        selected: cardDelegate.model.refSensorId ? [page.shown(cardDelegate.model.refSensorId, cardDelegate.model.gpu)] : []
+                                        onSelectedChanged: {
+                                            const id = (selected && selected.length) ? selected[0] : "";
+                                            if (id !== page.shown(cardDelegate.model.refSensorId, cardDelegate.model.gpu)) page.set(cardDelegate.index, "refSensorId", id);
+                                        }
                                     }
                                 }
                                 Kirigami.ContextualHelpButton {
@@ -860,6 +871,7 @@ KCM.SimpleKCM {
                             }
                         }
                     }
+                }
                 }
             }
         }

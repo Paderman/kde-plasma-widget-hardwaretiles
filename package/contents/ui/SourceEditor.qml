@@ -44,16 +44,20 @@ GridLayout {
 
     // ksystemstats
     QQC2.Label { text: i18n("Sensor:"); visible: ed.source === "sensor" || !ed.source }
-    Faces.Choices {
+    // only made for this source: each one loads the whole sensor list of ksystemstats
+    Loader {
         Layout.fillWidth: true
-        visible: ed.source === "sensor" || !ed.source
-        supportsColors: false
-        labelsEditable: false
-        maxAllowedSensors: 1
-        selected: ed.sensorId ? [ed.sensorId] : []
-        onSelectedChanged: {
-            const id = (selected && selected.length) ? selected[0] : "";
-            if (id !== ed.sensorId) ed.edited("sensorId", id);
+        active: ed.source === "sensor" || !ed.source
+        visible: active
+        sourceComponent: Faces.Choices {
+            supportsColors: false
+            labelsEditable: false
+            maxAllowedSensors: 1
+            selected: ed.sensorId ? [ed.sensorId] : []
+            onSelectedChanged: {
+                const id = (selected && selected.length) ? selected[0] : "";
+                if (id !== ed.sensorId) ed.edited("sensorId", id);
+            }
         }
     }
 
