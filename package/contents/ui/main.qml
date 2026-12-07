@@ -12,6 +12,7 @@ import "Hardware.js" as Hardware
 import "UpdateCheck.js" as UpdateCheck
 import "NvidiaKeys.js" as NK
 import "Profiles.js" as Profiles
+import "HardwareChange.js" as HardwareChange
 
 PlasmoidItem {
     id: root
@@ -132,7 +133,120 @@ PlasmoidItem {
         Plasmoid.configuration.layoutHash = Defaults.signature(Plasmoid.configuration.items);
         undoStack = [];
         Plasmoid.configuration.setupDone = true;
+        rememberHardware();
     }
+
+    // ---- graphics cards and SSDs moved, added or removed (HardwareChange.js) ----
+    // moved: the tiles follow at once, a notice tells what changed (with undo);
+    // added or removed: questions, one at a time
+    property var hwMoved: null          // { text, uncertain, undo: {setting: old value} }
+    property var hwQuestions: []
+    readonly property var hwQuestion: hwQuestions.length ? hwQuestions[0] : null
+    // settings that hold PCI addresses of the tiles' devices
+    readonly property var hwSettings: ["items", "gpuAddress", "curveData", "baseOrder", "profiles", "profileBackup"]
+
+    function rememberHardware() {
+        const k = HardwareChange.parseKnown(Plasmoid.configuration.knownHardware);
+        Plasmoid.configuration.knownHardware = HardwareChange.snapshot(probe.hw, k ? k.ignored : []);
+    }
+    function checkHardware() {
+        // not while the wizard or the settings decide about the tiles
+        if (!probe.ready || needsSetup || previewing) return;
+        // the detection found nothing at all: it failed – that's no removed hardware
+        if (!probe.hw.gpus.length && !probe.hw.nvmes.length) return;
+        const known = HardwareChange.parseKnown(Plasmoid.configuration.knownHardware);
+        if (!known) { rememberHardware(); return; }      // first look: nothing to compare with
+        const r = HardwareChange.analyse(known, probe.hw, rawItems, Plasmoid.configuration.gpuAddress);
+        if (Object.keys(r.gpuMap).length || Object.keys(r.chipMap).length) {
+            const undo = {};
+            const hashFits = Defaults.signature(Plasmoid.configuration.items) === Plasmoid.configuration.layoutHash;
+            hwSettings.forEach(k => {
+                const v = Plasmoid.configuration[k];
+                const n = HardwareChange.remapText(v, r.gpuMap, r.chipMap);
+                if (n !== v) { undo[k] = v; Plasmoid.configuration[k] = n; }
+            });
+            // still "unchanged since the wizard": only the addresses differ
+            if (hashFits && "items" in undo) {
+                undo.layoutHash = Plasmoid.configuration.layoutHash;
+                Plasmoid.configuration.layoutHash = Defaults.signature(Plasmoid.configuration.items);
+            }
+            if (r.moved.length && Object.keys(undo).length)
+                hwMoved = { text: HardwareChange.movedText(r.moved), uncertain: r.uncertain, undo: undo };
+        }
+        hwQuestions = r.questions;
+        const mem = HardwareChange.remembered(probe.hw, known, r.questions);
+        Plasmoid.configuration.knownHardware = JSON.stringify(mem);
+    }
+    function undoHardwareMove() {
+        if (!hwMoved) return;
+        const u = hwMoved.undo;
+        for (const k in u) Plasmoid.configuration[k] = u[k];
+        hwMoved = null;
+        // the old addresses are what the user wants: don't move again at the next start
+        rememberHardware();
+        hwQuestions = [];
+    }
+    // answer to the current question: yes = add / remove / move the tiles
+    function answerHardware(yes) {
+        const q = hwQuestion;
+        if (!q) return;
+        hwQuestions = hwQuestions.slice(1);
+        const known = HardwareChange.parseKnown(Plasmoid.configuration.knownHardware) || { gpus: [], nvmes: [], ignored: [] };
+        const kind = (q.type === "addNvme" || q.type === "removeNvme") ? "nvmes" : "gpus";
+        const same = (a, b) => a.addr === b.addr && a.ident === b.ident;
+        let arr = rawItems.slice();
+        if (q.type === "swap") {
+            if (yes && HardwareChange.sameMaker(q.from, q.to)) {
+                // same maker: the tiles stay, they only follow the new address
+                const map = {}; map[q.from.addr] = q.to.addr;
+                hwSettings.forEach(k => Plasmoid.configuration[k] = HardwareChange.remapText(Plasmoid.configuration[k], map, {}));
+                arr = null;
+            } else if (yes) {
+                // another maker: new tiles for the new card where the old ones were
+                const old = t => t.gpu === q.from.addr || (t.source === "pcie" && t.key === q.from.addr);
+                const at = Math.max(0, arr.findIndex(old));
+                const fresh = HardwareChange.tilesForGpu(Hardware.gpuByAddr(probe.hw, q.to.addr), probe.hw, tr, Defaults.newId);
+                arr = arr.filter(t => !old(t));
+                arr.splice(Math.min(at, arr.length), 0, ...fresh);
+                if (Plasmoid.configuration.gpuAddress === q.from.addr) Plasmoid.configuration.gpuAddress = q.to.addr;
+            } else if (q.from.addr !== q.to.addr) {
+                // not replaced: ask about both cards on their own
+                hwQuestions = [{ type: "addGpu", dev: q.to }, { type: "removeGpu", dev: q.from, count: q.count }].concat(hwQuestions);
+                return;
+            } else {
+                arr = null;     // same slot: the tiles stay as they are
+            }
+            known.gpus = known.gpus.filter(d => !same(d, q.from)).concat([q.to]);
+        } else if (q.type === "addGpu" || q.type === "addNvme") {
+            if (yes) {
+                const tiles = q.type === "addGpu"
+                    ? HardwareChange.tilesForGpu(Hardware.gpuByAddr(probe.hw, q.dev.addr), probe.hw, tr, Defaults.newId)
+                    : [HardwareChange.tileForNvme(q.dev, probe.hw, tr, Defaults.newId)].filter(t => !!t);
+                tiles.forEach(t => arr.push(Defaults.normalize(t, arr.length)));
+            } else if (known.ignored.indexOf(q.dev.ident) < 0) {
+                known.ignored.push(q.dev.ident);
+            }
+            known[kind] = known[kind].concat([q.dev]);
+        } else {
+            if (yes) {
+                const chip = "lmsensors/nvme-pci-" + Hardware.lmPci(q.dev.addr) + "/";
+                arr = arr.filter(t => kind === "gpus"
+                    ? !(t.gpu === q.dev.addr || (t.source === "pcie" && t.key === q.dev.addr))
+                    : ![t.sensorId, t.refSensorId, t.ySensorId].some(v => typeof v === "string" && v.indexOf(chip) === 0));
+                if (kind === "gpus" && Plasmoid.configuration.gpuAddress === q.dev.addr)
+                    Plasmoid.configuration.gpuAddress = "";
+            }
+            known[kind] = known[kind].filter(d => !same(d, q.dev));
+        }
+        if (arr) storeItems(JSON.stringify(arr));
+        Plasmoid.configuration.knownHardware = JSON.stringify(known);
+    }
+    Connections {
+        target: probe
+        function onHwChanged() { Qt.callLater(root.checkHardware); }
+    }
+    onPreviewingChanged: if (!previewing) Qt.callLater(checkHardware)
+    onNeedsSetupChanged: if (!needsSetup) Qt.callLater(checkHardware)
 
     readonly property int interval: Math.max(250, Plasmoid.configuration.updateInterval)
 
@@ -382,7 +496,7 @@ PlasmoidItem {
         Plasmoid.configuration.items; Plasmoid.configuration.tileStyle; Plasmoid.configuration.tileScale;
         return activeProfile !== "" && !Profiles.sameAs(Plasmoid.configuration, Profiles.find(profiles, activeProfile));
     }
-    function loadProfile(name) { undoStack = []; return Profiles.load(Plasmoid.configuration, name, probe.gpus); }
+    function loadProfile(name) { undoStack = []; const r = Profiles.load(Plasmoid.configuration, name, probe.gpus); rememberHardware(); return r; }
     function undoProfileChange() { undoStack = []; Profiles.undo(Plasmoid.configuration); }
 
     // orders before the moves of this session, newest last – "Undo last move"

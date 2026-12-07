@@ -16,6 +16,9 @@
     <entry name="layoutPreset" type="String"><default></default></entry>
     <!-- fingerprint of the tiles right after loading it (Defaults.signature) – differs once tiles are changed -->
     <entry name="layoutHash" type="String"><default></default></entry>
+    <!-- graphics cards and SSDs as last seen, to notice moved, new and removed ones (HardwareChange.js):
+         JSON {gpus: [{addr, ident, name}], nvmes: [...], ignored: [ident]}; empty = not looked yet -->
+    <entry name="knownHardware" type="String"><default></default></entry>
     <!-- learned fan curves, kept across restarts: JSON {tileId: {pair: "x|y sources", bins: {°C: [y, n]}}} -->
     <entry name="curveData" type="String"><default></default></entry>
     <!-- "tileId@time": the tile menu's "bearbeiten" – the settings page scrolls to that tile

@@ -21,11 +21,11 @@ msgstr ""
 msgid "Sensors"
 msgstr "传感器"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1184
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1261
 msgid "Notifications"
 msgstr "通知"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1153
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1230
 msgid "Appearance"
 msgstr "外观"
 
@@ -56,7 +56,7 @@ msgstr "重新启动"
 
 #: package/contents/ui/ConfigAbout.qml:70
 #: package/contents/ui/ConfigProfiles.qml:159
-#: package/contents/ui/SetupWizard.qml:378
+#: package/contents/ui/SetupWizard.qml:382
 msgid "Cancel"
 msgstr "取消"
 
@@ -120,7 +120,7 @@ msgstr "尚未发布任何版本。"
 msgid "GitHub could not be reached (%1)."
 msgstr "无法连接 GitHub(%1)。"
 
-#: package/contents/ui/ConfigAbout.qml:165 package/contents/ui/FullView.qml:587
+#: package/contents/ui/ConfigAbout.qml:165 package/contents/ui/FullView.qml:588
 msgid "Open download page"
 msgstr "打开下载页面"
 
@@ -321,17 +321,17 @@ msgid "Tile style:"
 msgstr "磁贴样式:"
 
 #: package/contents/ui/ConfigAppearance.qml:110
-#: package/contents/ui/FullView.qml:1050
+#: package/contents/ui/FullView.qml:1127
 msgid "Glass (subtle)"
 msgstr "玻璃(低调)"
 
 #: package/contents/ui/ConfigAppearance.qml:111
-#: package/contents/ui/FullView.qml:1051
+#: package/contents/ui/FullView.qml:1128
 msgid "Filled"
 msgstr "填充"
 
 #: package/contents/ui/ConfigAppearance.qml:112
-#: package/contents/ui/FullView.qml:1052
+#: package/contents/ui/FullView.qml:1129
 msgid "Outline (accent colour)"
 msgstr "轮廓(强调色)"
 
@@ -438,17 +438,17 @@ msgid "Sections per graphics card:"
 msgstr "每块显卡的分区:"
 
 #: package/contents/ui/ConfigAppearance.qml:246
-#: package/contents/ui/FullView.qml:1061
+#: package/contents/ui/FullView.qml:1138
 msgid "From two graphics cards"
 msgstr "两块及以上显卡时"
 
 #: package/contents/ui/ConfigAppearance.qml:247
-#: package/contents/ui/FullView.qml:1062
+#: package/contents/ui/FullView.qml:1139
 msgid "Always (even with one card)"
 msgstr "始终(即使只有一块)"
 
 #: package/contents/ui/ConfigAppearance.qml:248
-#: package/contents/ui/FullView.qml:1063
+#: package/contents/ui/FullView.qml:1140
 msgid "Never (several cards: coloured edge)"
 msgstr "从不(多块显卡:彩色边缘)"
 
@@ -609,7 +609,7 @@ msgid "The view before the last profile was loaded can be restored."
 msgstr "可以恢复上次加载配置档案之前的视图。"
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1096
+#: package/contents/ui/FullView.qml:1173
 msgid "Undo profile change"
 msgstr "撤销配置档案切换"
 
@@ -683,22 +683,22 @@ msgid "Exported files can be imported on another computer. Tiles of a graphics c
 msgstr "导出的文件可以在另一台计算机上导入。那台计算机没有的显卡的磁贴会移到同一厂商的显卡上；学习到的风扇曲线不属于配置档案。"
 
 #: package/contents/ui/ConfigSensors.qml:43
-#: package/contents/ui/FullView.qml:1157
+#: package/contents/ui/FullView.qml:1234
 msgid "Ring"
 msgstr "圆环"
 
 #: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1162
+#: package/contents/ui/FullView.qml:1239
 msgid "Bar"
 msgstr "条形"
 
 #: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1167
+#: package/contents/ui/FullView.qml:1244
 msgid "History graph"
 msgstr "历史图表"
 
 #: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1172
+#: package/contents/ui/FullView.qml:1249
 msgid "Value only"
 msgstr "仅数值"
 
@@ -846,12 +846,12 @@ msgid "Label (empty = automatic)"
 msgstr "标签(留空 = 自动)"
 
 #: package/contents/ui/ConfigSensors.qml:478
-#: package/contents/ui/FullView.qml:876
+#: package/contents/ui/FullView.qml:953
 msgid "Move up"
 msgstr "上移"
 
 #: package/contents/ui/ConfigSensors.qml:484
-#: package/contents/ui/FullView.qml:880
+#: package/contents/ui/FullView.qml:957
 msgid "Move down"
 msgstr "下移"
 
@@ -860,6 +860,7 @@ msgid "Duplicate"
 msgstr "复制"
 
 #: package/contents/ui/ConfigSensors.qml:499
+#: package/contents/ui/FullView.qml:656
 msgid "Remove"
 msgstr "删除"
 
@@ -910,7 +911,7 @@ msgid "Style:"
 msgstr "样式:"
 
 #: package/contents/ui/ConfigSensors.qml:625
-#: package/contents/ui/FullView.qml:1177
+#: package/contents/ui/FullView.qml:1254
 msgid "Double width"
 msgstr "双倍宽度"
 
@@ -1022,7 +1023,7 @@ msgid "Template …"
 msgstr "模板 …"
 
 #: package/contents/ui/ConfigSensors.qml:883
-#: package/contents/ui/FullView.qml:1307
+#: package/contents/ui/FullView.qml:1390
 msgid "Mainboard & other sensors"
 msgstr "主板及其他传感器"
 
@@ -1031,9 +1032,9 @@ msgid "GPU comparison: temperature (ring)"
 msgstr "GPU 对比:温度(圆环)"
 
 #: package/contents/ui/ConfigSensors.qml:910
-#: package/contents/ui/Hardware.js:308 package/contents/ui/Hardware.js:313
-#: package/contents/ui/Hardware.js:467 package/contents/ui/Hardware.js:474
-#: package/contents/ui/Hardware.js:490 package/contents/ui/NvidiaKeys.js:22
+#: package/contents/ui/Hardware.js:316 package/contents/ui/Hardware.js:321
+#: package/contents/ui/Hardware.js:475 package/contents/ui/Hardware.js:482
+#: package/contents/ui/Hardware.js:498 package/contents/ui/NvidiaKeys.js:22
 msgid "GPU temperature"
 msgstr "GPU 温度"
 
@@ -1042,9 +1043,9 @@ msgid "GPU comparison: load (graph)"
 msgstr "GPU 对比:负载(图表)"
 
 #: package/contents/ui/ConfigSensors.qml:915
-#: package/contents/ui/Hardware.js:309 package/contents/ui/Hardware.js:314
-#: package/contents/ui/Hardware.js:470 package/contents/ui/Hardware.js:477
-#: package/contents/ui/Hardware.js:483 package/contents/ui/Hardware.js:491
+#: package/contents/ui/Hardware.js:317 package/contents/ui/Hardware.js:322
+#: package/contents/ui/Hardware.js:478 package/contents/ui/Hardware.js:485
+#: package/contents/ui/Hardware.js:491 package/contents/ui/Hardware.js:499
 #: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:127
 #: package/contents/ui/SourceEditor.qml:79
 msgid "GPU load"
@@ -1055,14 +1056,14 @@ msgid "GPU comparison: power (bar)"
 msgstr "GPU 对比:功耗(条形)"
 
 #: package/contents/ui/ConfigSensors.qml:920
-#: package/contents/ui/Hardware.js:310 package/contents/ui/Hardware.js:315
-#: package/contents/ui/Hardware.js:471 package/contents/ui/Hardware.js:478
-#: package/contents/ui/Hardware.js:485
+#: package/contents/ui/Hardware.js:318 package/contents/ui/Hardware.js:323
+#: package/contents/ui/Hardware.js:479 package/contents/ui/Hardware.js:486
+#: package/contents/ui/Hardware.js:493
 msgid "GPU power"
 msgstr "GPU 功耗"
 
 #: package/contents/ui/ConfigSensors.qml:922
-#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:515
+#: package/contents/ui/Hardware.js:513 package/contents/ui/Hardware.js:523
 msgid "GPU fan curve"
 msgstr "GPU 风扇曲线"
 
@@ -1071,7 +1072,7 @@ msgid "VRAM temperature (gddr6, NVIDIA)"
 msgstr "显存温度(gddr6,NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:923
-#: package/contents/ui/Hardware.js:469 package/contents/ui/Hardware.js:476
+#: package/contents/ui/Hardware.js:477 package/contents/ui/Hardware.js:484
 msgid "VRAM temperature"
 msgstr "显存温度"
 
@@ -1080,9 +1081,9 @@ msgid "VRAM used / total (NVIDIA)"
 msgstr "显存已用 / 总量(NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:924
-#: package/contents/ui/Hardware.js:311 package/contents/ui/Hardware.js:316
-#: package/contents/ui/Hardware.js:472 package/contents/ui/Hardware.js:479
-#: package/contents/ui/Hardware.js:492 package/contents/ui/NvidiaKeys.js:38
+#: package/contents/ui/Hardware.js:319 package/contents/ui/Hardware.js:324
+#: package/contents/ui/Hardware.js:480 package/contents/ui/Hardware.js:487
+#: package/contents/ui/Hardware.js:500 package/contents/ui/NvidiaKeys.js:38
 msgid "VRAM used"
 msgstr "显存已用"
 
@@ -1091,7 +1092,7 @@ msgid "GPU throttling (NVIDIA)"
 msgstr "GPU 降频(NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:925
-#: package/contents/ui/Hardware.js:511 package/contents/ui/NvidiaKeys.js:42
+#: package/contents/ui/Hardware.js:519 package/contents/ui/NvidiaKeys.js:42
 msgid "Throttling"
 msgstr "降频"
 
@@ -1100,7 +1101,7 @@ msgid "CPU temperature (max.)"
 msgstr "CPU 温度(最高)"
 
 #: package/contents/ui/ConfigSensors.qml:926
-#: package/contents/ui/Hardware.js:538
+#: package/contents/ui/Hardware.js:546
 msgid "CPU temperature"
 msgstr "CPU 温度"
 
@@ -1109,7 +1110,7 @@ msgid "CPU power (power service)"
 msgstr "CPU 功耗（功耗服务）"
 
 #: package/contents/ui/ConfigSensors.qml:927
-#: package/contents/ui/Hardware.js:540
+#: package/contents/ui/Hardware.js:548
 msgid "CPU power"
 msgstr "CPU 功耗"
 
@@ -1118,12 +1119,12 @@ msgid "CPU usage (graph)"
 msgstr "CPU 占用(图表)"
 
 #: package/contents/ui/ConfigSensors.qml:928
-#: package/contents/ui/Hardware.js:541
+#: package/contents/ui/Hardware.js:549
 msgid "CPU load"
 msgstr "CPU 负载"
 
 #: package/contents/ui/ConfigSensors.qml:929
-#: package/contents/ui/Hardware.js:282 package/contents/ui/Hardware.js:545
+#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:553
 msgid "Memory"
 msgstr "内存"
 
@@ -1132,7 +1133,7 @@ msgid "Network download"
 msgstr "网络下载"
 
 #: package/contents/ui/ConfigSensors.qml:930
-#: package/contents/ui/Hardware.js:563
+#: package/contents/ui/Hardware.js:571
 msgid "Download"
 msgstr "下载"
 
@@ -1361,157 +1362,224 @@ msgstr "中等。"
 msgid "Power saving – the card has little to do right now."
 msgstr "节能 – 显卡当前工作很少。"
 
-#: package/contents/ui/FanCurve.qml:198
+#: package/contents/ui/FanCurve.qml:200
 msgid "So far only measured at %1 °C."
 msgstr "目前仅在 %1 °C 下测量。"
 
-#: package/contents/ui/FanCurve.qml:199
+#: package/contents/ui/FanCurve.qml:201
 msgid "So far only %1–%2 °C measured."
 msgstr "目前仅测量了 %1–%2 °C。"
 
-#: package/contents/ui/FanCurve.qml:200
+#: package/contents/ui/FanCurve.qml:202
 msgid "The curve grows as the graphics card gets warmer, e.g. while gaming."
 msgstr "随着显卡升温(例如游戏时),曲线会逐渐延伸。"
 
-#: package/contents/ui/FanCurve.qml:210
+#: package/contents/ui/FanCurve.qml:212
 msgid "No data from the sensors"
 msgstr "没有传感器数据"
 
-#: package/contents/ui/FanCurve.qml:210
+#: package/contents/ui/FanCurve.qml:212
 msgid "Collecting data points …"
 msgstr "正在收集测量点 …"
 
-#: package/contents/ui/FullView.qml:154
+#: package/contents/ui/FullView.qml:155
 msgid "Comparison"
 msgstr "对比"
 
-#: package/contents/ui/FullView.qml:156
+#: package/contents/ui/FullView.qml:157
 msgid "System"
 msgstr "系统"
 
-#: package/contents/ui/FullView.qml:570
+#: package/contents/ui/FullView.qml:571
 msgid "Should Hardware Tiles look for new versions once a week? It then connects to github.com – GitHub sees your IP address, as with any website visit; nothing else is sent. You can change this any time in the settings."
 msgstr "是否让 Hardware Tiles 每周检查一次新版本?届时会连接 github.com – 与访问任何网站一样,GitHub 会看到您的 IP 地址;不会发送其他任何内容。您可以随时在设置中更改。"
 
-#: package/contents/ui/FullView.qml:571
+#: package/contents/ui/FullView.qml:572
 msgid "Hardware Tiles %1 is available (installed: %2)."
 msgstr "Hardware Tiles %1 可用(已安装:%2)。"
 
-#: package/contents/ui/FullView.qml:575
+#: package/contents/ui/FullView.qml:576
 msgid "Yes, check weekly"
 msgstr "是,每周检查"
 
-#: package/contents/ui/FullView.qml:581
+#: package/contents/ui/FullView.qml:582
 msgid "No, thanks"
 msgstr "不,谢谢"
 
-#: package/contents/ui/FullView.qml:606
-msgid "Drag a tile or use its arrows to move it within its section. Keyboard: the arrow keys choose a tile, Space picks it up and puts it down again – on “+” it opens the list. × or Delete removes a tile, + adds one. Changes are saved at once; Esc ends editing."
-msgstr "拖动磁贴或使用其箭头在所属分区内移动它。键盘：方向键选择磁贴，空格键拿起磁贴，再按一次放下；在“+”上则打开列表。× 或 Delete 删除磁贴，+ 添加磁贴。更改会立即保存；按 Esc 结束编辑。"
+#: package/contents/ui/FullView.qml:614
+msgid "Hardware moved – the tiles now follow it: %1"
+msgstr "硬件已移动 – 磁贴现在跟随它：%1"
 
-#: package/contents/ui/FullView.qml:610 package/contents/ui/FullView.qml:990
-#: package/contents/ui/main.qml:500
-msgid "Restore “%1”"
-msgstr "恢复“%1”"
+#: package/contents/ui/FullView.qml:615
+msgid "Identical devices cannot be told apart – please check that each section shows the right one."
+msgstr "无法区分相同的设备 – 请检查每个分区是否显示正确的设备。"
 
-#: package/contents/ui/FullView.qml:621
-msgid "Done"
-msgstr "完成"
+#: package/contents/ui/FullView.qml:620
+msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. Move the tiles to the new card?"
+msgstr "更换了显卡？已找不到 %1 (PCI %2)，%3 (PCI %4) 是新的。将磁贴切换到新显卡？"
 
-#: package/contents/ui/FullView.qml:704 package/contents/ui/FullView.qml:741
+#: package/contents/ui/FullView.qml:622
+msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. It reports other values – make new tiles for it?"
+msgstr "更换了显卡？已找不到 %1 (PCI %2)，%3 (PCI %4) 是新的。它报告的数值不同 – 为它创建新磁贴？"
+
+#: package/contents/ui/FullView.qml:625
+msgid "New graphics card found: %1 (PCI %2). Add tiles for it?"
+msgstr "发现新显卡：%1 (PCI %2)。为它添加磁贴？"
+
+#: package/contents/ui/FullView.qml:627
+msgid "New SSD found: %1. Add a temperature tile for it?"
+msgstr "发现新 SSD：%1。为它添加温度磁贴？"
+
+#: package/contents/ui/FullView.qml:629
+msgid "Graphics card no longer found: %2 (PCI %3). Remove its tile?"
+msgid_plural "Graphics card no longer found: %2 (PCI %3). Remove its %1 tiles?"
+msgstr[0] "已找不到显卡：%2 (PCI %3)。删除它的 %1 个磁贴？"
+
+#: package/contents/ui/FullView.qml:632
+msgid "SSD no longer found: %2. Remove its tile?"
+msgid_plural "SSD no longer found: %2. Remove its %1 tiles?"
+msgstr[0] "已找不到 SSD：%2。删除它的 %1 个磁贴？"
+
+#: package/contents/ui/FullView.qml:640
+msgid "Undo"
+msgstr "撤销"
+
+#: package/contents/ui/FullView.qml:646
+msgid "OK"
+msgstr "确定"
+
+#: package/contents/ui/FullView.qml:653
+msgid "Move tiles"
+msgstr "切换磁贴"
+
+#: package/contents/ui/FullView.qml:653
+msgid "Make new tiles"
+msgstr "创建新磁贴"
+
+#: package/contents/ui/FullView.qml:654
+msgid "Add tiles"
+msgstr "添加磁贴"
+
+#: package/contents/ui/FullView.qml:655 package/contents/ui/FullView.qml:781
+#: package/contents/ui/FullView.qml:818
 msgid "Add tile"
 msgstr "添加磁贴"
 
-#: package/contents/ui/FullView.qml:884
+#: package/contents/ui/FullView.qml:663
+msgid "No"
+msgstr "否"
+
+#: package/contents/ui/FullView.qml:664
+msgid "Ignore"
+msgstr "忽略"
+
+#: package/contents/ui/FullView.qml:665
+msgid "Keep"
+msgstr "保留"
+
+#: package/contents/ui/FullView.qml:682
+msgid "Drag a tile or use its arrows to move it within its section. Keyboard: the arrow keys choose a tile, Space picks it up and puts it down again – on “+” it opens the list. × or Delete removes a tile, + adds one. Changes are saved at once; Esc ends editing."
+msgstr "拖动磁贴或使用其箭头在所属分区内移动它。键盘：方向键选择磁贴，空格键拿起磁贴，再按一次放下；在“+”上则打开列表。× 或 Delete 删除磁贴，+ 添加磁贴。更改会立即保存；按 Esc 结束编辑。"
+
+#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1067
+#: package/contents/ui/main.qml:614
+msgid "Restore “%1”"
+msgstr "恢复“%1”"
+
+#: package/contents/ui/FullView.qml:697
+msgid "Done"
+msgstr "完成"
+
+#: package/contents/ui/FullView.qml:961
 msgid "Move left"
 msgstr "左移"
 
-#: package/contents/ui/FullView.qml:888
+#: package/contents/ui/FullView.qml:965
 msgid "Move right"
 msgstr "右移"
 
-#: package/contents/ui/FullView.qml:902 package/contents/ui/FullView.qml:922
+#: package/contents/ui/FullView.qml:979 package/contents/ui/FullView.qml:999
 msgid "Remove tile"
 msgstr "删除磁贴"
 
-#: package/contents/ui/FullView.qml:984 package/contents/ui/main.qml:494
+#: package/contents/ui/FullView.qml:1061 package/contents/ui/main.qml:608
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 可用 – 打开下载页面"
 
-#: package/contents/ui/FullView.qml:996
+#: package/contents/ui/FullView.qml:1073
 msgid "Finish editing"
 msgstr "完成编辑"
 
-#: package/contents/ui/FullView.qml:996
+#: package/contents/ui/FullView.qml:1073
 msgid "Edit tiles"
 msgstr "编辑磁贴"
 
-#: package/contents/ui/FullView.qml:1008 package/contents/ui/main.qml:512
+#: package/contents/ui/FullView.qml:1085 package/contents/ui/main.qml:626
 msgid "Restore original arrangement"
 msgstr "恢复原始排列"
 
-#: package/contents/ui/FullView.qml:1014 package/contents/ui/main.qml:518
+#: package/contents/ui/FullView.qml:1091 package/contents/ui/main.qml:632
 msgid "Straighten widget (rotated by %1°)"
 msgstr "将小部件摆正（已旋转 %1°）"
 
-#: package/contents/ui/FullView.qml:1020
+#: package/contents/ui/FullView.qml:1097
 msgid "Configure Hardware Tiles …"
 msgstr "配置 Hardware Tiles …"
 
-#: package/contents/ui/FullView.qml:1047
+#: package/contents/ui/FullView.qml:1124
 msgid "Tile style"
 msgstr "磁贴样式"
 
-#: package/contents/ui/FullView.qml:1058
+#: package/contents/ui/FullView.qml:1135
 msgid "Sections per graphics card"
 msgstr "每块显卡的分区"
 
-#: package/contents/ui/FullView.qml:1073
+#: package/contents/ui/FullView.qml:1150
 msgid "Profile"
 msgstr "配置档案"
 
-#: package/contents/ui/FullView.qml:1076
+#: package/contents/ui/FullView.qml:1153
 msgid "No profiles saved yet"
 msgstr "尚未保存配置档案"
 
-#: package/contents/ui/FullView.qml:1086
+#: package/contents/ui/FullView.qml:1163
 msgid "changed"
 msgstr "已更改"
 
-#: package/contents/ui/FullView.qml:1102
+#: package/contents/ui/FullView.qml:1179
 msgid "Manage profiles …"
 msgstr "管理配置档案…"
 
-#: package/contents/ui/FullView.qml:1113
+#: package/contents/ui/FullView.qml:1190
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
 msgstr "提示:在空白处长按 – 移动、调整大小、移除小部件"
 
-#: package/contents/ui/FullView.qml:1144
+#: package/contents/ui/FullView.qml:1221
 msgid "Edit in settings …"
 msgstr "在设置中编辑 …"
 
-#: package/contents/ui/FullView.qml:1193 package/contents/ui/FullView.qml:1327
-#: package/contents/ui/main.qml:540
+#: package/contents/ui/FullView.qml:1270 package/contents/ui/FullView.qml:1410
+#: package/contents/ui/main.qml:654
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1288
+#: package/contents/ui/FullView.qml:1367
 msgid "Suggestions for your hardware"
 msgstr "适合您硬件的建议"
 
-#: package/contents/ui/FullView.qml:1288
+#: package/contents/ui/FullView.qml:1367
 msgid "No further suggestions"
 msgstr "没有更多建议"
 
-#: package/contents/ui/FullView.qml:1313
+#: package/contents/ui/FullView.qml:1396
 msgid "Own tile …"
 msgstr "自定义磁贴 …"
 
-#: package/contents/ui/FullView.qml:1499
+#: package/contents/ui/FullView.qml:1582
 msgid "No sensors configured"
 msgstr "未配置传感器"
 
-#: package/contents/ui/FullView.qml:1505
+#: package/contents/ui/FullView.qml:1588
 msgid "Configure …"
 msgstr "设置 …"
 
@@ -1527,222 +1595,222 @@ msgstr "驱动:%1"
 msgid "PCIe link: %1"
 msgstr "PCIe 连接:%1"
 
-#: package/contents/ui/Hardware.js:234 package/contents/ui/Hardware.js:407
-#: package/contents/ui/Hardware.js:408
+#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:415
+#: package/contents/ui/Hardware.js:416
 msgid "Fan %1"
 msgstr "风扇 %1"
 
-#: package/contents/ui/Hardware.js:265
+#: package/contents/ui/Hardware.js:273
 msgid "No fan sensors were found. Hardware Tiles can set up the sensor support for you: it installs the package “%1” and detects the sensor chip of your mainboard. You will be asked for your password."
 msgstr "未找到风扇传感器。Hardware Tiles 可以为您设置传感器支持:安装软件包“%1”并检测主板的传感器芯片。系统会要求您输入密码。"
 
-#: package/contents/ui/Hardware.js:267
+#: package/contents/ui/Hardware.js:275
 msgid "No fan sensors were found. Hardware Tiles can detect the sensor chip of your mainboard and load its driver. You will be asked for your password."
 msgstr "未找到风扇传感器。Hardware Tiles 可以检测主板的传感器芯片并加载其驱动。系统会要求您输入密码。"
 
-#: package/contents/ui/Hardware.js:270
+#: package/contents/ui/Hardware.js:278
 msgid "No fan sensors were found. On this system, programs are installed differently (image-based system): add “lm-sensors”, run “sudo sensors-detect” once and restart – more in the README under “Mainboard sensors”."
 msgstr "未找到风扇传感器。此系统的程序安装方式不同(基于镜像的系统):请添加“lm-sensors”,运行一次“sudo sensors-detect”并重启 – 详见 README 中的“Mainboard sensors”。"
 
-#: package/contents/ui/Hardware.js:271
+#: package/contents/ui/Hardware.js:279
 msgid "No fan sensors were found. Install “lm-sensors” with your software center, run “sudo sensors-detect” once and restart – more in the README under “Mainboard sensors”."
 msgstr "未找到风扇传感器。请通过软件中心安装“lm-sensors”,运行一次“sudo sensors-detect”并重启 – 详见 README 中的“Mainboard sensors”。"
 
-#: package/contents/ui/Hardware.js:280
+#: package/contents/ui/Hardware.js:288
 msgid "Graphics card – details"
 msgstr "显卡 – 详细信息"
 
-#: package/contents/ui/Hardware.js:280
+#: package/contents/ui/Hardware.js:288
 msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "风扇与曲线、频率、降频、视频编码 …"
 
-#: package/contents/ui/Hardware.js:281 package/contents/ui/Hardware.js:343
+#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
 msgid "Processor"
 msgstr "处理器"
 
-#: package/contents/ui/Hardware.js:281
+#: package/contents/ui/Hardware.js:289
 msgid "Temperature and usage"
 msgstr "温度和负载"
 
-#: package/contents/ui/Hardware.js:282
+#: package/contents/ui/Hardware.js:290
 msgid "Used and total, swap space"
 msgstr "已用和总量、交换空间"
 
-#: package/contents/ui/Hardware.js:283
+#: package/contents/ui/Hardware.js:291
 msgid "SSDs & drives"
 msgstr "SSD 与驱动器"
 
-#: package/contents/ui/Hardware.js:283
+#: package/contents/ui/Hardware.js:291
 msgid "NVMe temperatures, disk space"
 msgstr "NVMe 温度、磁盘空间"
 
-#: package/contents/ui/Hardware.js:284
+#: package/contents/ui/Hardware.js:292
 msgid "Mainboard & fans"
 msgstr "主板与风扇"
 
-#: package/contents/ui/Hardware.js:284
+#: package/contents/ui/Hardware.js:292
 msgid "Case temperature, fan speeds, mainboard battery"
 msgstr "机箱温度、风扇转速、主板电池"
 
-#: package/contents/ui/Hardware.js:285
+#: package/contents/ui/Hardware.js:293
 msgid "Network"
 msgstr "网络"
 
-#: package/contents/ui/Hardware.js:285
+#: package/contents/ui/Hardware.js:293
 msgid "Download and upload"
 msgstr "下载与上传"
 
-#: package/contents/ui/Hardware.js:287
+#: package/contents/ui/Hardware.js:295
 msgid "GPU comparison"
 msgstr "GPU 对比"
 
-#: package/contents/ui/Hardware.js:287
+#: package/contents/ui/Hardware.js:295
 msgid "Temperature, load, power and VRAM of all cards in shared tiles"
 msgstr "所有显卡的温度、负载、功耗和显存显示在共同磁贴中"
 
-#: package/contents/ui/Hardware.js:324
+#: package/contents/ui/Hardware.js:332
 msgid "Mainboard battery"
 msgstr "主板电池"
 
-#: package/contents/ui/Hardware.js:342
+#: package/contents/ui/Hardware.js:350
 msgid "Mainboard"
 msgstr "主板"
 
-#: package/contents/ui/Hardware.js:344
+#: package/contents/ui/Hardware.js:352
 msgid "SSD"
 msgstr "SSD"
 
-#: package/contents/ui/Hardware.js:345
+#: package/contents/ui/Hardware.js:353
 msgid "Chipset / ACPI"
 msgstr "芯片组 / ACPI"
 
-#: package/contents/ui/Hardware.js:346
+#: package/contents/ui/Hardware.js:354
 msgid "Memory module"
 msgstr "内存模块"
 
-#: package/contents/ui/Hardware.js:347
+#: package/contents/ui/Hardware.js:355
 msgid "Hard disk"
 msgstr "硬盘"
 
-#: package/contents/ui/Hardware.js:348
+#: package/contents/ui/Hardware.js:356
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: package/contents/ui/Hardware.js:349
+#: package/contents/ui/Hardware.js:357
 msgid "Power supply"
 msgstr "电源"
 
-#: package/contents/ui/Hardware.js:386
+#: package/contents/ui/Hardware.js:394
 msgid "Voltage %1"
 msgstr "电压 %1"
 
-#: package/contents/ui/Hardware.js:407 package/contents/ui/NvidiaKeys.js:68
+#: package/contents/ui/Hardware.js:415 package/contents/ui/NvidiaKeys.js:68
 #: package/contents/ui/Reader.qml:72
 msgid "RPM"
 msgstr "转/分"
 
-#: package/contents/ui/Hardware.js:414
+#: package/contents/ui/Hardware.js:422
 msgid "Voltages"
 msgstr "电压"
 
-#: package/contents/ui/Hardware.js:415
+#: package/contents/ui/Hardware.js:423
 msgid "Temperatures"
 msgstr "温度"
 
-#: package/contents/ui/Hardware.js:416
+#: package/contents/ui/Hardware.js:424
 msgid "Fans"
 msgstr "风扇"
 
-#: package/contents/ui/Hardware.js:475
+#: package/contents/ui/Hardware.js:483
 msgid "GPU hotspot"
 msgstr "GPU 热点"
 
-#: package/contents/ui/Hardware.js:497 package/contents/ui/Hardware.js:514
-#: package/contents/ui/Hardware.js:529
+#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:522
+#: package/contents/ui/Hardware.js:537
 msgid "GPU fan"
 msgstr "GPU 风扇"
 
-#: package/contents/ui/Hardware.js:501
+#: package/contents/ui/Hardware.js:509
 msgid "GPU fan speed"
 msgstr "GPU 风扇转速"
 
-#: package/contents/ui/Hardware.js:504
+#: package/contents/ui/Hardware.js:512
 msgid "GPU fan %1"
 msgstr "GPU 风扇 %1"
 
-#: package/contents/ui/Hardware.js:507 package/contents/ui/Hardware.js:517
-#: package/contents/ui/Hardware.js:520 package/contents/ui/Hardware.js:530
+#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
+#: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:538
 #: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:127
 #: package/contents/ui/SourceEditor.qml:79
 msgid "GPU clock"
 msgstr "GPU 频率"
 
-#: package/contents/ui/Hardware.js:508 package/contents/ui/Hardware.js:518
+#: package/contents/ui/Hardware.js:516 package/contents/ui/Hardware.js:526
 #: package/contents/ui/NvidiaKeys.js:36
 msgid "Memory clock"
 msgstr "显存频率"
 
-#: package/contents/ui/Hardware.js:509
+#: package/contents/ui/Hardware.js:517
 msgid "Video encoding"
 msgstr "视频编码"
 
-#: package/contents/ui/Hardware.js:510
+#: package/contents/ui/Hardware.js:518
 msgid "Video decoding"
 msgstr "视频解码"
 
-#: package/contents/ui/Hardware.js:512
+#: package/contents/ui/Hardware.js:520
 msgid "Performance level"
 msgstr "性能级别"
 
-#: package/contents/ui/Hardware.js:521 package/contents/ui/Reader.qml:127
+#: package/contents/ui/Hardware.js:529 package/contents/ui/Reader.qml:127
 #: package/contents/ui/SourceEditor.qml:80
 msgid "3D load"
 msgstr "3D 负载"
 
-#: package/contents/ui/Hardware.js:522 package/contents/ui/Reader.qml:127
+#: package/contents/ui/Hardware.js:530 package/contents/ui/Reader.qml:127
 #: package/contents/ui/SourceEditor.qml:80
 msgid "Video load"
 msgstr "视频负载"
 
-#: package/contents/ui/Hardware.js:523 package/contents/ui/Reader.qml:127
+#: package/contents/ui/Hardware.js:531 package/contents/ui/Reader.qml:127
 #: package/contents/ui/SourceEditor.qml:81
 msgid "Graphics memory"
 msgstr "显存"
 
-#: package/contents/ui/Hardware.js:533
+#: package/contents/ui/Hardware.js:541
 msgid "Graphics card · PCIe"
 msgstr "显卡 · PCIe"
 
-#: package/contents/ui/Hardware.js:551
+#: package/contents/ui/Hardware.js:559
 msgid "Disk used"
 msgstr "磁盘已用"
 
-#: package/contents/ui/Hardware.js:556
+#: package/contents/ui/Hardware.js:564
 msgid "Case temperature"
 msgstr "机箱温度"
 
-#: package/contents/ui/Hardware.js:564
+#: package/contents/ui/Hardware.js:572
 msgid "Upload"
 msgstr "上传"
 
-#: package/contents/ui/main.qml:80
+#: package/contents/ui/main.qml:81
 msgid "Graphics card"
 msgstr "显卡"
 
-#: package/contents/ui/main.qml:81
+#: package/contents/ui/main.qml:82
 msgid "Graphics card %1 (not found)"
 msgstr "显卡 %1(未找到)"
 
-#: package/contents/ui/main.qml:82
+#: package/contents/ui/main.qml:83
 msgid "Graphics card %1"
 msgstr "显卡 %1"
 
-#: package/contents/ui/main.qml:401
+#: package/contents/ui/main.qml:515
 msgid "Undo last move (%1 step)"
 msgid_plural "Undo last move (%1 steps)"
 msgstr[0] "撤销上次移动(还剩 %1 步)"
 
-#: package/contents/ui/main.qml:401
+#: package/contents/ui/main.qml:515
 msgid "Undo last move"
 msgstr "撤销上次移动"
 
@@ -2211,92 +2279,92 @@ msgstr "正常 · 警告自 %1 起。"
 msgid "In the normal range · critical from %1."
 msgstr "正常 · 严重自 %1 起。"
 
-#: package/contents/ui/SetupWizard.qml:113
+#: package/contents/ui/SetupWizard.qml:117
 msgid "Set up Hardware Tiles"
 msgstr "设置 Hardware Tiles"
 
-#: package/contents/ui/SetupWizard.qml:118
+#: package/contents/ui/SetupWizard.qml:122
 msgid "Step %1 of 2"
 msgstr "第 %1 步,共 2 步"
 
-#: package/contents/ui/SetupWizard.qml:147
+#: package/contents/ui/SetupWizard.qml:151
 msgid "Which graphics cards should the widget show?"
 msgstr "小部件应显示哪些显卡?"
 
-#: package/contents/ui/SetupWizard.qml:148
+#: package/contents/ui/SetupWizard.qml:152
 msgid "Which graphics card should the widget show?"
 msgstr "小部件应显示哪块显卡?"
 
-#: package/contents/ui/SetupWizard.qml:156
+#: package/contents/ui/SetupWizard.qml:160
 msgid "You can choose several cards – each then gets its own colour-coded section."
 msgstr "可以选择多块显卡 – 每块显卡将获得带颜色标记的独立分区。"
 
-#: package/contents/ui/SetupWizard.qml:157
+#: package/contents/ui/SetupWizard.qml:161
 msgid "All tile values will then refer to this card."
 msgstr "所有磁贴的数值都将指向此显卡。"
 
-#: package/contents/ui/SetupWizard.qml:166
+#: package/contents/ui/SetupWizard.qml:170
 msgid "Searching for graphics cards …"
 msgstr "正在搜索显卡 …"
 
-#: package/contents/ui/SetupWizard.qml:173
+#: package/contents/ui/SetupWizard.qml:177
 msgid "No supported graphics card found. You can still continue and show CPU, RAM & co."
 msgstr "未找到受支持的显卡。您仍可继续并显示 CPU、内存等。"
 
-#: package/contents/ui/SetupWizard.qml:234
+#: package/contents/ui/SetupWizard.qml:238
 msgid "PCI %1 · driver %2"
 msgstr "PCI %1 · 驱动 %2"
 
-#: package/contents/ui/SetupWizard.qml:266
+#: package/contents/ui/SetupWizard.qml:270
 msgid "Note: the VRAM temperature of NVIDIA cards needs the gddr6 service (instructions: folder “gddr6-service” in the Hardware Tiles directory). Without it this tile is left out."
 msgstr "注意:NVIDIA 显卡的显存温度需要 gddr6 服务(说明:Hardware Tiles 文件夹中的“gddr6-service”)。没有该服务时不显示此磁贴。"
 
-#: package/contents/ui/SetupWizard.qml:278
+#: package/contents/ui/SetupWizard.qml:282
 msgid "What should be shown besides the graphics card?"
 msgstr "除显卡外还要显示什么?"
 
-#: package/contents/ui/SetupWizard.qml:329
+#: package/contents/ui/SetupWizard.qml:333
 msgid "%1 graphics cards – basic values"
 msgstr "%1 块显卡 – 主要数值"
 
-#: package/contents/ui/SetupWizard.qml:330
+#: package/contents/ui/SetupWizard.qml:334
 msgid "Graphics card – basic values"
 msgstr "显卡 – 主要数值"
 
-#: package/contents/ui/SetupWizard.qml:330
+#: package/contents/ui/SetupWizard.qml:334
 msgid "No graphics card"
 msgstr "无显卡"
 
-#: package/contents/ui/SetupWizard.qml:331
+#: package/contents/ui/SetupWizard.qml:335
 msgid "one section per card with temperatures, load, power, VRAM, PCIe"
 msgstr "每块显卡一个分区,包含温度、负载、功耗、显存、PCIe"
 
-#: package/contents/ui/SetupWizard.qml:335
+#: package/contents/ui/SetupWizard.qml:339
 msgid "the driver reports no measured values"
 msgstr "驱动程序不提供测量值"
 
-#: package/contents/ui/SetupWizard.qml:336
+#: package/contents/ui/SetupWizard.qml:340
 msgid "Only the selected areas are shown"
 msgstr "仅显示所选项目"
 
-#: package/contents/ui/SetupWizard.qml:348
+#: package/contents/ui/SetupWizard.qml:352
 msgid "Graphics cards – details (for each card)"
 msgstr "显卡 – 详细信息(每块显卡)"
 
-#: package/contents/ui/SetupWizard.qml:365
+#: package/contents/ui/SetupWizard.qml:369
 msgid "Results in %1 tile – you can change the arrangement and details at any time later."
 msgid_plural "Results in %1 tiles – you can change the arrangement and details at any time later."
 msgstr[0] "将创建 %1 个磁贴 – 排列和细节可随时更改。"
 
-#: package/contents/ui/SetupWizard.qml:384
+#: package/contents/ui/SetupWizard.qml:388
 msgid "Back"
 msgstr "返回"
 
-#: package/contents/ui/SetupWizard.qml:392
+#: package/contents/ui/SetupWizard.qml:396
 msgid "Next"
 msgstr "下一步"
 
-#: package/contents/ui/SetupWizard.qml:399
+#: package/contents/ui/SetupWizard.qml:403
 msgid "Finish"
 msgstr "完成"
 

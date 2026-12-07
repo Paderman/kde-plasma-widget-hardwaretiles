@@ -75,10 +75,13 @@ function parse(out) {
                 // sensor and no own video memory
                 integrated: vid === "0x8086" && /^(0000:)?00:/.test(f[1]),
                 name: n.name || (f[7] || f[1]), info: n.info,
+                // the same in any slot (HardwareChange.js); older discovery: from the names
+                ident: f[9] || [vid, f[7], f[8]].join(":"),
                 supported: supportedDrivers.indexOf(drv) >= 0
             });
         } else if (f[0] === "NVME" && f.length >= 3) {
-            hw.nvmes.push({ addr: f[1], model: f[2], chip: "nvme-pci-" + lmPci(f[1]) });
+            hw.nvmes.push({ addr: f[1], model: f[2], chip: "nvme-pci-" + lmPci(f[1]),
+                            ident: f[2] + "|" + (f[3] || "") });
         } else if (f[0] === "GDDR6") {
             hw.gddr6 = f[1] === "1";
         } else if (f[0] === "POWER") {

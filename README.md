@@ -29,6 +29,9 @@ PCIe link and a self-learning fan curve – plus CPU, memory, SSDs and fans, as 
   video encoder/decoder, throttling reason, performance level, PCIe link
   (incl. whether card or slot limits it) – NVIDIA via `nvidia-smi`, AMD/Intel via ksystemstats
 - **Several graphics cards**: one colour-coded section per card, comparison tiles
+- **Notices hardware changes**: a graphics card moved to another slot, or SSDs whose PCI address changed with it –
+  the tiles follow them by themselves (with undo). A new or replaced card, a new SSD or a removed device:
+  the widget asks whether to add, move or remove the tiles
 - **Fan curve** that learns from real measurements and is kept across restarts
 - **Measured GPU fan speeds** (RPM, per fan) – if a fan stands still although the card needs it, the tile
   turns red; if it runs clearly slower than the others, orange – each with one notification.

@@ -30,6 +30,9 @@ als Ringe, Balken und Verlaufsgraphen.
   Video-Kodierung/-Dekodierung, Grund der Taktbremse, Leistungsstufe, PCIe-Verbindung
   (inkl. ob Karte oder Slot begrenzt) – NVIDIA über `nvidia-smi`, AMD/Intel über ksystemstats
 - **Mehrere Grafikkarten**: je Karte ein farbig markierter Abschnitt, Vergleichskacheln
+- **Erkennt Umbauten**: Grafikkarte in einen anderen Steckplatz gesteckt, oder SSDs, deren PCI-Adresse sich dadurch
+  geändert hat – die Kacheln folgen von selbst (mit Rückgängig). Neue oder getauschte Karte, neue SSD oder ausgebautes
+  Gerät: Das Widget fragt, ob es die Kacheln hinzufügen, umstellen oder entfernen soll
 - **Lüfterkurve**, die aus echten Messwerten lernt und Neustarts übersteht
 - **Gemessene GPU-Lüfterdrehzahl** (U/min, je Lüfter) – steht ein Lüfter still, obwohl die Karte ihn
   braucht, wird die Kachel rot; dreht er deutlich langsamer als die anderen, orange – jeweils mit einer Benachrichtigung.

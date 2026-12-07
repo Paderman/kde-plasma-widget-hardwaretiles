@@ -3,9 +3,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Hardware discovery for Hardware Tiles. Tab separated lines:
 #   GPU   <pci addr> <vendor id> <driver> <drm card no|-> <nvidia-smi index|-1> <Vendor> <Device> <SVendor>
+#         <identity: vendor:device:subsystem vendor:subsystem device ids – the same in any slot>
 #   GPUCAP <pci addr> <comma list of what the kernel driver reports: temp1 temp2
 #          temp3 fan1 power busy vram sclk mclk>   (not for NVIDIA – nvidia-smi)
-#   NVME  <pci addr> <model>
+#   NVME  <pci addr> <model> <checksum of the serial number>
 #   GDDR6 <1 if /run/gddr6/vram exists, else 0>
 #   POWER <1 if the power service publishes /run/hardwaretiles-power/cpu, else 0>
 #   NVFANS <nvidia-smi index> <number of fans whose speed the driver reports>
@@ -48,7 +49,8 @@ for d in /sys/bus/pci/devices/*; do
         dev=$(printf '%s\n' "$info" | sed -n 's/^Device:[[:space:]]*//p' | head -1)
         svend=$(printf '%s\n' "$info" | sed -n 's/^SVendor:[[:space:]]*//p' | head -1)
     fi
-    echo "GPU$T$addr$T$vid$T$drv$T$card$T$nvi$T$vend$T$dev$T$svend"
+    ident="$vid:$(cat "$d/device" 2>/dev/null):$(cat "$d/subsystem_vendor" 2>/dev/null):$(cat "$d/subsystem_device" 2>/dev/null)"
+    echo "GPU$T$addr$T$vid$T$drv$T$card$T$nvi$T$vend$T$dev$T$svend$T$ident"
     # what the driver really offers: old or integrated cards (radeon, nouveau, APUs)
     # often have no temperature sensor, no own memory or no load value
     if [ "$nvi" = "-1" ]; then
@@ -74,7 +76,12 @@ for n in /sys/class/nvme/nvme*; do
     [ -e "$n/device" ] || continue
     addr=$(basename "$(readlink -f "$n/device")")
     model=$(sed 's/[[:space:]]*$//' "$n/model" 2>/dev/null)
-    echo "NVME$T$addr$T$model"
+    # tells two SSDs of the same model apart; only a checksum – the serial
+    # number itself never leaves the computer (e.g. in a hardware report)
+    serial=$(sed 's/^[[:space:]]*//; s/[[:space:]]*$//' "$n/serial" 2>/dev/null)
+    sid=""
+    [ -n "$serial" ] && sid=$(printf '%s' "$serial" | cksum | cut -d' ' -f1)
+    echo "NVME$T$addr$T$model$T$sid"
 done
 
 if [ -e /run/gddr6/vram ]; then echo "GDDR6${T}1"; else echo "GDDR6${T}0"; fi

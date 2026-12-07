@@ -9,6 +9,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import "Hardware.js" as Hardware
+import "HardwareChange.js" as HardwareChange
 
 Item {
     id: full
@@ -593,12 +594,87 @@ Item {
             Plasmoid.configuration.updateDismissed = Plasmoid.configuration.updateLatest
     }
 
+    // graphics card or SSD moved, added or removed (main.qml, checkHardware):
+    // first what was adjusted already, then the questions one at a time
+    Kirigami.InlineMessage {
+        id: hwBanner
+        readonly property var q: root.hwMoved ? null : root.hwQuestion
+        readonly property bool sameMaker: q !== null && q.type === "swap" && HardwareChange.sameMaker(q.from, q.to)
+        function pci(a) { return String(a || "").replace(/^0000:/, ""); }
+        anchors {
+            left: parent.left; right: parent.right; margins: full.gap
+            top: banner.visible ? banner.bottom : parent.top
+        }
+        // not while the settings show a preview: an answer would change the tiles behind their back
+        visible: !root.needsSetup && !root.previewing && (root.hwMoved !== null || root.hwQuestion !== null)
+        type: q ? Kirigami.MessageType.Information : Kirigami.MessageType.Positive
+        icon.source: "hwinfo"
+        text: {
+            if (root.hwMoved)
+                return i18n("Hardware moved – the tiles now follow it: %1", root.hwMoved.text)
+                    + (root.hwMoved.uncertain ? " " + i18n("Identical devices cannot be told apart – please check that each section shows the right one.") : "");
+            if (!q) return "";
+            switch (q.type) {
+            case "swap":
+                return sameMaker
+                    ? i18n("Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. Move the tiles to the new card?",
+                           q.from.name, pci(q.from.addr), q.to.name, pci(q.to.addr))
+                    : i18n("Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. It reports other values – make new tiles for it?",
+                           q.from.name, pci(q.from.addr), q.to.name, pci(q.to.addr));
+            case "addGpu":
+                return i18n("New graphics card found: %1 (PCI %2). Add tiles for it?", q.dev.name, pci(q.dev.addr));
+            case "addNvme":
+                return i18n("New SSD found: %1. Add a temperature tile for it?", q.dev.name);
+            case "removeGpu":
+                return i18np("Graphics card no longer found: %2 (PCI %3). Remove its tile?",
+                             "Graphics card no longer found: %2 (PCI %3). Remove its %1 tiles?", q.count, q.dev.name, pci(q.dev.addr));
+            case "removeNvme":
+                return i18np("SSD no longer found: %2. Remove its tile?",
+                             "SSD no longer found: %2. Remove its %1 tiles?", q.count, q.dev.name);
+            }
+            return "";
+        }
+        actions: [
+            Kirigami.Action {
+                visible: root.hwMoved !== null
+                text: i18n("Undo")
+                icon.name: "edit-undo"
+                onTriggered: root.undoHardwareMove()
+            },
+            Kirigami.Action {
+                visible: root.hwMoved !== null
+                text: i18n("OK")
+                icon.name: "dialog-ok"
+                onTriggered: root.hwMoved = null
+            },
+            Kirigami.Action {
+                visible: hwBanner.q !== null
+                text: !hwBanner.q ? ""
+                    : hwBanner.q.type === "swap" ? (hwBanner.sameMaker ? i18n("Move tiles") : i18n("Make new tiles"))
+                    : hwBanner.q.type === "addGpu" ? i18n("Add tiles")
+                    : hwBanner.q.type === "addNvme" ? i18n("Add tile")
+                    : i18n("Remove")
+                icon.name: hwBanner.q && /^remove/.test(hwBanner.q.type) ? "edit-delete" : "dialog-ok"
+                onTriggered: root.answerHardware(true)
+            },
+            Kirigami.Action {
+                visible: hwBanner.q !== null
+                text: !hwBanner.q ? ""
+                    : hwBanner.q.type === "swap" ? i18n("No")
+                    : /^add/.test(hwBanner.q.type) ? i18n("Ignore")
+                    : i18n("Keep")
+                icon.name: "dialog-cancel"
+                onTriggered: root.answerHardware(false)
+            }
+        ]
+    }
+
     // shown while the "Edit tiles" mode is on
     Kirigami.InlineMessage {
         id: editBanner
         anchors {
             left: parent.left; right: parent.right; margins: full.gap
-            top: banner.visible ? banner.bottom : parent.top
+            top: hwBanner.visible ? hwBanner.bottom : banner.visible ? banner.bottom : parent.top
         }
         visible: full.editing
         type: Kirigami.MessageType.Positive
@@ -631,6 +707,7 @@ Item {
         anchors.fill: parent
         anchors.margins: full.gap
         anchors.topMargin: full.gap + (banner.visible ? banner.height + full.gap : 0)
+                           + (hwBanner.visible ? hwBanner.height + full.gap : 0)
                            + (editBanner.visible ? editBanner.height + full.gap : 0)
         contentWidth: availableWidth
         QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff

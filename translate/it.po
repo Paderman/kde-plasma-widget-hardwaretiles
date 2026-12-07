@@ -21,11 +21,11 @@ msgstr ""
 msgid "Sensors"
 msgstr "Sensori"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1184
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1261
 msgid "Notifications"
 msgstr "Notifiche"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1153
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1230
 msgid "Appearance"
 msgstr "Aspetto"
 
@@ -56,7 +56,7 @@ msgstr "Riavvia"
 
 #: package/contents/ui/ConfigAbout.qml:70
 #: package/contents/ui/ConfigProfiles.qml:159
-#: package/contents/ui/SetupWizard.qml:378
+#: package/contents/ui/SetupWizard.qml:382
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -120,7 +120,7 @@ msgstr "Non è ancora stata pubblicata alcuna versione."
 msgid "GitHub could not be reached (%1)."
 msgstr "Impossibile raggiungere GitHub (%1)."
 
-#: package/contents/ui/ConfigAbout.qml:165 package/contents/ui/FullView.qml:587
+#: package/contents/ui/ConfigAbout.qml:165 package/contents/ui/FullView.qml:588
 msgid "Open download page"
 msgstr "Apri la pagina di download"
 
@@ -323,17 +323,17 @@ msgid "Tile style:"
 msgstr "Stile dei riquadri:"
 
 #: package/contents/ui/ConfigAppearance.qml:110
-#: package/contents/ui/FullView.qml:1050
+#: package/contents/ui/FullView.qml:1127
 msgid "Glass (subtle)"
 msgstr "Vetro (discreto)"
 
 #: package/contents/ui/ConfigAppearance.qml:111
-#: package/contents/ui/FullView.qml:1051
+#: package/contents/ui/FullView.qml:1128
 msgid "Filled"
 msgstr "Pieno"
 
 #: package/contents/ui/ConfigAppearance.qml:112
-#: package/contents/ui/FullView.qml:1052
+#: package/contents/ui/FullView.qml:1129
 msgid "Outline (accent colour)"
 msgstr "Contorno (colore d'accento)"
 
@@ -440,17 +440,17 @@ msgid "Sections per graphics card:"
 msgstr "Sezioni per scheda grafica:"
 
 #: package/contents/ui/ConfigAppearance.qml:246
-#: package/contents/ui/FullView.qml:1061
+#: package/contents/ui/FullView.qml:1138
 msgid "From two graphics cards"
 msgstr "Da due schede grafiche"
 
 #: package/contents/ui/ConfigAppearance.qml:247
-#: package/contents/ui/FullView.qml:1062
+#: package/contents/ui/FullView.qml:1139
 msgid "Always (even with one card)"
 msgstr "Sempre (anche con una scheda)"
 
 #: package/contents/ui/ConfigAppearance.qml:248
-#: package/contents/ui/FullView.qml:1063
+#: package/contents/ui/FullView.qml:1140
 msgid "Never (several cards: coloured edge)"
 msgstr "Mai (più schede: bordo colorato)"
 
@@ -614,7 +614,7 @@ msgid "The view before the last profile was loaded can be restored."
 msgstr "La vista precedente all’ultimo caricamento di un profilo si può ripristinare."
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1096
+#: package/contents/ui/FullView.qml:1173
 msgid "Undo profile change"
 msgstr "Annulla cambio di profilo"
 
@@ -689,22 +689,22 @@ msgid "Exported files can be imported on another computer. Tiles of a graphics c
 msgstr "I file esportati si possono importare su un altro computer. I riquadri di una scheda grafica che quel computer non ha passano a una scheda dello stesso produttore; le curve delle ventole apprese non fanno parte del profilo."
 
 #: package/contents/ui/ConfigSensors.qml:43
-#: package/contents/ui/FullView.qml:1157
+#: package/contents/ui/FullView.qml:1234
 msgid "Ring"
 msgstr "Anello"
 
 #: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1162
+#: package/contents/ui/FullView.qml:1239
 msgid "Bar"
 msgstr "Barra"
 
 #: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1167
+#: package/contents/ui/FullView.qml:1244
 msgid "History graph"
 msgstr "Grafico cronologico"
 
 #: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1172
+#: package/contents/ui/FullView.qml:1249
 msgid "Value only"
 msgstr "Solo valore"
 
@@ -852,12 +852,12 @@ msgid "Label (empty = automatic)"
 msgstr "Etichetta (vuota = automatica)"
 
 #: package/contents/ui/ConfigSensors.qml:478
-#: package/contents/ui/FullView.qml:876
+#: package/contents/ui/FullView.qml:953
 msgid "Move up"
 msgstr "Sposta su"
 
 #: package/contents/ui/ConfigSensors.qml:484
-#: package/contents/ui/FullView.qml:880
+#: package/contents/ui/FullView.qml:957
 msgid "Move down"
 msgstr "Sposta giù"
 
@@ -866,6 +866,7 @@ msgid "Duplicate"
 msgstr "Duplica"
 
 #: package/contents/ui/ConfigSensors.qml:499
+#: package/contents/ui/FullView.qml:656
 msgid "Remove"
 msgstr "Rimuovi"
 
@@ -916,7 +917,7 @@ msgid "Style:"
 msgstr "Stile:"
 
 #: package/contents/ui/ConfigSensors.qml:625
-#: package/contents/ui/FullView.qml:1177
+#: package/contents/ui/FullView.qml:1254
 msgid "Double width"
 msgstr "Doppia larghezza"
 
@@ -1028,7 +1029,7 @@ msgid "Template …"
 msgstr "Modello …"
 
 #: package/contents/ui/ConfigSensors.qml:883
-#: package/contents/ui/FullView.qml:1307
+#: package/contents/ui/FullView.qml:1390
 msgid "Mainboard & other sensors"
 msgstr "Scheda madre e altri sensori"
 
@@ -1037,9 +1038,9 @@ msgid "GPU comparison: temperature (ring)"
 msgstr "Confronto GPU: temperatura (anello)"
 
 #: package/contents/ui/ConfigSensors.qml:910
-#: package/contents/ui/Hardware.js:308 package/contents/ui/Hardware.js:313
-#: package/contents/ui/Hardware.js:467 package/contents/ui/Hardware.js:474
-#: package/contents/ui/Hardware.js:490 package/contents/ui/NvidiaKeys.js:22
+#: package/contents/ui/Hardware.js:316 package/contents/ui/Hardware.js:321
+#: package/contents/ui/Hardware.js:475 package/contents/ui/Hardware.js:482
+#: package/contents/ui/Hardware.js:498 package/contents/ui/NvidiaKeys.js:22
 msgid "GPU temperature"
 msgstr "Temperatura GPU"
 
@@ -1048,9 +1049,9 @@ msgid "GPU comparison: load (graph)"
 msgstr "Confronto GPU: carico (grafico)"
 
 #: package/contents/ui/ConfigSensors.qml:915
-#: package/contents/ui/Hardware.js:309 package/contents/ui/Hardware.js:314
-#: package/contents/ui/Hardware.js:470 package/contents/ui/Hardware.js:477
-#: package/contents/ui/Hardware.js:483 package/contents/ui/Hardware.js:491
+#: package/contents/ui/Hardware.js:317 package/contents/ui/Hardware.js:322
+#: package/contents/ui/Hardware.js:478 package/contents/ui/Hardware.js:485
+#: package/contents/ui/Hardware.js:491 package/contents/ui/Hardware.js:499
 #: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:127
 #: package/contents/ui/SourceEditor.qml:79
 msgid "GPU load"
@@ -1061,14 +1062,14 @@ msgid "GPU comparison: power (bar)"
 msgstr "Confronto GPU: consumo (barra)"
 
 #: package/contents/ui/ConfigSensors.qml:920
-#: package/contents/ui/Hardware.js:310 package/contents/ui/Hardware.js:315
-#: package/contents/ui/Hardware.js:471 package/contents/ui/Hardware.js:478
-#: package/contents/ui/Hardware.js:485
+#: package/contents/ui/Hardware.js:318 package/contents/ui/Hardware.js:323
+#: package/contents/ui/Hardware.js:479 package/contents/ui/Hardware.js:486
+#: package/contents/ui/Hardware.js:493
 msgid "GPU power"
 msgstr "Consumo GPU"
 
 #: package/contents/ui/ConfigSensors.qml:922
-#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:515
+#: package/contents/ui/Hardware.js:513 package/contents/ui/Hardware.js:523
 msgid "GPU fan curve"
 msgstr "Curva delle ventole GPU"
 
@@ -1077,7 +1078,7 @@ msgid "VRAM temperature (gddr6, NVIDIA)"
 msgstr "Temperatura VRAM (gddr6, NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:923
-#: package/contents/ui/Hardware.js:469 package/contents/ui/Hardware.js:476
+#: package/contents/ui/Hardware.js:477 package/contents/ui/Hardware.js:484
 msgid "VRAM temperature"
 msgstr "Temperatura VRAM"
 
@@ -1086,9 +1087,9 @@ msgid "VRAM used / total (NVIDIA)"
 msgstr "VRAM usata / totale (NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:924
-#: package/contents/ui/Hardware.js:311 package/contents/ui/Hardware.js:316
-#: package/contents/ui/Hardware.js:472 package/contents/ui/Hardware.js:479
-#: package/contents/ui/Hardware.js:492 package/contents/ui/NvidiaKeys.js:38
+#: package/contents/ui/Hardware.js:319 package/contents/ui/Hardware.js:324
+#: package/contents/ui/Hardware.js:480 package/contents/ui/Hardware.js:487
+#: package/contents/ui/Hardware.js:500 package/contents/ui/NvidiaKeys.js:38
 msgid "VRAM used"
 msgstr "VRAM usata"
 
@@ -1097,7 +1098,7 @@ msgid "GPU throttling (NVIDIA)"
 msgstr "Limitazione GPU (NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:925
-#: package/contents/ui/Hardware.js:511 package/contents/ui/NvidiaKeys.js:42
+#: package/contents/ui/Hardware.js:519 package/contents/ui/NvidiaKeys.js:42
 msgid "Throttling"
 msgstr "Limitazione"
 
@@ -1106,7 +1107,7 @@ msgid "CPU temperature (max.)"
 msgstr "Temperatura CPU (max.)"
 
 #: package/contents/ui/ConfigSensors.qml:926
-#: package/contents/ui/Hardware.js:538
+#: package/contents/ui/Hardware.js:546
 msgid "CPU temperature"
 msgstr "Temperatura CPU"
 
@@ -1115,7 +1116,7 @@ msgid "CPU power (power service)"
 msgstr "Consumo CPU (servizio consumi)"
 
 #: package/contents/ui/ConfigSensors.qml:927
-#: package/contents/ui/Hardware.js:540
+#: package/contents/ui/Hardware.js:548
 msgid "CPU power"
 msgstr "Consumo CPU"
 
@@ -1124,12 +1125,12 @@ msgid "CPU usage (graph)"
 msgstr "Utilizzo CPU (grafico)"
 
 #: package/contents/ui/ConfigSensors.qml:928
-#: package/contents/ui/Hardware.js:541
+#: package/contents/ui/Hardware.js:549
 msgid "CPU load"
 msgstr "Carico CPU"
 
 #: package/contents/ui/ConfigSensors.qml:929
-#: package/contents/ui/Hardware.js:282 package/contents/ui/Hardware.js:545
+#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:553
 msgid "Memory"
 msgstr "Memoria"
 
@@ -1138,7 +1139,7 @@ msgid "Network download"
 msgstr "Download di rete"
 
 #: package/contents/ui/ConfigSensors.qml:930
-#: package/contents/ui/Hardware.js:563
+#: package/contents/ui/Hardware.js:571
 msgid "Download"
 msgstr "Download"
 
@@ -1367,157 +1368,226 @@ msgstr "Livello medio."
 msgid "Power saving – the card has little to do right now."
 msgstr "Risparmio energetico – la scheda ha poco da fare al momento."
 
-#: package/contents/ui/FanCurve.qml:198
+#: package/contents/ui/FanCurve.qml:200
 msgid "So far only measured at %1 °C."
 msgstr "Finora misurata solo a %1 °C."
 
-#: package/contents/ui/FanCurve.qml:199
+#: package/contents/ui/FanCurve.qml:201
 msgid "So far only %1–%2 °C measured."
 msgstr "Finora misurati solo %1–%2 °C."
 
-#: package/contents/ui/FanCurve.qml:200
+#: package/contents/ui/FanCurve.qml:202
 msgid "The curve grows as the graphics card gets warmer, e.g. while gaming."
 msgstr "La curva cresce man mano che la scheda grafica si scalda, ad es. durante il gioco."
 
-#: package/contents/ui/FanCurve.qml:210
+#: package/contents/ui/FanCurve.qml:212
 msgid "No data from the sensors"
 msgstr "Nessun dato dai sensori"
 
-#: package/contents/ui/FanCurve.qml:210
+#: package/contents/ui/FanCurve.qml:212
 msgid "Collecting data points …"
 msgstr "Raccolta dei punti di misura …"
 
-#: package/contents/ui/FullView.qml:154
+#: package/contents/ui/FullView.qml:155
 msgid "Comparison"
 msgstr "Confronto"
 
-#: package/contents/ui/FullView.qml:156
+#: package/contents/ui/FullView.qml:157
 msgid "System"
 msgstr "Sistema"
 
-#: package/contents/ui/FullView.qml:570
+#: package/contents/ui/FullView.qml:571
 msgid "Should Hardware Tiles look for new versions once a week? It then connects to github.com – GitHub sees your IP address, as with any website visit; nothing else is sent. You can change this any time in the settings."
 msgstr "Hardware Tiles deve cercare nuove versioni una volta alla settimana? Per farlo si collega a github.com – GitHub vede l’indirizzo IP, come per ogni visita a un sito web; nient’altro viene inviato. La scelta si può cambiare in qualsiasi momento nelle impostazioni."
 
-#: package/contents/ui/FullView.qml:571
+#: package/contents/ui/FullView.qml:572
 msgid "Hardware Tiles %1 is available (installed: %2)."
 msgstr "Hardware Tiles %1 è disponibile (installata: %2)."
 
-#: package/contents/ui/FullView.qml:575
+#: package/contents/ui/FullView.qml:576
 msgid "Yes, check weekly"
 msgstr "Sì, controlla ogni settimana"
 
-#: package/contents/ui/FullView.qml:581
+#: package/contents/ui/FullView.qml:582
 msgid "No, thanks"
 msgstr "No, grazie"
 
-#: package/contents/ui/FullView.qml:606
-msgid "Drag a tile or use its arrows to move it within its section. Keyboard: the arrow keys choose a tile, Space picks it up and puts it down again – on “+” it opens the list. × or Delete removes a tile, + adds one. Changes are saved at once; Esc ends editing."
-msgstr "Trascina un riquadro o usa le sue frecce per spostarlo nella sua sezione. Tastiera: i tasti freccia scelgono un riquadro, Spazio lo prende e lo rilascia; su «+» apre l'elenco. × o Canc rimuove un riquadro, + ne aggiunge uno. Le modifiche vengono salvate subito; Esc termina la modifica."
+#: package/contents/ui/FullView.qml:614
+msgid "Hardware moved – the tiles now follow it: %1"
+msgstr "Hardware spostato – i riquadri ora lo seguono: %1"
 
-#: package/contents/ui/FullView.qml:610 package/contents/ui/FullView.qml:990
-#: package/contents/ui/main.qml:500
-msgid "Restore “%1”"
-msgstr "Ripristina «%1»"
+#: package/contents/ui/FullView.qml:615
+msgid "Identical devices cannot be told apart – please check that each section shows the right one."
+msgstr "I dispositivi identici non si possono distinguere – controlla che ogni sezione mostri quello giusto."
 
-#: package/contents/ui/FullView.qml:621
-msgid "Done"
-msgstr "Fatto"
+#: package/contents/ui/FullView.qml:620
+msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. Move the tiles to the new card?"
+msgstr "Scheda grafica sostituita? %1 (PCI %2) non viene più trovata, %3 (PCI %4) è nuova. Spostare i riquadri sulla nuova scheda?"
 
-#: package/contents/ui/FullView.qml:704 package/contents/ui/FullView.qml:741
+#: package/contents/ui/FullView.qml:622
+msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. It reports other values – make new tiles for it?"
+msgstr "Scheda grafica sostituita? %1 (PCI %2) non viene più trovata, %3 (PCI %4) è nuova. Fornisce altri valori – creare nuovi riquadri per lei?"
+
+#: package/contents/ui/FullView.qml:625
+msgid "New graphics card found: %1 (PCI %2). Add tiles for it?"
+msgstr "Nuova scheda grafica trovata: %1 (PCI %2). Aggiungere riquadri per lei?"
+
+#: package/contents/ui/FullView.qml:627
+msgid "New SSD found: %1. Add a temperature tile for it?"
+msgstr "Nuovo SSD trovato: %1. Aggiungere un riquadro della temperatura?"
+
+#: package/contents/ui/FullView.qml:629
+msgid "Graphics card no longer found: %2 (PCI %3). Remove its tile?"
+msgid_plural "Graphics card no longer found: %2 (PCI %3). Remove its %1 tiles?"
+msgstr[0] "Scheda grafica non più trovata: %2 (PCI %3). Rimuovere il suo riquadro?"
+msgstr[1] "Scheda grafica non più trovata: %2 (PCI %3). Rimuovere i suoi %1 riquadri?"
+
+#: package/contents/ui/FullView.qml:632
+msgid "SSD no longer found: %2. Remove its tile?"
+msgid_plural "SSD no longer found: %2. Remove its %1 tiles?"
+msgstr[0] "SSD non più trovato: %2. Rimuovere il suo riquadro?"
+msgstr[1] "SSD non più trovato: %2. Rimuovere i suoi %1 riquadri?"
+
+#: package/contents/ui/FullView.qml:640
+msgid "Undo"
+msgstr "Annulla"
+
+#: package/contents/ui/FullView.qml:646
+msgid "OK"
+msgstr "OK"
+
+#: package/contents/ui/FullView.qml:653
+msgid "Move tiles"
+msgstr "Sposta riquadri"
+
+#: package/contents/ui/FullView.qml:653
+msgid "Make new tiles"
+msgstr "Crea nuovi riquadri"
+
+#: package/contents/ui/FullView.qml:654
+msgid "Add tiles"
+msgstr "Aggiungi riquadri"
+
+#: package/contents/ui/FullView.qml:655 package/contents/ui/FullView.qml:781
+#: package/contents/ui/FullView.qml:818
 msgid "Add tile"
 msgstr "Aggiungi riquadro"
 
-#: package/contents/ui/FullView.qml:884
+#: package/contents/ui/FullView.qml:663
+msgid "No"
+msgstr "No"
+
+#: package/contents/ui/FullView.qml:664
+msgid "Ignore"
+msgstr "Ignora"
+
+#: package/contents/ui/FullView.qml:665
+msgid "Keep"
+msgstr "Mantieni"
+
+#: package/contents/ui/FullView.qml:682
+msgid "Drag a tile or use its arrows to move it within its section. Keyboard: the arrow keys choose a tile, Space picks it up and puts it down again – on “+” it opens the list. × or Delete removes a tile, + adds one. Changes are saved at once; Esc ends editing."
+msgstr "Trascina un riquadro o usa le sue frecce per spostarlo nella sua sezione. Tastiera: i tasti freccia scelgono un riquadro, Spazio lo prende e lo rilascia; su «+» apre l'elenco. × o Canc rimuove un riquadro, + ne aggiunge uno. Le modifiche vengono salvate subito; Esc termina la modifica."
+
+#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1067
+#: package/contents/ui/main.qml:614
+msgid "Restore “%1”"
+msgstr "Ripristina «%1»"
+
+#: package/contents/ui/FullView.qml:697
+msgid "Done"
+msgstr "Fatto"
+
+#: package/contents/ui/FullView.qml:961
 msgid "Move left"
 msgstr "Sposta a sinistra"
 
-#: package/contents/ui/FullView.qml:888
+#: package/contents/ui/FullView.qml:965
 msgid "Move right"
 msgstr "Sposta a destra"
 
-#: package/contents/ui/FullView.qml:902 package/contents/ui/FullView.qml:922
+#: package/contents/ui/FullView.qml:979 package/contents/ui/FullView.qml:999
 msgid "Remove tile"
 msgstr "Rimuovi riquadro"
 
-#: package/contents/ui/FullView.qml:984 package/contents/ui/main.qml:494
+#: package/contents/ui/FullView.qml:1061 package/contents/ui/main.qml:608
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 è disponibile – apri la pagina di download"
 
-#: package/contents/ui/FullView.qml:996
+#: package/contents/ui/FullView.qml:1073
 msgid "Finish editing"
 msgstr "Termina modifica"
 
-#: package/contents/ui/FullView.qml:996
+#: package/contents/ui/FullView.qml:1073
 msgid "Edit tiles"
 msgstr "Modifica riquadri"
 
-#: package/contents/ui/FullView.qml:1008 package/contents/ui/main.qml:512
+#: package/contents/ui/FullView.qml:1085 package/contents/ui/main.qml:626
 msgid "Restore original arrangement"
 msgstr "Ripristina disposizione originale"
 
-#: package/contents/ui/FullView.qml:1014 package/contents/ui/main.qml:518
+#: package/contents/ui/FullView.qml:1091 package/contents/ui/main.qml:632
 msgid "Straighten widget (rotated by %1°)"
 msgstr "Raddrizza il widget (ruotato di %1°)"
 
-#: package/contents/ui/FullView.qml:1020
+#: package/contents/ui/FullView.qml:1097
 msgid "Configure Hardware Tiles …"
 msgstr "Configura Hardware Tiles …"
 
-#: package/contents/ui/FullView.qml:1047
+#: package/contents/ui/FullView.qml:1124
 msgid "Tile style"
 msgstr "Stile dei riquadri"
 
-#: package/contents/ui/FullView.qml:1058
+#: package/contents/ui/FullView.qml:1135
 msgid "Sections per graphics card"
 msgstr "Sezioni per scheda grafica"
 
-#: package/contents/ui/FullView.qml:1073
+#: package/contents/ui/FullView.qml:1150
 msgid "Profile"
 msgstr "Profilo"
 
-#: package/contents/ui/FullView.qml:1076
+#: package/contents/ui/FullView.qml:1153
 msgid "No profiles saved yet"
 msgstr "Nessun profilo salvato"
 
-#: package/contents/ui/FullView.qml:1086
+#: package/contents/ui/FullView.qml:1163
 msgid "changed"
 msgstr "modificato"
 
-#: package/contents/ui/FullView.qml:1102
+#: package/contents/ui/FullView.qml:1179
 msgid "Manage profiles …"
 msgstr "Gestisci profili …"
 
-#: package/contents/ui/FullView.qml:1113
+#: package/contents/ui/FullView.qml:1190
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
 msgstr "Suggerimento: tenere premuto uno spazio vuoto – spostare, ridimensionare, rimuovere il widget"
 
-#: package/contents/ui/FullView.qml:1144
+#: package/contents/ui/FullView.qml:1221
 msgid "Edit in settings …"
 msgstr "Modifica nelle impostazioni …"
 
-#: package/contents/ui/FullView.qml:1193 package/contents/ui/FullView.qml:1327
-#: package/contents/ui/main.qml:540
+#: package/contents/ui/FullView.qml:1270 package/contents/ui/FullView.qml:1410
+#: package/contents/ui/main.qml:654
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1288
+#: package/contents/ui/FullView.qml:1367
 msgid "Suggestions for your hardware"
 msgstr "Suggerimenti per questo hardware"
 
-#: package/contents/ui/FullView.qml:1288
+#: package/contents/ui/FullView.qml:1367
 msgid "No further suggestions"
 msgstr "Nessun altro suggerimento"
 
-#: package/contents/ui/FullView.qml:1313
+#: package/contents/ui/FullView.qml:1396
 msgid "Own tile …"
 msgstr "Riquadro personalizzato …"
 
-#: package/contents/ui/FullView.qml:1499
+#: package/contents/ui/FullView.qml:1582
 msgid "No sensors configured"
 msgstr "Nessun sensore configurato"
 
-#: package/contents/ui/FullView.qml:1505
+#: package/contents/ui/FullView.qml:1588
 msgid "Configure …"
 msgstr "Configura …"
 
@@ -1533,223 +1603,223 @@ msgstr "Driver: %1"
 msgid "PCIe link: %1"
 msgstr "Collegamento PCIe: %1"
 
-#: package/contents/ui/Hardware.js:234 package/contents/ui/Hardware.js:407
-#: package/contents/ui/Hardware.js:408
+#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:415
+#: package/contents/ui/Hardware.js:416
 msgid "Fan %1"
 msgstr "Ventola %1"
 
-#: package/contents/ui/Hardware.js:265
+#: package/contents/ui/Hardware.js:273
 msgid "No fan sensors were found. Hardware Tiles can set up the sensor support for you: it installs the package “%1” and detects the sensor chip of your mainboard. You will be asked for your password."
 msgstr "Non è stato trovato alcun sensore delle ventole. Hardware Tiles può configurare il supporto ai sensori: installa il pacchetto «%1» e rileva il chip dei sensori della scheda madre. Verrà chiesta la password."
 
-#: package/contents/ui/Hardware.js:267
+#: package/contents/ui/Hardware.js:275
 msgid "No fan sensors were found. Hardware Tiles can detect the sensor chip of your mainboard and load its driver. You will be asked for your password."
 msgstr "Non è stato trovato alcun sensore delle ventole. Hardware Tiles può rilevare il chip dei sensori della scheda madre e caricarne il driver. Verrà chiesta la password."
 
-#: package/contents/ui/Hardware.js:270
+#: package/contents/ui/Hardware.js:278
 msgid "No fan sensors were found. On this system, programs are installed differently (image-based system): add “lm-sensors”, run “sudo sensors-detect” once and restart – more in the README under “Mainboard sensors”."
 msgstr "Non è stato trovato alcun sensore delle ventole. Su questo sistema i programmi si installano in modo diverso (sistema basato su immagine): aggiungere «lm-sensors», eseguire una volta «sudo sensors-detect» e riavviare – maggiori dettagli nel README, sezione «Mainboard sensors»."
 
-#: package/contents/ui/Hardware.js:271
+#: package/contents/ui/Hardware.js:279
 msgid "No fan sensors were found. Install “lm-sensors” with your software center, run “sudo sensors-detect” once and restart – more in the README under “Mainboard sensors”."
 msgstr "Non è stato trovato alcun sensore delle ventole. Soluzione: installare «lm-sensors» con il gestore software, eseguire una volta «sudo sensors-detect» e riavviare – maggiori dettagli nel README, sezione «Mainboard sensors»."
 
-#: package/contents/ui/Hardware.js:280
+#: package/contents/ui/Hardware.js:288
 msgid "Graphics card – details"
 msgstr "Scheda grafica – dettagli"
 
-#: package/contents/ui/Hardware.js:280
+#: package/contents/ui/Hardware.js:288
 msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "Ventole e curva, frequenze, limitazione, codifica video …"
 
-#: package/contents/ui/Hardware.js:281 package/contents/ui/Hardware.js:343
+#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
 msgid "Processor"
 msgstr "Processore"
 
-#: package/contents/ui/Hardware.js:281
+#: package/contents/ui/Hardware.js:289
 msgid "Temperature and usage"
 msgstr "Temperatura e utilizzo"
 
-#: package/contents/ui/Hardware.js:282
+#: package/contents/ui/Hardware.js:290
 msgid "Used and total, swap space"
 msgstr "Usata e totale, spazio di swap"
 
-#: package/contents/ui/Hardware.js:283
+#: package/contents/ui/Hardware.js:291
 msgid "SSDs & drives"
 msgstr "SSD e unità"
 
-#: package/contents/ui/Hardware.js:283
+#: package/contents/ui/Hardware.js:291
 msgid "NVMe temperatures, disk space"
 msgstr "Temperature NVMe, spazio su disco"
 
-#: package/contents/ui/Hardware.js:284
+#: package/contents/ui/Hardware.js:292
 msgid "Mainboard & fans"
 msgstr "Scheda madre e ventole"
 
-#: package/contents/ui/Hardware.js:284
+#: package/contents/ui/Hardware.js:292
 msgid "Case temperature, fan speeds, mainboard battery"
 msgstr "Temperatura del case, velocità delle ventole, batteria della scheda madre"
 
-#: package/contents/ui/Hardware.js:285
+#: package/contents/ui/Hardware.js:293
 msgid "Network"
 msgstr "Rete"
 
-#: package/contents/ui/Hardware.js:285
+#: package/contents/ui/Hardware.js:293
 msgid "Download and upload"
 msgstr "Download e upload"
 
-#: package/contents/ui/Hardware.js:287
+#: package/contents/ui/Hardware.js:295
 msgid "GPU comparison"
 msgstr "Confronto GPU"
 
-#: package/contents/ui/Hardware.js:287
+#: package/contents/ui/Hardware.js:295
 msgid "Temperature, load, power and VRAM of all cards in shared tiles"
 msgstr "Temperatura, carico, consumo e VRAM di tutte le schede in riquadri comuni"
 
-#: package/contents/ui/Hardware.js:324
+#: package/contents/ui/Hardware.js:332
 msgid "Mainboard battery"
 msgstr "Batteria della scheda madre"
 
-#: package/contents/ui/Hardware.js:342
+#: package/contents/ui/Hardware.js:350
 msgid "Mainboard"
 msgstr "Scheda madre"
 
-#: package/contents/ui/Hardware.js:344
+#: package/contents/ui/Hardware.js:352
 msgid "SSD"
 msgstr "SSD"
 
-#: package/contents/ui/Hardware.js:345
+#: package/contents/ui/Hardware.js:353
 msgid "Chipset / ACPI"
 msgstr "Chipset / ACPI"
 
-#: package/contents/ui/Hardware.js:346
+#: package/contents/ui/Hardware.js:354
 msgid "Memory module"
 msgstr "Modulo di memoria"
 
-#: package/contents/ui/Hardware.js:347
+#: package/contents/ui/Hardware.js:355
 msgid "Hard disk"
 msgstr "Disco rigido"
 
-#: package/contents/ui/Hardware.js:348
+#: package/contents/ui/Hardware.js:356
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: package/contents/ui/Hardware.js:349
+#: package/contents/ui/Hardware.js:357
 msgid "Power supply"
 msgstr "Alimentatore"
 
-#: package/contents/ui/Hardware.js:386
+#: package/contents/ui/Hardware.js:394
 msgid "Voltage %1"
 msgstr "Tensione %1"
 
-#: package/contents/ui/Hardware.js:407 package/contents/ui/NvidiaKeys.js:68
+#: package/contents/ui/Hardware.js:415 package/contents/ui/NvidiaKeys.js:68
 #: package/contents/ui/Reader.qml:72
 msgid "RPM"
 msgstr "giri/min"
 
-#: package/contents/ui/Hardware.js:414
+#: package/contents/ui/Hardware.js:422
 msgid "Voltages"
 msgstr "Tensioni"
 
-#: package/contents/ui/Hardware.js:415
+#: package/contents/ui/Hardware.js:423
 msgid "Temperatures"
 msgstr "Temperature"
 
-#: package/contents/ui/Hardware.js:416
+#: package/contents/ui/Hardware.js:424
 msgid "Fans"
 msgstr "Ventole"
 
-#: package/contents/ui/Hardware.js:475
+#: package/contents/ui/Hardware.js:483
 msgid "GPU hotspot"
 msgstr "Hotspot GPU"
 
-#: package/contents/ui/Hardware.js:497 package/contents/ui/Hardware.js:514
-#: package/contents/ui/Hardware.js:529
+#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:522
+#: package/contents/ui/Hardware.js:537
 msgid "GPU fan"
 msgstr "Ventola GPU"
 
-#: package/contents/ui/Hardware.js:501
+#: package/contents/ui/Hardware.js:509
 msgid "GPU fan speed"
 msgstr "Velocità ventola GPU"
 
-#: package/contents/ui/Hardware.js:504
+#: package/contents/ui/Hardware.js:512
 msgid "GPU fan %1"
 msgstr "Ventola GPU %1"
 
-#: package/contents/ui/Hardware.js:507 package/contents/ui/Hardware.js:517
-#: package/contents/ui/Hardware.js:520 package/contents/ui/Hardware.js:530
+#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
+#: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:538
 #: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:127
 #: package/contents/ui/SourceEditor.qml:79
 msgid "GPU clock"
 msgstr "Frequenza GPU"
 
-#: package/contents/ui/Hardware.js:508 package/contents/ui/Hardware.js:518
+#: package/contents/ui/Hardware.js:516 package/contents/ui/Hardware.js:526
 #: package/contents/ui/NvidiaKeys.js:36
 msgid "Memory clock"
 msgstr "Frequenza memoria"
 
-#: package/contents/ui/Hardware.js:509
+#: package/contents/ui/Hardware.js:517
 msgid "Video encoding"
 msgstr "Codifica video"
 
-#: package/contents/ui/Hardware.js:510
+#: package/contents/ui/Hardware.js:518
 msgid "Video decoding"
 msgstr "Decodifica video"
 
-#: package/contents/ui/Hardware.js:512
+#: package/contents/ui/Hardware.js:520
 msgid "Performance level"
 msgstr "Livello di prestazioni"
 
-#: package/contents/ui/Hardware.js:521 package/contents/ui/Reader.qml:127
+#: package/contents/ui/Hardware.js:529 package/contents/ui/Reader.qml:127
 #: package/contents/ui/SourceEditor.qml:80
 msgid "3D load"
 msgstr "Carico 3D"
 
-#: package/contents/ui/Hardware.js:522 package/contents/ui/Reader.qml:127
+#: package/contents/ui/Hardware.js:530 package/contents/ui/Reader.qml:127
 #: package/contents/ui/SourceEditor.qml:80
 msgid "Video load"
 msgstr "Carico video"
 
-#: package/contents/ui/Hardware.js:523 package/contents/ui/Reader.qml:127
+#: package/contents/ui/Hardware.js:531 package/contents/ui/Reader.qml:127
 #: package/contents/ui/SourceEditor.qml:81
 msgid "Graphics memory"
 msgstr "Memoria grafica"
 
-#: package/contents/ui/Hardware.js:533
+#: package/contents/ui/Hardware.js:541
 msgid "Graphics card · PCIe"
 msgstr "Scheda grafica · PCIe"
 
-#: package/contents/ui/Hardware.js:551
+#: package/contents/ui/Hardware.js:559
 msgid "Disk used"
 msgstr "Disco usato"
 
-#: package/contents/ui/Hardware.js:556
+#: package/contents/ui/Hardware.js:564
 msgid "Case temperature"
 msgstr "Temperatura del case"
 
-#: package/contents/ui/Hardware.js:564
+#: package/contents/ui/Hardware.js:572
 msgid "Upload"
 msgstr "Upload"
 
-#: package/contents/ui/main.qml:80
+#: package/contents/ui/main.qml:81
 msgid "Graphics card"
 msgstr "Scheda grafica"
 
-#: package/contents/ui/main.qml:81
+#: package/contents/ui/main.qml:82
 msgid "Graphics card %1 (not found)"
 msgstr "Scheda grafica %1 (non trovata)"
 
-#: package/contents/ui/main.qml:82
+#: package/contents/ui/main.qml:83
 msgid "Graphics card %1"
 msgstr "Scheda grafica %1"
 
-#: package/contents/ui/main.qml:401
+#: package/contents/ui/main.qml:515
 msgid "Undo last move (%1 step)"
 msgid_plural "Undo last move (%1 steps)"
 msgstr[0] "Annulla ultimo spostamento (%1 passo)"
 msgstr[1] "Annulla ultimo spostamento (%1 passi)"
 
-#: package/contents/ui/main.qml:401
+#: package/contents/ui/main.qml:515
 msgid "Undo last move"
 msgstr "Annulla ultimo spostamento"
 
@@ -2218,93 +2288,93 @@ msgstr "Nell'intervallo normale · avviso da %1."
 msgid "In the normal range · critical from %1."
 msgstr "Nell'intervallo normale · critico da %1."
 
-#: package/contents/ui/SetupWizard.qml:113
+#: package/contents/ui/SetupWizard.qml:117
 msgid "Set up Hardware Tiles"
 msgstr "Configura Hardware Tiles"
 
-#: package/contents/ui/SetupWizard.qml:118
+#: package/contents/ui/SetupWizard.qml:122
 msgid "Step %1 of 2"
 msgstr "Passo %1 di 2"
 
-#: package/contents/ui/SetupWizard.qml:147
+#: package/contents/ui/SetupWizard.qml:151
 msgid "Which graphics cards should the widget show?"
 msgstr "Quali schede grafiche deve mostrare il widget?"
 
-#: package/contents/ui/SetupWizard.qml:148
+#: package/contents/ui/SetupWizard.qml:152
 msgid "Which graphics card should the widget show?"
 msgstr "Quale scheda grafica deve mostrare il widget?"
 
-#: package/contents/ui/SetupWizard.qml:156
+#: package/contents/ui/SetupWizard.qml:160
 msgid "You can choose several cards – each then gets its own colour-coded section."
 msgstr "Si possono scegliere più schede – ognuna riceve allora una propria sezione contrassegnata da un colore."
 
-#: package/contents/ui/SetupWizard.qml:157
+#: package/contents/ui/SetupWizard.qml:161
 msgid "All tile values will then refer to this card."
 msgstr "Tutti i valori dei riquadri si riferiranno allora a questa scheda."
 
-#: package/contents/ui/SetupWizard.qml:166
+#: package/contents/ui/SetupWizard.qml:170
 msgid "Searching for graphics cards …"
 msgstr "Ricerca delle schede grafiche …"
 
-#: package/contents/ui/SetupWizard.qml:173
+#: package/contents/ui/SetupWizard.qml:177
 msgid "No supported graphics card found. You can still continue and show CPU, RAM & co."
 msgstr "Nessuna scheda grafica supportata trovata. È comunque possibile continuare e mostrare CPU, RAM ecc."
 
-#: package/contents/ui/SetupWizard.qml:234
+#: package/contents/ui/SetupWizard.qml:238
 msgid "PCI %1 · driver %2"
 msgstr "PCI %1 · driver %2"
 
-#: package/contents/ui/SetupWizard.qml:266
+#: package/contents/ui/SetupWizard.qml:270
 msgid "Note: the VRAM temperature of NVIDIA cards needs the gddr6 service (instructions: folder “gddr6-service” in the Hardware Tiles directory). Without it this tile is left out."
 msgstr "Nota: la temperatura VRAM delle schede NVIDIA richiede il servizio gddr6 (istruzioni: cartella «gddr6-service» nella directory di Hardware Tiles). Senza di esso questo riquadro viene omesso."
 
-#: package/contents/ui/SetupWizard.qml:278
+#: package/contents/ui/SetupWizard.qml:282
 msgid "What should be shown besides the graphics card?"
 msgstr "Cosa mostrare oltre alla scheda grafica?"
 
-#: package/contents/ui/SetupWizard.qml:329
+#: package/contents/ui/SetupWizard.qml:333
 msgid "%1 graphics cards – basic values"
 msgstr "%1 schede grafiche – valori di base"
 
-#: package/contents/ui/SetupWizard.qml:330
+#: package/contents/ui/SetupWizard.qml:334
 msgid "Graphics card – basic values"
 msgstr "Scheda grafica – valori di base"
 
-#: package/contents/ui/SetupWizard.qml:330
+#: package/contents/ui/SetupWizard.qml:334
 msgid "No graphics card"
 msgstr "Nessuna scheda grafica"
 
-#: package/contents/ui/SetupWizard.qml:331
+#: package/contents/ui/SetupWizard.qml:335
 msgid "one section per card with temperatures, load, power, VRAM, PCIe"
 msgstr "una sezione per scheda con temperature, carico, consumo, VRAM, PCIe"
 
-#: package/contents/ui/SetupWizard.qml:335
+#: package/contents/ui/SetupWizard.qml:339
 msgid "the driver reports no measured values"
 msgstr "il driver non fornisce valori misurati"
 
-#: package/contents/ui/SetupWizard.qml:336
+#: package/contents/ui/SetupWizard.qml:340
 msgid "Only the selected areas are shown"
 msgstr "Vengono mostrate solo le aree selezionate"
 
-#: package/contents/ui/SetupWizard.qml:348
+#: package/contents/ui/SetupWizard.qml:352
 msgid "Graphics cards – details (for each card)"
 msgstr "Schede grafiche – dettagli (per ogni scheda)"
 
-#: package/contents/ui/SetupWizard.qml:365
+#: package/contents/ui/SetupWizard.qml:369
 msgid "Results in %1 tile – you can change the arrangement and details at any time later."
 msgid_plural "Results in %1 tiles – you can change the arrangement and details at any time later."
 msgstr[0] "Risulta in %1 riquadro – disposizione e dettagli si possono cambiare in qualsiasi momento."
 msgstr[1] "Risulta in %1 riquadri – disposizione e dettagli si possono cambiare in qualsiasi momento."
 
-#: package/contents/ui/SetupWizard.qml:384
+#: package/contents/ui/SetupWizard.qml:388
 msgid "Back"
 msgstr "Indietro"
 
-#: package/contents/ui/SetupWizard.qml:392
+#: package/contents/ui/SetupWizard.qml:396
 msgid "Next"
 msgstr "Avanti"
 
-#: package/contents/ui/SetupWizard.qml:399
+#: package/contents/ui/SetupWizard.qml:403
 msgid "Finish"
 msgstr "Fine"
 
