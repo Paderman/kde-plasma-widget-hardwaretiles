@@ -58,6 +58,7 @@ Window {
     }
     // built when loading, not as a binding: in onCurrentChanged a binding on
     // `current` may still hold the previous device's command
+    function codePath(file) { return Qt.resolvedUrl("../code/" + file).toString().replace(/^file:\/\//, ""); }
     function commandFor(key) {
         const script = Qt.resolvedUrl("../code/hw-info.sh").toString().replace(/^file:\/\//, "");
         // monitors: KDE's display settings as JSON, then the EDID facts.
@@ -66,9 +67,10 @@ Window {
         // at worst the EDID facts remain
         if (key === "monitors")
             return "env -u QT_QPA_PLATFORM timeout 5 kscreen-doctor -j 2>/dev/null; echo; echo '#EDID'; sh '" + script + "' monitors";
-        // tests: only which driver each card uses – the results come from the speed tests
+        // tests: the local network facts (cable or Wi-Fi, ping to the router) and
+        // which driver each card uses – the results come from the speed tests
         if (key === "tests")
-            return ["echo"].concat(gpuList.map(g => {
+            return ["echo '#NET'; python3 -I '" + codePath("net-test.py") + "' LOCAL; echo '#END'"].concat(gpuList.map(g => {
                 const a = /^[0-9a-fA-F]{4}:/.test(g.key) ? g.key : "0000:" + g.key;
                 return "echo '#GPU " + g.key + "'; d=$(readlink /sys/bus/pci/devices/" + a + "/driver); printf 'driver\\t%s\\n' \"${d##*/}\"";
             })).join("; ");
@@ -81,15 +83,21 @@ Window {
     property string pending: ""       // source whose answer is awaited
     property string lastOut: ""       // the answer for the current tab (rows are rebuilt from it)
 
-    // ---- speed tests: main memory ("ram", code/ram-speedtest.py) and NVIDIA
-    // cards (PCI address, code/gpu-speedtest.py) ---------------------------------
-    // results stay while the window is open: { "ram" | PCI address: lines of the script }
+    // ---- tests: processor ("cpu", code/cpu-speedtest.py), main memory ("ram",
+    // code/ram-speedtest.py), network ("net", code/net-test.py) and NVIDIA cards
+    // (PCI address, code/gpu-speedtest.py) ---------------------------------------
+    // results stay while the window is open: { key: lines of the script }
     property var speed: ({})
     property var speedBefore: ({})    // the run before, shown in brackets next to the new one
     property var testQueue: []        // what is still to test
-    property string testing: ""       // "ram" or the card being tested
+    property string testing: ""       // the key being tested
     // one script call per test: each row is filled as soon as its test is done
-    function stepsFor(key) { return key === "ram" ? ["READ", "WRITE", "COPY"] : ["H2D", "D2H", "BIDI", "VRAM"]; }
+    readonly property var testScripts: ({
+        cpu: { file: "cpu-speedtest.py", steps: ["SINGLE", "MULTI"] },
+        ram: { file: "ram-speedtest.py", steps: ["READ", "WRITE", "COPY"] },
+        net: { file: "net-test.py", steps: ["LAT", "DOWN", "UP"] }
+    })
+    function stepsFor(key) { return (testScripts[key] || { steps: ["H2D", "D2H", "BIDI", "VRAM"] }).steps; }
     property var stepQueue: []        // tests of the card still to run
     property string testStep: ""      // the test running now
     // the NVIDIA cards in the answer of hw-info.sh (one card or "#GPU" blocks)
@@ -117,10 +125,12 @@ Window {
         testQueue = testQueue.slice(1);
         const g = gpuList.find(d => d.key === testing);
         status = testing === "ram" ? i18n("Testing the main memory – about 15 seconds. The computer may react slowly meanwhile.")
+               : testing === "cpu" ? i18n("Testing the processor – about 15 seconds. The computer may react slowly meanwhile.")
+               : testing === "net" ? i18n("Testing the internet connection via speed.cloudflare.com – about 15 seconds.")
                : i18n("Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile.", g ? g.title : testing);
         // the old results move into the brackets; a failed run keeps the one before it
         const old = speed[testing] || "";
-        if (/^(H2D|D2H|BIDI|VRAM|READ|WRITE|COPY)\t/m.test(old)) setSpeed(speedBefore, testing, old, "speedBefore");
+        if (new RegExp("^(" + stepsFor(testing).join("|") + ")\t", "m").test(old)) setSpeed(speedBefore, testing, old, "speedBefore");
         setSpeed(speed, testing, "", "speed");
         stepQueue = stepsFor(testing);
         nextStep();
@@ -130,9 +140,9 @@ Window {
         testStep = stepQueue[0];
         stepQueue = stepQueue.slice(1);
         showTests();
-        const ram = testing === "ram";
-        const script = Qt.resolvedUrl(ram ? "../code/ram-speedtest.py" : "../code/gpu-speedtest.py").toString().replace(/^file:\/\//, "");
-        speedExec.connectSource("python3 -I '" + script + "' " + (ram ? "" : testing + " ") + testStep + " #" + Date.now());
+        const own = testScripts[testing];
+        speedExec.connectSource("python3 -I '" + codePath(own ? own.file : "gpu-speedtest.py") + "' "
+                                + (own ? "" : testing + " ") + testStep + " #" + Date.now());
     }
     function setSpeed(map, key, text, name) {
         const s = Object.assign({}, map);
@@ -272,16 +282,21 @@ Window {
             return HwInfo.monitorRows(out, fmt, names);
         }
         if (key === "tests") {
-            // main memory first, then one section per NVIDIA card with its results;
-            // other cards cannot be tested
+            // processor, main memory and network first, then one section per NVIDIA
+            // card with its results; other cards cannot be tested
             const nv = nvidiaIn(key, out);
+            const net = (/^#NET\n([\s\S]*?)^#END$/m.exec(out) || ["", ""])[1];
             const progress = k => ({
                 before: speedBefore[k] || "",
                 running: testing === k ? testStep : "",
                 waiting: testing === k ? stepQueue : []
             });
-            let rs = [{ label: i18n("Main memory"), value: "", head: true, key: "ram", test: true }]
-                     .concat(HwInfo.ramRows(speed.ram || "", fmt, progress("ram")));
+            let rs = [{ label: i18n("Processor"), value: "", head: true, key: "cpu", test: true }]
+                     .concat(HwInfo.cpuRows(speed.cpu || "", fmt, progress("cpu")))
+                     .concat([{ label: i18n("Main memory"), value: "", head: true, key: "ram", test: true }])
+                     .concat(HwInfo.ramRows(speed.ram || "", fmt, progress("ram")))
+                     .concat([{ label: i18n("Network"), value: "", head: true, key: "net", test: true }])
+                     .concat(HwInfo.netRows(net, speed.net || "", fmt, progress("net")));
             gpuList.filter(g => nv.indexOf(g.key) >= 0).forEach(g => {
                 // key: the heading gets the start button of this card
                 rs.push({ label: gpuHeading(g), value: "", head: true, key: g.key, test: true });
@@ -370,7 +385,11 @@ Window {
                                         Kirigami.Theme.neutralTextColor, "#b07cff", "#2fb6c8"]
     // tests tab: the table compares the graphics cards only – the main memory
     // has other rows and stays a section of its own above the table
-    function inTable(sec) { return current !== "tests" || isGpuKey(sec.key); }
+    // tests tab: compared only when there are two cards or more; the rest are
+    // blocks of their own (side by side when there is room)
+    function inTable(sec) {
+        return current !== "tests" || (isGpuKey(sec.key) && scroll.sections.filter(o => isGpuKey(o.key)).length > 1);
+    }
     readonly property var tableSections: scroll.sections.filter(sec => inTable(sec))
     readonly property var tableData: HwInfo.table(tableSections)
     readonly property var tableRows: diffOnly ? tableData.rows.filter(r => r.differs) : tableData.rows
@@ -417,6 +436,10 @@ Window {
         QQC2.ToolTip.visible: hovered
         QQC2.ToolTip.text: cardKey === "ram"
             ? i18n("Start test: reads, writes and copies large blocks of the main memory for about 15 seconds and measures how fast that goes. The computer may react slowly meanwhile.")
+            : cardKey === "cpu"
+            ? i18n("Start test: compresses text on one core, then on all cores, for about 15 seconds and watches the clock and the temperature meanwhile. The computer may react slowly meanwhile.")
+            : cardKey === "net"
+            ? i18n("Start test: measures the latency, download and upload to the internet for about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP address like any website – and depending on the line some hundred MB of data.")
             : i18n("Start test: copies data between main memory and the card and within its video memory for about 15 seconds and measures how fast that goes.")
         onClicked: info.runSpeedTest([cardKey])
     }
@@ -536,7 +559,7 @@ Window {
                 // would not take it from the grid, and nothing could be scrolled
                 // a table with many columns may be wider than the window: then it scrolls sideways
                 contentWidth: info.tableMode ? Math.max(availableWidth, tableGrid.needed) : availableWidth
-                contentHeight: info.tableMode ? tableGrid.implicitHeight : sectionsGrid.implicitHeight
+                contentHeight: info.tableMode && tableGrid.visible ? tableGrid.y + tableGrid.implicitHeight : sectionsGrid.implicitHeight
                 QQC2.ScrollBar.horizontal.policy: info.tableMode ? QQC2.ScrollBar.AsNeeded : QQC2.ScrollBar.AlwaysOff
 
                 // the rows split at their heading rows (one per monitor); without
@@ -563,7 +586,9 @@ Window {
                 readonly property var listSections: info.tableMode ? sections.filter(sec => !info.inTable(sec)) : []
                 // a wide window shows the sections side by side, like spec pages on
                 // the web: one column per ~26 grid units
-                readonly property int sectionColumns: Math.max(1, Math.min(sections.length,
+                // the sections shown as cards: all in the list, the blocks in table mode
+                readonly property var shownSections: info.tableMode ? listSections : sections
+                readonly property int sectionColumns: Math.max(1, Math.min(shownSections.length,
                                                       Math.floor(availableWidth / (info.u * 26))))
                 // side by side each section is at most 30 grid units wide: in a very
                 // wide window they stay next to each other instead of drifting apart
@@ -575,7 +600,8 @@ Window {
                     info.rows.forEach(r => { if (!r.head) w = Math.max(w, labelMetrics.advanceWidth(r.label)); });
                     return Math.min(info.u * 12, Math.ceil(w) + 2);
                 }
-                readonly property real sectionWidth: sectionColumns < 2 ? availableWidth
+                // blocks in table mode: at most 34 grid units, like a table column group
+                readonly property real sectionWidth: sectionColumns < 2 ? (info.tableMode ? Math.min(availableWidth, info.u * 34) : availableWidth)
                     : Math.min(info.u * 30, (availableWidth - sectionsGrid.columnSpacing * (sectionColumns - 1)) / sectionColumns)
 
                 // comparison table: a header row with the columns, then one row per
@@ -586,11 +612,13 @@ Window {
                 // squeezing them
                 GridLayout {
                     id: tableGrid
-                    visible: info.tableMode
+                    visible: info.tableMode && cols > 0
+                    // below the blocks (tests tab)
+                    y: scroll.listSections.length ? sectionsGrid.implicitHeight + info.u * 1.5 : 0
                     readonly property int cols: info.tableData.columns.length
                     readonly property int span: Math.max(1, cols)    // value columns of the grid
-                    // with blocks above the compared devices (tests tab: main memory)
-                    // the widest label of all, so nothing wraps there
+                    // with blocks above (tests tab) their label width, so the values of
+                    // both start at the same place
                     readonly property real labelW: scroll.listSections.length ? scroll.labelWidth : info.u * 11
                     readonly property real colW: Math.max(info.u * 12, Math.min(info.u * 22,
                         (scroll.availableWidth - labelW - columnSpacing * span) / span))
@@ -602,22 +630,8 @@ Window {
                     Repeater {
                         model: {
                             if (!info.tableMode) return [];
-                            const n = tableGrid.cols, all = tableGrid.span, cells = [];
-                            // devices that are not compared (tests tab: main memory) first, each
-                            // as a block of its own in the same style; its values span all columns
-                            scroll.listSections.forEach(sec => {
-                                // its name above the values, like the names of the compared devices
-                                cells.push({ kind: "corner", text: "" }, { kind: "title", text: sec.title, sec: sec, span: all });
-                                cells.push({ kind: "rule", span: 1 + all });
-                                sec.rows.forEach(r => {
-                                    cells.push({ kind: "label", text: r.label },
-                                               { kind: "value", text: r.value || "–", empty: !r.value, dim: false, group: -1, span: all });
-                                    cells.push({ kind: "rule", span: 1 + all, faint: true });
-                                });
-                                cells.push({ kind: "gap", span: 1 + all });
-                            });
-                            if (!n) return cells;
-                            cells.push({ kind: "corner", text: "" });
+                            const n = tableGrid.cols, cells = [{ kind: "corner", text: "" }];
+                            if (!n) return [];
                             // the card the window was opened for
                             const fg = info.current === "gpus" ? info.gpuList.find(g => g.key === info.focusGpu) : null;
                             const cur = fg ? info.tableSections.findIndex(s => s.key === fg.key) : -1;
@@ -637,7 +651,7 @@ Window {
                             required property var modelData
                             Layout.alignment: Qt.AlignTop
                             Layout.columnSpan: modelData.span || 1
-                            Layout.fillWidth: modelData.kind === "rule" || modelData.kind === "gap"
+                            Layout.fillWidth: modelData.kind === "rule"
                             // the label column stays in place when the table scrolls
                             // sideways (like a frozen first column in a spreadsheet)
                             readonly property bool frozen: modelData.kind === "label" || modelData.kind === "corner"
@@ -645,13 +659,10 @@ Window {
                             Layout.fillHeight: frozen
                             transform: Translate { x: frozen ? scroll.contentItem.contentX : 0 }
                             readonly property real cellW: modelData.kind === "label" || modelData.kind === "corner" ? tableGrid.labelW
-                                                        : modelData.kind === "rule" || modelData.kind === "gap" ? -1
-                                                        : modelData.span > 1 ? modelData.span * tableGrid.colW + (modelData.span - 1) * tableGrid.columnSpacing
-                                                        : tableGrid.colW
+                                                        : modelData.kind === "rule" ? -1 : tableGrid.colW
                             Layout.preferredWidth: cellW
                             Layout.maximumWidth: cellW < 0 ? Number.POSITIVE_INFINITY : cellW
-                            sourceComponent: modelData.kind === "rule" ? ruleCell : modelData.kind === "gap" ? gapCell
-                                           : modelData.kind === "value" ? valueCell
+                            sourceComponent: modelData.kind === "rule" ? ruleCell : modelData.kind === "value" ? valueCell
                                            : modelData.kind === "title" ? titleCell
                                            : frozen ? frozenCell : textCell
                             // column title: the heading of its device
@@ -661,11 +672,6 @@ Window {
                                     sec: modelData.sec
                                     mark: !!modelData.mark
                                 }
-                            }
-                            // space between a block and the compared devices
-                            Component {
-                                id: gapCell
-                                Item { implicitHeight: info.u }
                             }
                             Component {
                                 id: ruleCell
@@ -743,21 +749,22 @@ Window {
 
                 GridLayout {
                     id: sectionsGrid
-                    visible: !info.tableMode
+                    visible: scroll.shownSections.length > 0
+                    // table mode: the blocks have rules like the table
                     width: scroll.sectionColumns * scroll.sectionWidth + columnSpacing * (scroll.sectionColumns - 1)
                     columns: scroll.sectionColumns
                     columnSpacing: info.u * 1.5
                     rowSpacing: info.u
                     uniformCellWidths: true
                     Repeater {
-                        model: info.tableMode ? [] : scroll.sections
+                        model: scroll.shownSections
                         ColumnLayout {
                             id: section
                             required property var modelData
                             Layout.alignment: Qt.AlignTop
                             Layout.preferredWidth: scroll.sectionWidth
                             Layout.maximumWidth: scroll.sectionWidth
-                            spacing: Math.round(Kirigami.Units.smallSpacing * 1.5)
+                            spacing: info.tableMode ? Math.round(Kirigami.Units.smallSpacing * 0.75) : Math.round(Kirigami.Units.smallSpacing * 1.5)
                             readonly property real contentWidth: {
                                 let w = 0;
                                 modelData.rows.forEach(r => w = Math.max(w, labelMetrics.advanceWidth(r.value)));
@@ -768,34 +775,62 @@ Window {
                                 // as wide as the content (label + longest value), so in a
                                 // section over the whole window (system, a single card) the
                                 // buttons end with the longest line, not at the window's edge
-                                Layout.maximumWidth: Math.max(implicitWidth, section.contentWidth)
+                                // table mode: the whole width, the name above the values
+                                Layout.maximumWidth: info.tableMode ? -1 : Math.max(implicitWidth, section.contentWidth)
+                                Layout.leftMargin: info.tableMode ? scroll.labelWidth + info.u : 0
                                 visible: section.modelData.title !== ""
                                 sec: section.modelData
+                            }
+                            Rectangle {
+                                visible: info.tableMode
+                                Layout.fillWidth: true
+                                implicitHeight: 1
+                                color: Kirigami.Theme.textColor
+                                opacity: 0.25
                             }
                             GridLayout {
                                 Layout.fillWidth: true
                                 columns: 2
                                 columnSpacing: info.u
-                                rowSpacing: Math.round(Kirigami.Units.smallSpacing * 1.5)
+                                rowSpacing: info.tableMode ? Math.round(Kirigami.Units.smallSpacing * 0.75) : Math.round(Kirigami.Units.smallSpacing * 1.5)
                                 Repeater {
-                                    // label and value as two cells of the grid
+                                    // label and value as two cells of the grid; table mode: a faint
+                                    // rule under each row
                                     model: {
                                         const cells = [];
                                         const rs = section.modelData.rows;
-                                        for (let i = 0; i < rs.length; ++i)
+                                        for (let i = 0; i < rs.length; ++i) {
                                             cells.push({ text: rs[i].label, head: true }, { text: rs[i].value, head: false });
+                                            if (info.tableMode) cells.push({ rule: true });
+                                        }
                                         return cells;
                                     }
-                                    Kirigami.SelectableLabel {
+                                    Loader {
+                                        id: cell
                                         required property var modelData
                                         Layout.alignment: Qt.AlignTop
+                                        Layout.columnSpan: modelData.rule ? 2 : 1
                                         Layout.fillWidth: !modelData.head
                                         Layout.preferredWidth: modelData.head ? scroll.labelWidth : -1
                                         Layout.maximumWidth: modelData.head ? scroll.labelWidth : -1
-                                        text: modelData.text
-                                        wrapMode: Text.Wrap
-                                        opacity: modelData.head ? 0.7 : 1
-                                        font.features: { "tnum": 1 }
+                                        sourceComponent: modelData.rule ? sectionRule : sectionText
+                                        Component {
+                                            id: sectionRule
+                                            Rectangle {
+                                                implicitHeight: 1
+                                                color: Kirigami.Theme.textColor
+                                                opacity: 0.08
+                                            }
+                                        }
+                                        Component {
+                                            id: sectionText
+                                            Kirigami.SelectableLabel {
+                                                text: cell.modelData.text
+                                                wrapMode: Text.Wrap
+                                                opacity: cell.modelData.head ? 0.7 : 1
+                                                font.features: { "tnum": 1 }
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -821,7 +856,7 @@ Window {
             QQC2.Label {
                 Layout.fillWidth: true
                 text: info.status || (info.current === "tests"
-                      ? i18n("Each test takes about 15 seconds. Main memory: reads, writes and copies with all processor threads. Graphics card: copies data between main memory and the card and within its video memory – the PCIe tiles show the data.")
+                      ? i18n("Each test takes about 15 seconds and starts with the speedometer next to its name. The network facts are read when the tab opens; the internet test talks to speed.cloudflare.com only on request.")
                       : info.current === "system" ? i18n("Read from the system when the window opens – without serial numbers.")
                       : i18n("Kept up to date while the window is open – without serial numbers."))
                 font: Kirigami.Theme.smallFont

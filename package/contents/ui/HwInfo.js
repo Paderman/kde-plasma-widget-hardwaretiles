@@ -245,6 +245,95 @@ function ramRows(text, fmt, opts) {
     return rows;
 }
 
+// ---- the "Tests" tab: results of cpu-speedtest.py, opts as for testRows
+function cpuRows(text, fmt, opts) {
+    setup(fmt);
+    opts = opts || {};
+    var f = parse(text), b = parse(opts.before || ""), rows = [];
+    function add(l, v) { if (v) rows.push({ label: l, value: keepTogether(v) }); }
+    function mbs(v) { return _num(Number(v) || 0, 0) + " MB/s"; }
+    function mhz(v) { return _num(Number(v) || 0, 0) + " MHz"; }
+    if (!String(text || "").trim() && !opts.running) {
+        add(tr("Result"), tr("Not measured yet"));
+        return rows;
+    }
+    if (one(f, "ERR")) add(tr("Result"), tr("Not possible"));
+    var row = progressRow(f, b, opts, add);
+    var single = Number(one(f, "SINGLE")) || 0;
+    row("SINGLE", tr("One core"), function (v) {
+        return mbs(v) + (Number(one(f, "SINGLE", 1)) ? " (" + tr("at %1", mhz(one(f, "SINGLE", 1))) + ")" : "");
+    }, mbs);
+    row("MULTI", tr("All cores"), function (v) {
+        var x = single ? Number(v) / single : 0;
+        return mbs(v) + (x ? " (" + tr("%1 × one core", _num(x, 1)) + ")" : "");
+    }, mbs);
+    if (one(f, "MULTI")) {
+        var m = f.MULTI[0];
+        var top = Number(one(f, "INFO")) || 0;
+        // the highest clock is the one of a single core; under load on all cores
+        // a lower one is normal
+        if (Number(m[1])) add(tr("Clock under load"), tr("%1 on average on all cores", mhz(m[1]))
+                                                   + (top ? " (" + tr("highest %1 on one core", mhz(top)) + ")" : ""));
+        if (m[3] !== "" && m[3] !== undefined)
+            add(tr("Temperature under load"), m[2] !== "" ? tr("from %1 to %2 °C", m[2], m[3]) : tr("up to %1 °C", m[3]));
+        if (m[4] !== "" && m[4] !== undefined)
+            add(tr("Slowed down for heat"), Number(m[4]) > 0 ? tr("%1 times – check the cooler and the thermal paste", m[4]) : tr("No"));
+    }
+    return rows;
+}
+
+// ---- the "Tests" tab: the network. local: lines of net-test.py LOCAL (shown
+// always), text: of LAT, DOWN and UP (on request), opts as for testRows
+function netRows(local, text, fmt, opts) {
+    setup(fmt);
+    opts = opts || {};
+    var l = parse(local), f = parse(text), b = parse(opts.before || ""), rows = [];
+    function add(lb, v) { if (v) rows.push({ label: lb, value: keepTogether(v) }); }
+    function mbit(v) {
+        v = Number(v) || 0;
+        return v >= 1000 ? _num(v / 1000, v % 1000 ? 1 : 0) + " Gbit/s" : _num(v, 0) + " Mbit/s";
+    }
+    if (one(l, "ERR")) add(tr("Connection"), tr("No connection to a network"));
+    if (one(l, "IFACE")) {
+        var i = l.IFACE[0];
+        if (i[1] === "wifi") {
+            var w = (l.WIFI || [[]])[0];
+            var parts = [tr("Wi-Fi")];
+            var fq = Number(w[2]) || 0;
+            if (fq) parts.push(fq >= 5925 ? "6 GHz" : fq >= 4900 ? "5 GHz" : _num(2.4, 1) + " GHz");
+            if (Number(w[0])) parts.push(mbit(w[0]));
+            add(tr("Connection"), parts.join(" · ") + " (" + i[0] + ")");
+            var sg = Number(w[1]);
+            if (w[1] !== "" && w[1] !== undefined)
+                add(tr("Signal"), _num(sg, 0) + " dBm (" + (sg >= -55 ? tr("very good") : sg >= -67 ? tr("good")
+                                                           : sg >= -75 ? tr("fair") : tr("weak")) + ")");
+        } else {
+            var p = [tr("Cable")];
+            if (Number(i[2])) p.push(mbit(i[2]));
+            if (i[3] === "full") p.push(tr("full duplex"));
+            else if (i[3] === "half") p.push(tr("half duplex"));
+            add(tr("Connection"), p.join(" · ") + " (" + i[0] + ")");
+        }
+    }
+    if (one(l, "GW") !== undefined && l.GW) {
+        var g = l.GW[0];
+        add(tr("Latency to the router"), g[0] ? _num(Number(g[0]), Number(g[0]) < 1 ? 2 : Number(g[0]) < 10 ? 1 : 0) + " ms"
+                                               + (Number(g[1]) > 0 ? " (" + tr("%1 % lost", g[1]) + ")" : "")
+                                             : tr("No answer"));
+    }
+    if (!String(text || "").trim() && !opts.running) {
+        add(tr("Internet"), tr("Not measured yet"));
+        return rows;
+    }
+    if (one(f, "ERR")) add(tr("Internet"), tr("Not reachable"));
+    function ms(v) { return _num(Number(v) || 0, 0) + " ms"; }
+    var row = progressRow(f, b, opts, add);
+    row("LAT", tr("Latency to the internet"), ms, ms);
+    row("DOWN", tr("Download"), mbit, mbit);
+    row("UP", tr("Upload"), mbit, mbit);
+    return rows;
+}
+
 // why Resizable BAR is off: bar/can in MiB (can 0 = unknown), uefi/above "1"/"0"/""
 function rebarHint(bar, can, uefi, above) {
     if (can > 0 && can <= bar)

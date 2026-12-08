@@ -546,7 +546,7 @@ msgstr "Resaltar mosaico movido:"
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/HwInfo.js:398 package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:487 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "Desactivado"
 
@@ -1380,7 +1380,7 @@ msgid "Network download"
 msgstr "Descarga de red"
 
 #: package/contents/ui/ConfigSensors.qml:953
-#: package/contents/ui/Hardware.js:581
+#: package/contents/ui/Hardware.js:581 package/contents/ui/HwInfo.js:332
 msgid "Download"
 msgstr "Descarga"
 
@@ -1935,7 +1935,7 @@ msgstr "Añadir mosaicos"
 msgid "Add tile"
 msgstr "Añadir mosaico"
 
-#: package/contents/ui/FullView.qml:663
+#: package/contents/ui/FullView.qml:663 package/contents/ui/HwInfo.js:280
 msgid "No"
 msgstr "No"
 
@@ -2048,7 +2048,7 @@ msgstr "Editar en la configuración …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:327 package/contents/ui/HwInfo.js:456
+#: package/contents/ui/HardwareInfo.qml:342 package/contents/ui/HwInfo.js:545
 #: package/contents/ui/main.qml:662
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -2096,13 +2096,13 @@ msgid "Click for all details of the card"
 msgstr "Pulsa para ver todos los detalles de la tarjeta"
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:327
-#: package/contents/ui/HardwareInfo.qml:477
+#: package/contents/ui/HardwareInfo.qml:342
+#: package/contents/ui/HardwareInfo.qml:496
 msgid "Hardware information"
 msgstr "Información del hardware"
 
 #: package/contents/ui/HardwareInfo.qml:49
-#: package/contents/ui/HardwareInfo.qml:291
+#: package/contents/ui/HardwareInfo.qml:306
 msgid "Graphics cards"
 msgstr "Tarjetas gráficas"
 
@@ -2110,7 +2110,7 @@ msgstr "Tarjetas gráficas"
 msgid "Tests"
 msgstr "Pruebas"
 
-#: package/contents/ui/HardwareInfo.qml:119
+#: package/contents/ui/HardwareInfo.qml:127
 msgid ""
 "Testing the main memory – about 15 seconds. The computer may react slowly "
 "meanwhile."
@@ -2118,65 +2118,91 @@ msgstr ""
 "Probando la memoria principal – unos 15 segundos. El equipo puede responder "
 "más lento mientras tanto."
 
-#: package/contents/ui/HardwareInfo.qml:120
+#: package/contents/ui/HardwareInfo.qml:128
+msgid ""
+"Testing the processor – about 15 seconds. The computer may react slowly "
+"meanwhile."
+msgstr ""
+"Probando el procesador – unos 15 segundos. El equipo puede responder más "
+"lento mientras tanto."
+
+#: package/contents/ui/HardwareInfo.qml:129
+msgid ""
+"Testing the internet connection via speed.cloudflare.com – about 15 seconds."
+msgstr ""
+"Probando la conexión a internet mediante speed.cloudflare.com – unos 15 "
+"segundos."
+
+#: package/contents/ui/HardwareInfo.qml:130
 msgid "Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile."
 msgstr ""
 "Probando %1: unos 15 segundos. Mientras tanto, los mosaicos PCIe muestran "
 "los datos."
 
-#: package/contents/ui/HardwareInfo.qml:283 package/contents/ui/HwInfo.js:432
+#: package/contents/ui/HardwareInfo.qml:294
+#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:353
+#: package/contents/ui/HwInfo.js:514
+msgid "Processor"
+msgstr "Procesador"
+
+#: package/contents/ui/HardwareInfo.qml:296 package/contents/ui/HwInfo.js:521
 msgid "Main memory"
 msgstr "Memoria principal"
 
-#: package/contents/ui/HardwareInfo.qml:292
+#: package/contents/ui/HardwareInfo.qml:298
+#: package/contents/ui/Hardware.js:295
+msgid "Network"
+msgstr "Red"
+
+#: package/contents/ui/HardwareInfo.qml:307
 msgid "Speed test"
 msgstr "Prueba de velocidad"
 
-#: package/contents/ui/HardwareInfo.qml:292
+#: package/contents/ui/HardwareInfo.qml:307
 msgid "Needs an NVIDIA graphics card with the NVIDIA driver"
 msgstr "Necesita una tarjeta gráfica NVIDIA con el controlador NVIDIA"
 
-#: package/contents/ui/HardwareInfo.qml:316
+#: package/contents/ui/HardwareInfo.qml:331
 msgid "Saving …"
 msgstr "Guardando …"
 
-#: package/contents/ui/HardwareInfo.qml:326
+#: package/contents/ui/HardwareInfo.qml:341
 msgid "Device"
 msgstr "Dispositivo"
 
-#: package/contents/ui/HardwareInfo.qml:326
+#: package/contents/ui/HardwareInfo.qml:341
 msgid "Property"
 msgstr "Propiedad"
 
-#: package/contents/ui/HardwareInfo.qml:326
+#: package/contents/ui/HardwareInfo.qml:341
 msgid "Value"
 msgstr "Valor"
 
-#: package/contents/ui/HardwareInfo.qml:341
+#: package/contents/ui/HardwareInfo.qml:356
 msgid "Saved: %1"
 msgstr "Guardado: %1"
 
-#: package/contents/ui/HardwareInfo.qml:341
+#: package/contents/ui/HardwareInfo.qml:356
 msgid "Could not save the file"
 msgstr "No se pudo guardar el archivo"
 
-#: package/contents/ui/HardwareInfo.qml:349
+#: package/contents/ui/HardwareInfo.qml:364
 msgid "Save hardware information"
 msgstr "Guardar información del hardware"
 
-#: package/contents/ui/HardwareInfo.qml:351
+#: package/contents/ui/HardwareInfo.qml:366
 msgid "Text file (*.txt)"
 msgstr "Archivo de texto (*.txt)"
 
-#: package/contents/ui/HardwareInfo.qml:351
+#: package/contents/ui/HardwareInfo.qml:366
 msgid "CSV table (*.csv)"
 msgstr "Tabla CSV (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:414
+#: package/contents/ui/HardwareInfo.qml:429
 msgid "Start test"
 msgstr "Iniciar prueba"
 
-#: package/contents/ui/HardwareInfo.qml:419
+#: package/contents/ui/HardwareInfo.qml:434
 msgid ""
 "Start test: reads, writes and copies large blocks of the main memory for "
 "about 15 seconds and measures how fast that goes. The computer may react "
@@ -2186,7 +2212,28 @@ msgstr ""
 " durante unos 15 segundos y mide lo rápido que va. Mientras tanto el equipo "
 "puede responder más lento."
 
-#: package/contents/ui/HardwareInfo.qml:420
+#: package/contents/ui/HardwareInfo.qml:436
+msgid ""
+"Start test: compresses text on one core, then on all cores, for about 15 "
+"seconds and watches the clock and the temperature meanwhile. The computer "
+"may react slowly meanwhile."
+msgstr ""
+"Iniciar prueba: comprime texto en un núcleo y luego en todos durante unos 15"
+" segundos y vigila la frecuencia y la temperatura. Mientras tanto el equipo "
+"puede responder más lento."
+
+#: package/contents/ui/HardwareInfo.qml:438
+msgid ""
+"Start test: measures the latency, download and upload to the internet for "
+"about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP "
+"address like any website – and depending on the line some hundred MB of "
+"data."
+msgstr ""
+"Iniciar prueba: mide la latencia, la descarga y la subida a internet durante"
+" unos 15 segundos. Usa el servidor speed.cloudflare.com, que ve tu dirección"
+" IP como cualquier sitio web, y según la línea unos cientos de MB de datos."
+
+#: package/contents/ui/HardwareInfo.qml:439
 msgid ""
 "Start test: copies data between main memory and the card and within its "
 "video memory for about 15 seconds and measures how fast that goes."
@@ -2194,82 +2241,81 @@ msgstr ""
 "Iniciar prueba: copia datos entre la memoria principal y la tarjeta y dentro"
 " de su memoria de vídeo durante unos 15 segundos y mide lo rápido que va."
 
-#: package/contents/ui/HardwareInfo.qml:454
-#: package/contents/ui/HardwareInfo.qml:842
+#: package/contents/ui/HardwareInfo.qml:473
+#: package/contents/ui/HardwareInfo.qml:861
 msgid "Copied"
 msgstr "Copiado"
 
-#: package/contents/ui/HardwareInfo.qml:454 package/contents/ui/HwInfo.js:242
+#: package/contents/ui/HardwareInfo.qml:473 package/contents/ui/HwInfo.js:242
 msgid "Copy"
 msgstr "Copiar"
 
-#: package/contents/ui/HardwareInfo.qml:457
+#: package/contents/ui/HardwareInfo.qml:476
 msgid "Copy the information to the clipboard"
 msgstr "Copiar la información al portapapeles"
 
-#: package/contents/ui/HardwareInfo.qml:482
+#: package/contents/ui/HardwareInfo.qml:501
 msgid "Mark equal values"
 msgstr "Marcar valores iguales"
 
-#: package/contents/ui/HardwareInfo.qml:488
+#: package/contents/ui/HardwareInfo.qml:507
 msgid "Only differences"
 msgstr "Solo diferencias"
 
-#: package/contents/ui/HardwareInfo.qml:495
+#: package/contents/ui/HardwareInfo.qml:514
 msgid "List"
 msgstr "Lista"
 
-#: package/contents/ui/HardwareInfo.qml:502
+#: package/contents/ui/HardwareInfo.qml:521
 msgid "Comparison table"
 msgstr "Tabla comparativa"
 
-#: package/contents/ui/HardwareInfo.qml:507
+#: package/contents/ui/HardwareInfo.qml:526
 msgid "Graphics cards or monitors side by side, one column each"
 msgstr ""
 "Tarjetas gráficas o monitores uno al lado de otro, una columna cada uno"
 
-#: package/contents/ui/HardwareInfo.qml:814
+#: package/contents/ui/HardwareInfo.qml:833
 msgid "No differences"
 msgstr "Sin diferencias"
 
-#: package/contents/ui/HardwareInfo.qml:814
+#: package/contents/ui/HardwareInfo.qml:833
 msgid "No information found"
 msgstr "No se encontró información"
 
-#: package/contents/ui/HardwareInfo.qml:824
+#: package/contents/ui/HardwareInfo.qml:843
 msgid ""
-"Each test takes about 15 seconds. Main memory: reads, writes and copies with"
-" all processor threads. Graphics card: copies data between main memory and "
-"the card and within its video memory – the PCIe tiles show the data."
+"Each test takes about 15 seconds and starts with the speedometer next to its"
+" name. The network facts are read when the tab opens; the internet test "
+"talks to speed.cloudflare.com only on request."
 msgstr ""
-"Cada prueba dura unos 15 segundos. Memoria principal: lee, escribe y copia "
-"con todos los hilos del procesador. Tarjeta gráfica: copia datos entre la "
-"memoria principal y la tarjeta y dentro de su memoria de vídeo – los "
-"mosaicos PCIe muestran los datos."
+"Cada prueba dura unos 15 segundos y se inicia con el velocímetro junto a su "
+"nombre. Los datos de red se leen al abrir la pestaña; la prueba de internet "
+"solo contacta con speed.cloudflare.com cuando se pide."
 
-#: package/contents/ui/HardwareInfo.qml:825
+#: package/contents/ui/HardwareInfo.qml:844
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "Leído del sistema al abrir la ventana – sin números de serie."
 
-#: package/contents/ui/HardwareInfo.qml:826
+#: package/contents/ui/HardwareInfo.qml:845
 msgid "Kept up to date while the window is open – without serial numbers."
 msgstr ""
 "Se mantiene actualizado mientras la ventana está abierta – sin números de "
 "serie."
 
-#: package/contents/ui/HardwareInfo.qml:833
+#: package/contents/ui/HardwareInfo.qml:852
 msgid "Save as …"
 msgstr "Guardar como …"
 
-#: package/contents/ui/HardwareInfo.qml:836
+#: package/contents/ui/HardwareInfo.qml:855
 msgid "hardware-information"
 msgstr "informacion-hardware"
 
-#: package/contents/ui/HardwareInfo.qml:842
+#: package/contents/ui/HardwareInfo.qml:861
 msgid "Copy all"
 msgstr "Copiar todo"
 
-#: package/contents/ui/HardwareInfo.qml:850
+#: package/contents/ui/HardwareInfo.qml:869
 msgid "Close"
 msgstr "Cerrar"
 
@@ -2327,11 +2373,6 @@ msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr ""
 "Ventiladores y curva, frecuencias, limitación, codificación de vídeo …"
 
-#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:353
-#: package/contents/ui/HwInfo.js:425
-msgid "Processor"
-msgstr "Procesador"
-
 #: package/contents/ui/Hardware.js:289
 msgid "Temperature and usage"
 msgstr "Temperatura y uso"
@@ -2366,10 +2407,6 @@ msgid "Data received and sent over the link of the graphics card"
 msgstr "Datos recibidos y enviados por el enlace de la tarjeta gráfica"
 
 #: package/contents/ui/Hardware.js:295
-msgid "Network"
-msgstr "Red"
-
-#: package/contents/ui/Hardware.js:295
 msgid "Download and upload"
 msgstr "Descarga y subida"
 
@@ -2386,11 +2423,11 @@ msgstr ""
 msgid "Mainboard battery"
 msgstr "Pila de la placa base"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:433
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:522
 msgid "Mainboard"
 msgstr "Placa base"
 
-#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:449
+#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:538
 msgid "SSD"
 msgstr "SSD"
 
@@ -2406,7 +2443,7 @@ msgstr "Módulo de memoria"
 msgid "Hard disk"
 msgstr "Disco duro"
 
-#: package/contents/ui/Hardware.js:358
+#: package/contents/ui/Hardware.js:358 package/contents/ui/HwInfo.js:301
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
@@ -2511,11 +2548,11 @@ msgstr "Disco usado"
 msgid "Case temperature"
 msgstr "Temperatura de la caja"
 
-#: package/contents/ui/Hardware.js:582
+#: package/contents/ui/Hardware.js:582 package/contents/ui/HwInfo.js:333
 msgid "Upload"
 msgstr "Subida"
 
-#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:350
+#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:439
 msgid "Model"
 msgstr "Modelo"
 
@@ -2655,7 +2692,7 @@ msgstr ""
 msgid "Resizable BAR"
 msgstr "Resizable BAR"
 
-#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:398
+#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:487
 #: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr "Activado"
@@ -2686,10 +2723,12 @@ msgstr "Salidas libres"
 
 #: package/contents/ui/HwInfo.js:158 package/contents/ui/HwInfo.js:163
 #: package/contents/ui/HwInfo.js:217 package/contents/ui/HwInfo.js:220
+#: package/contents/ui/HwInfo.js:257 package/contents/ui/HwInfo.js:260
 msgid "Result"
 msgstr "Resultado"
 
 #: package/contents/ui/HwInfo.js:158 package/contents/ui/HwInfo.js:217
+#: package/contents/ui/HwInfo.js:257 package/contents/ui/HwInfo.js:325
 msgid "Not measured yet"
 msgstr "Aún no medido"
 
@@ -2761,7 +2800,7 @@ msgstr "Midiendo …"
 msgid "Waiting"
 msgstr "En espera"
 
-#: package/contents/ui/HwInfo.js:220
+#: package/contents/ui/HwInfo.js:220 package/contents/ui/HwInfo.js:260
 msgid "Not possible"
 msgstr "No es posible"
 
@@ -2803,7 +2842,120 @@ msgstr ""
 "prueba que tenga la memoria para sí sola, p. ej. memtest86+ desde el menú de"
 " arranque."
 
-#: package/contents/ui/HwInfo.js:251
+#: package/contents/ui/HwInfo.js:263
+msgid "One core"
+msgstr "Un núcleo"
+
+#: package/contents/ui/HwInfo.js:264
+msgid "at %1"
+msgstr "a %1"
+
+#: package/contents/ui/HwInfo.js:266
+msgid "All cores"
+msgstr "Todos los núcleos"
+
+#: package/contents/ui/HwInfo.js:268
+msgid "%1 × one core"
+msgstr "%1 × un núcleo"
+
+#: package/contents/ui/HwInfo.js:275
+msgid "Clock under load"
+msgstr "Frecuencia bajo carga"
+
+#: package/contents/ui/HwInfo.js:275
+msgid "%1 on average on all cores"
+msgstr "%1 de media en todos los núcleos"
+
+#: package/contents/ui/HwInfo.js:276
+msgid "highest %1 on one core"
+msgstr "máximo %1 en un núcleo"
+
+#: package/contents/ui/HwInfo.js:278
+msgid "Temperature under load"
+msgstr "Temperatura bajo carga"
+
+#: package/contents/ui/HwInfo.js:278
+msgid "from %1 to %2 °C"
+msgstr "de %1 a %2 °C"
+
+#: package/contents/ui/HwInfo.js:278
+msgid "up to %1 °C"
+msgstr "hasta %1 °C"
+
+#: package/contents/ui/HwInfo.js:280
+msgid "Slowed down for heat"
+msgstr "Reducido por calor"
+
+#: package/contents/ui/HwInfo.js:280
+msgid "%1 times – check the cooler and the thermal paste"
+msgstr "%1 veces – revisa el disipador y la pasta térmica"
+
+#: package/contents/ui/HwInfo.js:296 package/contents/ui/HwInfo.js:305
+#: package/contents/ui/HwInfo.js:315
+msgid "Connection"
+msgstr "Conexión"
+
+#: package/contents/ui/HwInfo.js:296
+msgid "No connection to a network"
+msgstr "Sin conexión a una red"
+
+#: package/contents/ui/HwInfo.js:308
+msgid "Signal"
+msgstr "Señal"
+
+#: package/contents/ui/HwInfo.js:308
+msgid "very good"
+msgstr "muy buena"
+
+#: package/contents/ui/HwInfo.js:308
+msgid "good"
+msgstr "buena"
+
+#: package/contents/ui/HwInfo.js:309
+msgid "fair"
+msgstr "regular"
+
+#: package/contents/ui/HwInfo.js:309
+msgid "weak"
+msgstr "débil"
+
+#: package/contents/ui/HwInfo.js:311
+msgid "Cable"
+msgstr "Cable"
+
+#: package/contents/ui/HwInfo.js:313
+msgid "full duplex"
+msgstr "dúplex completo"
+
+#: package/contents/ui/HwInfo.js:314
+msgid "half duplex"
+msgstr "semidúplex"
+
+#: package/contents/ui/HwInfo.js:320
+msgid "Latency to the router"
+msgstr "Latencia al router"
+
+#: package/contents/ui/HwInfo.js:321
+msgid "%1 % lost"
+msgstr "%1 % perdido"
+
+#: package/contents/ui/HwInfo.js:322
+msgid "No answer"
+msgstr "Sin respuesta"
+
+#: package/contents/ui/HwInfo.js:325 package/contents/ui/HwInfo.js:328
+msgid "Internet"
+msgstr "Internet"
+
+#: package/contents/ui/HwInfo.js:328
+msgid "Not reachable"
+msgstr "No accesible"
+
+#: package/contents/ui/HwInfo.js:331
+msgid "Latency to the internet"
+msgstr "Latencia a internet"
+
+#: package/contents/ui/HwInfo.js:340
 msgid ""
 "The card itself does not offer a larger window – a newer graphics BIOS from "
 "the card maker may add Resizable BAR."
@@ -2811,11 +2963,11 @@ msgstr ""
 "La propia tarjeta no ofrece una ventana mayor – una BIOS gráfica más "
 "reciente del fabricante puede añadir Resizable BAR."
 
-#: package/contents/ui/HwInfo.js:252
+#: package/contents/ui/HwInfo.js:341
 msgid "The card can use up to %1."
 msgstr "La tarjeta puede usar hasta %1."
 
-#: package/contents/ui/HwInfo.js:255
+#: package/contents/ui/HwInfo.js:344
 msgid ""
 "Many mainboards have these options twice: a switch in the simple view and "
 "the single options in a submenu (often Advanced → PCI Subsystem Settings). "
@@ -2826,7 +2978,7 @@ msgstr ""
 "→ PCI Subsystem Settings). Ambos deben permitirlo: «Auto» cuenta como "
 "activado."
 
-#: package/contents/ui/HwInfo.js:257
+#: package/contents/ui/HwInfo.js:346
 msgid ""
 "The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: "
 "switch off CSM in the mainboard BIOS and start the system in UEFI mode."
@@ -2835,7 +2987,7 @@ msgstr ""
 "UEFI: desactiva CSM en la BIOS de la placa base y arranca el sistema en modo"
 " UEFI."
 
-#: package/contents/ui/HwInfo.js:259
+#: package/contents/ui/HwInfo.js:348
 msgid ""
 "“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together "
 "with “Re-Size BAR Support”, and switch off CSM."
@@ -2843,7 +2995,7 @@ msgstr ""
 "«Above 4G Decoding» está desactivado. Actívalo en la BIOS de la placa base, "
 "junto con «Re-Size BAR Support», y desactiva CSM."
 
-#: package/contents/ui/HwInfo.js:261
+#: package/contents/ui/HwInfo.js:350
 msgid ""
 "To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM "
 "off in the mainboard BIOS."
@@ -2851,7 +3003,7 @@ msgstr ""
 "Para activarlo: en la BIOS de la placa base, «Above 4G Decoding» y «Re-Size "
 "BAR Support» activados y CSM desactivado."
 
-#: package/contents/ui/HwInfo.js:262
+#: package/contents/ui/HwInfo.js:351
 msgid ""
 "“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is "
 "probably still enabled – Resizable BAR only works with CSM switched off (in "
@@ -2861,215 +3013,215 @@ msgstr ""
 " probablemente CSM sigue activo – Resizable BAR solo funciona con CSM "
 "desactivado (en la BIOS de la placa base, a menudo en «Boot»)."
 
-#: package/contents/ui/HwInfo.js:342
+#: package/contents/ui/HwInfo.js:431
 msgid "%1 × %2 at %3 Hz"
 msgstr "%1 × %2 a %3 Hz"
 
-#: package/contents/ui/HwInfo.js:347
+#: package/contents/ui/HwInfo.js:436
 msgid "primary monitor"
 msgstr "monitor principal"
 
-#: package/contents/ui/HwInfo.js:349
+#: package/contents/ui/HwInfo.js:438
 msgid "Manufacturer"
 msgstr "Fabricante"
 
-#: package/contents/ui/HwInfo.js:351
+#: package/contents/ui/HwInfo.js:440
 msgid "Connected to"
 msgstr "Conectado a"
 
-#: package/contents/ui/HwInfo.js:352
+#: package/contents/ui/HwInfo.js:441
 msgid "State"
 msgstr "Estado"
 
-#: package/contents/ui/HwInfo.js:352
+#: package/contents/ui/HwInfo.js:441
 msgid "switched off"
 msgstr "apagado"
 
-#: package/contents/ui/HwInfo.js:364
+#: package/contents/ui/HwInfo.js:453
 msgid "Screen size"
 msgstr "Tamaño de pantalla"
 
-#: package/contents/ui/HwInfo.js:367
+#: package/contents/ui/HwInfo.js:456
 msgid "Pixel density"
 msgstr "Densidad de píxeles"
 
-#: package/contents/ui/HwInfo.js:369
+#: package/contents/ui/HwInfo.js:458
 msgid "Resolution"
 msgstr "Resolución"
 
-#: package/contents/ui/HwInfo.js:371
+#: package/contents/ui/HwInfo.js:460
 msgid "Native resolution"
 msgstr "Resolución nativa"
 
-#: package/contents/ui/HwInfo.js:378
+#: package/contents/ui/HwInfo.js:467
 msgid "Highest refresh rate"
 msgstr "Frecuencia de refresco máxima"
 
-#: package/contents/ui/HwInfo.js:385
+#: package/contents/ui/HwInfo.js:474
 msgid "above %1 Hz only at lower resolutions"
 msgstr "más de %1 Hz solo con resoluciones menores"
 
-#: package/contents/ui/HwInfo.js:386
+#: package/contents/ui/HwInfo.js:475
 msgid "Refresh rate range"
 msgstr "Rango de refresco"
 
-#: package/contents/ui/HwInfo.js:388
+#: package/contents/ui/HwInfo.js:477
 msgid "Variable refresh rate"
 msgstr "Frecuencia de refresco variable"
 
-#: package/contents/ui/HwInfo.js:390
+#: package/contents/ui/HwInfo.js:479
 msgid "digital"
 msgstr "digital"
 
-#: package/contents/ui/HwInfo.js:390
+#: package/contents/ui/HwInfo.js:479
 msgid "analogue"
 msgstr "analógica"
 
-#: package/contents/ui/HwInfo.js:392 package/contents/ui/HwInfo.js:409
+#: package/contents/ui/HwInfo.js:481 package/contents/ui/HwInfo.js:498
 msgid "%1 bits per colour"
 msgstr "%1 bits por color"
 
-#: package/contents/ui/HwInfo.js:393
+#: package/contents/ui/HwInfo.js:482
 msgid "Input"
 msgstr "Entrada"
 
-#: package/contents/ui/HwInfo.js:395
+#: package/contents/ui/HwInfo.js:484
 msgid "Scale"
 msgstr "Escala"
 
-#: package/contents/ui/HwInfo.js:397
+#: package/contents/ui/HwInfo.js:486
 msgid "Rotation"
 msgstr "Rotación"
 
-#: package/contents/ui/HwInfo.js:397
+#: package/contents/ui/HwInfo.js:486
 msgid "%1°"
 msgstr "%1°"
 
-#: package/contents/ui/HwInfo.js:398
+#: package/contents/ui/HwInfo.js:487
 msgid "HDR"
 msgstr "HDR"
 
-#: package/contents/ui/HwInfo.js:398
+#: package/contents/ui/HwInfo.js:487
 msgid "wide colour gamut"
 msgstr "gama de color amplia"
 
-#: package/contents/ui/HwInfo.js:402
+#: package/contents/ui/HwInfo.js:491
 msgid "up to %1 cd/m²"
 msgstr "hasta %1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:403
+#: package/contents/ui/HwInfo.js:492
 msgid "darkest %1 cd/m²"
 msgstr "mínimo %1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:404
+#: package/contents/ui/HwInfo.js:493
 msgid "HDR capability"
 msgstr "Capacidad HDR"
 
-#: package/contents/ui/HwInfo.js:406
+#: package/contents/ui/HwInfo.js:495
 msgid "Colour space"
 msgstr "Espacio de color"
 
-#: package/contents/ui/HwInfo.js:407
+#: package/contents/ui/HwInfo.js:496
 msgid "SDR brightness in HDR mode"
 msgstr "Brillo SDR en modo HDR"
 
-#: package/contents/ui/HwInfo.js:407
+#: package/contents/ui/HwInfo.js:496
 msgid "%1 cd/m²"
 msgstr "%1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:408
+#: package/contents/ui/HwInfo.js:497
 msgid "Brightness"
 msgstr "Brillo"
 
-#: package/contents/ui/HwInfo.js:409
+#: package/contents/ui/HwInfo.js:498
 msgid "Highest colour depth"
 msgstr "Profundidad de color máxima"
 
-#: package/contents/ui/HwInfo.js:410
+#: package/contents/ui/HwInfo.js:499
 msgid "RGB range"
 msgstr "Rango RGB"
 
-#: package/contents/ui/HwInfo.js:410
+#: package/contents/ui/HwInfo.js:499
 msgid "automatic"
 msgstr "automático"
 
-#: package/contents/ui/HwInfo.js:410
+#: package/contents/ui/HwInfo.js:499
 msgid "full"
 msgstr "completo"
 
-#: package/contents/ui/HwInfo.js:410
+#: package/contents/ui/HwInfo.js:499
 msgid "limited"
 msgstr "limitado"
 
-#: package/contents/ui/HwInfo.js:411
+#: package/contents/ui/HwInfo.js:500
 msgid "Colour profile"
 msgstr "Perfil de color"
 
-#: package/contents/ui/HwInfo.js:412
+#: package/contents/ui/HwInfo.js:501
 msgid "Gamma"
 msgstr "Gamma"
 
-#: package/contents/ui/HwInfo.js:415
+#: package/contents/ui/HwInfo.js:504
 msgid "Manufactured"
 msgstr "Fabricado"
 
-#: package/contents/ui/HwInfo.js:415
+#: package/contents/ui/HwInfo.js:504
 msgid "week %1 of %2"
 msgstr "semana %1 de %2"
 
-#: package/contents/ui/HwInfo.js:428
+#: package/contents/ui/HwInfo.js:517
 msgid "Cores"
 msgstr "Núcleos"
 
-#: package/contents/ui/HwInfo.js:428
+#: package/contents/ui/HwInfo.js:517
 msgid "%1 cores, %2 threads"
 msgstr "%1 núcleos, %2 hilos"
 
-#: package/contents/ui/HwInfo.js:430
+#: package/contents/ui/HwInfo.js:519
 msgid "Highest processor clock"
 msgstr "Frecuencia máxima del procesador"
 
-#: package/contents/ui/HwInfo.js:431
+#: package/contents/ui/HwInfo.js:520
 msgid "Microcode"
 msgstr "Microcódigo"
 
-#: package/contents/ui/HwInfo.js:439
+#: package/contents/ui/HwInfo.js:528
 msgid "BIOS"
 msgstr "BIOS"
 
-#: package/contents/ui/HwInfo.js:439
+#: package/contents/ui/HwInfo.js:528
 msgid "from %1"
 msgstr "del %1"
 
-#: package/contents/ui/HwInfo.js:444 package/contents/ui/HwInfo.js:450
+#: package/contents/ui/HwInfo.js:533 package/contents/ui/HwInfo.js:539
 msgid "firmware %1"
 msgstr "firmware %1"
 
-#: package/contents/ui/HwInfo.js:445
+#: package/contents/ui/HwInfo.js:534
 msgid "drive can do %1"
 msgstr "la unidad admite %1"
 
-#: package/contents/ui/HwInfo.js:446
+#: package/contents/ui/HwInfo.js:535
 msgid "NVMe drive"
 msgstr "Unidad NVMe"
 
-#: package/contents/ui/HwInfo.js:449
+#: package/contents/ui/HwInfo.js:538
 msgid "hard disk"
 msgstr "disco duro"
 
-#: package/contents/ui/HwInfo.js:451
+#: package/contents/ui/HwInfo.js:540
 msgid "SATA drive"
 msgstr "Unidad SATA"
 
-#: package/contents/ui/HwInfo.js:453
+#: package/contents/ui/HwInfo.js:542
 msgid "Operating system"
 msgstr "Sistema operativo"
 
-#: package/contents/ui/HwInfo.js:454
+#: package/contents/ui/HwInfo.js:543
 msgid "Linux kernel"
 msgstr "Kernel Linux"
 
-#: package/contents/ui/HwInfo.js:455
+#: package/contents/ui/HwInfo.js:544
 msgid "Plasma"
 msgstr "Plasma"
 
