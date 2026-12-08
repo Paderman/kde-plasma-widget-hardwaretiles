@@ -185,6 +185,11 @@ Window {
     // one column per graphics card (on a card's tab: all cards) or per monitor
     property bool tableMode: false
     property bool diffOnly: false
+    property bool markEqual: false
+    // colours of the groups of equal values (marking): several groups in one row
+    // (two monitors at 60 Hz, two at 144 Hz) are told apart
+    readonly property var groupColors: [Kirigami.Theme.highlightColor, Kirigami.Theme.positiveTextColor,
+                                        Kirigami.Theme.neutralTextColor, "#b07cff", "#2fb6c8"]
     property var compareSections: []  // all graphics cards, loaded for the table
     property bool compareLoading: false
     property int compareToken: 0
@@ -246,6 +251,12 @@ Window {
             }
             QQC2.CheckBox {
                 visible: info.tableMode && info.tableData.columns.length > 1
+                text: i18n("Mark equal values")
+                checked: info.markEqual
+                onToggled: info.markEqual = checked
+            }
+            QQC2.CheckBox {
+                visible: info.tableMode && info.tableData.columns.length > 1
                 text: i18n("Only differences")
                 checked: info.diffOnly
                 onToggled: info.diffOnly = checked
@@ -295,9 +306,10 @@ Window {
                 anchors.fill: parent
                 // the content size is set: with more than one child the ScrollView
                 // would not take it from the grid, and nothing could be scrolled
-                contentWidth: availableWidth
+                // a table with many columns may be wider than the window: then it scrolls sideways
+                contentWidth: info.tableMode ? Math.max(availableWidth, tableGrid.needed) : availableWidth
                 contentHeight: info.tableMode ? tableGrid.implicitHeight : sectionsGrid.implicitHeight
-                QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
+                QQC2.ScrollBar.horizontal.policy: info.tableMode ? QQC2.ScrollBar.AsNeeded : QQC2.ScrollBar.AlwaysOff
 
                 // the rows split at their heading rows (one per monitor); without
                 // headings one untitled section
@@ -318,11 +330,19 @@ Window {
 
                 // comparison table: a header row with the columns, then one row per
                 // property with a thin rule under it; equal values are dimmed
+                // columns of a fixed width: between 12 and 22 grid units – they stay
+                // next to each other in a wide window instead of spreading over it,
+                // and with many monitors the table scrolls sideways instead of
+                // squeezing them
                 GridLayout {
                     id: tableGrid
                     visible: info.tableMode
-                    width: scroll.availableWidth
                     readonly property int cols: info.tableData.columns.length
+                    readonly property real labelW: info.u * 11
+                    readonly property real colW: cols < 1 ? 0 : Math.max(info.u * 12, Math.min(info.u * 22,
+                        (scroll.availableWidth - labelW - columnSpacing * cols) / cols))
+                    readonly property real needed: labelW + cols * (colW + columnSpacing)
+                    width: needed
                     columns: 1 + cols
                     columnSpacing: info.u
                     rowSpacing: Math.round(Kirigami.Units.smallSpacing * 0.75)
@@ -335,7 +355,9 @@ Window {
                             cells.push({ kind: "rule", span: 1 + n });
                             info.tableRows.forEach(r => {
                                 cells.push({ kind: "label", text: r.label });
-                                r.values.forEach(v => cells.push({ kind: "value", text: v || "–", dim: n > 1 && !r.differs, empty: !v }));
+                                r.values.forEach((v, i) => cells.push({ kind: "value", text: v || "–", empty: !v,
+                                                                        dim: n > 1 && !r.differs && !info.markEqual,
+                                                                        group: info.markEqual ? r.groups[i] : -1 }));
                                 cells.push({ kind: "rule", span: 1 + n, faint: true });
                             });
                             return cells;
@@ -344,16 +366,76 @@ Window {
                             required property var modelData
                             Layout.alignment: Qt.AlignTop
                             Layout.columnSpan: modelData.span || 1
-                            Layout.fillWidth: modelData.kind !== "label" && modelData.kind !== "corner"
-                            Layout.preferredWidth: modelData.kind === "value" || modelData.kind === "title" ? info.u * 10 : -1
-                            Layout.maximumWidth: modelData.kind === "label" ? info.u * 12 : -1
-                            sourceComponent: modelData.kind === "rule" ? ruleCell : textCell
+                            Layout.fillWidth: modelData.kind === "rule"
+                            // the label column stays in place when the table scrolls
+                            // sideways (like a frozen first column in a spreadsheet)
+                            readonly property bool frozen: modelData.kind === "label" || modelData.kind === "corner"
+                            z: frozen ? 2 : 0
+                            Layout.fillHeight: frozen
+                            transform: Translate { x: frozen ? scroll.contentItem.contentX : 0 }
+                            readonly property real cellW: modelData.kind === "label" || modelData.kind === "corner" ? tableGrid.labelW
+                                                        : modelData.kind === "rule" ? -1 : tableGrid.colW
+                            Layout.preferredWidth: cellW
+                            Layout.maximumWidth: cellW < 0 ? Number.POSITIVE_INFINITY : cellW
+                            sourceComponent: modelData.kind === "rule" ? ruleCell : modelData.kind === "value" ? valueCell
+                                           : frozen ? frozenCell : textCell
                             Component {
                                 id: ruleCell
                                 Rectangle {
                                     implicitHeight: 1
                                     color: Kirigami.Theme.textColor
                                     opacity: modelData.faint ? 0.08 : 0.25
+                                }
+                            }
+                            // a value; marked: tinted in the colour of its group of equal values
+                            Component {
+                                id: valueCell
+                                Item {
+                                    implicitHeight: valueText.implicitHeight
+                                    Rectangle {
+                                        visible: modelData.group >= 0
+                                        anchors.fill: parent
+                                        anchors.margins: -Math.round(Kirigami.Units.smallSpacing / 2)
+                                        anchors.leftMargin: -Kirigami.Units.smallSpacing
+                                        radius: Kirigami.Units.cornerRadius
+                                        readonly property color c: info.groupColors[Math.max(0, modelData.group) % info.groupColors.length]
+                                        color: Qt.rgba(c.r, c.g, c.b, 0.2)
+                                        border.width: 1
+                                        border.color: Qt.rgba(c.r, c.g, c.b, 0.45)
+                                    }
+                                    Kirigami.SelectableLabel {
+                                        id: valueText
+                                        width: parent.width
+                                        text: modelData.text
+                                        wrapMode: Text.Wrap
+                                        opacity: modelData.empty ? 0.35 : modelData.dim ? 0.55 : 1
+                                        font.features: { "tnum": 1 }
+                                    }
+                                }
+                            }
+                            // label of a row: an opaque cell, so it covers the values that
+                            // scroll under it sideways
+                            Component {
+                                id: frozenCell
+                                Item {
+                                    implicitHeight: frozenText.implicitHeight
+                                    // window colour, reaching into the gaps to the next row and
+                                    // the first value column
+                                    Rectangle {
+                                        visible: scroll.contentItem.contentX > 0
+                                        color: info.color
+                                        anchors.fill: parent
+                                        anchors.topMargin: -Math.ceil(tableGrid.rowSpacing / 2) - 1
+                                        anchors.bottomMargin: -Math.ceil(tableGrid.rowSpacing / 2) - 1
+                                        anchors.rightMargin: -tableGrid.columnSpacing / 2
+                                    }
+                                    Kirigami.SelectableLabel {
+                                        id: frozenText
+                                        width: parent.width
+                                        text: modelData.text
+                                        wrapMode: Text.Wrap
+                                        opacity: 0.7
+                                    }
                                 }
                             }
                             Component {

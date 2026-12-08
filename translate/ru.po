@@ -2080,7 +2080,7 @@ msgstr "Нажмите, чтобы увидеть все сведения о к�
 
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:149
-#: package/contents/ui/HardwareInfo.qml:244
+#: package/contents/ui/HardwareInfo.qml:249
 msgid "Hardware information"
 msgstr "Сведения об оборудовании"
 
@@ -2120,47 +2120,51 @@ msgstr "Текстовый файл (*.txt)"
 msgid "CSV table (*.csv)"
 msgstr "Таблица CSV (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:249
+#: package/contents/ui/HardwareInfo.qml:254
+msgid "Mark equal values"
+msgstr "Выделять одинаковые значения"
+
+#: package/contents/ui/HardwareInfo.qml:260
 msgid "Only differences"
 msgstr "Только различия"
 
-#: package/contents/ui/HardwareInfo.qml:256
+#: package/contents/ui/HardwareInfo.qml:267
 msgid "List"
 msgstr "Список"
 
-#: package/contents/ui/HardwareInfo.qml:263
+#: package/contents/ui/HardwareInfo.qml:274
 msgid "Comparison table"
 msgstr "Таблица сравнения"
 
-#: package/contents/ui/HardwareInfo.qml:268
+#: package/contents/ui/HardwareInfo.qml:279
 msgid "Properties side by side – on a graphics card's tab all graphics cards"
 msgstr "Параметры рядом – на вкладке видеокарты сравниваются все видеокарты"
 
-#: package/contents/ui/HardwareInfo.qml:436
+#: package/contents/ui/HardwareInfo.qml:518
 msgid "No differences"
 msgstr "Различий нет"
 
-#: package/contents/ui/HardwareInfo.qml:436
+#: package/contents/ui/HardwareInfo.qml:518
 msgid "No information found"
 msgstr "Сведения не найдены"
 
-#: package/contents/ui/HardwareInfo.qml:445
+#: package/contents/ui/HardwareInfo.qml:527
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "Считано из системы при открытии окна – без серийных номеров."
 
-#: package/contents/ui/HardwareInfo.qml:452
+#: package/contents/ui/HardwareInfo.qml:534
 msgid "Save as …"
 msgstr "Сохранить как …"
 
-#: package/contents/ui/HardwareInfo.qml:455
+#: package/contents/ui/HardwareInfo.qml:537
 msgid "hardware-information"
 msgstr "svedeniya-ob-oborudovanii"
 
-#: package/contents/ui/HardwareInfo.qml:461
+#: package/contents/ui/HardwareInfo.qml:543
 msgid "Copied"
 msgstr "Скопировано"
 
-#: package/contents/ui/HardwareInfo.qml:461
+#: package/contents/ui/HardwareInfo.qml:543
 msgid "Copy"
 msgstr "Копировать"
 

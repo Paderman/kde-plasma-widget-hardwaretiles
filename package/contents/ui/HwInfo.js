@@ -358,7 +358,16 @@ function table(sections) {
                          .map(function (r) { return r.value; }).join("\n");
         });
         var differs = sections.length > 1 && values.some(function (v) { return v !== values[0]; });
-        return { label: l, values: values, differs: differs };
+        // groups of equal values: per value the number of its group (0, 1, …) when
+        // at least two columns share it, else -1 – for colouring equal values
+        var count = {}, group = {}, next = 0;
+        values.forEach(function (v) { if (v) count[v] = (count[v] || 0) + 1; });
+        var groups = values.map(function (v) {
+            if (!v || count[v] < 2) return -1;
+            if (!(v in group)) group[v] = next++;
+            return group[v];
+        });
+        return { label: l, values: values, differs: differs, groups: groups };
     });
     return { columns: sections.map(function (s) { return s.title; }), rows: rows };
 }

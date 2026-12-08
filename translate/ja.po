@@ -1877,7 +1877,7 @@ msgstr "クリックするとカードの詳細をすべて表示"
 
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:149
-#: package/contents/ui/HardwareInfo.qml:244
+#: package/contents/ui/HardwareInfo.qml:249
 msgid "Hardware information"
 msgstr "ハードウェア情報"
 
@@ -1917,47 +1917,51 @@ msgstr "テキストファイル (*.txt)"
 msgid "CSV table (*.csv)"
 msgstr "CSV 表 (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:249
+#: package/contents/ui/HardwareInfo.qml:254
+msgid "Mark equal values"
+msgstr "同じ値を強調"
+
+#: package/contents/ui/HardwareInfo.qml:260
 msgid "Only differences"
 msgstr "違いのみ"
 
-#: package/contents/ui/HardwareInfo.qml:256
+#: package/contents/ui/HardwareInfo.qml:267
 msgid "List"
 msgstr "リスト"
 
-#: package/contents/ui/HardwareInfo.qml:263
+#: package/contents/ui/HardwareInfo.qml:274
 msgid "Comparison table"
 msgstr "比較表"
 
-#: package/contents/ui/HardwareInfo.qml:268
+#: package/contents/ui/HardwareInfo.qml:279
 msgid "Properties side by side – on a graphics card's tab all graphics cards"
 msgstr "項目を並べて表示 – グラフィックカードのタブではすべてのカードを比較"
 
-#: package/contents/ui/HardwareInfo.qml:436
+#: package/contents/ui/HardwareInfo.qml:518
 msgid "No differences"
 msgstr "違いはありません"
 
-#: package/contents/ui/HardwareInfo.qml:436
+#: package/contents/ui/HardwareInfo.qml:518
 msgid "No information found"
 msgstr "情報が見つかりません"
 
-#: package/contents/ui/HardwareInfo.qml:445
+#: package/contents/ui/HardwareInfo.qml:527
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "ウィンドウを開いたときにシステムから読み取ります（シリアル番号は含みません）。"
 
-#: package/contents/ui/HardwareInfo.qml:452
+#: package/contents/ui/HardwareInfo.qml:534
 msgid "Save as …"
 msgstr "名前を付けて保存 …"
 
-#: package/contents/ui/HardwareInfo.qml:455
+#: package/contents/ui/HardwareInfo.qml:537
 msgid "hardware-information"
 msgstr "hardware-information"
 
-#: package/contents/ui/HardwareInfo.qml:461
+#: package/contents/ui/HardwareInfo.qml:543
 msgid "Copied"
 msgstr "コピーしました"
 
-#: package/contents/ui/HardwareInfo.qml:461
+#: package/contents/ui/HardwareInfo.qml:543
 msgid "Copy"
 msgstr "コピー"
 

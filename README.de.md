@@ -37,8 +37,8 @@ als Ringe, Balken und Verlaufsgraphen.
   Grafik-BIOS, Speicher, Höchsttakte, Leistungsgrenze, PCIe-Verbindung von Karte und Steckplatz, Resizable BAR und
   angeschlossene Monitore – bzw. Prozessor, Mainboard, BIOS und Laufwerke. Ein Reiter „Monitore“ zeigt
   Hersteller, Modell, Größe, Pixeldichte, Auflösung und Bildwiederholrate, Skalierung, Drehung, HDR-Fähigkeit und
-  Baujahr. Eine Vergleichstabelle stellt alle Grafikkarten oder alle Monitore nebeneinander und kann nur die
-  Unterschiede zeigen. „Kopieren“ legt es in die Zwischenablage,
+  Baujahr. Eine Vergleichstabelle stellt alle Grafikkarten oder alle Monitore nebeneinander, markiert auf
+  Wunsch gleiche Werte und kann nur die Unterschiede zeigen. „Kopieren“ legt es in die Zwischenablage,
   „Speichern unter …“ schreibt alle Geräte in eine TXT- oder CSV-Datei – für Foren und Fehlerberichte (ohne
   Seriennummern). Ist Resizable BAR aus, nennt ein Hinweis die wahrscheinliche Ursache (z. B. CSM noch aktiv)
 - **Lüfterkurve**, die aus echten Messwerten lernt und Neustarts übersteht
