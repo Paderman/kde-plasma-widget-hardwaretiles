@@ -60,7 +60,7 @@ msgstr "再起動"
 
 #: package/contents/ui/ConfigAbout.qml:70
 #: package/contents/ui/ConfigProfiles.qml:159
-#: package/contents/ui/SetupWizard.qml:382
+#: package/contents/ui/SetupWizard.qml:383
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -1173,9 +1173,9 @@ msgid "GPU comparison: temperature (ring)"
 msgstr "GPU 比較: 温度(リング)"
 
 #: package/contents/ui/ConfigSensors.qml:933
-#: package/contents/ui/Hardware.js:316 package/contents/ui/Hardware.js:321
-#: package/contents/ui/Hardware.js:475 package/contents/ui/Hardware.js:482
-#: package/contents/ui/Hardware.js:498 package/contents/ui/NvidiaKeys.js:22
+#: package/contents/ui/Hardware.js:318 package/contents/ui/Hardware.js:323
+#: package/contents/ui/Hardware.js:477 package/contents/ui/Hardware.js:484
+#: package/contents/ui/Hardware.js:500 package/contents/ui/NvidiaKeys.js:22
 msgid "GPU temperature"
 msgstr "GPU 温度"
 
@@ -1184,9 +1184,9 @@ msgid "GPU comparison: load (graph)"
 msgstr "GPU 比較: 使用率(グラフ)"
 
 #: package/contents/ui/ConfigSensors.qml:938
-#: package/contents/ui/Hardware.js:317 package/contents/ui/Hardware.js:322
-#: package/contents/ui/Hardware.js:478 package/contents/ui/Hardware.js:485
-#: package/contents/ui/Hardware.js:491 package/contents/ui/Hardware.js:499
+#: package/contents/ui/Hardware.js:319 package/contents/ui/Hardware.js:324
+#: package/contents/ui/Hardware.js:480 package/contents/ui/Hardware.js:487
+#: package/contents/ui/Hardware.js:493 package/contents/ui/Hardware.js:501
 #: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:83
 msgid "GPU load"
@@ -1197,14 +1197,14 @@ msgid "GPU comparison: power (bar)"
 msgstr "GPU 比較: 消費電力(バー)"
 
 #: package/contents/ui/ConfigSensors.qml:943
-#: package/contents/ui/Hardware.js:318 package/contents/ui/Hardware.js:323
-#: package/contents/ui/Hardware.js:479 package/contents/ui/Hardware.js:486
-#: package/contents/ui/Hardware.js:493
+#: package/contents/ui/Hardware.js:320 package/contents/ui/Hardware.js:325
+#: package/contents/ui/Hardware.js:481 package/contents/ui/Hardware.js:488
+#: package/contents/ui/Hardware.js:495
 msgid "GPU power"
 msgstr "GPU 消費電力"
 
 #: package/contents/ui/ConfigSensors.qml:945
-#: package/contents/ui/Hardware.js:513 package/contents/ui/Hardware.js:529
+#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
 msgid "GPU fan curve"
 msgstr "GPU ファンカーブ"
 
@@ -1213,7 +1213,7 @@ msgid "VRAM temperature (gddr6, NVIDIA)"
 msgstr "VRAM 温度(gddr6、NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:946
-#: package/contents/ui/Hardware.js:477 package/contents/ui/Hardware.js:484
+#: package/contents/ui/Hardware.js:479 package/contents/ui/Hardware.js:486
 msgid "VRAM temperature"
 msgstr "VRAM 温度"
 
@@ -1222,9 +1222,9 @@ msgid "VRAM used / total (NVIDIA)"
 msgstr "VRAM 使用量 / 合計(NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:947
-#: package/contents/ui/Hardware.js:319 package/contents/ui/Hardware.js:324
-#: package/contents/ui/Hardware.js:480 package/contents/ui/Hardware.js:487
-#: package/contents/ui/Hardware.js:500 package/contents/ui/NvidiaKeys.js:38
+#: package/contents/ui/Hardware.js:321 package/contents/ui/Hardware.js:326
+#: package/contents/ui/Hardware.js:482 package/contents/ui/Hardware.js:489
+#: package/contents/ui/Hardware.js:502 package/contents/ui/NvidiaKeys.js:38
 msgid "VRAM used"
 msgstr "VRAM 使用量"
 
@@ -1233,7 +1233,7 @@ msgid "GPU throttling (NVIDIA)"
 msgstr "GPU スロットリング(NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:948
-#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:539
+#: package/contents/ui/Hardware.js:521 package/contents/ui/Hardware.js:535
 #: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:136
 msgid "Throttling"
 msgstr "スロットリング"
@@ -1243,7 +1243,7 @@ msgid "CPU temperature (max.)"
 msgstr "CPU 温度(最大)"
 
 #: package/contents/ui/ConfigSensors.qml:949
-#: package/contents/ui/Hardware.js:554
+#: package/contents/ui/Hardware.js:556
 msgid "CPU temperature"
 msgstr "CPU 温度"
 
@@ -1252,7 +1252,7 @@ msgid "CPU power (power service)"
 msgstr "CPU 消費電力（電力サービス）"
 
 #: package/contents/ui/ConfigSensors.qml:950
-#: package/contents/ui/Hardware.js:556
+#: package/contents/ui/Hardware.js:558
 msgid "CPU power"
 msgstr "CPU 消費電力"
 
@@ -1261,12 +1261,12 @@ msgid "CPU usage (graph)"
 msgstr "CPU 使用率(グラフ)"
 
 #: package/contents/ui/ConfigSensors.qml:951
-#: package/contents/ui/Hardware.js:557
+#: package/contents/ui/Hardware.js:559
 msgid "CPU load"
 msgstr "CPU 使用率"
 
 #: package/contents/ui/ConfigSensors.qml:952
-#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:561
+#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:563
 msgid "Memory"
 msgstr "メモリ"
 
@@ -1275,7 +1275,7 @@ msgid "Network download"
 msgstr "ネットワーク受信"
 
 #: package/contents/ui/ConfigSensors.qml:953
-#: package/contents/ui/Hardware.js:579
+#: package/contents/ui/Hardware.js:581
 msgid "Download"
 msgstr "受信"
 
@@ -1755,7 +1755,7 @@ msgstr ""
 " または Delete でタイルを削除、+ で追加します。変更はすぐに保存されます。Esc で編集を終了します。"
 
 #: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1070
-#: package/contents/ui/main.qml:621
+#: package/contents/ui/main.qml:620
 msgid "Restore “%1”"
 msgstr "「%1」を復元"
 
@@ -1775,7 +1775,7 @@ msgstr "右へ"
 msgid "Remove tile"
 msgstr "タイルを削除"
 
-#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:615
+#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:614
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 が利用可能です – ダウンロードページを開く"
 
@@ -1787,11 +1787,11 @@ msgstr "編集を終了"
 msgid "Edit tiles"
 msgstr "タイルを編集"
 
-#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:633
+#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:632
 msgid "Restore original arrangement"
 msgstr "元の配置に戻す"
 
-#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:639
+#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:638
 msgid "Straighten widget (rotated by %1°)"
 msgstr "ウィジェットをまっすぐに戻す（%1° 回転中）"
 
@@ -1842,7 +1842,7 @@ msgstr "設定で編集 …"
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:178 package/contents/ui/HwInfo.js:353
-#: package/contents/ui/main.qml:663
+#: package/contents/ui/main.qml:662
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
@@ -1980,8 +1980,8 @@ msgstr "コピーしました"
 msgid "Copy"
 msgstr "コピー"
 
-#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:415
-#: package/contents/ui/Hardware.js:416
+#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:417
+#: package/contents/ui/Hardware.js:418
 msgid "Fan %1"
 msgstr "ファン %1"
 
@@ -2029,7 +2029,7 @@ msgstr "グラフィックカード – 詳細"
 msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "ファンとカーブ、クロック、スロットリング、動画エンコード …"
 
-#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
+#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:353
 #: package/contents/ui/HwInfo.js:322
 msgid "Processor"
 msgstr "プロセッサー"
@@ -2058,152 +2058,160 @@ msgstr "マザーボードとファン"
 msgid "Case temperature, fan speeds, mainboard battery"
 msgstr "ケース温度、ファン回転数、マザーボード電池"
 
-#: package/contents/ui/Hardware.js:293
+#: package/contents/ui/Hardware.js:294
+msgid "PCIe data rate"
+msgstr "PCIe データ転送量"
+
+#: package/contents/ui/Hardware.js:294
+msgid "Data received and sent over the link of the graphics card"
+msgstr "グラフィックカードのリンクで送受信されるデータ"
+
+#: package/contents/ui/Hardware.js:295
 msgid "Network"
 msgstr "ネットワーク"
 
-#: package/contents/ui/Hardware.js:293
+#: package/contents/ui/Hardware.js:295
 msgid "Download and upload"
 msgstr "受信と送信"
 
-#: package/contents/ui/Hardware.js:295
+#: package/contents/ui/Hardware.js:297
 msgid "GPU comparison"
 msgstr "GPU 比較"
 
-#: package/contents/ui/Hardware.js:295
+#: package/contents/ui/Hardware.js:297
 msgid "Temperature, load, power and VRAM of all cards in shared tiles"
 msgstr "全カードの温度、使用率、消費電力、VRAM を共通タイルで表示"
 
-#: package/contents/ui/Hardware.js:332
+#: package/contents/ui/Hardware.js:334
 msgid "Mainboard battery"
 msgstr "マザーボード電池"
 
-#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:330
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:330
 msgid "Mainboard"
 msgstr "マザーボード"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:346
+#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:346
 msgid "SSD"
 msgstr "SSD"
 
-#: package/contents/ui/Hardware.js:353
+#: package/contents/ui/Hardware.js:355
 msgid "Chipset / ACPI"
 msgstr "チップセット / ACPI"
 
-#: package/contents/ui/Hardware.js:354
+#: package/contents/ui/Hardware.js:356
 msgid "Memory module"
 msgstr "メモリモジュール"
 
-#: package/contents/ui/Hardware.js:355
+#: package/contents/ui/Hardware.js:357
 msgid "Hard disk"
 msgstr "ハードディスク"
 
-#: package/contents/ui/Hardware.js:356
+#: package/contents/ui/Hardware.js:358
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: package/contents/ui/Hardware.js:357
+#: package/contents/ui/Hardware.js:359
 msgid "Power supply"
 msgstr "電源ユニット"
 
-#: package/contents/ui/Hardware.js:394
+#: package/contents/ui/Hardware.js:396
 msgid "Voltage %1"
 msgstr "電圧 %1"
 
-#: package/contents/ui/Hardware.js:415 package/contents/ui/NvidiaKeys.js:72
+#: package/contents/ui/Hardware.js:417 package/contents/ui/NvidiaKeys.js:72
 #: package/contents/ui/Reader.qml:80
 msgid "RPM"
 msgstr "RPM"
 
-#: package/contents/ui/Hardware.js:422
+#: package/contents/ui/Hardware.js:424
 msgid "Voltages"
 msgstr "電圧"
 
-#: package/contents/ui/Hardware.js:423
+#: package/contents/ui/Hardware.js:425
 msgid "Temperatures"
 msgstr "温度"
 
-#: package/contents/ui/Hardware.js:424
+#: package/contents/ui/Hardware.js:426
 msgid "Fans"
 msgstr "ファン"
 
-#: package/contents/ui/Hardware.js:483
+#: package/contents/ui/Hardware.js:485
 msgid "GPU hotspot"
 msgstr "GPU ホットスポット"
 
-#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:528
-#: package/contents/ui/Hardware.js:545
+#: package/contents/ui/Hardware.js:507 package/contents/ui/Hardware.js:524
+#: package/contents/ui/Hardware.js:541
 msgid "GPU fan"
 msgstr "GPU ファン"
 
-#: package/contents/ui/Hardware.js:509
+#: package/contents/ui/Hardware.js:511
 msgid "GPU fan speed"
 msgstr "GPU ファン回転数"
 
-#: package/contents/ui/Hardware.js:512
+#: package/contents/ui/Hardware.js:514
 msgid "GPU fan %1"
 msgstr "GPU ファン %1"
 
-#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:531
-#: package/contents/ui/Hardware.js:534 package/contents/ui/Hardware.js:546
+#: package/contents/ui/Hardware.js:517 package/contents/ui/Hardware.js:527
+#: package/contents/ui/Hardware.js:530 package/contents/ui/Hardware.js:542
 #: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "GPU クロック"
 
-#: package/contents/ui/Hardware.js:516 package/contents/ui/Hardware.js:532
+#: package/contents/ui/Hardware.js:518 package/contents/ui/Hardware.js:528
 #: package/contents/ui/NvidiaKeys.js:36
 msgid "Memory clock"
 msgstr "メモリクロック"
 
-#: package/contents/ui/Hardware.js:517
+#: package/contents/ui/Hardware.js:519
 msgid "Video encoding"
 msgstr "動画エンコード"
 
-#: package/contents/ui/Hardware.js:518
+#: package/contents/ui/Hardware.js:520
 msgid "Video decoding"
 msgstr "動画デコード"
 
-#: package/contents/ui/Hardware.js:520
+#: package/contents/ui/Hardware.js:522
 msgid "Performance level"
 msgstr "パフォーマンスレベル"
 
-#: package/contents/ui/Hardware.js:524
-msgid "PCIe received"
-msgstr "PCIe 受信"
-
-#: package/contents/ui/Hardware.js:525
-msgid "PCIe sent"
-msgstr "PCIe 送信"
-
-#: package/contents/ui/Hardware.js:535 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:531 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "3D load"
 msgstr "3D 負荷"
 
-#: package/contents/ui/Hardware.js:536 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:532 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "Video load"
 msgstr "ビデオ負荷"
 
-#: package/contents/ui/Hardware.js:537 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:533 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:85
 msgid "Graphics memory"
 msgstr "グラフィックスメモリー"
 
+#: package/contents/ui/Hardware.js:548
+msgid "PCIe received"
+msgstr "PCIe 受信"
+
 #: package/contents/ui/Hardware.js:549
+msgid "PCIe sent"
+msgstr "PCIe 送信"
+
+#: package/contents/ui/Hardware.js:551
 msgid "Graphics card · PCIe"
 msgstr "グラフィックカード · PCIe"
 
-#: package/contents/ui/Hardware.js:567
+#: package/contents/ui/Hardware.js:569
 msgid "Disk used"
 msgstr "ディスク使用量"
 
-#: package/contents/ui/Hardware.js:572
+#: package/contents/ui/Hardware.js:574
 msgid "Case temperature"
 msgstr "ケース温度"
 
-#: package/contents/ui/Hardware.js:580
+#: package/contents/ui/Hardware.js:582
 msgid "Upload"
 msgstr "送信"
 
@@ -2658,12 +2666,12 @@ msgstr "グラフィックカード %1(見つかりません)"
 msgid "Graphics card %1"
 msgstr "グラフィックカード %1"
 
-#: package/contents/ui/main.qml:522
+#: package/contents/ui/main.qml:521
 msgid "Undo last move (%1 step)"
 msgid_plural "Undo last move (%1 steps)"
 msgstr[0] "最後の移動を元に戻す (残り %1 回)"
 
-#: package/contents/ui/main.qml:522
+#: package/contents/ui/main.qml:521
 msgid "Undo last move"
 msgstr "最後の移動を元に戻す"
 
@@ -3247,11 +3255,11 @@ msgstr "ドライバーは測定値を提供しません"
 msgid "Only the selected areas are shown"
 msgstr "選択した項目のみ表示されます"
 
-#: package/contents/ui/SetupWizard.qml:352
+#: package/contents/ui/SetupWizard.qml:353
 msgid "Graphics cards – details (for each card)"
 msgstr "グラフィックカード – 詳細(カードごと)"
 
-#: package/contents/ui/SetupWizard.qml:369
+#: package/contents/ui/SetupWizard.qml:370
 msgid ""
 "Results in %1 tile – you can change the arrangement and details at any time "
 "later."
@@ -3260,15 +3268,15 @@ msgid_plural ""
 " later."
 msgstr[0] "%1 個のタイルが作成されます – 配置や詳細は後でいつでも変更できます。"
 
-#: package/contents/ui/SetupWizard.qml:388
+#: package/contents/ui/SetupWizard.qml:389
 msgid "Back"
 msgstr "戻る"
 
-#: package/contents/ui/SetupWizard.qml:396
+#: package/contents/ui/SetupWizard.qml:397
 msgid "Next"
 msgstr "次へ"
 
-#: package/contents/ui/SetupWizard.qml:403
+#: package/contents/ui/SetupWizard.qml:404
 msgid "Finish"
 msgstr "完了"
 

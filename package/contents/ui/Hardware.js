@@ -290,6 +290,8 @@ var categories = [
     { key: "ram",        label: tr("Memory"),      hint: tr("Used and total, swap space"), icon: "memory", def: true },
     { key: "storage",    label: tr("SSDs & drives"),   hint: tr("NVMe temperatures, disk space"), icon: "drive-harddisk", def: true },
     { key: "board",      label: tr("Mainboard & fans"),   hint: tr("Case temperature, fan speeds, mainboard battery"), icon: "preferences-system-power-management", def: false },
+    // only offered for NVIDIA cards (the driver library measures it)
+    { key: "pcieRate",   label: tr("PCIe data rate"),       hint: tr("Data received and sent over the link of the graphics card"), icon: "network-connect", def: false, nvidiaOnly: true },
     { key: "network",    label: tr("Network"),             hint: tr("Download and upload"), icon: "applications-internet", def: false },
     // only offered with several graphics cards
     { key: "compare",    label: tr("GPU comparison"),        hint: tr("Temperature, load, power and VRAM of all cards in shared tiles"), icon: "view-split-left-right", def: true, multiOnly: true }
@@ -518,12 +520,6 @@ function buildOne(gpu, opts, hw) {
                 bars.push({ label: tr("Video decoding"), source: "nvidia", key: "utilization.decoder", style: "bar", max: 100 });
                 values.push({ label: tr("Throttling"), source: "nvidia", key: "clocks_event_reasons.active", style: "value", warn: 1, notify: false });
                 values.push({ label: tr("Performance level"), source: "nvidia", key: "pstate", style: "value" });
-                // data rate over the PCIe link – like the single fans only a suggestion in
-                // edit mode (opts.pcieRate is not a wizard category)
-                if (opts.pcieRate) {
-                    graphs.push({ label: tr("PCIe received"), source: "nvidia", key: "pcie.rx", style: "graph", notify: false });
-                    graphs.push({ label: tr("PCIe sent"), source: "nvidia", key: "pcie.tx", style: "graph", notify: false });
-                }
             } else if (amd) {
                 values.push({ label: tr("GPU fan"), sensorId: "lmsensors/{gpuhwmon}/fan1", style: "value" });
                 wide.push({ label: tr("GPU fan curve"), sensorId: "gpu/{gpu}/temperature", style: "curve", min: 30, max: 100,
@@ -545,6 +541,12 @@ function buildOne(gpu, opts, hw) {
                     values.push({ label: tr("GPU fan"), sensorId: "lmsensors/{gpuhwmon}/fan1", style: "value", lowCrit: 200 });
                 bars.push({ label: tr("GPU clock"), sensorId: "gpu/{gpu}/coreFrequency", style: "bar" });
             }
+        }
+        // data rate over the PCIe link (NVIDIA: the driver library measures it); the
+        // curve reaches up to what card and slot together allow
+        if (nv && opts.pcieRate) {
+            graphs.push({ label: tr("PCIe received"), source: "nvidia", key: "pcie.rx", style: "graph", notify: false });
+            graphs.push({ label: tr("PCIe sent"), source: "nvidia", key: "pcie.tx", style: "graph", notify: false });
         }
         wide.push({ label: tr("Graphics card · PCIe"), source: "pcie", style: "value", wide: true, notify: false });
     }

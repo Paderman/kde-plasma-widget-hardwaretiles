@@ -59,7 +59,7 @@ msgstr "重新启动"
 
 #: package/contents/ui/ConfigAbout.qml:70
 #: package/contents/ui/ConfigProfiles.qml:159
-#: package/contents/ui/SetupWizard.qml:382
+#: package/contents/ui/SetupWizard.qml:383
 msgid "Cancel"
 msgstr "取消"
 
@@ -1156,9 +1156,9 @@ msgid "GPU comparison: temperature (ring)"
 msgstr "GPU 对比:温度(圆环)"
 
 #: package/contents/ui/ConfigSensors.qml:933
-#: package/contents/ui/Hardware.js:316 package/contents/ui/Hardware.js:321
-#: package/contents/ui/Hardware.js:475 package/contents/ui/Hardware.js:482
-#: package/contents/ui/Hardware.js:498 package/contents/ui/NvidiaKeys.js:22
+#: package/contents/ui/Hardware.js:318 package/contents/ui/Hardware.js:323
+#: package/contents/ui/Hardware.js:477 package/contents/ui/Hardware.js:484
+#: package/contents/ui/Hardware.js:500 package/contents/ui/NvidiaKeys.js:22
 msgid "GPU temperature"
 msgstr "GPU 温度"
 
@@ -1167,9 +1167,9 @@ msgid "GPU comparison: load (graph)"
 msgstr "GPU 对比:负载(图表)"
 
 #: package/contents/ui/ConfigSensors.qml:938
-#: package/contents/ui/Hardware.js:317 package/contents/ui/Hardware.js:322
-#: package/contents/ui/Hardware.js:478 package/contents/ui/Hardware.js:485
-#: package/contents/ui/Hardware.js:491 package/contents/ui/Hardware.js:499
+#: package/contents/ui/Hardware.js:319 package/contents/ui/Hardware.js:324
+#: package/contents/ui/Hardware.js:480 package/contents/ui/Hardware.js:487
+#: package/contents/ui/Hardware.js:493 package/contents/ui/Hardware.js:501
 #: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:83
 msgid "GPU load"
@@ -1180,14 +1180,14 @@ msgid "GPU comparison: power (bar)"
 msgstr "GPU 对比:功耗(条形)"
 
 #: package/contents/ui/ConfigSensors.qml:943
-#: package/contents/ui/Hardware.js:318 package/contents/ui/Hardware.js:323
-#: package/contents/ui/Hardware.js:479 package/contents/ui/Hardware.js:486
-#: package/contents/ui/Hardware.js:493
+#: package/contents/ui/Hardware.js:320 package/contents/ui/Hardware.js:325
+#: package/contents/ui/Hardware.js:481 package/contents/ui/Hardware.js:488
+#: package/contents/ui/Hardware.js:495
 msgid "GPU power"
 msgstr "GPU 功耗"
 
 #: package/contents/ui/ConfigSensors.qml:945
-#: package/contents/ui/Hardware.js:513 package/contents/ui/Hardware.js:529
+#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
 msgid "GPU fan curve"
 msgstr "GPU 风扇曲线"
 
@@ -1196,7 +1196,7 @@ msgid "VRAM temperature (gddr6, NVIDIA)"
 msgstr "显存温度(gddr6,NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:946
-#: package/contents/ui/Hardware.js:477 package/contents/ui/Hardware.js:484
+#: package/contents/ui/Hardware.js:479 package/contents/ui/Hardware.js:486
 msgid "VRAM temperature"
 msgstr "显存温度"
 
@@ -1205,9 +1205,9 @@ msgid "VRAM used / total (NVIDIA)"
 msgstr "显存已用 / 总量(NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:947
-#: package/contents/ui/Hardware.js:319 package/contents/ui/Hardware.js:324
-#: package/contents/ui/Hardware.js:480 package/contents/ui/Hardware.js:487
-#: package/contents/ui/Hardware.js:500 package/contents/ui/NvidiaKeys.js:38
+#: package/contents/ui/Hardware.js:321 package/contents/ui/Hardware.js:326
+#: package/contents/ui/Hardware.js:482 package/contents/ui/Hardware.js:489
+#: package/contents/ui/Hardware.js:502 package/contents/ui/NvidiaKeys.js:38
 msgid "VRAM used"
 msgstr "显存已用"
 
@@ -1216,7 +1216,7 @@ msgid "GPU throttling (NVIDIA)"
 msgstr "GPU 降频(NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:948
-#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:539
+#: package/contents/ui/Hardware.js:521 package/contents/ui/Hardware.js:535
 #: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:136
 msgid "Throttling"
 msgstr "降频"
@@ -1226,7 +1226,7 @@ msgid "CPU temperature (max.)"
 msgstr "CPU 温度(最高)"
 
 #: package/contents/ui/ConfigSensors.qml:949
-#: package/contents/ui/Hardware.js:554
+#: package/contents/ui/Hardware.js:556
 msgid "CPU temperature"
 msgstr "CPU 温度"
 
@@ -1235,7 +1235,7 @@ msgid "CPU power (power service)"
 msgstr "CPU 功耗（功耗服务）"
 
 #: package/contents/ui/ConfigSensors.qml:950
-#: package/contents/ui/Hardware.js:556
+#: package/contents/ui/Hardware.js:558
 msgid "CPU power"
 msgstr "CPU 功耗"
 
@@ -1244,12 +1244,12 @@ msgid "CPU usage (graph)"
 msgstr "CPU 占用(图表)"
 
 #: package/contents/ui/ConfigSensors.qml:951
-#: package/contents/ui/Hardware.js:557
+#: package/contents/ui/Hardware.js:559
 msgid "CPU load"
 msgstr "CPU 负载"
 
 #: package/contents/ui/ConfigSensors.qml:952
-#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:561
+#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:563
 msgid "Memory"
 msgstr "内存"
 
@@ -1258,7 +1258,7 @@ msgid "Network download"
 msgstr "网络下载"
 
 #: package/contents/ui/ConfigSensors.qml:953
-#: package/contents/ui/Hardware.js:579
+#: package/contents/ui/Hardware.js:581
 msgid "Download"
 msgstr "下载"
 
@@ -1725,7 +1725,7 @@ msgstr ""
 "添加磁贴。更改会立即保存；按 Esc 结束编辑。"
 
 #: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1070
-#: package/contents/ui/main.qml:621
+#: package/contents/ui/main.qml:620
 msgid "Restore “%1”"
 msgstr "恢复“%1”"
 
@@ -1745,7 +1745,7 @@ msgstr "右移"
 msgid "Remove tile"
 msgstr "删除磁贴"
 
-#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:615
+#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:614
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 可用 – 打开下载页面"
 
@@ -1757,11 +1757,11 @@ msgstr "完成编辑"
 msgid "Edit tiles"
 msgstr "编辑磁贴"
 
-#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:633
+#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:632
 msgid "Restore original arrangement"
 msgstr "恢复原始排列"
 
-#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:639
+#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:638
 msgid "Straighten widget (rotated by %1°)"
 msgstr "将小部件摆正（已旋转 %1°）"
 
@@ -1812,7 +1812,7 @@ msgstr "在设置中编辑 …"
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:178 package/contents/ui/HwInfo.js:353
-#: package/contents/ui/main.qml:663
+#: package/contents/ui/main.qml:662
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
@@ -1950,8 +1950,8 @@ msgstr "已复制"
 msgid "Copy"
 msgstr "复制"
 
-#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:415
-#: package/contents/ui/Hardware.js:416
+#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:417
+#: package/contents/ui/Hardware.js:418
 msgid "Fan %1"
 msgstr "风扇 %1"
 
@@ -1994,7 +1994,7 @@ msgstr "显卡 – 详细信息"
 msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "风扇与曲线、频率、降频、视频编码 …"
 
-#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
+#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:353
 #: package/contents/ui/HwInfo.js:322
 msgid "Processor"
 msgstr "处理器"
@@ -2023,152 +2023,160 @@ msgstr "主板与风扇"
 msgid "Case temperature, fan speeds, mainboard battery"
 msgstr "机箱温度、风扇转速、主板电池"
 
-#: package/contents/ui/Hardware.js:293
+#: package/contents/ui/Hardware.js:294
+msgid "PCIe data rate"
+msgstr "PCIe 数据速率"
+
+#: package/contents/ui/Hardware.js:294
+msgid "Data received and sent over the link of the graphics card"
+msgstr "通过显卡链路接收和发送的数据"
+
+#: package/contents/ui/Hardware.js:295
 msgid "Network"
 msgstr "网络"
 
-#: package/contents/ui/Hardware.js:293
+#: package/contents/ui/Hardware.js:295
 msgid "Download and upload"
 msgstr "下载与上传"
 
-#: package/contents/ui/Hardware.js:295
+#: package/contents/ui/Hardware.js:297
 msgid "GPU comparison"
 msgstr "GPU 对比"
 
-#: package/contents/ui/Hardware.js:295
+#: package/contents/ui/Hardware.js:297
 msgid "Temperature, load, power and VRAM of all cards in shared tiles"
 msgstr "所有显卡的温度、负载、功耗和显存显示在共同磁贴中"
 
-#: package/contents/ui/Hardware.js:332
+#: package/contents/ui/Hardware.js:334
 msgid "Mainboard battery"
 msgstr "主板电池"
 
-#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:330
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:330
 msgid "Mainboard"
 msgstr "主板"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:346
+#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:346
 msgid "SSD"
 msgstr "SSD"
 
-#: package/contents/ui/Hardware.js:353
+#: package/contents/ui/Hardware.js:355
 msgid "Chipset / ACPI"
 msgstr "芯片组 / ACPI"
 
-#: package/contents/ui/Hardware.js:354
+#: package/contents/ui/Hardware.js:356
 msgid "Memory module"
 msgstr "内存模块"
 
-#: package/contents/ui/Hardware.js:355
+#: package/contents/ui/Hardware.js:357
 msgid "Hard disk"
 msgstr "硬盘"
 
-#: package/contents/ui/Hardware.js:356
+#: package/contents/ui/Hardware.js:358
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: package/contents/ui/Hardware.js:357
+#: package/contents/ui/Hardware.js:359
 msgid "Power supply"
 msgstr "电源"
 
-#: package/contents/ui/Hardware.js:394
+#: package/contents/ui/Hardware.js:396
 msgid "Voltage %1"
 msgstr "电压 %1"
 
-#: package/contents/ui/Hardware.js:415 package/contents/ui/NvidiaKeys.js:72
+#: package/contents/ui/Hardware.js:417 package/contents/ui/NvidiaKeys.js:72
 #: package/contents/ui/Reader.qml:80
 msgid "RPM"
 msgstr "转/分"
 
-#: package/contents/ui/Hardware.js:422
+#: package/contents/ui/Hardware.js:424
 msgid "Voltages"
 msgstr "电压"
 
-#: package/contents/ui/Hardware.js:423
+#: package/contents/ui/Hardware.js:425
 msgid "Temperatures"
 msgstr "温度"
 
-#: package/contents/ui/Hardware.js:424
+#: package/contents/ui/Hardware.js:426
 msgid "Fans"
 msgstr "风扇"
 
-#: package/contents/ui/Hardware.js:483
+#: package/contents/ui/Hardware.js:485
 msgid "GPU hotspot"
 msgstr "GPU 热点"
 
-#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:528
-#: package/contents/ui/Hardware.js:545
+#: package/contents/ui/Hardware.js:507 package/contents/ui/Hardware.js:524
+#: package/contents/ui/Hardware.js:541
 msgid "GPU fan"
 msgstr "GPU 风扇"
 
-#: package/contents/ui/Hardware.js:509
+#: package/contents/ui/Hardware.js:511
 msgid "GPU fan speed"
 msgstr "GPU 风扇转速"
 
-#: package/contents/ui/Hardware.js:512
+#: package/contents/ui/Hardware.js:514
 msgid "GPU fan %1"
 msgstr "GPU 风扇 %1"
 
-#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:531
-#: package/contents/ui/Hardware.js:534 package/contents/ui/Hardware.js:546
+#: package/contents/ui/Hardware.js:517 package/contents/ui/Hardware.js:527
+#: package/contents/ui/Hardware.js:530 package/contents/ui/Hardware.js:542
 #: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "GPU 频率"
 
-#: package/contents/ui/Hardware.js:516 package/contents/ui/Hardware.js:532
+#: package/contents/ui/Hardware.js:518 package/contents/ui/Hardware.js:528
 #: package/contents/ui/NvidiaKeys.js:36
 msgid "Memory clock"
 msgstr "显存频率"
 
-#: package/contents/ui/Hardware.js:517
+#: package/contents/ui/Hardware.js:519
 msgid "Video encoding"
 msgstr "视频编码"
 
-#: package/contents/ui/Hardware.js:518
+#: package/contents/ui/Hardware.js:520
 msgid "Video decoding"
 msgstr "视频解码"
 
-#: package/contents/ui/Hardware.js:520
+#: package/contents/ui/Hardware.js:522
 msgid "Performance level"
 msgstr "性能级别"
 
-#: package/contents/ui/Hardware.js:524
-msgid "PCIe received"
-msgstr "PCIe 接收"
-
-#: package/contents/ui/Hardware.js:525
-msgid "PCIe sent"
-msgstr "PCIe 发送"
-
-#: package/contents/ui/Hardware.js:535 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:531 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "3D load"
 msgstr "3D 负载"
 
-#: package/contents/ui/Hardware.js:536 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:532 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "Video load"
 msgstr "视频负载"
 
-#: package/contents/ui/Hardware.js:537 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:533 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:85
 msgid "Graphics memory"
 msgstr "显存"
 
+#: package/contents/ui/Hardware.js:548
+msgid "PCIe received"
+msgstr "PCIe 接收"
+
 #: package/contents/ui/Hardware.js:549
+msgid "PCIe sent"
+msgstr "PCIe 发送"
+
+#: package/contents/ui/Hardware.js:551
 msgid "Graphics card · PCIe"
 msgstr "显卡 · PCIe"
 
-#: package/contents/ui/Hardware.js:567
+#: package/contents/ui/Hardware.js:569
 msgid "Disk used"
 msgstr "磁盘已用"
 
-#: package/contents/ui/Hardware.js:572
+#: package/contents/ui/Hardware.js:574
 msgid "Case temperature"
 msgstr "机箱温度"
 
-#: package/contents/ui/Hardware.js:580
+#: package/contents/ui/Hardware.js:582
 msgid "Upload"
 msgstr "上传"
 
@@ -2615,12 +2623,12 @@ msgstr "显卡 %1(未找到)"
 msgid "Graphics card %1"
 msgstr "显卡 %1"
 
-#: package/contents/ui/main.qml:522
+#: package/contents/ui/main.qml:521
 msgid "Undo last move (%1 step)"
 msgid_plural "Undo last move (%1 steps)"
 msgstr[0] "撤销上次移动(还剩 %1 步)"
 
-#: package/contents/ui/main.qml:522
+#: package/contents/ui/main.qml:521
 msgid "Undo last move"
 msgstr "撤销上次移动"
 
@@ -3199,11 +3207,11 @@ msgstr "驱动程序不提供测量值"
 msgid "Only the selected areas are shown"
 msgstr "仅显示所选项目"
 
-#: package/contents/ui/SetupWizard.qml:352
+#: package/contents/ui/SetupWizard.qml:353
 msgid "Graphics cards – details (for each card)"
 msgstr "显卡 – 详细信息(每块显卡)"
 
-#: package/contents/ui/SetupWizard.qml:369
+#: package/contents/ui/SetupWizard.qml:370
 msgid ""
 "Results in %1 tile – you can change the arrangement and details at any time "
 "later."
@@ -3212,15 +3220,15 @@ msgid_plural ""
 " later."
 msgstr[0] "将创建 %1 个磁贴 – 排列和细节可随时更改。"
 
-#: package/contents/ui/SetupWizard.qml:388
+#: package/contents/ui/SetupWizard.qml:389
 msgid "Back"
 msgstr "返回"
 
-#: package/contents/ui/SetupWizard.qml:396
+#: package/contents/ui/SetupWizard.qml:397
 msgid "Next"
 msgstr "下一步"
 
-#: package/contents/ui/SetupWizard.qml:403
+#: package/contents/ui/SetupWizard.qml:404
 msgid "Finish"
 msgstr "完成"
 
