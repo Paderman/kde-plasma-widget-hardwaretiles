@@ -13,6 +13,8 @@
 #   D2H <rate>              card -> main memory (the card sends)
 #   BIDI <rate>             both directions at the same time, rate of each
 #   VRAM <rate>             copy within the video memory (read + write)
+#   LINK <rate> <gen> <lanes>  what the PCIe link of card and slot allows per
+#                           direction (from the driver's NVML library; first line)
 #   ERR <reason>            nocuda | nodevice | nomemory | failed
 # Exit code 1 on ERR.
 
@@ -25,8 +27,33 @@ HOST_BUF = 128 << 20              # page-locked main memory per buffer
 VRAM_BUF = 256 << 20              # per buffer for the copy on the card
 
 
+# MB/s per lane and direction, after line coding, PCIe generation 1 … 6
+LANE_MBS = {1: 250, 2: 500, 3: 985, 4: 1969, 5: 3938, 6: 7563}
+
+
 class Fail(Exception):
     pass
+
+
+def link(addr):
+    """LINK line from NVML: highest generation and width of card and slot together"""
+    try:
+        nvml = ctypes.CDLL("libnvidia-ml.so.1")
+    except OSError:
+        return None
+    if nvml.nvmlInit_v2() != 0:
+        return None
+    try:
+        dev = ctypes.c_void_p()
+        if nvml.nvmlDeviceGetHandleByPciBusId_v2(addr.encode(), ctypes.byref(dev)) != 0:
+            return None
+        gen, width = ctypes.c_uint(), ctypes.c_uint()
+        if nvml.nvmlDeviceGetMaxPcieLinkGeneration(dev, ctypes.byref(gen)) != 0 or \
+           nvml.nvmlDeviceGetMaxPcieLinkWidth(dev, ctypes.byref(width)) != 0 or gen.value not in LANE_MBS:
+            return None
+        return "LINK\t%d\t%d\t%d" % (LANE_MBS[gen.value] * width.value, gen.value, width.value)
+    finally:
+        nvml.nvmlShutdown()
 
 
 def main():
@@ -35,6 +62,9 @@ def main():
     addr = sys.argv[1]
     if len(addr.split(":")) == 2:
         addr = "0000:" + addr
+    line = link(addr)
+    if line:
+        print(line, flush=True)
     try:
         cu = ctypes.CDLL("libcuda.so.1")
     except OSError:

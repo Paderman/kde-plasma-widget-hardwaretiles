@@ -38,9 +38,10 @@ Window {
     readonly property var gpuList: devices.filter(d => isGpuKey(d.key))
     // several graphics cards share one tab, like the monitors; a single card
     // keeps a tab with its own name
-    readonly property var tabList: gpuList.length > 1
+    // last: the tests (speed test of NVIDIA cards), when there is a card at all
+    readonly property var tabList: (gpuList.length > 1
         ? [{ key: "gpus", title: i18n("Graphics cards") }].concat(devices.filter(d => !isGpuKey(d.key)))
-        : devices
+        : devices).concat(gpuList.length ? [{ key: "tests", title: i18n("Tests") }] : [])
     property var rows: []
     property bool loading: false
     property bool copied: false
@@ -59,6 +60,12 @@ Window {
         // at worst the EDID facts remain
         if (key === "monitors")
             return "env -u QT_QPA_PLATFORM timeout 5 kscreen-doctor -j 2>/dev/null; echo; echo '#EDID'; sh '" + script + "' monitors";
+        // tests: only which driver each card uses – the results come from the speed test
+        if (key === "tests")
+            return gpuList.map(g => {
+                const a = /^[0-9a-fA-F]{4}:/.test(g.key) ? g.key : "0000:" + g.key;
+                return "echo '#GPU " + g.key + "'; d=$(readlink /sys/bus/pci/devices/" + a + "/driver); printf 'driver\\t%s\\n' \"${d##*/}\"";
+            }).join("; ");
         // all graphics cards: one block per card, each after a "#GPU <address>" line
         if (key === "gpus")
             return gpuList.map(g => "echo '#GPU " + g.key + "'; sh '" + script + "' " + g.key).join("; ");
@@ -76,7 +83,7 @@ Window {
     property string testing: ""       // the card being tested
     // the NVIDIA cards in the answer of hw-info.sh (one card or "#GPU" blocks)
     function nvidiaIn(key, out) {
-        if (key === "gpus") {
+        if (key === "gpus" || key === "tests") {
             const l = [];
             let cur = "";
             out.split("\n").forEach(line => {
@@ -111,7 +118,7 @@ Window {
             // no python3: the shell's answer has no lines of the script
             s[info.testing] = String(data["stdout"] || "").trim() || "ERR\tfailed";
             info.speed = s;
-            info.rows = info.rowsFor(info.current, info.lastOut);
+            if (info.current === "tests") info.rows = info.rowsFor(info.current, info.lastOut);
             info.nextTest();
         }
     }
@@ -196,6 +203,17 @@ Window {
             devices.forEach(d => names[d.key] = d.title);
             return HwInfo.monitorRows(out, fmt, names);
         }
+        if (key === "tests") {
+            // one section per NVIDIA card with its results; other cards cannot be tested
+            const nv = nvidiaIn(key, out);
+            let rs = [];
+            gpuList.filter(g => nv.indexOf(g.key) >= 0).forEach(g => {
+                rs.push({ label: g.title, value: "", head: true });
+                rs = rs.concat(HwInfo.testRows(speed[g.key] || "", fmt));
+            });
+            if (!rs.length) rs.push({ label: i18n("Speed test"), value: i18n("Needs an NVIDIA graphics card with the NVIDIA driver") });
+            return rs;
+        }
         if (key === "gpus") {
             // the blocks in the order of the cards, each under a heading with its name
             const blocks = {};
@@ -209,11 +227,11 @@ Window {
             gpuList.forEach(g => {
                 if (!(g.key in blocks)) return;
                 rs.push({ label: g.title, value: "", head: true });
-                rs = rs.concat(HwInfo.gpuRows(blocks[g.key].join("\n") + "\n" + (speed[g.key] || ""), fmt));
+                rs = rs.concat(HwInfo.gpuRows(blocks[g.key].join("\n"), fmt));
             });
             return rs;
         }
-        return HwInfo.gpuRows(out + "\n" + (speed[key] || ""), fmt);
+        return HwInfo.gpuRows(out, fmt);
     }
     function exportAll(file, csv) {
         exporting = true;
@@ -299,7 +317,8 @@ Window {
         RowLayout {
             Layout.fillWidth: true
             Kirigami.Icon {
-                source: info.current === "system" ? "computer" : info.current === "monitors" ? "preferences-desktop-display" : "video-display"
+                source: info.current === "system" ? "computer" : info.current === "monitors" ? "preferences-desktop-display"
+                      : info.current === "tests" ? "chronometer" : "video-display"
                 implicitWidth: Kirigami.Units.iconSizes.medium
                 implicitHeight: implicitWidth
             }
@@ -599,21 +618,20 @@ Window {
             Layout.fillWidth: true
             QQC2.Label {
                 Layout.fillWidth: true
-                text: info.status || i18n("Read from the system when the window opens – without serial numbers.")
+                text: info.status || (info.current === "tests"
+                      ? i18n("Copies data between main memory and the graphics card and within its video memory for about 10 seconds per card and measures how fast that goes. The card is busy meanwhile – the PCIe tiles show the data.")
+                      : i18n("Read from the system when the window opens – without serial numbers."))
                 font: Kirigami.Theme.smallFont
                 wrapMode: Text.Wrap
                 opacity: 0.6
             }
-            // only on the graphics cards tab with an NVIDIA card: copies data for a few seconds
+            // only on the tests tab with an NVIDIA card: copies data for a few seconds
             QQC2.Button {
-                visible: info.nvCards.length > 0
+                visible: info.current === "tests" && info.nvCards.length > 0
                 icon.name: "chronometer"
-                text: info.testing ? i18n("Testing …") : i18n("Test speed")
+                text: info.testing ? i18n("Testing …") : i18n("Start test")
                 enabled: !info.testing && !info.loading
                 onClicked: info.runSpeedTest()
-                QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-                QQC2.ToolTip.text: i18n("Copies data between main memory and the graphics card and within its video memory for about 10 seconds and measures how fast that goes. The card is busy meanwhile – the PCIe tiles show the data.")
             }
             QQC2.Button {
                 icon.name: "document-save-as"
