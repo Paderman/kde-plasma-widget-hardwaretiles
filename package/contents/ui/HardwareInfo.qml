@@ -31,14 +31,22 @@ Window {
     minimumWidth: Math.round(u * 30)
     minimumHeight: Math.round(u * 20)
 
-    property var devices: []          // [{ key: PCI address | "system", title }]
-    property string current: ""
+    property var devices: []          // [{ key: PCI address | "monitors" | "system", title }]
+    property string current: ""       // the tab: "gpus" | PCI address | "monitors" | "system"
+    property string focusGpu: ""      // the card the window was opened for (marked in the table)
+    function isGpuKey(k) { return /^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(k); }
+    readonly property var gpuList: devices.filter(d => isGpuKey(d.key))
+    // several graphics cards share one tab, like the monitors; a single card
+    // keeps a tab with its own name
+    readonly property var tabList: gpuList.length > 1
+        ? [{ key: "gpus", title: i18n("Graphics cards") }].concat(devices.filter(d => !isGpuKey(d.key)))
+        : devices
     property var rows: []
     property bool loading: false
     property bool copied: false
     readonly property real u: Kirigami.Units.gridUnit
     readonly property string currentTitle: {
-        const d = devices.find(x => x.key === current);
+        const d = tabList.find(x => x.key === current);
         return d ? d.title : "";
     }
     // built when loading, not as a binding: in onCurrentChanged a binding on
@@ -51,14 +59,18 @@ Window {
         // at worst the EDID facts remain
         if (key === "monitors")
             return "env -u QT_QPA_PLATFORM timeout 5 kscreen-doctor -j 2>/dev/null; echo; echo '#EDID'; sh '" + script + "' monitors";
-        const arg = key === "system" ? "system"
-                  : /^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(key) ? key : "";
+        // all graphics cards: one block per card, each after a "#GPU <address>" line
+        if (key === "gpus")
+            return gpuList.map(g => "echo '#GPU " + g.key + "'; sh '" + script + "' " + g.key).join("; ");
+        const arg = key === "system" ? "system" : isGpuKey(key) ? key : "";
         return arg ? "sh '" + script + "' " + arg : "";
     }
     property string pending: ""       // source whose answer is awaited
 
     function openFor(key) {
-        current = devices.some(d => d.key === key) ? key : (devices.length ? devices[0].key : "");
+        focusGpu = isGpuKey(key) ? key : "";
+        if (isGpuKey(key) && gpuList.length > 1) key = "gpus";
+        current = tabList.some(d => d.key === key) ? key : (tabList.length ? tabList[0].key : "");
         load();
         if (!visible) {
             width = Math.round(u * 40);
@@ -78,7 +90,7 @@ Window {
         pending = cmd + " #" + Date.now();
         exec.connectSource(pending);
     }
-    onCurrentChanged: if (visible) { load(); refreshTable(); }
+    onCurrentChanged: if (visible) load()
 
     readonly property var fmt: ({
         num: (v, d) => Number(v).toLocaleString(Qt.locale(), "f", d || 0),
@@ -131,17 +143,34 @@ Window {
             devices.forEach(d => names[d.key] = d.title);
             return HwInfo.monitorRows(out, fmt, names);
         }
+        if (key === "gpus") {
+            // the blocks in the order of the cards, each under a heading with its name
+            const blocks = {};
+            let cur = null;
+            out.split("\n").forEach(l => {
+                const m = /^#GPU (\S+)$/.exec(l);
+                if (m) { cur = m[1]; blocks[cur] = []; }
+                else if (cur) blocks[cur].push(l);
+            });
+            let rs = [];
+            gpuList.forEach(g => {
+                if (!(g.key in blocks)) return;
+                rs.push({ label: g.title, value: "", head: true });
+                rs = rs.concat(HwInfo.gpuRows(blocks[g.key].join("\n"), fmt));
+            });
+            return rs;
+        }
         return HwInfo.gpuRows(out, fmt);
     }
     function exportAll(file, csv) {
         exporting = true;
         status = i18n("Saving …");
-        fetchMany(devices.map(d => d.key), results => writeExport(file, csv, results));
+        fetchMany(tabList.map(d => d.key), results => writeExport(file, csv, results));
     }
     function writeExport(file, csv, results) {
         exporting = false;
         const job = { file: file, csv: csv };
-        const sections = devices.filter(d => d.key in results)
+        const sections = tabList.filter(d => d.key in results)
                                 .map(d => ({ title: d.title, rows: rowsFor(d.key, results[d.key]) }));
         const stamp = new Date().toLocaleString(Qt.locale(), Locale.ShortFormat);
         const text = job.csv
@@ -182,7 +211,7 @@ Window {
     }
 
     // ---- comparison table ----------------------------------------------------
-    // one column per graphics card (on a card's tab: all cards) or per monitor
+    // one column per graphics card or per monitor
     property bool tableMode: false
     property bool diffOnly: false
     property bool markEqual: false
@@ -190,29 +219,7 @@ Window {
     // (two monitors at 60 Hz, two at 144 Hz) are told apart
     readonly property var groupColors: [Kirigami.Theme.highlightColor, Kirigami.Theme.positiveTextColor,
                                         Kirigami.Theme.neutralTextColor, "#b07cff", "#2fb6c8"]
-    property var compareSections: []  // all graphics cards, loaded for the table
-    property bool compareLoading: false
-    property int compareToken: 0
-    function isGpuKey(k) { return k !== "" && k !== "system" && k !== "monitors"; }
-    readonly property var gpuKeys: devices.filter(d => isGpuKey(d.key)).map(d => d.key)
-    function refreshTable() {
-        if (!tableMode || !visible || !isGpuKey(current) || gpuKeys.length < 2) return;
-        if (compareSections.length) return;    // the cards do not change while the window is open
-        const token = ++compareToken;
-        compareLoading = true;
-        const keys = gpuKeys;
-        fetchMany(keys, results => {
-            if (token !== compareToken) return;
-            compareSections = keys.filter(k => k in results).map(k => ({
-                key: k, title: (devices.find(d => d.key === k) || {}).title || k, rows: rowsFor(k, results[k]) }));
-            compareLoading = false;
-        });
-    }
-    onTableModeChanged: refreshTable()
-    onVisibleChanged: if (!visible) { compareSections = []; compareToken++; compareLoading = false; }
-    readonly property bool comparingGpus: tableMode && isGpuKey(current) && gpuKeys.length > 1
-    // the sections the table shows: all cards, or the current tab split at its headings
-    readonly property var tableSections: comparingGpus ? compareSections : scroll.sections
+    readonly property var tableSections: scroll.sections
     readonly property var tableData: HwInfo.table(tableSections)
     readonly property var tableRows: diffOnly ? tableData.rows.filter(r => r.differs) : tableData.rows
 
@@ -276,7 +283,7 @@ Window {
                 checked: info.tableMode
                 onClicked: { info.tableMode = true; checked = Qt.binding(() => info.tableMode); }
                 QQC2.ToolTip.visible: hovered
-                QQC2.ToolTip.text: i18n("Properties side by side – on a graphics card's tab all graphics cards")
+                QQC2.ToolTip.text: i18n("Graphics cards or monitors side by side, one column each")
             }
         }
 
@@ -284,10 +291,10 @@ Window {
         QQC2.TabBar {
             id: tabs
             Layout.fillWidth: true
-            visible: info.devices.length > 1
-            currentIndex: Math.max(0, info.devices.findIndex(d => d.key === info.current))
+            visible: info.tabList.length > 1
+            currentIndex: Math.max(0, info.tabList.findIndex(d => d.key === info.current))
             Repeater {
-                model: info.devices
+                model: info.tabList
                 QQC2.TabButton {
                     required property var modelData
                     text: modelData.title
@@ -350,7 +357,9 @@ Window {
                         model: {
                             if (!info.tableMode) return [];
                             const n = tableGrid.cols, cells = [{ kind: "corner", text: "" }];
-                            const cur = info.comparingGpus ? info.tableSections.findIndex(s => s.key === info.current) : -1;
+                            // the card the window was opened for
+                            const fg = info.current === "gpus" ? info.gpuList.find(g => g.key === info.focusGpu) : null;
+                            const cur = fg ? info.tableSections.findIndex(s => s.title === fg.title) : -1;
                             info.tableData.columns.forEach((t, i) => cells.push({ kind: "title", text: t, mark: i === cur }));
                             cells.push({ kind: "rule", span: 1 + n });
                             info.tableRows.forEach(r => {
@@ -509,7 +518,7 @@ Window {
             }
             QQC2.BusyIndicator {
                 anchors.centerIn: parent
-                running: info.loading || (info.comparingGpus && info.compareLoading)
+                running: info.loading
                 visible: running
             }
             QQC2.Label {

@@ -34,7 +34,8 @@ PCIe link and a self-learning fan curve – plus CPU, memory, SSDs and fans, as 
   the widget asks whether to add, move or remove the tiles
 - **Hardware information**: a click on a card's section header (or on "System") shows driver, graphics BIOS,
   memory, highest clocks, power limit, PCIe link of card and slot, Resizable BAR and connected monitors – or
-  processor, mainboard, BIOS and drives. A "Monitors" tab lists maker, model, size, pixel density, resolution
+  processor, mainboard, BIOS and drives. Several graphics cards share one "Graphics cards" tab, side by side in
+  a wide window. A "Monitors" tab lists maker, model, size, pixel density, resolution
   and refresh rate, scale, rotation, HDR capability and year of manufacture. A comparison table puts all graphics
   cards or all monitors side by side, can mark equal values and show only the differences. "Copy" puts it on the clipboard, "Save as …" writes all devices into a
   TXT or CSV file – for forums and bug reports (no serial numbers). If Resizable BAR is off, a hint names the

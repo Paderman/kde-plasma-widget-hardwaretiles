@@ -35,7 +35,8 @@ als Ringe, Balken und Verlaufsgraphen.
   Gerät: Das Widget fragt, ob es die Kacheln hinzufügen, umstellen oder entfernen soll
 - **Hardware-Informationen**: Ein Klick auf den Abschnittskopf einer Karte (oder auf „System“) zeigt Treiber,
   Grafik-BIOS, Speicher, Höchsttakte, Leistungsgrenze, PCIe-Verbindung von Karte und Steckplatz, Resizable BAR und
-  angeschlossene Monitore – bzw. Prozessor, Mainboard, BIOS und Laufwerke. Ein Reiter „Monitore“ zeigt
+  angeschlossene Monitore – bzw. Prozessor, Mainboard, BIOS und Laufwerke. Mehrere Grafikkarten teilen sich einen Reiter
+  „Grafikkarten“, im breiten Fenster nebeneinander. Ein Reiter „Monitore“ zeigt
   Hersteller, Modell, Größe, Pixeldichte, Auflösung und Bildwiederholrate, Skalierung, Drehung, HDR-Fähigkeit und
   Baujahr. Eine Vergleichstabelle stellt alle Grafikkarten oder alle Monitore nebeneinander, markiert auf
   Wunsch gleiche Werte und kann nur die Unterschiede zeigen. „Kopieren“ legt es in die Zwischenablage,
