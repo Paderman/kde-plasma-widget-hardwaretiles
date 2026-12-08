@@ -434,7 +434,12 @@ function monitorRows(text, fmt, gpuTitles) {
         var model = e[4] || "", maker = e[3] || "", code = e[2] || "";
         var title = model || (maker ? maker + " " : "") + o.name;
         if (outs.length > 1 && o.priority === 1) title += " – " + tr("primary monitor");
-        rows.push({ label: title, value: "", head: true });
+        // key: the heading gets the button of the screen test on this output (not
+        // for one that is switched off)
+        // hz: the refresh rate now, for the motion picture of the screen test (QML
+        // itself does not know it)
+        rows.push({ label: title, value: "", head: true, key: "screen:" + o.name, test: o.enabled !== false,
+                    hz: ((o.modes || []).filter(function (m) { return m.id === o.currentModeId; })[0] || {}).refreshRate || 0 });
         add(tr("Manufacturer"), maker ? maker + (code ? " (" + code + ")" : "") : code);
         add(tr("Model"), model);
         add(tr("Connected to"), [gpuTitles && gpuTitles[e[1]] || "", o.name].filter(function (x) { return !!x; }).join(" · "));

@@ -60,6 +60,8 @@ msgstr "再起動"
 
 #: package/contents/ui/ConfigAbout.qml:70
 #: package/contents/ui/ConfigProfiles.qml:159
+#: package/contents/ui/HardwareInfo.qml:1079
+#: package/contents/ui/ScreenTest.qml:663
 #: package/contents/ui/SetupWizard.qml:383
 msgid "Cancel"
 msgstr "キャンセル"
@@ -493,7 +495,7 @@ msgstr "移動したタイルを強調表示:"
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/HwInfo.js:487 package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:492 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "オフ"
 
@@ -1841,8 +1843,8 @@ msgstr "設定で編集 …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:342 package/contents/ui/HwInfo.js:545
-#: package/contents/ui/main.qml:662
+#: package/contents/ui/HardwareInfo.qml:342 package/contents/ui/HwInfo.js:550
+#: package/contents/ui/main.qml:662 package/contents/ui/ScreenTest.qml:36
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
@@ -1888,7 +1890,7 @@ msgstr "クリックするとカードの詳細をすべて表示"
 
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:342
-#: package/contents/ui/HardwareInfo.qml:496
+#: package/contents/ui/HardwareInfo.qml:631
 msgid "Hardware information"
 msgstr "ハードウェア情報"
 
@@ -1924,11 +1926,11 @@ msgstr "%1 をテスト中 – 約 15 秒。その間 PCIe タイルにデータ
 
 #: package/contents/ui/HardwareInfo.qml:294
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:353
-#: package/contents/ui/HwInfo.js:514
+#: package/contents/ui/HwInfo.js:519
 msgid "Processor"
 msgstr "プロセッサー"
 
-#: package/contents/ui/HardwareInfo.qml:296 package/contents/ui/HwInfo.js:521
+#: package/contents/ui/HardwareInfo.qml:296 package/contents/ui/HwInfo.js:526
 msgid "Main memory"
 msgstr "メインメモリ"
 
@@ -1981,11 +1983,30 @@ msgstr "テキストファイル (*.txt)"
 msgid "CSV table (*.csv)"
 msgstr "CSV 表 (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:429
+#: package/contents/ui/HardwareInfo.qml:440
+#: package/contents/ui/ScreenTest.qml:36
+msgid "Screen test"
+msgstr "スクリーンテスト"
+
+#: package/contents/ui/HardwareInfo.qml:440
 msgid "Start test"
 msgstr "テストを開始"
 
-#: package/contents/ui/HardwareInfo.qml:434
+#: package/contents/ui/HardwareInfo.qml:445
+msgid ""
+"Screen test in full screen on this monitor: plain colours for pixel faults "
+"and uneven backlight, gradients for banding, a moving bar for ghosting and "
+"skipped frames."
+msgstr ""
+"このモニターで全画面のスクリーンテスト：単色でピクセル欠けやバックライトのムラ、グラデーションでバンディング、動くバーで残像とフレーム落ちを確認します。"
+
+#: package/contents/ui/HardwareInfo.qml:446
+msgid ""
+"Contains bright full-screen colours and a moving bar – if you are sensitive "
+"to light, take care."
+msgstr "明るい全画面の色と動くバーが含まれます。光に敏感な方はご注意ください。"
+
+#: package/contents/ui/HardwareInfo.qml:448
 msgid ""
 "Start test: reads, writes and copies large blocks of the main memory for "
 "about 15 seconds and measures how fast that goes. The computer may react "
@@ -1993,7 +2014,7 @@ msgid ""
 msgstr ""
 "テスト開始：約15秒間、メインメモリの大きなブロックを読み取り・書き込み・コピーし、その速度を測定します。その間、コンピューターの反応が遅くなることがあります。"
 
-#: package/contents/ui/HardwareInfo.qml:436
+#: package/contents/ui/HardwareInfo.qml:450
 msgid ""
 "Start test: compresses text on one core, then on all cores, for about 15 "
 "seconds and watches the clock and the temperature meanwhile. The computer "
@@ -2001,7 +2022,7 @@ msgid ""
 msgstr ""
 "テスト開始：約15秒間、まず1コア、次に全コアでテキストを圧縮し、その間クロックと温度を監視します。その間、コンピューターの反応が遅くなることがあります。"
 
-#: package/contents/ui/HardwareInfo.qml:438
+#: package/contents/ui/HardwareInfo.qml:452
 msgid ""
 "Start test: measures the latency, download and upload to the internet for "
 "about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP "
@@ -2011,54 +2032,91 @@ msgstr ""
 "テスト開始：約15秒間、インターネットへのレイテンシ、ダウンロード、アップロードを測定します。サーバー speed.cloudflare.com "
 "を使用し、他のウェブサイトと同様に IP アドレスが見えます。回線によっては数百 MB のデータを使用します。"
 
-#: package/contents/ui/HardwareInfo.qml:439
+#: package/contents/ui/HardwareInfo.qml:453
 msgid ""
 "Start test: copies data between main memory and the card and within its "
 "video memory for about 15 seconds and measures how fast that goes."
 msgstr "テスト開始：約15秒間、メインメモリとカードの間およびビデオメモリ内でデータをコピーし、その速度を測定します。"
 
-#: package/contents/ui/HardwareInfo.qml:473
-#: package/contents/ui/HardwareInfo.qml:861
+#: package/contents/ui/HardwareInfo.qml:608
+#: package/contents/ui/HardwareInfo.qml:1110
 msgid "Copied"
 msgstr "コピーしました"
 
-#: package/contents/ui/HardwareInfo.qml:473 package/contents/ui/HwInfo.js:242
+#: package/contents/ui/HardwareInfo.qml:608 package/contents/ui/HwInfo.js:242
 msgid "Copy"
 msgstr "コピー"
 
-#: package/contents/ui/HardwareInfo.qml:476
+#: package/contents/ui/HardwareInfo.qml:611
 msgid "Copy the information to the clipboard"
 msgstr "情報をクリップボードにコピー"
 
-#: package/contents/ui/HardwareInfo.qml:501
+#: package/contents/ui/HardwareInfo.qml:636
 msgid "Mark equal values"
 msgstr "同じ値を強調"
 
-#: package/contents/ui/HardwareInfo.qml:507
+#: package/contents/ui/HardwareInfo.qml:642
 msgid "Only differences"
 msgstr "違いのみ"
 
-#: package/contents/ui/HardwareInfo.qml:514
+#: package/contents/ui/HardwareInfo.qml:649
 msgid "List"
 msgstr "リスト"
 
-#: package/contents/ui/HardwareInfo.qml:521
+#: package/contents/ui/HardwareInfo.qml:656
 msgid "Comparison table"
 msgstr "比較表"
 
-#: package/contents/ui/HardwareInfo.qml:526
+#: package/contents/ui/HardwareInfo.qml:661
 msgid "Graphics cards or monitors side by side, one column each"
 msgstr "グラフィックカードやモニターを1列ずつ並べて表示"
 
-#: package/contents/ui/HardwareInfo.qml:833
+#: package/contents/ui/HardwareInfo.qml:980
 msgid "No differences"
 msgstr "違いはありません"
 
-#: package/contents/ui/HardwareInfo.qml:833
+#: package/contents/ui/HardwareInfo.qml:980
 msgid "No information found"
 msgstr "情報が見つかりません"
 
-#: package/contents/ui/HardwareInfo.qml:843
+#: package/contents/ui/HardwareInfo.qml:1010
+msgid "Screen test on %1: %2"
+msgstr "%1 のスクリーンテスト: %2"
+
+#: package/contents/ui/HardwareInfo.qml:1011
+#: package/contents/ui/ScreenTest.qml:650
+msgid "Screen test on %1"
+msgstr "%1 のスクリーンテスト"
+
+#: package/contents/ui/HardwareInfo.qml:1049
+#: package/contents/ui/ScreenTest.qml:661
+msgid "All test pictures"
+msgstr "すべてのテスト画像"
+
+#: package/contents/ui/HardwareInfo.qml:1054
+#: package/contents/ui/ScreenTest.qml:662
+msgid "Without patterns and motion"
+msgstr "模様と動きなし"
+
+#: package/contents/ui/HardwareInfo.qml:1060
+msgid "Restart measuring"
+msgstr "測定をやり直す"
+
+#: package/contents/ui/HardwareInfo.qml:1066
+#: package/contents/ui/SetupWizard.qml:389
+msgid "Back"
+msgstr "戻る"
+
+#: package/contents/ui/HardwareInfo.qml:1073
+#: package/contents/ui/SetupWizard.qml:397
+msgid "Next"
+msgstr "次へ"
+
+#: package/contents/ui/HardwareInfo.qml:1079
+msgid "End"
+msgstr "終了"
+
+#: package/contents/ui/HardwareInfo.qml:1092
 msgid ""
 "Each test takes about 15 seconds and starts with the speedometer next to its"
 " name. The network facts are read when the tab opens; the internet test "
@@ -2067,27 +2125,27 @@ msgstr ""
 "各テストは約15秒で、名前の横のスピードメーターで開始します。ネットワーク情報はタブを開いたときに読み取られます。インターネットテストは要求時にのみ "
 "speed.cloudflare.com に接続します。"
 
-#: package/contents/ui/HardwareInfo.qml:844
+#: package/contents/ui/HardwareInfo.qml:1093
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "ウィンドウを開いたときにシステムから読み取ります（シリアル番号は含みません）。"
 
-#: package/contents/ui/HardwareInfo.qml:845
+#: package/contents/ui/HardwareInfo.qml:1094
 msgid "Kept up to date while the window is open – without serial numbers."
 msgstr "ウィンドウを開いている間は最新の状態に保たれます – シリアル番号は含みません。"
 
-#: package/contents/ui/HardwareInfo.qml:852
+#: package/contents/ui/HardwareInfo.qml:1101
 msgid "Save as …"
 msgstr "名前を付けて保存 …"
 
-#: package/contents/ui/HardwareInfo.qml:855
+#: package/contents/ui/HardwareInfo.qml:1104
 msgid "hardware-information"
 msgstr "hardware-information"
 
-#: package/contents/ui/HardwareInfo.qml:861
+#: package/contents/ui/HardwareInfo.qml:1110
 msgid "Copy all"
 msgstr "すべてコピー"
 
-#: package/contents/ui/HardwareInfo.qml:869
+#: package/contents/ui/HardwareInfo.qml:1118
 msgid "Close"
 msgstr "閉じる"
 
@@ -2188,11 +2246,11 @@ msgstr "全カードの温度、使用率、消費電力、VRAM を共通タイ�
 msgid "Mainboard battery"
 msgstr "マザーボード電池"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:522
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:527
 msgid "Mainboard"
 msgstr "マザーボード"
 
-#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:538
+#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:543
 msgid "SSD"
 msgstr "SSD"
 
@@ -2317,7 +2375,7 @@ msgstr "ケース温度"
 msgid "Upload"
 msgstr "送信"
 
-#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:439
+#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:444
 msgid "Model"
 msgstr "モデル"
 
@@ -2456,7 +2514,7 @@ msgstr ""
 msgid "Resizable BAR"
 msgstr "Resizable BAR"
 
-#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:487
+#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:492
 #: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr "オン"
@@ -2779,207 +2837,207 @@ msgstr "%1 × %2（%3 Hz）"
 msgid "primary monitor"
 msgstr "メインモニター"
 
-#: package/contents/ui/HwInfo.js:438
+#: package/contents/ui/HwInfo.js:443
 msgid "Manufacturer"
 msgstr "メーカー"
 
-#: package/contents/ui/HwInfo.js:440
+#: package/contents/ui/HwInfo.js:445
 msgid "Connected to"
 msgstr "接続先"
 
-#: package/contents/ui/HwInfo.js:441
+#: package/contents/ui/HwInfo.js:446
 msgid "State"
 msgstr "状態"
 
-#: package/contents/ui/HwInfo.js:441
+#: package/contents/ui/HwInfo.js:446
 msgid "switched off"
 msgstr "オフ"
 
-#: package/contents/ui/HwInfo.js:453
+#: package/contents/ui/HwInfo.js:458
 msgid "Screen size"
 msgstr "画面サイズ"
 
-#: package/contents/ui/HwInfo.js:456
+#: package/contents/ui/HwInfo.js:461
 msgid "Pixel density"
 msgstr "画素密度"
 
-#: package/contents/ui/HwInfo.js:458
+#: package/contents/ui/HwInfo.js:463
 msgid "Resolution"
 msgstr "解像度"
 
-#: package/contents/ui/HwInfo.js:460
+#: package/contents/ui/HwInfo.js:465
 msgid "Native resolution"
 msgstr "ネイティブ解像度"
 
-#: package/contents/ui/HwInfo.js:467
+#: package/contents/ui/HwInfo.js:472
 msgid "Highest refresh rate"
 msgstr "最大リフレッシュレート"
 
-#: package/contents/ui/HwInfo.js:474
+#: package/contents/ui/HwInfo.js:479
 msgid "above %1 Hz only at lower resolutions"
 msgstr "%1 Hz を超えるのは低解像度のみ"
 
-#: package/contents/ui/HwInfo.js:475
+#: package/contents/ui/HwInfo.js:480
 msgid "Refresh rate range"
 msgstr "リフレッシュレート範囲"
 
-#: package/contents/ui/HwInfo.js:477
+#: package/contents/ui/HwInfo.js:482
 msgid "Variable refresh rate"
 msgstr "可変リフレッシュレート"
 
-#: package/contents/ui/HwInfo.js:479
+#: package/contents/ui/HwInfo.js:484
 msgid "digital"
 msgstr "デジタル"
 
-#: package/contents/ui/HwInfo.js:479
+#: package/contents/ui/HwInfo.js:484
 msgid "analogue"
 msgstr "アナログ"
 
-#: package/contents/ui/HwInfo.js:481 package/contents/ui/HwInfo.js:498
+#: package/contents/ui/HwInfo.js:486 package/contents/ui/HwInfo.js:503
 msgid "%1 bits per colour"
 msgstr "1 色あたり %1 ビット"
 
-#: package/contents/ui/HwInfo.js:482
+#: package/contents/ui/HwInfo.js:487
 msgid "Input"
 msgstr "入力"
 
-#: package/contents/ui/HwInfo.js:484
+#: package/contents/ui/HwInfo.js:489
 msgid "Scale"
 msgstr "スケール"
 
-#: package/contents/ui/HwInfo.js:486
+#: package/contents/ui/HwInfo.js:491
 msgid "Rotation"
 msgstr "回転"
 
-#: package/contents/ui/HwInfo.js:486
+#: package/contents/ui/HwInfo.js:491
 msgid "%1°"
 msgstr "%1°"
 
-#: package/contents/ui/HwInfo.js:487
+#: package/contents/ui/HwInfo.js:492
 msgid "HDR"
 msgstr "HDR"
 
-#: package/contents/ui/HwInfo.js:487
+#: package/contents/ui/HwInfo.js:492
 msgid "wide colour gamut"
 msgstr "広色域"
 
-#: package/contents/ui/HwInfo.js:491
+#: package/contents/ui/HwInfo.js:496
 msgid "up to %1 cd/m²"
 msgstr "最大 %1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:492
+#: package/contents/ui/HwInfo.js:497
 msgid "darkest %1 cd/m²"
 msgstr "最小 %1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:493
+#: package/contents/ui/HwInfo.js:498
 msgid "HDR capability"
 msgstr "HDR 対応"
 
-#: package/contents/ui/HwInfo.js:495
+#: package/contents/ui/HwInfo.js:500
 msgid "Colour space"
 msgstr "色空間"
 
-#: package/contents/ui/HwInfo.js:496
+#: package/contents/ui/HwInfo.js:501
 msgid "SDR brightness in HDR mode"
 msgstr "HDR モードでの SDR 輝度"
 
-#: package/contents/ui/HwInfo.js:496
+#: package/contents/ui/HwInfo.js:501
 msgid "%1 cd/m²"
 msgstr "%1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:497
+#: package/contents/ui/HwInfo.js:502
 msgid "Brightness"
 msgstr "明るさ"
 
-#: package/contents/ui/HwInfo.js:498
+#: package/contents/ui/HwInfo.js:503
 msgid "Highest colour depth"
 msgstr "最大色深度"
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "RGB range"
 msgstr "RGB 範囲"
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "automatic"
 msgstr "自動"
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "full"
 msgstr "フル"
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "limited"
 msgstr "制限"
 
-#: package/contents/ui/HwInfo.js:500
+#: package/contents/ui/HwInfo.js:505
 msgid "Colour profile"
 msgstr "カラープロファイル"
 
-#: package/contents/ui/HwInfo.js:501
+#: package/contents/ui/HwInfo.js:506
 msgid "Gamma"
 msgstr "ガンマ"
 
-#: package/contents/ui/HwInfo.js:504
+#: package/contents/ui/HwInfo.js:509
 msgid "Manufactured"
 msgstr "製造"
 
-#: package/contents/ui/HwInfo.js:504
+#: package/contents/ui/HwInfo.js:509
 msgid "week %1 of %2"
 msgstr "%2 年第 %1 週"
 
-#: package/contents/ui/HwInfo.js:517
+#: package/contents/ui/HwInfo.js:522
 msgid "Cores"
 msgstr "コア"
 
-#: package/contents/ui/HwInfo.js:517
+#: package/contents/ui/HwInfo.js:522
 msgid "%1 cores, %2 threads"
 msgstr "%1 コア、%2 スレッド"
 
-#: package/contents/ui/HwInfo.js:519
+#: package/contents/ui/HwInfo.js:524
 msgid "Highest processor clock"
 msgstr "プロセッサーの最大クロック"
 
-#: package/contents/ui/HwInfo.js:520
+#: package/contents/ui/HwInfo.js:525
 msgid "Microcode"
 msgstr "マイクロコード"
 
-#: package/contents/ui/HwInfo.js:528
+#: package/contents/ui/HwInfo.js:533
 msgid "BIOS"
 msgstr "BIOS"
 
-#: package/contents/ui/HwInfo.js:528
+#: package/contents/ui/HwInfo.js:533
 msgid "from %1"
 msgstr "%1 版"
 
-#: package/contents/ui/HwInfo.js:533 package/contents/ui/HwInfo.js:539
+#: package/contents/ui/HwInfo.js:538 package/contents/ui/HwInfo.js:544
 msgid "firmware %1"
 msgstr "ファームウェア %1"
 
-#: package/contents/ui/HwInfo.js:534
+#: package/contents/ui/HwInfo.js:539
 msgid "drive can do %1"
 msgstr "ドライブは %1 に対応"
 
-#: package/contents/ui/HwInfo.js:535
+#: package/contents/ui/HwInfo.js:540
 msgid "NVMe drive"
 msgstr "NVMe ドライブ"
 
-#: package/contents/ui/HwInfo.js:538
+#: package/contents/ui/HwInfo.js:543
 msgid "hard disk"
 msgstr "ハードディスク"
 
-#: package/contents/ui/HwInfo.js:540
+#: package/contents/ui/HwInfo.js:545
 msgid "SATA drive"
 msgstr "SATA ドライブ"
 
-#: package/contents/ui/HwInfo.js:542
+#: package/contents/ui/HwInfo.js:547
 msgid "Operating system"
 msgstr "オペレーティングシステム"
 
-#: package/contents/ui/HwInfo.js:543
+#: package/contents/ui/HwInfo.js:548
 msgid "Linux kernel"
 msgstr "Linux カーネル"
 
-#: package/contents/ui/HwInfo.js:544
+#: package/contents/ui/HwInfo.js:549
 msgid "Plasma"
 msgstr "Plasma"
 
@@ -3277,6 +3335,222 @@ msgstr "既定値に戻す (%1)"
 #: package/contents/ui/ResetHandler.qml:62
 msgid "Restore default"
 msgstr "既定値に戻す"
+
+#: package/contents/ui/ScreenTest.qml:62
+msgid ""
+"Bright areas, fine patterns and motion – if you are sensitive to light, end "
+"the test with Esc at any time."
+msgstr "明るい面、細かい模様、動きがあります。光に敏感な方はいつでも Esc でテストを終了できます。"
+
+#: package/contents/ui/ScreenTest.qml:63
+msgid ""
+"The test shows bright full-screen colours, fine striped patterns and a "
+"moving bar. In people with photosensitive epilepsy, high-contrast stripes in"
+" particular can trigger seizures. Esc ends the test at any time."
+msgstr ""
+"このテストでは明るい全画面の色、細い縞模様、動くバーを表示します。光過敏性てんかんのある方は、特にコントラストの強い縞模様で発作が起きることがあります。Esc"
+" でいつでもテストを終了できます。"
+
+#: package/contents/ui/ScreenTest.qml:66
+msgid "Black"
+msgstr "黒"
+
+#: package/contents/ui/ScreenTest.qml:67
+msgid ""
+"Pixels that stay lit show here, and light seeping in at the edges (backlight"
+" bleeding). Best in a dark room."
+msgstr "点灯したままのピクセルや、端から漏れる光（バックライト漏れ）がわかります。暗い部屋がおすすめです。"
+
+#: package/contents/ui/ScreenTest.qml:68
+msgid "White"
+msgstr "白"
+
+#: package/contents/ui/ScreenTest.qml:69
+msgid "Pixels that stay dark show here, and uneven brightness."
+msgstr "消えたままのピクセルや明るさのムラがわかります。"
+
+#: package/contents/ui/ScreenTest.qml:70
+msgid "Red"
+msgstr "赤"
+
+#: package/contents/ui/ScreenTest.qml:71 package/contents/ui/ScreenTest.qml:73
+#: package/contents/ui/ScreenTest.qml:75
+msgid "Each colour shows pixels whose red, green or blue part is stuck."
+msgstr "各色で、赤・緑・青のいずれかが固まったピクセルがわかります。"
+
+#: package/contents/ui/ScreenTest.qml:72
+msgid "Green"
+msgstr "緑"
+
+#: package/contents/ui/ScreenTest.qml:74
+msgid "Blue"
+msgstr "青"
+
+#: package/contents/ui/ScreenTest.qml:76
+msgid "Grey"
+msgstr "グレー"
+
+#: package/contents/ui/ScreenTest.qml:77
+msgid "Clouds, bands or a colour tint show best on grey."
+msgstr "ムラ、縞模様、色かぶりはグレーで最もよくわかります。"
+
+#: package/contents/ui/ScreenTest.qml:78
+msgid "Gradients"
+msgstr "グラデーション"
+
+#: package/contents/ui/ScreenTest.qml:79
+msgid ""
+"The transitions should be smooth. Visible steps (banding) are normal with 6 "
+"bits per colour, rare with 8 or 10."
+msgstr "変化は滑らかなはずです。段差（バンディング）は色あたり6ビットでは普通、8や10ビットではまれです。"
+
+#: package/contents/ui/ScreenTest.qml:80
+msgid "Black level"
+msgstr "黒レベル"
+
+#: package/contents/ui/ScreenTest.qml:81
+msgid ""
+"As many fields as possible should stand out from the black. If the first "
+"ones vanish, brightness or black level is set too low."
+msgstr "できるだけ多くの枠が黒と区別できるはずです。最初の枠が見えない場合は、明るさまたは黒レベルが低すぎます。"
+
+#: package/contents/ui/ScreenTest.qml:82
+msgid "White level"
+msgstr "白レベル"
+
+#: package/contents/ui/ScreenTest.qml:83
+msgid ""
+"As many fields as possible should stand out from the white. If the first "
+"ones vanish, contrast is set too high."
+msgstr "できるだけ多くの枠が白と区別できるはずです。最初の枠が見えない場合は、コントラストが高すぎます。"
+
+#: package/contents/ui/ScreenTest.qml:84
+msgid "Test card"
+msgstr "テストパターン"
+
+#: package/contents/ui/ScreenTest.qml:85
+msgid ""
+"The circle should be round and the squares equal, the frame at the edge "
+"fully visible. Colour bars and grey steps show colour and gradation."
+msgstr "円は丸く、正方形は同じ大きさで、端の枠がすべて見えるはずです。カラーバーとグレースケールで色と階調を確認します。"
+
+#: package/contents/ui/ScreenTest.qml:86
+msgid ""
+"The circle should be round and the squares equal, the frame at the edge "
+"fully visible. Colour bars, grey steps and fine lines show colour, gradation"
+" and sharpness."
+msgstr "円は丸く、正方形は同じ大きさで、端の枠がすべて見えるはずです。カラーバー、グレースケール、細い線で色、階調、シャープさを確認します。"
+
+#: package/contents/ui/ScreenTest.qml:87
+msgid "Text"
+msgstr "テキスト"
+
+#: package/contents/ui/ScreenTest.qml:88
+msgid ""
+"Small text should be sharp and even across the whole screen, in the corners "
+"too. Coloured fringes come from font smoothing, blur from scaling."
+msgstr "小さな文字は画面全体、隅まで、くっきり均一に見えるはずです。色のにじみはフォントのスムージング、ぼやけは拡大縮小が原因です。"
+
+#: package/contents/ui/ScreenTest.qml:89
+msgid "Line patterns"
+msgstr "線パターン"
+
+#: package/contents/ui/ScreenTest.qml:90
+msgid ""
+"Lines one and two pixels wide, a checkerboard and hatching: each field "
+"should look even and sharp, without flicker or moiré. Blurred patterns mean "
+"the picture is scaled, e.g. when the native resolution is not set."
+msgstr ""
+"1ピクセルと2ピクセルの線、市松模様、斜線：どの枠も均一でくっきり見え、ちらつきやモアレがないはずです。ぼやけている場合は画像が拡大縮小されています（ネイティブ解像度でない場合など）。"
+
+#: package/contents/ui/ScreenTest.qml:91
+msgid "Motion"
+msgstr "動き"
+
+#: package/contents/ui/ScreenTest.qml:92
+msgid ""
+"The edges of the moving bar should stay sharp – a trail behind it is "
+"ghosting."
+msgstr "動くバーの端はくっきりしているはずです。後ろの尾は残像（ゴースト）です。"
+
+#: package/contents/ui/ScreenTest.qml:93
+msgid ""
+"Fewer frames than the refresh rate usually mean that Plasma draws the window"
+" more slowly – not a fault of the monitor."
+msgstr "リフレッシュレートよりフレーム数が少ないのは、たいてい Plasma のウィンドウ描画が遅いためで、モニターの故障ではありません。"
+
+#: package/contents/ui/ScreenTest.qml:94
+msgid ""
+"R restarts the measuring, e.g. to count the missed frames over a minute."
+msgstr "R で測定をやり直せます（1分間の落ちたフレームを数える場合など）。"
+
+#: package/contents/ui/ScreenTest.qml:95
+msgid "Speeds"
+msgstr "速度"
+
+#: package/contents/ui/ScreenTest.qml:96
+msgid ""
+"Four bars at different speeds: from which speed on does a trail appear "
+"behind the bar?"
+msgstr "速さの異なる4本のバー：どの速さからバーの後ろに尾が出ますか？"
+
+#: package/contents/ui/ScreenTest.qml:97
+msgid "Overdrive"
+msgstr "オーバードライブ"
+
+#: package/contents/ui/ScreenTest.qml:98
+msgid ""
+"The bar on different greys: a bright or dark fringe behind it (inverse "
+"ghosting) means the monitor's overdrive is set too strong – a lower setting "
+"in its menu helps."
+msgstr ""
+"さまざまなグレー上のバー：後ろに明るいまたは暗い縁（逆残像）が出る場合、モニターのオーバードライブが強すぎます。メニューで弱めると改善します。"
+
+#: package/contents/ui/ScreenTest.qml:99
+msgid "Moving text"
+msgstr "流れる文字"
+
+#: package/contents/ui/ScreenTest.qml:100
+msgid ""
+"Moving text should stay readable. Smeared or doubled letters come from slow "
+"pixels."
+msgstr "動く文字も読めるはずです。にじんだり二重に見えたりするのは応答の遅いピクセルが原因です。"
+
+#: package/contents/ui/ScreenTest.qml:103
+msgid "The quick brown fox jumps over the lazy dog. 0123456789"
+msgstr "いろはにほへと ちりぬるを わかよたれそ つねならむ 0123456789"
+
+#: package/contents/ui/ScreenTest.qml:106
+msgid "Warning"
+msgstr "注意"
+
+#: package/contents/ui/ScreenTest.qml:108
+msgid "Refresh rate: %1 Hz"
+msgstr "リフレッシュレート: %1 Hz"
+
+#: package/contents/ui/ScreenTest.qml:108
+msgid "Refresh rate: unknown"
+msgstr "リフレッシュレート: 不明"
+
+#: package/contents/ui/ScreenTest.qml:109
+msgid "Frames per second: %1"
+msgstr "1秒あたりのフレーム数: %1"
+
+#: package/contents/ui/ScreenTest.qml:110
+msgid "Frames missed: %1"
+msgstr "落ちたフレーム: %1"
+
+#: package/contents/ui/ScreenTest.qml:111
+msgid "Measuring time: %1"
+msgstr "測定時間: %1"
+
+#: package/contents/ui/ScreenTest.qml:522
+msgid "%1 pixels per second"
+msgstr "毎秒 %1 ピクセル"
+
+#: package/contents/ui/ScreenTest.qml:616
+msgid "Click, Space or → next · right click or ← back · Esc ends"
+msgstr "クリック、スペース、→ で次へ · 右クリック、← で戻る · Esc で終了"
 
 #: package/contents/ui/SensorSetup.qml:44
 msgid "Installing “%1” … KDE asks for the password."
@@ -3596,14 +3870,6 @@ msgid_plural ""
 "Results in %1 tiles – you can change the arrangement and details at any time"
 " later."
 msgstr[0] "%1 個のタイルが作成されます – 配置や詳細は後でいつでも変更できます。"
-
-#: package/contents/ui/SetupWizard.qml:389
-msgid "Back"
-msgstr "戻る"
-
-#: package/contents/ui/SetupWizard.qml:397
-msgid "Next"
-msgstr "次へ"
 
 #: package/contents/ui/SetupWizard.qml:404
 msgid "Finish"

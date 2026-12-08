@@ -62,6 +62,8 @@ msgstr "Перезапустить"
 
 #: package/contents/ui/ConfigAbout.qml:70
 #: package/contents/ui/ConfigProfiles.qml:159
+#: package/contents/ui/HardwareInfo.qml:1079
+#: package/contents/ui/ScreenTest.qml:663
 #: package/contents/ui/SetupWizard.qml:383
 msgid "Cancel"
 msgstr "Отмена"
@@ -550,7 +552,7 @@ msgstr "Подсветка перемещённой плитки:"
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/HwInfo.js:487 package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:492 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "Выкл."
 
@@ -2043,8 +2045,8 @@ msgstr "Изменить в настройках …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:342 package/contents/ui/HwInfo.js:545
-#: package/contents/ui/main.qml:662
+#: package/contents/ui/HardwareInfo.qml:342 package/contents/ui/HwInfo.js:550
+#: package/contents/ui/main.qml:662 package/contents/ui/ScreenTest.qml:36
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
@@ -2092,7 +2094,7 @@ msgstr "Нажмите, чтобы увидеть все сведения о к�
 
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:342
-#: package/contents/ui/HardwareInfo.qml:496
+#: package/contents/ui/HardwareInfo.qml:631
 msgid "Hardware information"
 msgstr "Сведения об оборудовании"
 
@@ -2136,11 +2138,11 @@ msgstr ""
 
 #: package/contents/ui/HardwareInfo.qml:294
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:353
-#: package/contents/ui/HwInfo.js:514
+#: package/contents/ui/HwInfo.js:519
 msgid "Processor"
 msgstr "Процессор"
 
-#: package/contents/ui/HardwareInfo.qml:296 package/contents/ui/HwInfo.js:521
+#: package/contents/ui/HardwareInfo.qml:296 package/contents/ui/HwInfo.js:526
 msgid "Main memory"
 msgstr "Оперативная память"
 
@@ -2193,11 +2195,34 @@ msgstr "Текстовый файл (*.txt)"
 msgid "CSV table (*.csv)"
 msgstr "Таблица CSV (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:429
+#: package/contents/ui/HardwareInfo.qml:440
+#: package/contents/ui/ScreenTest.qml:36
+msgid "Screen test"
+msgstr "Тест экрана"
+
+#: package/contents/ui/HardwareInfo.qml:440
 msgid "Start test"
 msgstr "Запустить тест"
 
-#: package/contents/ui/HardwareInfo.qml:434
+#: package/contents/ui/HardwareInfo.qml:445
+msgid ""
+"Screen test in full screen on this monitor: plain colours for pixel faults "
+"and uneven backlight, gradients for banding, a moving bar for ghosting and "
+"skipped frames."
+msgstr ""
+"Тест экрана в полноэкранном режиме на этом мониторе: однотонные цвета для "
+"битых пикселей и неравномерной подсветки, градиенты для полос, движущаяся "
+"полоса для шлейфов и пропущенных кадров."
+
+#: package/contents/ui/HardwareInfo.qml:446
+msgid ""
+"Contains bright full-screen colours and a moving bar – if you are sensitive "
+"to light, take care."
+msgstr ""
+"Содержит яркие полноэкранные цвета и движущуюся полосу – если вы "
+"чувствительны к свету, будьте осторожны."
+
+#: package/contents/ui/HardwareInfo.qml:448
 msgid ""
 "Start test: reads, writes and copies large blocks of the main memory for "
 "about 15 seconds and measures how fast that goes. The computer may react "
@@ -2207,7 +2232,7 @@ msgstr ""
 "оперативной памяти и измеряет скорость. В это время компьютер может "
 "реагировать медленнее."
 
-#: package/contents/ui/HardwareInfo.qml:436
+#: package/contents/ui/HardwareInfo.qml:450
 msgid ""
 "Start test: compresses text on one core, then on all cores, for about 15 "
 "seconds and watches the clock and the temperature meanwhile. The computer "
@@ -2217,7 +2242,7 @@ msgstr ""
 "на всех, и следит за частотой и температурой. В это время компьютер может "
 "реагировать медленнее."
 
-#: package/contents/ui/HardwareInfo.qml:438
+#: package/contents/ui/HardwareInfo.qml:452
 msgid ""
 "Start test: measures the latency, download and upload to the internet for "
 "about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP "
@@ -2229,7 +2254,7 @@ msgstr ""
 "любой сайт, видит ваш IP-адрес, – и в зависимости от линии несколько сотен "
 "МБ данных."
 
-#: package/contents/ui/HardwareInfo.qml:439
+#: package/contents/ui/HardwareInfo.qml:453
 msgid ""
 "Start test: copies data between main memory and the card and within its "
 "video memory for about 15 seconds and measures how fast that goes."
@@ -2237,48 +2262,85 @@ msgstr ""
 "Запустить тест: около 15 секунд копирует данные между оперативной памятью и "
 "картой, а также внутри её видеопамяти, и измеряет скорость."
 
-#: package/contents/ui/HardwareInfo.qml:473
-#: package/contents/ui/HardwareInfo.qml:861
+#: package/contents/ui/HardwareInfo.qml:608
+#: package/contents/ui/HardwareInfo.qml:1110
 msgid "Copied"
 msgstr "Скопировано"
 
-#: package/contents/ui/HardwareInfo.qml:473 package/contents/ui/HwInfo.js:242
+#: package/contents/ui/HardwareInfo.qml:608 package/contents/ui/HwInfo.js:242
 msgid "Copy"
 msgstr "Копировать"
 
-#: package/contents/ui/HardwareInfo.qml:476
+#: package/contents/ui/HardwareInfo.qml:611
 msgid "Copy the information to the clipboard"
 msgstr "Копировать сведения в буфер обмена"
 
-#: package/contents/ui/HardwareInfo.qml:501
+#: package/contents/ui/HardwareInfo.qml:636
 msgid "Mark equal values"
 msgstr "Выделять одинаковые значения"
 
-#: package/contents/ui/HardwareInfo.qml:507
+#: package/contents/ui/HardwareInfo.qml:642
 msgid "Only differences"
 msgstr "Только различия"
 
-#: package/contents/ui/HardwareInfo.qml:514
+#: package/contents/ui/HardwareInfo.qml:649
 msgid "List"
 msgstr "Список"
 
-#: package/contents/ui/HardwareInfo.qml:521
+#: package/contents/ui/HardwareInfo.qml:656
 msgid "Comparison table"
 msgstr "Таблица сравнения"
 
-#: package/contents/ui/HardwareInfo.qml:526
+#: package/contents/ui/HardwareInfo.qml:661
 msgid "Graphics cards or monitors side by side, one column each"
 msgstr "Видеокарты или мониторы рядом, по столбцу на каждый"
 
-#: package/contents/ui/HardwareInfo.qml:833
+#: package/contents/ui/HardwareInfo.qml:980
 msgid "No differences"
 msgstr "Различий нет"
 
-#: package/contents/ui/HardwareInfo.qml:833
+#: package/contents/ui/HardwareInfo.qml:980
 msgid "No information found"
 msgstr "Сведения не найдены"
 
-#: package/contents/ui/HardwareInfo.qml:843
+#: package/contents/ui/HardwareInfo.qml:1010
+msgid "Screen test on %1: %2"
+msgstr "Тест экрана на %1: %2"
+
+#: package/contents/ui/HardwareInfo.qml:1011
+#: package/contents/ui/ScreenTest.qml:650
+msgid "Screen test on %1"
+msgstr "Тест экрана на %1"
+
+#: package/contents/ui/HardwareInfo.qml:1049
+#: package/contents/ui/ScreenTest.qml:661
+msgid "All test pictures"
+msgstr "Все тестовые изображения"
+
+#: package/contents/ui/HardwareInfo.qml:1054
+#: package/contents/ui/ScreenTest.qml:662
+msgid "Without patterns and motion"
+msgstr "Без узоров и движения"
+
+#: package/contents/ui/HardwareInfo.qml:1060
+msgid "Restart measuring"
+msgstr "Начать измерение заново"
+
+#: package/contents/ui/HardwareInfo.qml:1066
+#: package/contents/ui/SetupWizard.qml:389
+msgid "Back"
+msgstr "Назад"
+
+#: package/contents/ui/HardwareInfo.qml:1073
+#: package/contents/ui/SetupWizard.qml:397
+msgid "Next"
+msgstr "Далее"
+
+#: package/contents/ui/HardwareInfo.qml:1079
+msgid "End"
+msgstr "Завершить"
+
+#: package/contents/ui/HardwareInfo.qml:1092
 msgid ""
 "Each test takes about 15 seconds and starts with the speedometer next to its"
 " name. The network facts are read when the tab opens; the internet test "
@@ -2288,27 +2350,27 @@ msgstr ""
 "названием. Сведения о сети читаются при открытии вкладки; интернет-тест "
 "обращается к speed.cloudflare.com только по запросу."
 
-#: package/contents/ui/HardwareInfo.qml:844
+#: package/contents/ui/HardwareInfo.qml:1093
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "Считано из системы при открытии окна – без серийных номеров."
 
-#: package/contents/ui/HardwareInfo.qml:845
+#: package/contents/ui/HardwareInfo.qml:1094
 msgid "Kept up to date while the window is open – without serial numbers."
 msgstr "Обновляется, пока окно открыто, – без серийных номеров."
 
-#: package/contents/ui/HardwareInfo.qml:852
+#: package/contents/ui/HardwareInfo.qml:1101
 msgid "Save as …"
 msgstr "Сохранить как …"
 
-#: package/contents/ui/HardwareInfo.qml:855
+#: package/contents/ui/HardwareInfo.qml:1104
 msgid "hardware-information"
 msgstr "svedeniya-ob-oborudovanii"
 
-#: package/contents/ui/HardwareInfo.qml:861
+#: package/contents/ui/HardwareInfo.qml:1110
 msgid "Copy all"
 msgstr "Копировать всё"
 
-#: package/contents/ui/HardwareInfo.qml:869
+#: package/contents/ui/HardwareInfo.qml:1118
 msgid "Close"
 msgstr "Закрыть"
 
@@ -2414,11 +2476,11 @@ msgstr "Температура, загрузка, потребление и VRAM
 msgid "Mainboard battery"
 msgstr "Батарейка материнской платы"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:522
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:527
 msgid "Mainboard"
 msgstr "Материнская плата"
 
-#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:538
+#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:543
 msgid "SSD"
 msgstr "SSD"
 
@@ -2543,7 +2605,7 @@ msgstr "Температура корпуса"
 msgid "Upload"
 msgstr "Отдача"
 
-#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:439
+#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:444
 msgid "Model"
 msgstr "Модель"
 
@@ -2683,7 +2745,7 @@ msgstr ""
 msgid "Resizable BAR"
 msgstr "Resizable BAR"
 
-#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:487
+#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:492
 #: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr "Вкл."
@@ -3009,207 +3071,207 @@ msgstr "%1 × %2 при %3 Гц"
 msgid "primary monitor"
 msgstr "основной монитор"
 
-#: package/contents/ui/HwInfo.js:438
+#: package/contents/ui/HwInfo.js:443
 msgid "Manufacturer"
 msgstr "Производитель"
 
-#: package/contents/ui/HwInfo.js:440
+#: package/contents/ui/HwInfo.js:445
 msgid "Connected to"
 msgstr "Подключён к"
 
-#: package/contents/ui/HwInfo.js:441
+#: package/contents/ui/HwInfo.js:446
 msgid "State"
 msgstr "Состояние"
 
-#: package/contents/ui/HwInfo.js:441
+#: package/contents/ui/HwInfo.js:446
 msgid "switched off"
 msgstr "выключен"
 
-#: package/contents/ui/HwInfo.js:453
+#: package/contents/ui/HwInfo.js:458
 msgid "Screen size"
 msgstr "Размер экрана"
 
-#: package/contents/ui/HwInfo.js:456
+#: package/contents/ui/HwInfo.js:461
 msgid "Pixel density"
 msgstr "Плотность пикселей"
 
-#: package/contents/ui/HwInfo.js:458
+#: package/contents/ui/HwInfo.js:463
 msgid "Resolution"
 msgstr "Разрешение"
 
-#: package/contents/ui/HwInfo.js:460
+#: package/contents/ui/HwInfo.js:465
 msgid "Native resolution"
 msgstr "Родное разрешение"
 
-#: package/contents/ui/HwInfo.js:467
+#: package/contents/ui/HwInfo.js:472
 msgid "Highest refresh rate"
 msgstr "Макс. частота обновления"
 
-#: package/contents/ui/HwInfo.js:474
+#: package/contents/ui/HwInfo.js:479
 msgid "above %1 Hz only at lower resolutions"
 msgstr "выше %1 Гц только при меньшем разрешении"
 
-#: package/contents/ui/HwInfo.js:475
+#: package/contents/ui/HwInfo.js:480
 msgid "Refresh rate range"
 msgstr "Диапазон частот обновления"
 
-#: package/contents/ui/HwInfo.js:477
+#: package/contents/ui/HwInfo.js:482
 msgid "Variable refresh rate"
 msgstr "Переменная частота обновления"
 
-#: package/contents/ui/HwInfo.js:479
+#: package/contents/ui/HwInfo.js:484
 msgid "digital"
 msgstr "цифровой"
 
-#: package/contents/ui/HwInfo.js:479
+#: package/contents/ui/HwInfo.js:484
 msgid "analogue"
 msgstr "аналоговый"
 
-#: package/contents/ui/HwInfo.js:481 package/contents/ui/HwInfo.js:498
+#: package/contents/ui/HwInfo.js:486 package/contents/ui/HwInfo.js:503
 msgid "%1 bits per colour"
 msgstr "%1 бит на цвет"
 
-#: package/contents/ui/HwInfo.js:482
+#: package/contents/ui/HwInfo.js:487
 msgid "Input"
 msgstr "Вход"
 
-#: package/contents/ui/HwInfo.js:484
+#: package/contents/ui/HwInfo.js:489
 msgid "Scale"
 msgstr "Масштаб"
 
-#: package/contents/ui/HwInfo.js:486
+#: package/contents/ui/HwInfo.js:491
 msgid "Rotation"
 msgstr "Поворот"
 
-#: package/contents/ui/HwInfo.js:486
+#: package/contents/ui/HwInfo.js:491
 msgid "%1°"
 msgstr "%1°"
 
-#: package/contents/ui/HwInfo.js:487
+#: package/contents/ui/HwInfo.js:492
 msgid "HDR"
 msgstr "HDR"
 
-#: package/contents/ui/HwInfo.js:487
+#: package/contents/ui/HwInfo.js:492
 msgid "wide colour gamut"
 msgstr "расширенный цветовой охват"
 
-#: package/contents/ui/HwInfo.js:491
+#: package/contents/ui/HwInfo.js:496
 msgid "up to %1 cd/m²"
 msgstr "до %1 кд/м²"
 
-#: package/contents/ui/HwInfo.js:492
+#: package/contents/ui/HwInfo.js:497
 msgid "darkest %1 cd/m²"
 msgstr "минимум %1 кд/м²"
 
-#: package/contents/ui/HwInfo.js:493
+#: package/contents/ui/HwInfo.js:498
 msgid "HDR capability"
 msgstr "Возможности HDR"
 
-#: package/contents/ui/HwInfo.js:495
+#: package/contents/ui/HwInfo.js:500
 msgid "Colour space"
 msgstr "Цветовое пространство"
 
-#: package/contents/ui/HwInfo.js:496
+#: package/contents/ui/HwInfo.js:501
 msgid "SDR brightness in HDR mode"
 msgstr "Яркость SDR в режиме HDR"
 
-#: package/contents/ui/HwInfo.js:496
+#: package/contents/ui/HwInfo.js:501
 msgid "%1 cd/m²"
 msgstr "%1 кд/м²"
 
-#: package/contents/ui/HwInfo.js:497
+#: package/contents/ui/HwInfo.js:502
 msgid "Brightness"
 msgstr "Яркость"
 
-#: package/contents/ui/HwInfo.js:498
+#: package/contents/ui/HwInfo.js:503
 msgid "Highest colour depth"
 msgstr "Макс. глубина цвета"
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "RGB range"
 msgstr "Диапазон RGB"
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "automatic"
 msgstr "автоматически"
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "full"
 msgstr "полный"
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "limited"
 msgstr "ограниченный"
 
-#: package/contents/ui/HwInfo.js:500
+#: package/contents/ui/HwInfo.js:505
 msgid "Colour profile"
 msgstr "Цветовой профиль"
 
-#: package/contents/ui/HwInfo.js:501
+#: package/contents/ui/HwInfo.js:506
 msgid "Gamma"
 msgstr "Гамма"
 
-#: package/contents/ui/HwInfo.js:504
+#: package/contents/ui/HwInfo.js:509
 msgid "Manufactured"
 msgstr "Изготовлен"
 
-#: package/contents/ui/HwInfo.js:504
+#: package/contents/ui/HwInfo.js:509
 msgid "week %1 of %2"
 msgstr "неделя %1 %2 г."
 
-#: package/contents/ui/HwInfo.js:517
+#: package/contents/ui/HwInfo.js:522
 msgid "Cores"
 msgstr "Ядра"
 
-#: package/contents/ui/HwInfo.js:517
+#: package/contents/ui/HwInfo.js:522
 msgid "%1 cores, %2 threads"
 msgstr "%1 ядер, %2 потоков"
 
-#: package/contents/ui/HwInfo.js:519
+#: package/contents/ui/HwInfo.js:524
 msgid "Highest processor clock"
 msgstr "Макс. частота процессора"
 
-#: package/contents/ui/HwInfo.js:520
+#: package/contents/ui/HwInfo.js:525
 msgid "Microcode"
 msgstr "Микрокод"
 
-#: package/contents/ui/HwInfo.js:528
+#: package/contents/ui/HwInfo.js:533
 msgid "BIOS"
 msgstr "BIOS"
 
-#: package/contents/ui/HwInfo.js:528
+#: package/contents/ui/HwInfo.js:533
 msgid "from %1"
 msgstr "от %1"
 
-#: package/contents/ui/HwInfo.js:533 package/contents/ui/HwInfo.js:539
+#: package/contents/ui/HwInfo.js:538 package/contents/ui/HwInfo.js:544
 msgid "firmware %1"
 msgstr "прошивка %1"
 
-#: package/contents/ui/HwInfo.js:534
+#: package/contents/ui/HwInfo.js:539
 msgid "drive can do %1"
 msgstr "накопитель поддерживает %1"
 
-#: package/contents/ui/HwInfo.js:535
+#: package/contents/ui/HwInfo.js:540
 msgid "NVMe drive"
 msgstr "Накопитель NVMe"
 
-#: package/contents/ui/HwInfo.js:538
+#: package/contents/ui/HwInfo.js:543
 msgid "hard disk"
 msgstr "жёсткий диск"
 
-#: package/contents/ui/HwInfo.js:540
+#: package/contents/ui/HwInfo.js:545
 msgid "SATA drive"
 msgstr "Накопитель SATA"
 
-#: package/contents/ui/HwInfo.js:542
+#: package/contents/ui/HwInfo.js:547
 msgid "Operating system"
 msgstr "Операционная система"
 
-#: package/contents/ui/HwInfo.js:543
+#: package/contents/ui/HwInfo.js:548
 msgid "Linux kernel"
 msgstr "Ядро Linux"
 
-#: package/contents/ui/HwInfo.js:544
+#: package/contents/ui/HwInfo.js:549
 msgid "Plasma"
 msgstr "Plasma"
 
@@ -3516,6 +3578,256 @@ msgstr "Восстановить значение по умолчанию (%1)"
 #: package/contents/ui/ResetHandler.qml:62
 msgid "Restore default"
 msgstr "Восстановить значение по умолчанию"
+
+#: package/contents/ui/ScreenTest.qml:62
+msgid ""
+"Bright areas, fine patterns and motion – if you are sensitive to light, end "
+"the test with Esc at any time."
+msgstr ""
+"Яркие области, мелкие узоры и движение – если вы чувствительны к свету, "
+"завершите тест клавишей Esc в любой момент."
+
+#: package/contents/ui/ScreenTest.qml:63
+msgid ""
+"The test shows bright full-screen colours, fine striped patterns and a "
+"moving bar. In people with photosensitive epilepsy, high-contrast stripes in"
+" particular can trigger seizures. Esc ends the test at any time."
+msgstr ""
+"Тест показывает яркие полноэкранные цвета, мелкие полосатые узоры и "
+"движущуюся полосу. У людей с фоточувствительной эпилепсией особенно "
+"контрастные полосы могут вызвать приступ. Esc завершает тест в любой момент."
+
+#: package/contents/ui/ScreenTest.qml:66
+msgid "Black"
+msgstr "Чёрный"
+
+#: package/contents/ui/ScreenTest.qml:67
+msgid ""
+"Pixels that stay lit show here, and light seeping in at the edges (backlight"
+" bleeding). Best in a dark room."
+msgstr ""
+"Здесь видны постоянно светящиеся пиксели и свет, просачивающийся по краям "
+"(засветы). Лучше в тёмной комнате."
+
+#: package/contents/ui/ScreenTest.qml:68
+msgid "White"
+msgstr "Белый"
+
+#: package/contents/ui/ScreenTest.qml:69
+msgid "Pixels that stay dark show here, and uneven brightness."
+msgstr "Здесь видны тёмные пиксели и неравномерная яркость."
+
+#: package/contents/ui/ScreenTest.qml:70
+msgid "Red"
+msgstr "Красный"
+
+#: package/contents/ui/ScreenTest.qml:71 package/contents/ui/ScreenTest.qml:73
+#: package/contents/ui/ScreenTest.qml:75
+msgid "Each colour shows pixels whose red, green or blue part is stuck."
+msgstr ""
+"Каждый цвет показывает пиксели с застрявшей красной, зелёной или синей "
+"составляющей."
+
+#: package/contents/ui/ScreenTest.qml:72
+msgid "Green"
+msgstr "Зелёный"
+
+#: package/contents/ui/ScreenTest.qml:74
+msgid "Blue"
+msgstr "Синий"
+
+#: package/contents/ui/ScreenTest.qml:76
+msgid "Grey"
+msgstr "Серый"
+
+#: package/contents/ui/ScreenTest.qml:77
+msgid "Clouds, bands or a colour tint show best on grey."
+msgstr "Облака, полосы или цветовой оттенок лучше всего видны на сером."
+
+#: package/contents/ui/ScreenTest.qml:78
+msgid "Gradients"
+msgstr "Градиенты"
+
+#: package/contents/ui/ScreenTest.qml:79
+msgid ""
+"The transitions should be smooth. Visible steps (banding) are normal with 6 "
+"bits per colour, rare with 8 or 10."
+msgstr ""
+"Переходы должны быть плавными. Видимые ступеньки (бандинг) нормальны при 6 "
+"битах на цвет и редки при 8 или 10."
+
+#: package/contents/ui/ScreenTest.qml:80
+msgid "Black level"
+msgstr "Уровень чёрного"
+
+#: package/contents/ui/ScreenTest.qml:81
+msgid ""
+"As many fields as possible should stand out from the black. If the first "
+"ones vanish, brightness or black level is set too low."
+msgstr ""
+"Как можно больше полей должно выделяться на чёрном. Если первые не видны, "
+"яркость или уровень чёрного слишком низкие."
+
+#: package/contents/ui/ScreenTest.qml:82
+msgid "White level"
+msgstr "Уровень белого"
+
+#: package/contents/ui/ScreenTest.qml:83
+msgid ""
+"As many fields as possible should stand out from the white. If the first "
+"ones vanish, contrast is set too high."
+msgstr ""
+"Как можно больше полей должно выделяться на белом. Если первые не видны, "
+"контрастность слишком высокая."
+
+#: package/contents/ui/ScreenTest.qml:84
+msgid "Test card"
+msgstr "Испытательная таблица"
+
+#: package/contents/ui/ScreenTest.qml:85
+msgid ""
+"The circle should be round and the squares equal, the frame at the edge "
+"fully visible. Colour bars and grey steps show colour and gradation."
+msgstr ""
+"Круг должен быть круглым, квадраты – одинаковыми, рамка по краю – видна "
+"полностью. Цветные полосы и ступени серого показывают цвет и градацию."
+
+#: package/contents/ui/ScreenTest.qml:86
+msgid ""
+"The circle should be round and the squares equal, the frame at the edge "
+"fully visible. Colour bars, grey steps and fine lines show colour, gradation"
+" and sharpness."
+msgstr ""
+"Круг должен быть круглым, квадраты – одинаковыми, рамка по краю – видна "
+"полностью. Цветные полосы, ступени серого и тонкие линии показывают цвет, "
+"градацию и резкость."
+
+#: package/contents/ui/ScreenTest.qml:87
+msgid "Text"
+msgstr "Текст"
+
+#: package/contents/ui/ScreenTest.qml:88
+msgid ""
+"Small text should be sharp and even across the whole screen, in the corners "
+"too. Coloured fringes come from font smoothing, blur from scaling."
+msgstr ""
+"Мелкий текст должен быть чётким и ровным по всему экрану, в том числе в "
+"углах. Цветные каймы дают сглаживание шрифтов, размытость – масштабирование."
+
+#: package/contents/ui/ScreenTest.qml:89
+msgid "Line patterns"
+msgstr "Линейные узоры"
+
+#: package/contents/ui/ScreenTest.qml:90
+msgid ""
+"Lines one and two pixels wide, a checkerboard and hatching: each field "
+"should look even and sharp, without flicker or moiré. Blurred patterns mean "
+"the picture is scaled, e.g. when the native resolution is not set."
+msgstr ""
+"Линии шириной один и два пикселя, шахматная доска и штриховка: каждое поле "
+"должно выглядеть ровным и чётким, без мерцания и муара. Размытые узоры "
+"означают масштабирование, например если выбрано не родное разрешение."
+
+#: package/contents/ui/ScreenTest.qml:91
+msgid "Motion"
+msgstr "Движение"
+
+#: package/contents/ui/ScreenTest.qml:92
+msgid ""
+"The edges of the moving bar should stay sharp – a trail behind it is "
+"ghosting."
+msgstr ""
+"Края движущейся полосы должны оставаться чёткими – шлейф за ней означает "
+"гостинг."
+
+#: package/contents/ui/ScreenTest.qml:93
+msgid ""
+"Fewer frames than the refresh rate usually mean that Plasma draws the window"
+" more slowly – not a fault of the monitor."
+msgstr ""
+"Меньше кадров, чем частота обновления, обычно означает, что Plasma медленнее"
+" рисует окно, – это не неисправность монитора."
+
+#: package/contents/ui/ScreenTest.qml:94
+msgid ""
+"R restarts the measuring, e.g. to count the missed frames over a minute."
+msgstr ""
+"R начинает измерение заново, например чтобы посчитать пропущенные кадры за "
+"минуту."
+
+#: package/contents/ui/ScreenTest.qml:95
+msgid "Speeds"
+msgstr "Скорости"
+
+#: package/contents/ui/ScreenTest.qml:96
+msgid ""
+"Four bars at different speeds: from which speed on does a trail appear "
+"behind the bar?"
+msgstr ""
+"Четыре полосы с разной скоростью: с какой скорости за полосой появляется "
+"шлейф?"
+
+#: package/contents/ui/ScreenTest.qml:97
+msgid "Overdrive"
+msgstr "Овердрайв"
+
+#: package/contents/ui/ScreenTest.qml:98
+msgid ""
+"The bar on different greys: a bright or dark fringe behind it (inverse "
+"ghosting) means the monitor's overdrive is set too strong – a lower setting "
+"in its menu helps."
+msgstr ""
+"Полоса на разных оттенках серого: светлая или тёмная кайма за ней (обратный "
+"гостинг) означает слишком сильный овердрайв монитора – поможет более низкий "
+"уровень в его меню."
+
+#: package/contents/ui/ScreenTest.qml:99
+msgid "Moving text"
+msgstr "Бегущий текст"
+
+#: package/contents/ui/ScreenTest.qml:100
+msgid ""
+"Moving text should stay readable. Smeared or doubled letters come from slow "
+"pixels."
+msgstr ""
+"Движущийся текст должен оставаться читаемым. Размазанные или двоящиеся буквы"
+" – следствие медленных пикселей."
+
+#: package/contents/ui/ScreenTest.qml:103
+msgid "The quick brown fox jumps over the lazy dog. 0123456789"
+msgstr "Съешь же ещё этих мягких французских булок, да выпей чаю. 0123456789"
+
+#: package/contents/ui/ScreenTest.qml:106
+msgid "Warning"
+msgstr "Предупреждение"
+
+#: package/contents/ui/ScreenTest.qml:108
+msgid "Refresh rate: %1 Hz"
+msgstr "Частота обновления: %1 Гц"
+
+#: package/contents/ui/ScreenTest.qml:108
+msgid "Refresh rate: unknown"
+msgstr "Частота обновления: неизвестна"
+
+#: package/contents/ui/ScreenTest.qml:109
+msgid "Frames per second: %1"
+msgstr "Кадров в секунду: %1"
+
+#: package/contents/ui/ScreenTest.qml:110
+msgid "Frames missed: %1"
+msgstr "Пропущено кадров: %1"
+
+#: package/contents/ui/ScreenTest.qml:111
+msgid "Measuring time: %1"
+msgstr "Время измерения: %1"
+
+#: package/contents/ui/ScreenTest.qml:522
+msgid "%1 pixels per second"
+msgstr "%1 пикселей в секунду"
+
+#: package/contents/ui/ScreenTest.qml:616
+msgid "Click, Space or → next · right click or ← back · Esc ends"
+msgstr "Щелчок, пробел или → далее · правый щелчок или ← назад · Esc – выход"
 
 #: package/contents/ui/SensorSetup.qml:44
 msgid "Installing “%1” … KDE asks for the password."
@@ -3863,14 +4175,6 @@ msgstr[1] ""
 msgstr[2] ""
 "Получится %1 плиток – расположение и детали можно изменить позже в любое "
 "время."
-
-#: package/contents/ui/SetupWizard.qml:389
-msgid "Back"
-msgstr "Назад"
-
-#: package/contents/ui/SetupWizard.qml:397
-msgid "Next"
-msgstr "Далее"
 
 #: package/contents/ui/SetupWizard.qml:404
 msgid "Finish"

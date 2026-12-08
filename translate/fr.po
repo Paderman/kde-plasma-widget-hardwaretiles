@@ -63,6 +63,8 @@ msgstr "Redémarrer"
 
 #: package/contents/ui/ConfigAbout.qml:70
 #: package/contents/ui/ConfigProfiles.qml:159
+#: package/contents/ui/HardwareInfo.qml:1079
+#: package/contents/ui/ScreenTest.qml:663
 #: package/contents/ui/SetupWizard.qml:383
 msgid "Cancel"
 msgstr "Annuler"
@@ -555,7 +557,7 @@ msgstr "Mettre en évidence la tuile déplacée :"
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/HwInfo.js:487 package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:492 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "Désactivé"
 
@@ -2065,8 +2067,8 @@ msgstr "Modifier dans les paramètres …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:342 package/contents/ui/HwInfo.js:545
-#: package/contents/ui/main.qml:662
+#: package/contents/ui/HardwareInfo.qml:342 package/contents/ui/HwInfo.js:550
+#: package/contents/ui/main.qml:662 package/contents/ui/ScreenTest.qml:36
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
@@ -2114,7 +2116,7 @@ msgstr "Cliquer pour tous les détails de la carte"
 
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:342
-#: package/contents/ui/HardwareInfo.qml:496
+#: package/contents/ui/HardwareInfo.qml:631
 msgid "Hardware information"
 msgstr "Informations matérielles"
 
@@ -2158,11 +2160,11 @@ msgstr ""
 
 #: package/contents/ui/HardwareInfo.qml:294
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:353
-#: package/contents/ui/HwInfo.js:514
+#: package/contents/ui/HwInfo.js:519
 msgid "Processor"
 msgstr "Processeur"
 
-#: package/contents/ui/HardwareInfo.qml:296 package/contents/ui/HwInfo.js:521
+#: package/contents/ui/HardwareInfo.qml:296 package/contents/ui/HwInfo.js:526
 msgid "Main memory"
 msgstr "Mémoire principale"
 
@@ -2215,11 +2217,34 @@ msgstr "Fichier texte (*.txt)"
 msgid "CSV table (*.csv)"
 msgstr "Tableau CSV (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:429
+#: package/contents/ui/HardwareInfo.qml:440
+#: package/contents/ui/ScreenTest.qml:36
+msgid "Screen test"
+msgstr "Test d'écran"
+
+#: package/contents/ui/HardwareInfo.qml:440
 msgid "Start test"
 msgstr "Lancer le test"
 
-#: package/contents/ui/HardwareInfo.qml:434
+#: package/contents/ui/HardwareInfo.qml:445
+msgid ""
+"Screen test in full screen on this monitor: plain colours for pixel faults "
+"and uneven backlight, gradients for banding, a moving bar for ghosting and "
+"skipped frames."
+msgstr ""
+"Test d'écran en plein écran sur ce moniteur : couleurs unies pour les pixels"
+" défectueux et le rétroéclairage inégal, dégradés pour le banding, une barre"
+" en mouvement pour les traînées et les images sautées."
+
+#: package/contents/ui/HardwareInfo.qml:446
+msgid ""
+"Contains bright full-screen colours and a moving bar – if you are sensitive "
+"to light, take care."
+msgstr ""
+"Contient des couleurs vives en plein écran et une barre en mouvement – soyez"
+" prudent si vous êtes sensible à la lumière."
+
+#: package/contents/ui/HardwareInfo.qml:448
 msgid ""
 "Start test: reads, writes and copies large blocks of the main memory for "
 "about 15 seconds and measures how fast that goes. The computer may react "
@@ -2229,7 +2254,7 @@ msgstr ""
 "pendant environ 15 secondes et mesure la vitesse. L'ordinateur peut réagir "
 "plus lentement pendant ce temps."
 
-#: package/contents/ui/HardwareInfo.qml:436
+#: package/contents/ui/HardwareInfo.qml:450
 msgid ""
 "Start test: compresses text on one core, then on all cores, for about 15 "
 "seconds and watches the clock and the temperature meanwhile. The computer "
@@ -2239,7 +2264,7 @@ msgstr ""
 "environ 15 secondes en surveillant la fréquence et la température. "
 "L'ordinateur peut réagir plus lentement pendant ce temps."
 
-#: package/contents/ui/HardwareInfo.qml:438
+#: package/contents/ui/HardwareInfo.qml:452
 msgid ""
 "Start test: measures the latency, download and upload to the internet for "
 "about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP "
@@ -2251,7 +2276,7 @@ msgstr ""
 "speed.cloudflare.com, qui voit votre adresse IP comme tout site web – et "
 "selon la ligne quelques centaines de Mo de données."
 
-#: package/contents/ui/HardwareInfo.qml:439
+#: package/contents/ui/HardwareInfo.qml:453
 msgid ""
 "Start test: copies data between main memory and the card and within its "
 "video memory for about 15 seconds and measures how fast that goes."
@@ -2259,48 +2284,85 @@ msgstr ""
 "Démarrer le test : copie des données entre la mémoire vive et la carte et "
 "dans sa mémoire vidéo pendant environ 15 secondes et mesure la vitesse."
 
-#: package/contents/ui/HardwareInfo.qml:473
-#: package/contents/ui/HardwareInfo.qml:861
+#: package/contents/ui/HardwareInfo.qml:608
+#: package/contents/ui/HardwareInfo.qml:1110
 msgid "Copied"
 msgstr "Copié"
 
-#: package/contents/ui/HardwareInfo.qml:473 package/contents/ui/HwInfo.js:242
+#: package/contents/ui/HardwareInfo.qml:608 package/contents/ui/HwInfo.js:242
 msgid "Copy"
 msgstr "Copier"
 
-#: package/contents/ui/HardwareInfo.qml:476
+#: package/contents/ui/HardwareInfo.qml:611
 msgid "Copy the information to the clipboard"
 msgstr "Copier les informations dans le presse-papiers"
 
-#: package/contents/ui/HardwareInfo.qml:501
+#: package/contents/ui/HardwareInfo.qml:636
 msgid "Mark equal values"
 msgstr "Marquer les valeurs identiques"
 
-#: package/contents/ui/HardwareInfo.qml:507
+#: package/contents/ui/HardwareInfo.qml:642
 msgid "Only differences"
 msgstr "Différences seulement"
 
-#: package/contents/ui/HardwareInfo.qml:514
+#: package/contents/ui/HardwareInfo.qml:649
 msgid "List"
 msgstr "Liste"
 
-#: package/contents/ui/HardwareInfo.qml:521
+#: package/contents/ui/HardwareInfo.qml:656
 msgid "Comparison table"
 msgstr "Tableau comparatif"
 
-#: package/contents/ui/HardwareInfo.qml:526
+#: package/contents/ui/HardwareInfo.qml:661
 msgid "Graphics cards or monitors side by side, one column each"
 msgstr "Cartes graphiques ou écrans côte à côte, une colonne chacun"
 
-#: package/contents/ui/HardwareInfo.qml:833
+#: package/contents/ui/HardwareInfo.qml:980
 msgid "No differences"
 msgstr "Aucune différence"
 
-#: package/contents/ui/HardwareInfo.qml:833
+#: package/contents/ui/HardwareInfo.qml:980
 msgid "No information found"
 msgstr "Aucune information trouvée"
 
-#: package/contents/ui/HardwareInfo.qml:843
+#: package/contents/ui/HardwareInfo.qml:1010
+msgid "Screen test on %1: %2"
+msgstr "Test d'écran sur %1 : %2"
+
+#: package/contents/ui/HardwareInfo.qml:1011
+#: package/contents/ui/ScreenTest.qml:650
+msgid "Screen test on %1"
+msgstr "Test d'écran sur %1"
+
+#: package/contents/ui/HardwareInfo.qml:1049
+#: package/contents/ui/ScreenTest.qml:661
+msgid "All test pictures"
+msgstr "Toutes les images de test"
+
+#: package/contents/ui/HardwareInfo.qml:1054
+#: package/contents/ui/ScreenTest.qml:662
+msgid "Without patterns and motion"
+msgstr "Sans motifs ni mouvement"
+
+#: package/contents/ui/HardwareInfo.qml:1060
+msgid "Restart measuring"
+msgstr "Recommencer la mesure"
+
+#: package/contents/ui/HardwareInfo.qml:1066
+#: package/contents/ui/SetupWizard.qml:389
+msgid "Back"
+msgstr "Retour"
+
+#: package/contents/ui/HardwareInfo.qml:1073
+#: package/contents/ui/SetupWizard.qml:397
+msgid "Next"
+msgstr "Suivant"
+
+#: package/contents/ui/HardwareInfo.qml:1079
+msgid "End"
+msgstr "Terminer"
+
+#: package/contents/ui/HardwareInfo.qml:1092
 msgid ""
 "Each test takes about 15 seconds and starts with the speedometer next to its"
 " name. The network facts are read when the tab opens; the internet test "
@@ -2310,28 +2372,28 @@ msgstr ""
 "son nom. Les données réseau sont lues à l'ouverture de l'onglet ; le test "
 "internet ne contacte speed.cloudflare.com que sur demande."
 
-#: package/contents/ui/HardwareInfo.qml:844
+#: package/contents/ui/HardwareInfo.qml:1093
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr ""
 "Lu depuis le système à l’ouverture de la fenêtre – sans numéros de série."
 
-#: package/contents/ui/HardwareInfo.qml:845
+#: package/contents/ui/HardwareInfo.qml:1094
 msgid "Kept up to date while the window is open – without serial numbers."
 msgstr "Tenu à jour tant que la fenêtre est ouverte – sans numéros de série."
 
-#: package/contents/ui/HardwareInfo.qml:852
+#: package/contents/ui/HardwareInfo.qml:1101
 msgid "Save as …"
 msgstr "Enregistrer sous …"
 
-#: package/contents/ui/HardwareInfo.qml:855
+#: package/contents/ui/HardwareInfo.qml:1104
 msgid "hardware-information"
 msgstr "informations-materielles"
 
-#: package/contents/ui/HardwareInfo.qml:861
+#: package/contents/ui/HardwareInfo.qml:1110
 msgid "Copy all"
 msgstr "Tout copier"
 
-#: package/contents/ui/HardwareInfo.qml:869
+#: package/contents/ui/HardwareInfo.qml:1118
 msgid "Close"
 msgstr "Fermer"
 
@@ -2440,11 +2502,11 @@ msgstr ""
 msgid "Mainboard battery"
 msgstr "Pile de la carte mère"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:522
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:527
 msgid "Mainboard"
 msgstr "Carte mère"
 
-#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:538
+#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:543
 msgid "SSD"
 msgstr "SSD"
 
@@ -2569,7 +2631,7 @@ msgstr "Température du boîtier"
 msgid "Upload"
 msgstr "Envoi"
 
-#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:439
+#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:444
 msgid "Model"
 msgstr "Modèle"
 
@@ -2710,7 +2772,7 @@ msgstr ""
 msgid "Resizable BAR"
 msgstr "Resizable BAR"
 
-#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:487
+#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:492
 #: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr "Activé"
@@ -3038,207 +3100,207 @@ msgstr "%1 × %2 à %3 Hz"
 msgid "primary monitor"
 msgstr "écran principal"
 
-#: package/contents/ui/HwInfo.js:438
+#: package/contents/ui/HwInfo.js:443
 msgid "Manufacturer"
 msgstr "Fabricant"
 
-#: package/contents/ui/HwInfo.js:440
+#: package/contents/ui/HwInfo.js:445
 msgid "Connected to"
 msgstr "Branché sur"
 
-#: package/contents/ui/HwInfo.js:441
+#: package/contents/ui/HwInfo.js:446
 msgid "State"
 msgstr "État"
 
-#: package/contents/ui/HwInfo.js:441
+#: package/contents/ui/HwInfo.js:446
 msgid "switched off"
 msgstr "éteint"
 
-#: package/contents/ui/HwInfo.js:453
+#: package/contents/ui/HwInfo.js:458
 msgid "Screen size"
 msgstr "Taille de l’écran"
 
-#: package/contents/ui/HwInfo.js:456
+#: package/contents/ui/HwInfo.js:461
 msgid "Pixel density"
 msgstr "Densité de pixels"
 
-#: package/contents/ui/HwInfo.js:458
+#: package/contents/ui/HwInfo.js:463
 msgid "Resolution"
 msgstr "Résolution"
 
-#: package/contents/ui/HwInfo.js:460
+#: package/contents/ui/HwInfo.js:465
 msgid "Native resolution"
 msgstr "Résolution native"
 
-#: package/contents/ui/HwInfo.js:467
+#: package/contents/ui/HwInfo.js:472
 msgid "Highest refresh rate"
 msgstr "Fréquence max."
 
-#: package/contents/ui/HwInfo.js:474
+#: package/contents/ui/HwInfo.js:479
 msgid "above %1 Hz only at lower resolutions"
 msgstr "au-delà de %1 Hz seulement en définition inférieure"
 
-#: package/contents/ui/HwInfo.js:475
+#: package/contents/ui/HwInfo.js:480
 msgid "Refresh rate range"
 msgstr "Plage de fréquences"
 
-#: package/contents/ui/HwInfo.js:477
+#: package/contents/ui/HwInfo.js:482
 msgid "Variable refresh rate"
 msgstr "Fréquence variable"
 
-#: package/contents/ui/HwInfo.js:479
+#: package/contents/ui/HwInfo.js:484
 msgid "digital"
 msgstr "numérique"
 
-#: package/contents/ui/HwInfo.js:479
+#: package/contents/ui/HwInfo.js:484
 msgid "analogue"
 msgstr "analogique"
 
-#: package/contents/ui/HwInfo.js:481 package/contents/ui/HwInfo.js:498
+#: package/contents/ui/HwInfo.js:486 package/contents/ui/HwInfo.js:503
 msgid "%1 bits per colour"
 msgstr "%1 bits par couleur"
 
-#: package/contents/ui/HwInfo.js:482
+#: package/contents/ui/HwInfo.js:487
 msgid "Input"
 msgstr "Entrée"
 
-#: package/contents/ui/HwInfo.js:484
+#: package/contents/ui/HwInfo.js:489
 msgid "Scale"
 msgstr "Mise à l’échelle"
 
-#: package/contents/ui/HwInfo.js:486
+#: package/contents/ui/HwInfo.js:491
 msgid "Rotation"
 msgstr "Rotation"
 
-#: package/contents/ui/HwInfo.js:486
+#: package/contents/ui/HwInfo.js:491
 msgid "%1°"
 msgstr "%1°"
 
-#: package/contents/ui/HwInfo.js:487
+#: package/contents/ui/HwInfo.js:492
 msgid "HDR"
 msgstr "HDR"
 
-#: package/contents/ui/HwInfo.js:487
+#: package/contents/ui/HwInfo.js:492
 msgid "wide colour gamut"
 msgstr "gamut étendu"
 
-#: package/contents/ui/HwInfo.js:491
+#: package/contents/ui/HwInfo.js:496
 msgid "up to %1 cd/m²"
 msgstr "jusqu’à %1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:492
+#: package/contents/ui/HwInfo.js:497
 msgid "darkest %1 cd/m²"
 msgstr "minimum %1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:493
+#: package/contents/ui/HwInfo.js:498
 msgid "HDR capability"
 msgstr "Capacité HDR"
 
-#: package/contents/ui/HwInfo.js:495
+#: package/contents/ui/HwInfo.js:500
 msgid "Colour space"
 msgstr "Espace colorimétrique"
 
-#: package/contents/ui/HwInfo.js:496
+#: package/contents/ui/HwInfo.js:501
 msgid "SDR brightness in HDR mode"
 msgstr "Luminosité SDR en mode HDR"
 
-#: package/contents/ui/HwInfo.js:496
+#: package/contents/ui/HwInfo.js:501
 msgid "%1 cd/m²"
 msgstr "%1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:497
+#: package/contents/ui/HwInfo.js:502
 msgid "Brightness"
 msgstr "Luminosité"
 
-#: package/contents/ui/HwInfo.js:498
+#: package/contents/ui/HwInfo.js:503
 msgid "Highest colour depth"
 msgstr "Profondeur de couleur max."
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "RGB range"
 msgstr "Plage RVB"
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "automatic"
 msgstr "automatique"
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "full"
 msgstr "complète"
 
-#: package/contents/ui/HwInfo.js:499
+#: package/contents/ui/HwInfo.js:504
 msgid "limited"
 msgstr "limitée"
 
-#: package/contents/ui/HwInfo.js:500
+#: package/contents/ui/HwInfo.js:505
 msgid "Colour profile"
 msgstr "Profil de couleur"
 
-#: package/contents/ui/HwInfo.js:501
+#: package/contents/ui/HwInfo.js:506
 msgid "Gamma"
 msgstr "Gamma"
 
-#: package/contents/ui/HwInfo.js:504
+#: package/contents/ui/HwInfo.js:509
 msgid "Manufactured"
 msgstr "Fabriqué"
 
-#: package/contents/ui/HwInfo.js:504
+#: package/contents/ui/HwInfo.js:509
 msgid "week %1 of %2"
 msgstr "semaine %1 de %2"
 
-#: package/contents/ui/HwInfo.js:517
+#: package/contents/ui/HwInfo.js:522
 msgid "Cores"
 msgstr "Cœurs"
 
-#: package/contents/ui/HwInfo.js:517
+#: package/contents/ui/HwInfo.js:522
 msgid "%1 cores, %2 threads"
 msgstr "%1 cœurs, %2 threads"
 
-#: package/contents/ui/HwInfo.js:519
+#: package/contents/ui/HwInfo.js:524
 msgid "Highest processor clock"
 msgstr "Fréquence max. du processeur"
 
-#: package/contents/ui/HwInfo.js:520
+#: package/contents/ui/HwInfo.js:525
 msgid "Microcode"
 msgstr "Microcode"
 
-#: package/contents/ui/HwInfo.js:528
+#: package/contents/ui/HwInfo.js:533
 msgid "BIOS"
 msgstr "BIOS"
 
-#: package/contents/ui/HwInfo.js:528
+#: package/contents/ui/HwInfo.js:533
 msgid "from %1"
 msgstr "du %1"
 
-#: package/contents/ui/HwInfo.js:533 package/contents/ui/HwInfo.js:539
+#: package/contents/ui/HwInfo.js:538 package/contents/ui/HwInfo.js:544
 msgid "firmware %1"
 msgstr "firmware %1"
 
-#: package/contents/ui/HwInfo.js:534
+#: package/contents/ui/HwInfo.js:539
 msgid "drive can do %1"
 msgstr "le disque gère %1"
 
-#: package/contents/ui/HwInfo.js:535
+#: package/contents/ui/HwInfo.js:540
 msgid "NVMe drive"
 msgstr "Disque NVMe"
 
-#: package/contents/ui/HwInfo.js:538
+#: package/contents/ui/HwInfo.js:543
 msgid "hard disk"
 msgstr "disque dur"
 
-#: package/contents/ui/HwInfo.js:540
+#: package/contents/ui/HwInfo.js:545
 msgid "SATA drive"
 msgstr "Disque SATA"
 
-#: package/contents/ui/HwInfo.js:542
+#: package/contents/ui/HwInfo.js:547
 msgid "Operating system"
 msgstr "Système d’exploitation"
 
-#: package/contents/ui/HwInfo.js:543
+#: package/contents/ui/HwInfo.js:548
 msgid "Linux kernel"
 msgstr "Noyau Linux"
 
-#: package/contents/ui/HwInfo.js:544
+#: package/contents/ui/HwInfo.js:549
 msgid "Plasma"
 msgstr "Plasma"
 
@@ -3548,6 +3610,263 @@ msgstr "Restaurer la valeur par défaut (%1)"
 #: package/contents/ui/ResetHandler.qml:62
 msgid "Restore default"
 msgstr "Restaurer la valeur par défaut"
+
+#: package/contents/ui/ScreenTest.qml:62
+msgid ""
+"Bright areas, fine patterns and motion – if you are sensitive to light, end "
+"the test with Esc at any time."
+msgstr ""
+"Zones claires, motifs fins et mouvement – si vous êtes sensible à la "
+"lumière, terminez le test avec Échap à tout moment."
+
+#: package/contents/ui/ScreenTest.qml:63
+msgid ""
+"The test shows bright full-screen colours, fine striped patterns and a "
+"moving bar. In people with photosensitive epilepsy, high-contrast stripes in"
+" particular can trigger seizures. Esc ends the test at any time."
+msgstr ""
+"Le test affiche des couleurs vives en plein écran, des motifs rayés fins et "
+"une barre en mouvement. Chez les personnes atteintes d'épilepsie "
+"photosensible, les rayures très contrastées en particulier peuvent "
+"déclencher des crises. Échap termine le test à tout moment."
+
+#: package/contents/ui/ScreenTest.qml:66
+msgid "Black"
+msgstr "Noir"
+
+#: package/contents/ui/ScreenTest.qml:67
+msgid ""
+"Pixels that stay lit show here, and light seeping in at the edges (backlight"
+" bleeding). Best in a dark room."
+msgstr ""
+"Ici apparaissent les pixels qui restent allumés et la lumière qui filtre sur"
+" les bords (fuites de rétroéclairage). Idéalement dans une pièce sombre."
+
+#: package/contents/ui/ScreenTest.qml:68
+msgid "White"
+msgstr "Blanc"
+
+#: package/contents/ui/ScreenTest.qml:69
+msgid "Pixels that stay dark show here, and uneven brightness."
+msgstr ""
+"Ici apparaissent les pixels qui restent éteints et une luminosité inégale."
+
+#: package/contents/ui/ScreenTest.qml:70
+msgid "Red"
+msgstr "Rouge"
+
+#: package/contents/ui/ScreenTest.qml:71 package/contents/ui/ScreenTest.qml:73
+#: package/contents/ui/ScreenTest.qml:75
+msgid "Each colour shows pixels whose red, green or blue part is stuck."
+msgstr ""
+"Chaque couleur révèle les pixels dont la composante rouge, verte ou bleue "
+"est bloquée."
+
+#: package/contents/ui/ScreenTest.qml:72
+msgid "Green"
+msgstr "Vert"
+
+#: package/contents/ui/ScreenTest.qml:74
+msgid "Blue"
+msgstr "Bleu"
+
+#: package/contents/ui/ScreenTest.qml:76
+msgid "Grey"
+msgstr "Gris"
+
+#: package/contents/ui/ScreenTest.qml:77
+msgid "Clouds, bands or a colour tint show best on grey."
+msgstr ""
+"Les nuages, les bandes ou une dominante de couleur se voient le mieux sur du"
+" gris."
+
+#: package/contents/ui/ScreenTest.qml:78
+msgid "Gradients"
+msgstr "Dégradés"
+
+#: package/contents/ui/ScreenTest.qml:79
+msgid ""
+"The transitions should be smooth. Visible steps (banding) are normal with 6 "
+"bits per colour, rare with 8 or 10."
+msgstr ""
+"Les transitions doivent être douces. Des paliers visibles (banding) sont "
+"normaux à 6 bits par couleur, rares à 8 ou 10."
+
+#: package/contents/ui/ScreenTest.qml:80
+msgid "Black level"
+msgstr "Niveau de noir"
+
+#: package/contents/ui/ScreenTest.qml:81
+msgid ""
+"As many fields as possible should stand out from the black. If the first "
+"ones vanish, brightness or black level is set too low."
+msgstr ""
+"Le plus de cases possible doivent se distinguer du noir. Si les premières "
+"disparaissent, la luminosité ou le niveau de noir est trop bas."
+
+#: package/contents/ui/ScreenTest.qml:82
+msgid "White level"
+msgstr "Niveau de blanc"
+
+#: package/contents/ui/ScreenTest.qml:83
+msgid ""
+"As many fields as possible should stand out from the white. If the first "
+"ones vanish, contrast is set too high."
+msgstr ""
+"Le plus de cases possible doivent se distinguer du blanc. Si les premières "
+"disparaissent, le contraste est trop élevé."
+
+#: package/contents/ui/ScreenTest.qml:84
+msgid "Test card"
+msgstr "Mire"
+
+#: package/contents/ui/ScreenTest.qml:85
+msgid ""
+"The circle should be round and the squares equal, the frame at the edge "
+"fully visible. Colour bars and grey steps show colour and gradation."
+msgstr ""
+"Le cercle doit être rond, les carrés égaux et le cadre du bord entièrement "
+"visible. Les barres de couleur et les paliers de gris montrent couleur et "
+"gradation."
+
+#: package/contents/ui/ScreenTest.qml:86
+msgid ""
+"The circle should be round and the squares equal, the frame at the edge "
+"fully visible. Colour bars, grey steps and fine lines show colour, gradation"
+" and sharpness."
+msgstr ""
+"Le cercle doit être rond, les carrés égaux et le cadre du bord entièrement "
+"visible. Les barres de couleur, les paliers de gris et les lignes fines "
+"montrent couleur, gradation et netteté."
+
+#: package/contents/ui/ScreenTest.qml:87
+msgid "Text"
+msgstr "Texte"
+
+#: package/contents/ui/ScreenTest.qml:88
+msgid ""
+"Small text should be sharp and even across the whole screen, in the corners "
+"too. Coloured fringes come from font smoothing, blur from scaling."
+msgstr ""
+"Le petit texte doit être net et régulier sur tout l'écran, y compris dans "
+"les coins. Les franges colorées viennent du lissage des polices, le flou de "
+"la mise à l'échelle."
+
+#: package/contents/ui/ScreenTest.qml:89
+msgid "Line patterns"
+msgstr "Motifs de lignes"
+
+#: package/contents/ui/ScreenTest.qml:90
+msgid ""
+"Lines one and two pixels wide, a checkerboard and hatching: each field "
+"should look even and sharp, without flicker or moiré. Blurred patterns mean "
+"the picture is scaled, e.g. when the native resolution is not set."
+msgstr ""
+"Lignes d'un et deux pixels, un damier et des hachures : chaque case doit "
+"paraître uniforme et nette, sans scintillement ni moiré. Des motifs flous "
+"signifient que l'image est mise à l'échelle, p. ex. si la résolution native "
+"n'est pas réglée."
+
+#: package/contents/ui/ScreenTest.qml:91
+msgid "Motion"
+msgstr "Mouvement"
+
+#: package/contents/ui/ScreenTest.qml:92
+msgid ""
+"The edges of the moving bar should stay sharp – a trail behind it is "
+"ghosting."
+msgstr ""
+"Les bords de la barre en mouvement doivent rester nets – une traînée "
+"derrière est du ghosting."
+
+#: package/contents/ui/ScreenTest.qml:93
+msgid ""
+"Fewer frames than the refresh rate usually mean that Plasma draws the window"
+" more slowly – not a fault of the monitor."
+msgstr ""
+"Moins d'images que la fréquence de rafraîchissement signifie généralement "
+"que Plasma dessine la fenêtre plus lentement – pas un défaut du moniteur."
+
+#: package/contents/ui/ScreenTest.qml:94
+msgid ""
+"R restarts the measuring, e.g. to count the missed frames over a minute."
+msgstr ""
+"R recommence la mesure, p. ex. pour compter les images manquées sur une "
+"minute."
+
+#: package/contents/ui/ScreenTest.qml:95
+msgid "Speeds"
+msgstr "Vitesses"
+
+#: package/contents/ui/ScreenTest.qml:96
+msgid ""
+"Four bars at different speeds: from which speed on does a trail appear "
+"behind the bar?"
+msgstr ""
+"Quatre barres à des vitesses différentes : à partir de quelle vitesse une "
+"traînée apparaît-elle derrière la barre ?"
+
+#: package/contents/ui/ScreenTest.qml:97
+msgid "Overdrive"
+msgstr "Overdrive"
+
+#: package/contents/ui/ScreenTest.qml:98
+msgid ""
+"The bar on different greys: a bright or dark fringe behind it (inverse "
+"ghosting) means the monitor's overdrive is set too strong – a lower setting "
+"in its menu helps."
+msgstr ""
+"La barre sur différents gris : une frange claire ou sombre derrière "
+"(ghosting inverse) signifie que l'overdrive du moniteur est trop fort – un "
+"réglage plus bas dans son menu aide."
+
+#: package/contents/ui/ScreenTest.qml:99
+msgid "Moving text"
+msgstr "Texte défilant"
+
+#: package/contents/ui/ScreenTest.qml:100
+msgid ""
+"Moving text should stay readable. Smeared or doubled letters come from slow "
+"pixels."
+msgstr ""
+"Le texte en mouvement doit rester lisible. Des lettres baveuses ou doublées "
+"viennent de pixels lents."
+
+#: package/contents/ui/ScreenTest.qml:103
+msgid "The quick brown fox jumps over the lazy dog. 0123456789"
+msgstr "Portez ce vieux whisky au juge blond qui fume. 0123456789"
+
+#: package/contents/ui/ScreenTest.qml:106
+msgid "Warning"
+msgstr "Avertissement"
+
+#: package/contents/ui/ScreenTest.qml:108
+msgid "Refresh rate: %1 Hz"
+msgstr "Fréquence de rafraîchissement : %1 Hz"
+
+#: package/contents/ui/ScreenTest.qml:108
+msgid "Refresh rate: unknown"
+msgstr "Fréquence de rafraîchissement : inconnue"
+
+#: package/contents/ui/ScreenTest.qml:109
+msgid "Frames per second: %1"
+msgstr "Images par seconde : %1"
+
+#: package/contents/ui/ScreenTest.qml:110
+msgid "Frames missed: %1"
+msgstr "Images manquées : %1"
+
+#: package/contents/ui/ScreenTest.qml:111
+msgid "Measuring time: %1"
+msgstr "Durée de mesure : %1"
+
+#: package/contents/ui/ScreenTest.qml:522
+msgid "%1 pixels per second"
+msgstr "%1 pixels par seconde"
+
+#: package/contents/ui/ScreenTest.qml:616
+msgid "Click, Space or → next · right click or ← back · Esc ends"
+msgstr "Clic, Espace ou → suivant · clic droit ou ← retour · Échap termine"
 
 #: package/contents/ui/SensorSetup.qml:44
 msgid "Installing “%1” … KDE asks for the password."
@@ -3898,14 +4217,6 @@ msgstr[0] ""
 msgstr[1] ""
 "Donne %1 tuiles – vous pourrez modifier la disposition et les détails à tout"
 " moment."
-
-#: package/contents/ui/SetupWizard.qml:389
-msgid "Back"
-msgstr "Retour"
-
-#: package/contents/ui/SetupWizard.qml:397
-msgid "Next"
-msgstr "Suivant"
 
 #: package/contents/ui/SetupWizard.qml:404
 msgid "Finish"

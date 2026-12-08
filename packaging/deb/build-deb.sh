@@ -35,7 +35,7 @@ Architecture: all
 Maintainer: Paderman <https://github.com/Paderman>
 Installed-Size: $SIZE
 Depends: plasma-workspace (>= 4:6.0) | plasma-workspace (>= 6.0)
-Recommends: lm-sensors, pciutils
+Recommends: lm-sensors, pciutils, qml-qt6
 Suggests: nvidia-smi, python3, mesa-utils, vulkan-tools, clinfo
 Section: kde
 Priority: optional

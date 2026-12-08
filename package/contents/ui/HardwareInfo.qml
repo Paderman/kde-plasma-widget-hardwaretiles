@@ -205,6 +205,10 @@ Window {
     // Monitors every 2 s (kscreen-doctor and EDID take a few ms), graphics
     // cards every 5 s (nvidia-smi and co. take most of a second)
     property string liveSource: ""
+    // two names taking turns instead of a new one each time: the data source keeps
+    // an entry for every name it has seen, and Plasma's memory grew by tens of MB a
+    // minute with a new name every 2 s. A name is free again once its answer came.
+    property bool liveTurn: false
     Timer {
         interval: info.current === "monitors" ? 2000 : 5000
         repeat: true
@@ -214,7 +218,8 @@ Window {
             if (info.loading || info.liveSource) return;
             const cmd = info.commandFor(info.current);
             if (!cmd) return;
-            info.liveSource = cmd + " #live" + Date.now();
+            info.liveTurn = !info.liveTurn;
+            info.liveSource = cmd + " #live" + (info.liveTurn ? "a" : "b");
             exec.connectSource(info.liveSource);
         }
     }
@@ -423,25 +428,172 @@ Window {
     }
     Timer { id: copiedTimer; interval: 2500; onTriggered: { info.copied = false; info.copiedPart = ""; } }
 
-    Shortcut { sequences: [StandardKey.Cancel]; onActivated: info.close() }
+    // Esc ends a screen test steered from here first
+    Shortcut { sequences: [StandardKey.Cancel]; onActivated: steering.active ? screenTestWindow.end() : info.close() }
+    Shortcut { enabled: steering.active && screenTestWindow.started; sequences: ["Right", "Space", "PgDown"]; onActivated: screenTestWindow.go(1) }
+    Shortcut { enabled: steering.active && screenTestWindow.started; sequences: ["Left", "PgUp"]; onActivated: screenTestWindow.go(-1) }
 
     // start button of the speed test of the main memory or of one card (tests tab:
     // in its heading); the progress shows in the rows
     component TestButton: QQC2.ToolButton {
         property string cardKey: ""
-        icon.name: "speedometer"
-        text: i18n("Start test")
+        property string title: ""         // screen test: the monitor's name
+        property real hz: 0               // screen test: its refresh rate
+        // monitors tab: the screen test of that output, in full screen
+        readonly property bool screenTest: cardKey.indexOf("screen:") === 0
+        icon.name: screenTest ? "view-fullscreen" : "speedometer"
+        text: screenTest ? i18n("Screen test") : i18n("Start test")
         display: QQC2.AbstractButton.IconOnly
-        enabled: !info.testing && !info.loading
+        enabled: screenTest || (!info.testing && !info.loading)
         QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.text: cardKey === "ram"
+        QQC2.ToolTip.text: screenTest
+            ? i18n("Screen test in full screen on this monitor: plain colours for pixel faults and uneven backlight, gradients for banding, a moving bar for ghosting and skipped frames.")
+              + " " + i18n("Contains bright full-screen colours and a moving bar – if you are sensitive to light, take care.")
+            : cardKey === "ram"
             ? i18n("Start test: reads, writes and copies large blocks of the main memory for about 15 seconds and measures how fast that goes. The computer may react slowly meanwhile.")
             : cardKey === "cpu"
             ? i18n("Start test: compresses text on one core, then on all cores, for about 15 seconds and watches the clock and the temperature meanwhile. The computer may react slowly meanwhile.")
             : cardKey === "net"
             ? i18n("Start test: measures the latency, download and upload to the internet for about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP address like any website – and depending on the line some hundred MB of data.")
             : i18n("Start test: copies data between main memory and the card and within its video memory for about 15 seconds and measures how fast that goes.")
-        onClicked: info.runSpeedTest([cardKey])
+        // the screen test steered from here when this window is on another monitor
+        onClicked: screenTest ? info.openScreenTest(cardKey.slice(7), title, !!info.screen && info.screen.name !== cardKey.slice(7), hz)
+                              : info.runSpeedTest([cardKey])
+    }
+    // the screen test: as a program of its own when qml6 is there (a window of
+    // its own draws smoothly; inside Plasma it is drawn together with all of
+    // Plasma's windows on both monitors and stutters), else as a window here.
+    // With the program this one only mirrors it for the steering.
+    ScreenTest {
+        id: screenTestWindow
+        external: screenRunner.program !== ""
+        strings: screenRunner.strings
+        send: closing => screenRunner.command(closing)
+    }
+    function openScreenTest(name, title, steered, hz) {
+        if (screenTestWindow.running) screenTestWindow.end();   // one at a time
+        screenTestWindow.openOn(name, title, steered, hz);
+        if (screenTestWindow.external) screenRunner.launch(name, title, steered, hz);
+    }
+    // the screen test ends with this window (it is steered from here)
+    onVisibleChanged: if (!visible && screenTestWindow.running) screenTestWindow.end()
+
+    P5Support.DataSource {
+        id: screenRunner
+        engine: "executable"
+        connectedSources: []
+        property string program: ""       // qml6, if there is one
+        property var strings: ({})        // the screen test's texts, translated
+        property string launched: ""      // the source of the running program
+        property string id: ""            // its folder below the base folder
+        property var openArgs: []         // to open it here instead, if it fails at once
+        property real launchedAt: 0
+        // commands: one at a time, the newest wins. Without a counter in them, so
+        // the source names repeat (see liveTurn: a new name for every page turned
+        // made Plasma's memory grow by hundreds of MB when turning fast)
+        property string sending: ""       // the command on its way
+        property string sendingJson: ""
+        property string sent: ""          // the last command written
+        property bool again: false        // something chosen while one was on its way
+        property bool closeWanted: false
+        property int stamp: 0             // last state taken over
+        readonly property string base: '"${XDG_RUNTIME_DIR:-/tmp}/hardwaretiles-screentest"'
+        function sh(v) { return "'" + String(v).split("'").join("'\\''") + "'"; }
+        function uiPath(file) { return Qt.resolvedUrl(file).toString().replace(/^file:\/\//, ""); }
+
+        // find qml6 and collect the texts of the screen test (tr("…") in its file)
+        Component.onCompleted: connectSource("command -v qml6 || command -v /usr/lib/qt6/bin/qml || true; echo '#SRC'; cat "
+                                             + sh(uiPath("ScreenTest.qml")) + " #find")
+        function takeTexts(src) {
+            const map = {}, re = /tr\("((?:[^"\\]|\\.)*)"/g;
+            let m;
+            while ((m = re.exec(src)) !== null) {
+                let key;
+                try { key = JSON.parse('"' + m[1] + '"'); } catch (e) { continue; }
+                // placeholders stay placeholders: %1 for %1
+                const n = Math.max(0, ...(key.match(/%\d/g) || []).map(x => Number(x.slice(1))));
+                const args = [];
+                for (let i = 1; i <= n; ++i) args.push("%" + i);
+                map[key] = i18n(key, ...args);
+            }
+            strings = map;
+        }
+        function launch(name, title, steered, hz) {
+            id = String(Date.now());
+            openArgs = [name, title, steered, hz];
+            launchedAt = Date.now();
+            sending = "";
+            again = false;
+            closeWanted = false;
+            sent = '{"seq":0}';
+            stamp = 0;
+            // a new folder each time; removing the old one also ends a program still open
+            launched = 'b=' + base + '; rm -rf "$b"; d="$b/' + id + '"; mkdir -p "$d"'
+                + " && printf '%s' '" + Qt.btoa(JSON.stringify(strings)) + "' | base64 -d > \"$d/strings.json\""
+                + " && echo '{\"seq\":0}' > \"$d/cmd.json\""
+                // threaded: frames in step with the monitor (Qt picks a fixed 16 ms clock
+                // with NVIDIA's driver otherwise: 62.5 frames a second on every monitor)
+                + " && QSG_RENDER_LOOP=threaded QT_QUICK_CONTROLS_STYLE=org.kde.desktop QML_XHR_ALLOW_FILE_READ=1 QML_XHR_ALLOW_FILE_WRITE=1 "
+                + sh(program) + " " + sh(uiPath("screentest-app.qml")) + ' -- "$d" ' + sh(name) + " " + sh(title)
+                + " " + (steered ? 1 : 0) + " " + (Number(hz) || 0) + " #launch" + id;
+            connectSource(launched);
+        }
+        // the state chosen here, for the program; closing ends it
+        function command(closing) {
+            if (!id) return;
+            if (closing) closeWanted = true;
+            if (sending) { again = true; return; }
+            const t = screenTestWindow;
+            sendingJson = JSON.stringify({ close: closeWanted, started: t.started, safe: t.safe, page: t.page, resets: t.resets });
+            sending = 'd=' + base + '/' + id + "; printf '%s' '" + Qt.btoa(sendingJson) + "' | base64 -d > \"$d/cmd.tmp\""
+                      + ' && mv "$d/cmd.tmp" "$d/cmd.json" #cmd';
+            connectSource(sending);
+        }
+        onNewData: (source, data) => {
+            disconnectSource(source);
+            const out = data.stdout || "";
+            if (/#find$/.test(source)) {
+                const at = out.indexOf("#SRC");
+                takeTexts(out.slice(at + 4));
+                program = (out.slice(0, at).trim().split("\n")[0] || "").trim();
+            } else if (source === sending) {
+                sending = "";
+                sent = sendingJson;
+                if (again) { again = false; command(false); }
+            } else if (source === launched) {
+                launched = "";
+                // failed at once (e.g. without the QML modules): here instead
+                if (Number(data["exit code"]) !== 0 && Date.now() - launchedAt < 3000 && screenTestWindow.running) {
+                    program = "";
+                    screenTestWindow.openOn(openArgs[0], openArgs[1], openArgs[2], openArgs[3]);
+                } else if (screenTestWindow.external) {
+                    screenTestWindow.running = false;
+                }
+            } else if (/#state/.test(source)) {
+                let st;
+                try { st = JSON.parse(out); } catch (e) { return; }
+                if (!st || st.stamp <= stamp) return;
+                stamp = st.stamp;
+                const t = screenTestWindow;
+                t.extMeasured = st.measured || 0;
+                t.extMissed = st.missed || 0;
+                t.extElapsed = st.elapsed || 0;
+                // the program's choice (a click there) once it has taken over ours
+                if (!sending && !again && st.applied === sent) {
+                    t.safe = !!st.safe;
+                    t.started = !!st.started;
+                    t.page = st.page || 0;
+                }
+            }
+        }
+    }
+    // the program's state for the steering here
+    Timer {
+        interval: 250
+        repeat: true
+        running: screenTestWindow.external && screenTestWindow.running && screenTestWindow.remote && screenRunner.id !== ""
+        // a fixed name (see liveTurn): while an answer is still out, this does nothing
+        onTriggered: screenRunner.connectSource("cat " + screenRunner.base + "/" + screenRunner.id + "/state.json 2>/dev/null #state")
     }
     // heading of a device: its name, at the right edge of its block (tests tab)
     // start test and copy – in the list and in the table alike
@@ -466,6 +618,8 @@ Window {
         TestButton {
             visible: !!parent.sec && !!parent.sec.test
             cardKey: parent.sec ? parent.sec.key : ""
+            title: parent.sec ? parent.sec.title : ""
+            hz: parent.sec && parent.sec.hz || 0
         }
         CopyPartButton { sec: parent.sec }
     }
@@ -573,7 +727,7 @@ Window {
                         // has a heading with the copy button like the others
                         if (r.head || !cur) {
                             const g = info.gpuList.find(d => d.key === info.current);
-                            cur = r.head ? { title: r.label, key: r.key || "", test: !!r.test, rows: [] }
+                            cur = r.head ? { title: r.label, key: r.key || "", test: !!r.test, hz: r.hz || 0, rows: [] }
                                          : { title: g ? info.gpuHeading(g) : info.currentTitle, key: info.current, test: false, rows: [] };
                             out.push(cur);
                         }
@@ -848,6 +1002,113 @@ Window {
                 visible: !info.loading && (info.rows.length === 0 || (info.tableMode && info.diffOnly && info.tableRows.length === 0))
                 text: info.rows.length ? i18n("No differences") : i18n("No information found")
                 opacity: 0.6
+            }
+        }
+
+        // steering of a screen test on another monitor: that one shows only the picture
+        Rectangle {
+            id: steering
+            readonly property bool active: screenTestWindow.running && screenTestWindow.remote
+            visible: active
+            Layout.fillWidth: true
+            implicitHeight: steerRow.implicitHeight + Kirigami.Units.largeSpacing * 2
+            radius: Kirigami.Units.cornerRadius
+            color: Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.15)
+            border.color: Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.5)
+            RowLayout {
+                id: steerRow
+                anchors.fill: parent
+                anchors.margins: Kirigami.Units.largeSpacing
+                spacing: Kirigami.Units.largeSpacing
+                Kirigami.Icon {
+                    source: "view-fullscreen"
+                    implicitWidth: Kirigami.Units.iconSizes.medium
+                    implicitHeight: implicitWidth
+                }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 0
+                    QQC2.Label {
+                        Layout.fillWidth: true
+                        text: screenTestWindow.started ? i18n("Screen test on %1: %2", screenTestWindow.monitor, screenTestWindow.caption)
+                                                       : i18n("Screen test on %1", screenTestWindow.monitor)
+                        font.weight: Font.Bold
+                        wrapMode: Text.Wrap
+                    }
+                    QQC2.Label {
+                        Layout.fillWidth: true
+                        text: screenTestWindow.started ? screenTestWindow.cur.hint : screenTestWindow.startText
+                        wrapMode: Text.Wrap
+                    }
+                    // the motion values; restarting them sits beside them, so the
+                    // buttons below stay in place on every picture
+                    RowLayout {
+                        Layout.fillWidth: true
+                        visible: screenTestWindow.started && screenTestWindow.cur.kind === "motion"
+                        QQC2.Label {
+                            Layout.fillWidth: true
+                            text: screenTestWindow.motionInfo
+                            font.weight: Font.Bold
+                            wrapMode: Text.Wrap
+                        }
+                        QQC2.ToolButton {
+                            icon.name: "view-refresh"
+                            text: i18n("Restart measuring")
+                            display: QQC2.AbstractButton.TextBesideIcon
+                            onClicked: screenTestWindow.restartMeasuring()
+                        }
+                    }
+                    QQC2.Label {
+                        Layout.fillWidth: true
+                        visible: screenTestWindow.started
+                        text: screenTestWindow.warning
+                        opacity: 0.7
+                        wrapMode: Text.Wrap
+                    }
+                    // choose a picture directly; wraps in a narrow window
+                    ScreenTestChips {
+                        visible: screenTestWindow.started
+                        Layout.fillWidth: true
+                        Layout.topMargin: Kirigami.Units.smallSpacing
+                        test: screenTestWindow
+                    }
+                    // below the text, so a narrow window does not cut them off
+                    Flow {
+                        Layout.fillWidth: true
+                        Layout.topMargin: Kirigami.Units.smallSpacing
+                        spacing: Kirigami.Units.smallSpacing
+                        // start page: the choice
+                        QQC2.Button {
+                            visible: !screenTestWindow.started
+                            text: i18n("All test pictures")
+                            onClicked: screenTestWindow.start(false)
+                        }
+                        QQC2.Button {
+                            visible: !screenTestWindow.started
+                            text: i18n("Without patterns and motion")
+                            onClicked: screenTestWindow.start(true)
+                        }
+                        QQC2.Button {
+                            visible: screenTestWindow.started
+                            icon.name: "go-previous"
+                            text: i18n("Back")
+                            enabled: screenTestWindow.page > 0
+                            onClicked: screenTestWindow.go(-1)
+                        }
+                        QQC2.Button {
+                            visible: screenTestWindow.started
+                            icon.name: "go-next"
+                            text: i18n("Next")
+                            enabled: screenTestWindow.page < screenTestWindow.pages.length - 1
+                            onClicked: screenTestWindow.go(1)
+                        }
+                        QQC2.Button {
+                            icon.name: "dialog-close"
+                            text: screenTestWindow.started ? i18n("End") : i18n("Cancel")
+                            onClicked: screenTestWindow.end()
+                        }
+                    }
+                }
             }
         }
 
