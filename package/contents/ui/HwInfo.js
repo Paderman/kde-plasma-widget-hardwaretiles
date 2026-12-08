@@ -69,7 +69,8 @@ function gpuRows(text, fmt) {
     add(tr("Device ID"), one(f, "ids"));
     var drv = one(f, "driver");
     // Mesa (the graphics driver of AMD and Intel cards in user space) with its version
-    var mesa = (one(f, "vkdriver").match(/^Mesa (\d+(\.\d+)*)/) || [])[1];
+    // (from Vulkan, else from OpenGL)
+    var mesa = (one(f, "vkdriver").match(/^Mesa (\d+(\.\d+)*)/) || [])[1] || one(f, "opengl", 2);
     if (drv) add(tr("Driver"), drv + (one(f, "drvver") ? " " + one(f, "drvver") : "") + (mesa ? " · Mesa " + mesa : "")
                               + (!one(f, "drvver") && one(f, "kernel") ? " (" + tr("Linux kernel %1", one(f, "kernel")) + ")" : ""));
     add(tr("Graphics BIOS"), one(f, "vbios"));
@@ -84,6 +85,13 @@ function gpuRows(text, fmt) {
     if (one(f, "maxmem")) add(tr("Highest memory clock"), _num(one(f, "maxmem"), 0) + " MHz");
     var vk = one(f, "vulkan").match(/^(\d+)\.(\d+)/);
     if (vk) add(tr("Vulkan"), vk[1] + "." + vk[2]);
+    if (one(f, "opengl"))
+        add(tr("OpenGL"), one(f, "opengl") + (one(f, "opengl", 1) ? " · " + tr("OpenGL ES %1", one(f, "opengl", 1)) : ""));
+    // OpenCL: every runtime that offers the card, or none installed
+    if (one(f, "opencl") === "none") add(tr("OpenCL"), tr("No OpenCL driver installed"));
+    else add(tr("OpenCL"), (f.opencl || []).map(function (c) {
+        return c[0] + (c[1] ? " (" + c[1] + ")" : "");
+    }).join(" · "));
     add(tr("CUDA compute capability"), one(f, "cuda").trim());
     if (one(f, "power")) {
         var p = f.power[0];

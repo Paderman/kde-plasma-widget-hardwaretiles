@@ -18,6 +18,9 @@ Requires:       (plasma-workspace >= 6.0 or plasma6-workspace)
 Recommends:     (lm_sensors or sensors)
 Recommends:     pciutils
 Suggests:       python3
+Suggests:       egl-utils
+Suggests:       vulkan-tools
+Suggests:       clinfo
 
 %description
 Hardware Tiles shows the graphics card in detail – VRAM temperature, throttling

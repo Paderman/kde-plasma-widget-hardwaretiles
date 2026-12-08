@@ -164,6 +164,75 @@ if command -v vulkaninfo >/dev/null 2>&1; then
         v == ven && dv == did && api != "" && info != "" && !hit { hit = 1; printf "vulkan\t%s\nvkdriver\t%s\n", api, info }
     '
 fi
+# OpenGL and OpenGL ES, asked of this very card (eglinfo from mesa-utils, no
+# window needed): Mesa picks the card by DRI_PRIME, glvnd the vendor library;
+# NVIDIA's driver gives all its cards the same versions. If the answer comes
+# from another card (software rendering, another maker) it is left out.
+egljson() {
+    for x in /etc/glvnd/egl_vendor.d/*"$1"*.json /usr/share/glvnd/egl_vendor.d/*"$1"*.json \
+             /usr/local/share/glvnd/egl_vendor.d/*"$1"*.json; do
+        [ -e "$x" ] && { echo "$x"; return; }
+    done
+}
+if command -v eglinfo >/dev/null 2>&1; then
+    prime=""
+    if [ "$drv" = nvidia ]; then
+        lib=$(egljson nvidia); want=NVIDIA
+    else
+        lib=$(egljson mesa); prime=pci-$(echo "$dev" | tr ':.' '__')
+        case $(r "$d/vendor") in
+            0x1002) want='AMD|Radeon' ;; 0x8086) want=Intel ;; 0x10de) want=NV ;; *) want=. ;;
+        esac
+    fi
+    env ${lib:+__EGL_VENDOR_LIBRARY_FILENAMES=$lib} ${prime:+DRI_PRIME=$prime} \
+        timeout 3 eglinfo -B -p surfaceless 2>/dev/null | awk -v want="$want" '
+        function ver(s) { return match(s, /[0-9]+\.[0-9]+/) ? substr(s, RSTART, RLENGTH) : "" }
+        /^OpenGL core profile renderer:/ && ren == "" { ren = $0; sub(/^[^:]*: */, "", ren) }
+        /^OpenGL compatibility profile renderer:/ && ren == "" { ren = $0; sub(/^[^:]*: */, "", ren) }
+        /^OpenGL core profile version:/ { core = $0; sub(/^[^:]*: */, "", core) }
+        /^OpenGL compatibility profile version:/ { comp = $0; sub(/^[^:]*: */, "", comp) }
+        /^OpenGL ES profile version:/ { es = $0; sub(/^[^:]*: *(OpenGL ES )?/, "", es) }
+        END {
+            if (ren == "" || ren ~ /llvmpipe|softpipe|swrast|lavapipe/ || ren !~ want) exit
+            g = core != "" ? core : comp
+            mesa = match(g, /Mesa [0-9]+(\.[0-9]+)*/) ? substr(g, RSTART + 5, RLENGTH - 5) : ""
+            if (ver(g) != "") printf "opengl\t%s\t%s\t%s\n", ver(g), ver(es), mesa
+        }'
+fi
+# OpenCL: every runtime that offers this card (clinfo), found by its PCI
+# address; a runtime without that information counts when the card is the
+# only graphics card of its maker. Nothing found: "none".
+if command -v clinfo >/dev/null 2>&1; then
+    ven=$(r "$d/vendor"); same=0
+    for x in /sys/bus/pci/devices/*; do
+        case $(r "$x/class") in 0x03*) [ "$(r "$x/vendor")" = "$ven" ] && same=$((same + 1)) ;; esac
+    done
+    timeout 5 clinfo --raw 2>/dev/null | awk -v pci="$dev" -v ven="$((ven))" -v alone="$([ "$same" = 1 ] && echo 1)" '
+        function hex(s,   i, c, n) { n = 0; s = tolower(s); sub(/^0x/, "", s)
+            for (i = 1; i <= length(s); i++) { c = index("0123456789abcdef", substr(s, i, 1)); if (!c) break; n = n * 16 + c - 1 }
+            return n }
+        { tag = $1; key = $2; val = $0; sub(/^[^ ]+ +[^ ]+ +/, "", val) }
+        tag ~ /\/\*\]$/ && key == "CL_PLATFORM_NAME" { p = tag; sub(/\/.*/, "", p); plat[p] = val }
+        tag !~ /\/\*\]$/ {
+            if (!(tag in seen)) { seen[tag] = 1; order[++n] = tag }
+            if (key == "CL_DEVICE_VERSION") version[tag] = val
+            if (key == "CL_DEVICE_VENDOR_ID") vid[tag] = hex(val)
+            if (key == "CL_DEVICE_TYPE" && val ~ /GPU/) gpu[tag] = 1
+            if (key == "CL_DEVICE_PCI_BUS_INFO_KHR" || key == "CL_DEVICE_TOPOLOGY_AMD") bus[tag] = val
+        }
+        END {
+            short = substr(pci, 6)
+            for (i = 1; i <= n; i++) {
+                t = order[i]; p = t; sub(/\/.*/, "", p)
+                if (bus[t] != "") hit = index(bus[t], pci) || index(bus[t], short)
+                else hit = alone && gpu[t] && vid[t] == ven
+                if (hit && match(version[t], /[0-9]+\.[0-9]+/)) {
+                    printf "opencl\t%s\t%s\n", substr(version[t], RSTART, RLENGTH), plat[p]; any = 1
+                }
+            }
+            if (!any) print "opencl\tnone"
+        }'
+fi
 # Intel graphics in the processor: clock range from the kernel driver
 for c in "$d"/drm/card*; do
     if [ -e "$c/gt_RP0_freq_mhz" ]; then
