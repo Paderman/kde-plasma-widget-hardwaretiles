@@ -66,6 +66,55 @@ Window {
         return arg ? "sh '" + script + "' " + arg : "";
     }
     property string pending: ""       // source whose answer is awaited
+    property string lastOut: ""       // the answer for the current tab (rows are rebuilt from it)
+
+    // ---- speed test of NVIDIA cards (code/gpu-speedtest.py) -----------------
+    // results stay while the window is open: { PCI address: lines of the script }
+    property var speed: ({})
+    property var nvCards: []          // NVIDIA cards of the current tab (PCI addresses)
+    property var testQueue: []
+    property string testing: ""       // the card being tested
+    // the NVIDIA cards in the answer of hw-info.sh (one card or "#GPU" blocks)
+    function nvidiaIn(key, out) {
+        if (key === "gpus") {
+            const l = [];
+            let cur = "";
+            out.split("\n").forEach(line => {
+                const m = /^#GPU (\S+)$/.exec(line);
+                if (m) cur = m[1];
+                else if (cur && line === "driver\tnvidia") l.push(cur);
+            });
+            return l;
+        }
+        return isGpuKey(key) && /^driver\tnvidia$/m.test(out) ? [key] : [];
+    }
+    function runSpeedTest() {
+        testQueue = nvCards.slice();
+        nextTest();
+    }
+    function nextTest() {
+        if (!testQueue.length) { testing = ""; status = ""; return; }
+        testing = testQueue[0];
+        testQueue = testQueue.slice(1);
+        const g = gpuList.find(d => d.key === testing);
+        status = i18n("Testing %1 – about 10 seconds. The PCIe tiles show the data meanwhile.", g ? g.title : testing);
+        const script = Qt.resolvedUrl("../code/gpu-speedtest.py").toString().replace(/^file:\/\//, "");
+        speedExec.connectSource("python3 -I '" + script + "' " + testing + " #" + Date.now());
+    }
+    P5Support.DataSource {
+        id: speedExec
+        engine: "executable"
+        connectedSources: []
+        onNewData: (source, data) => {
+            disconnectSource(source);
+            const s = Object.assign({}, info.speed);
+            // no python3: the shell's answer has no lines of the script
+            s[info.testing] = String(data["stdout"] || "").trim() || "ERR\tfailed";
+            info.speed = s;
+            info.rows = info.rowsFor(info.current, info.lastOut);
+            info.nextTest();
+        }
+    }
 
     function openFor(key) {
         focusGpu = isGpuKey(key) ? key : "";
@@ -82,6 +131,8 @@ Window {
     }
     function load() {
         rows = [];
+        lastOut = "";
+        nvCards = [];
         copied = false;
         const cmd = commandFor(current);
         if (!cmd) { loading = false; pending = ""; return; }
@@ -108,7 +159,9 @@ Window {
             if (job) { info.jobPart(job, source, String(data["stdout"] || "")); return; }
             if (source !== info.pending) return;   // an older request (other tab)
             info.loading = false;
-            info.rows = info.rowsFor(info.current, String(data["stdout"] || ""));
+            info.lastOut = String(data["stdout"] || "");
+            info.nvCards = info.nvidiaIn(info.current, info.lastOut);
+            info.rows = info.rowsFor(info.current, info.lastOut);
         }
     }
 
@@ -156,11 +209,11 @@ Window {
             gpuList.forEach(g => {
                 if (!(g.key in blocks)) return;
                 rs.push({ label: g.title, value: "", head: true });
-                rs = rs.concat(HwInfo.gpuRows(blocks[g.key].join("\n"), fmt));
+                rs = rs.concat(HwInfo.gpuRows(blocks[g.key].join("\n") + "\n" + (speed[g.key] || ""), fmt));
             });
             return rs;
         }
-        return HwInfo.gpuRows(out, fmt);
+        return HwInfo.gpuRows(out + "\n" + (speed[key] || ""), fmt);
     }
     function exportAll(file, csv) {
         exporting = true;
@@ -550,6 +603,17 @@ Window {
                 font: Kirigami.Theme.smallFont
                 wrapMode: Text.Wrap
                 opacity: 0.6
+            }
+            // only on the graphics cards tab with an NVIDIA card: copies data for a few seconds
+            QQC2.Button {
+                visible: info.nvCards.length > 0
+                icon.name: "chronometer"
+                text: info.testing ? i18n("Testing …") : i18n("Test speed")
+                enabled: !info.testing && !info.loading
+                onClicked: info.runSpeedTest()
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                QQC2.ToolTip.text: i18n("Copies data between main memory and the graphics card and within its video memory for about 10 seconds and measures how fast that goes. The card is busy meanwhile – the PCIe tiles show the data.")
             }
             QQC2.Button {
                 icon.name: "document-save-as"

@@ -121,6 +121,29 @@ function gpuRows(text, fmt) {
             // a label of its own: the comparison table joins rows of the same label
             add(tr("PCIe hint"), tr("A few are harmless. If the numbers keep growing, check that the card sits firmly in the slot and any riser cable – or set the PCIe generation of the slot one step lower in the mainboard BIOS."));
     }
+    // results of the speed test (gpu-speedtest.py, started from the window), in MB/s
+    function gbs(v) { v = (Number(v) || 0) / 1000; return _num(v, v >= 100 ? 0 : 1) + " GB/s"; }
+    if (one(f, "H2D")) {
+        var sp = tr("received %1", gbs(one(f, "H2D"))) + " · " + tr("sent %1", gbs(one(f, "D2H")));
+        if (one(f, "BIDI")) sp += " · " + tr("both at once %1 each", gbs(one(f, "BIDI")));
+        // what the link of card and slot allows per direction, for comparison
+        var lk = f.pcie ? f.pcie[0] : [];
+        var lane = { 1: 250, 2: 500, 3: 985, 4: 1969, 5: 3938, 6: 7563 };
+        var top = 0;
+        [lk[1] || lk[0], lk[2]].forEach(function (t) {
+            var m = /^Gen (\d+) ×(\d+)/.exec(t || "");
+            if (m && lane[m[1]]) { var r = lane[m[1]] * Number(m[2]); top = top ? Math.min(top, r) : r; }
+        });
+        if (top) sp += " (" + tr("the link allows %1", gbs(top)) + ")";
+        add(tr("PCIe measured"), sp);
+    }
+    if (one(f, "VRAM")) add(tr("Video memory measured"), gbs(one(f, "VRAM")) + " (" + tr("copy on the card, read + write") + ")");
+    if (one(f, "ERR")) {
+        var why = one(f, "ERR");
+        add(tr("Speed test"), why === "nocuda" ? tr("Not possible: the CUDA library of the NVIDIA driver (libcuda) is missing")
+                            : why === "nomemory" ? tr("Not possible: not enough free memory")
+                            : tr("Not possible with this card"));
+    }
     if (one(f, "rebar")) {
         var rb = f.rebar[0];
         var on = rb[0] === "1";
