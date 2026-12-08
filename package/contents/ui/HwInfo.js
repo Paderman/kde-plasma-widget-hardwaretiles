@@ -143,13 +143,19 @@ function gpuRows(text, fmt) {
 }
 
 // ---- the "Tests" tab: results of gpu-speedtest.py for one card (rates in MB/s);
-// empty text = not measured yet
-function testRows(text, fmt) {
+// empty text = not measured yet. opts: { before: lines of the run before,
+// running: the test running now, waiting: [tests still to run] } – while a run
+// goes on, each test has its row: measuring, waiting or its result; the value
+// of the run before follows in brackets
+function testRows(text, fmt, opts) {
     setup(fmt);
-    var f = parse(text), rows = [];
+    opts = opts || {};
+    var f = parse(text), b = parse(opts.before || ""), rows = [];
+    var waiting = opts.waiting || [];
     function add(l, v) { if (v) rows.push({ label: l, value: v }); }
     function gbs(v) { v = (Number(v) || 0) / 1000; return _num(v, v >= 100 ? 0 : 1) + " GB/s"; }
-    if (!String(text || "").trim()) {
+    var busy = !!opts.running;
+    if (!String(text || "").trim() && !busy) {
         add(tr("Result"), tr("Not measured yet"));
         return rows;
     }
@@ -159,19 +165,26 @@ function testRows(text, fmt) {
                         : why === "nomemory" ? tr("Not possible: not enough free memory")
                         : tr("Not possible with this card"));
     }
-    if (one(f, "LINK"))
-        add(tr("PCIe link allows"), tr("%1 per direction (Gen %2 ×%3)", gbs(one(f, "LINK")), one(f, "LINK", 1), one(f, "LINK", 2)));
-    var top = Number(one(f, "LINK")) || 0;
+    var link = one(f, "LINK") ? f : b;
+    if (one(link, "LINK"))
+        add(tr("PCIe link allows"), tr("%1 per direction (Gen %2 ×%3)", gbs(one(link, "LINK")), one(link, "LINK", 1), one(link, "LINK", 2)));
+    var top = Number(one(link, "LINK")) || 0;
     // share of what the link allows: about 75–90 % is what PCIe gives in practice
-    function rate(k) {
-        var v = Number(one(f, k)) || 0;
+    function rate(v) {
+        v = Number(v) || 0;
         // xgettext:no-javascript-format
         return gbs(v) + (top ? " (" + tr("%1 % of the link", _num(Math.round(v * 100 / top), 0)) + ")" : "");
     }
-    if (one(f, "H2D")) add(tr("Main memory → card"), rate("H2D"));
-    if (one(f, "D2H")) add(tr("Card → main memory"), rate("D2H"));
-    if (one(f, "BIDI")) add(tr("Both directions at once"), tr("each %1", rate("BIDI")));
-    if (one(f, "VRAM")) add(tr("Copy within the video memory"), tr("%1 (read + write)", gbs(one(f, "VRAM"))));
+    function row(k, label, show, showBefore) {
+        var was = one(b, k) ? " (" + tr("before: %1", showBefore(one(b, k))) + ")" : "";
+        if (one(f, k)) add(label, show(one(f, k)) + was);
+        else if (opts.running === k) add(label, tr("Measuring …") + was);
+        else if (waiting.indexOf(k) >= 0) add(label, tr("Waiting") + was);
+    }
+    row("H2D", tr("Main memory → card"), rate, gbs);
+    row("D2H", tr("Card → main memory"), rate, gbs);
+    row("BIDI", tr("Both directions at once"), function (v) { return tr("each %1", rate(v)); }, function (v) { return tr("each %1", gbs(v)); });
+    row("VRAM", tr("Copy within the video memory"), function (v) { return tr("%1 (read + write)", gbs(v)); }, gbs);
     return rows;
 }
 
@@ -335,7 +348,7 @@ function monitorRows(text, fmt, gpuTitles) {
         }
         if (x.bt2020) add(tr("Colour space"), "BT.2020");
         if (o.hdr && o["sdr-brightness"]) add(tr("SDR brightness in HDR mode"), tr("%1 cd/m²", _num(o["sdr-brightness"], 0)));
-        if (o.brightness !== undefined && o.brightness < 1) add(tr("Brightness"), _num(Math.round(o.brightness * 100), 0) + " %");
+        if (o.brightness !== undefined) add(tr("Brightness"), _num(Math.round(o.brightness * 100), 0) + " %");
         if (o.maxBpc > 0) add(tr("Highest colour depth"), tr("%1 bits per colour", String(o.maxBpc)));
         if (o.rgbRange !== undefined) add(tr("RGB range"), [tr("automatic"), tr("full"), tr("limited")][o.rgbRange] || "");
         if (o.iccProfilePath) add(tr("Colour profile"), String(o.iccProfilePath).split("/").pop());

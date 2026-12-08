@@ -78,8 +78,13 @@ Window {
     // ---- speed test of NVIDIA cards (code/gpu-speedtest.py) -----------------
     // results stay while the window is open: { PCI address: lines of the script }
     property var speed: ({})
-    property var testQueue: []
+    property var speedBefore: ({})    // the run before, shown in brackets next to the new one
+    property var testQueue: []        // cards still to test
     property string testing: ""       // the card being tested
+    // one script call per test: each row is filled as soon as its test is done
+    readonly property var testSteps: ["H2D", "D2H", "BIDI", "VRAM"]
+    property var stepQueue: []        // tests of the card still to run
+    property string testStep: ""      // the test running now
     // the NVIDIA cards in the answer of hw-info.sh (one card or "#GPU" blocks)
     function nvidiaIn(key, out) {
         if (key === "gpus" || key === "tests") {
@@ -100,13 +105,33 @@ Window {
         nextTest();
     }
     function nextTest() {
-        if (!testQueue.length) { testing = ""; status = ""; return; }
+        if (!testQueue.length) { testing = ""; testStep = ""; status = ""; showTests(); return; }
         testing = testQueue[0];
         testQueue = testQueue.slice(1);
         const g = gpuList.find(d => d.key === testing);
         status = i18n("Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile.", g ? g.title : testing);
+        // the old results move into the brackets; a failed run keeps the one before it
+        const old = speed[testing] || "";
+        if (/^(H2D|D2H|BIDI|VRAM)\t/m.test(old)) setSpeed(speedBefore, testing, old, "speedBefore");
+        setSpeed(speed, testing, "", "speed");
+        stepQueue = testSteps.slice();
+        nextStep();
+    }
+    function nextStep() {
+        if (!stepQueue.length) { nextTest(); return; }
+        testStep = stepQueue[0];
+        stepQueue = stepQueue.slice(1);
+        showTests();
         const script = Qt.resolvedUrl("../code/gpu-speedtest.py").toString().replace(/^file:\/\//, "");
-        speedExec.connectSource("python3 -I '" + script + "' " + testing + " #" + Date.now());
+        speedExec.connectSource("python3 -I '" + script + "' " + testing + " " + testStep + " #" + Date.now());
+    }
+    function setSpeed(map, key, text, name) {
+        const s = Object.assign({}, map);
+        s[key] = text;
+        info[name] = s;
+    }
+    function showTests() {
+        if (current === "tests") rows = rowsFor(current, lastOut);
     }
     P5Support.DataSource {
         id: speedExec
@@ -114,12 +139,16 @@ Window {
         connectedSources: []
         onNewData: (source, data) => {
             disconnectSource(source);
-            const s = Object.assign({}, info.speed);
             // no python3: the shell's answer has no lines of the script
-            s[info.testing] = String(data["stdout"] || "").trim() || "ERR\tfailed";
-            info.speed = s;
-            if (info.current === "tests") info.rows = info.rowsFor(info.current, info.lastOut);
-            info.nextTest();
+            const out = String(data["stdout"] || "").trim() || "ERR\tfailed";
+            // each call repeats the LINK line: one line per kind
+            const lines = {};
+            (info.speed[info.testing] || "").split("\n").concat(out.split("\n")).forEach(l => {
+                if (l) lines[l.split("\t")[0]] = l;
+            });
+            info.setSpeed(info.speed, info.testing, Object.values(lines).join("\n"), "speed");
+            if ("ERR" in lines) info.stepQueue = [];     // the other tests would fail the same way
+            info.nextStep();
         }
     }
 
@@ -139,6 +168,7 @@ Window {
     function load() {
         rows = [];
         lastOut = "";
+        liveSource = "";
         copied = false;
         const cmd = commandFor(current);
         if (!cmd) { loading = false; pending = ""; return; }
@@ -148,6 +178,27 @@ Window {
         exec.connectSource(pending);
     }
     onCurrentChanged: if (visible) load()
+
+    // ---- live: what can be changed while the system runs (brightness, scale,
+    // resolution, HDR, a monitor plugged in, the power limit …) shows without
+    // reopening the window. The tab is read again in the background; the rows
+    // change only when the answer did – a selection in them stays otherwise.
+    // Monitors every 2 s (kscreen-doctor and EDID take a few ms), graphics
+    // cards every 5 s (nvidia-smi and co. take most of a second)
+    property string liveSource: ""
+    Timer {
+        interval: info.current === "monitors" ? 2000 : 5000
+        repeat: true
+        running: info.visible && !info.exporting
+                 && (info.current === "monitors" || info.current === "gpus" || info.isGpuKey(info.current))
+        onTriggered: {
+            if (info.loading || info.liveSource) return;
+            const cmd = info.commandFor(info.current);
+            if (!cmd) return;
+            info.liveSource = cmd + " #live" + Date.now();
+            exec.connectSource(info.liveSource);
+        }
+    }
 
     readonly property var fmt: ({
         num: (v, d) => Number(v).toLocaleString(Qt.locale(), "f", d || 0),
@@ -163,6 +214,16 @@ Window {
             disconnectSource(source);
             const job = info.jobs.find(j => source in j.wait);
             if (job) { info.jobPart(job, source, String(data["stdout"] || "")); return; }
+            if (source === info.liveSource) {
+                info.liveSource = "";
+                const out = String(data["stdout"] || "");
+                // an empty answer (a tool hanging, timeout) keeps what is shown
+                if (out.trim() && out !== info.lastOut) {
+                    info.lastOut = out;
+                    info.rows = info.rowsFor(info.current, out);
+                }
+                return;
+            }
             if (source !== info.pending) return;   // an older request (other tab)
             info.loading = false;
             info.lastOut = String(data["stdout"] || "");
@@ -208,7 +269,11 @@ Window {
             gpuList.filter(g => nv.indexOf(g.key) >= 0).forEach(g => {
                 // key: the heading gets the start button of this card
                 rs.push({ label: g.title, value: "", head: true, key: g.key });
-                rs = rs.concat(HwInfo.testRows(speed[g.key] || "", fmt));
+                rs = rs.concat(HwInfo.testRows(speed[g.key] || "", fmt, {
+                    before: speedBefore[g.key] || "",
+                    running: testing === g.key ? testStep : "",
+                    waiting: testing === g.key ? stepQueue : []
+                }));
             });
             if (!rs.length) rs.push({ label: i18n("Speed test"), value: i18n("Needs an NVIDIA graphics card with the NVIDIA driver") });
             return rs;
@@ -312,7 +377,8 @@ Window {
     component TestButton: QQC2.Button {
         property string cardKey: ""
         icon.name: "chronometer"
-        text: info.testing === cardKey ? i18n("Testing …") : i18n("Start test")
+        // the progress shows in the rows of the card, the button keeps its text
+        text: i18n("Start test")
         enabled: !info.testing && !info.loading
         onClicked: info.runSpeedTest([cardKey])
     }
@@ -652,7 +718,8 @@ Window {
                 Layout.fillWidth: true
                 text: info.status || (info.current === "tests"
                       ? i18n("Copies data between main memory and the graphics card and within its video memory for about 15 seconds per card and measures how fast that goes. The card is busy meanwhile – the PCIe tiles show the data.")
-                      : i18n("Read from the system when the window opens – without serial numbers."))
+                      : info.current === "system" ? i18n("Read from the system when the window opens – without serial numbers.")
+                      : i18n("Kept up to date while the window is open – without serial numbers."))
                 font: Kirigami.Theme.smallFont
                 wrapMode: Text.Wrap
                 opacity: 0.6

@@ -7,7 +7,9 @@
 # the card itself and measures how fast that goes. Uses the CUDA library of
 # the driver (libcuda.so.1) through ctypes – no CUDA toolkit, no root.
 # Each test runs a few seconds, long enough that the PCIe tiles show it.
-#   gpu-speedtest.py <PCI address>
+#   gpu-speedtest.py <PCI address> [H2D] [D2H] [BIDI] [VRAM]
+# Without test names all four, one after the other. The window runs one test
+# per call, so it can fill in each result as soon as it is there.
 # Lines, tab separated, rates in MB/s:
 #   H2D <rate>              main memory -> card (the card receives)
 #   D2H <rate>              card -> main memory (the card sends)
@@ -60,6 +62,7 @@ def main():
     if len(sys.argv) < 2:
         return err("nodevice")
     addr = sys.argv[1]
+    want = set(a.upper() for a in sys.argv[2:]) or {"H2D", "D2H", "BIDI", "VRAM"}
     if len(addr.split(":")) == 2:
         addr = "0000:" + addr
     line = link(addr)
@@ -137,25 +140,29 @@ def main():
         def down():
             for _ in range(4):
                 ok(cu.cuMemcpyDtoHAsync_v2(host[0], devmem[0], HOST_BUF, streams[0]))
-        n, dt = timed(up)
-        print("H2D\t%d" % (n * 4 * HOST_BUF / dt / 1e6), flush=True)
-        n, dt = timed(down)
-        print("D2H\t%d" % (n * 4 * HOST_BUF / dt / 1e6), flush=True)
+        if "H2D" in want:
+            n, dt = timed(up)
+            print("H2D\t%d" % (n * 4 * HOST_BUF / dt / 1e6), flush=True)
+        if "D2H" in want:
+            n, dt = timed(down)
+            print("D2H\t%d" % (n * 4 * HOST_BUF / dt / 1e6), flush=True)
 
         def both():
             for _ in range(4):
                 ok(cu.cuMemcpyHtoDAsync_v2(devmem[0], host[0], HOST_BUF, streams[0]))
                 ok(cu.cuMemcpyDtoHAsync_v2(host[1], devmem[1], HOST_BUF, streams[1]))
         # both queues carry the same amount; the rate is per direction
-        n, dt = timed(both)
-        print("BIDI\t%d" % (n * 4 * HOST_BUF / dt / 1e6), flush=True)
+        if "BIDI" in want:
+            n, dt = timed(both)
+            print("BIDI\t%d" % (n * 4 * HOST_BUF / dt / 1e6), flush=True)
 
         def vram():
             for _ in range(8):
                 ok(cu.cuMemcpyDtoD_v2(devmem[3], devmem[2], vbuf))
-        n, dt = timed(vram)
-        # every byte is read once and written once
-        print("VRAM\t%d" % (n * 8 * 2 * vbuf / dt / 1e6), flush=True)
+        if "VRAM" in want:
+            n, dt = timed(vram)
+            # every byte is read once and written once
+            print("VRAM\t%d" % (n * 8 * 2 * vbuf / dt / 1e6), flush=True)
     except Fail as e:
         return err(str(e))
     finally:
