@@ -124,13 +124,16 @@ function rebarHint(bar, can, uefi, above) {
     if (can > 0 && can <= bar)
         return tr("The card itself does not offer a larger window – a newer graphics BIOS from the card maker may add Resizable BAR.");
     var t = can > 0 ? tr("The card can use up to %1.", mib(can)) + " " : "";
+    // many mainboards have the switch twice: a shortcut in the simple view and
+    // the single options in a submenu, which can override the shortcut
+    var twice = " " + tr("Many mainboards have these options twice: a switch in the simple view and the single options in a submenu (often Advanced → PCI Subsystem Settings). Both must allow it – “Auto” counts as on.");
     if (uefi === "0")
         return t + tr("The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: switch off CSM in the mainboard BIOS and start the system in UEFI mode.");
     if (above === "0")
-        return t + tr("“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together with “Re-Size BAR Support”, and switch off CSM.");
+        return t + tr("“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together with “Re-Size BAR Support”, and switch off CSM.") + twice;
     if (above !== "1")
-        return t + tr("To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM off in the mainboard BIOS.");
-    return t + tr("“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is probably still enabled – Resizable BAR only works with CSM switched off (in the mainboard BIOS, often under Boot).");
+        return t + tr("To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM off in the mainboard BIOS.") + twice;
+    return t + tr("“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is probably still enabled – Resizable BAR only works with CSM switched off (in the mainboard BIOS, often under Boot).") + twice;
 }
 
 // common names of aspect ratios
