@@ -293,6 +293,7 @@ var categories = [
     // only offered for NVIDIA cards (the driver library measures it)
     { key: "pcieRate",   label: tr("PCIe data rate"),       hint: tr("Data received and sent over the link of the graphics card"), icon: "network-connect", def: false, nvidiaOnly: true },
     { key: "network",    label: tr("Network"),             hint: tr("Download and upload"), icon: "applications-internet", def: false },
+    { key: "folders",    label: tr("Temporary files & cache"), hint: tr("How full /tmp is, size of ~/.cache"), icon: "folder-temp", def: false },
     // only offered with several graphics cards
     { key: "compare",    label: tr("GPU comparison"),        hint: tr("Temperature, load, power and VRAM of all cards in shared tiles"), icon: "view-split-left-right", def: true, multiOnly: true }
 ];
@@ -306,6 +307,17 @@ function defaultOptions() {
 var VRAM_CMD = "cat /run/gddr6/vram-{gpuaddr} 2>/dev/null || cat /run/gddr6/vram";
 // power service (power-service/): processor and built-in graphics, in W
 var CPU_POWER_CMD = "cat /run/hardwaretiles-power/cpu";
+// folders: /tmp (often a tmpfs in RAM) as a share of its size; a folder's size in
+// GiB counted at most every 5 minutes (counting a big cache on a slow disk takes
+// seconds), kept per path in XDG_RUNTIME_DIR – the path is the p=… at the start
+var TMP_USED_CMD = "df --output=pcent /tmp | tail -1";
+var FOLDER_SIZE_CMD = 'p=~/.cache; f="${XDG_RUNTIME_DIR:-/tmp}/hardwaretiles-size-$(printf %s "$p" | cksum | cut -d" " -f1)"; [ -n "$(find "$f" -mmin -5 2>/dev/null)" ] || { du -sxk "$p" 2>/dev/null | awk "{printf \\"%.2f\\\\n\\", \\$1/1048576}" > "$f.tmp" && mv "$f.tmp" "$f"; }; cat "$f"';
+function tmpTile(label) {
+    return { label: label, source: "command", command: TMP_USED_CMD, unit: "%", style: "bar", max: 100, warn: 50, crit: 80, notify: false };
+}
+function cacheTile(label) {
+    return { label: label, source: "command", command: FOLDER_SIZE_CMD, unit: "GiB", style: "value", notify: false };
+}
 var IGPU_POWER_CMD = "cat /run/hardwaretiles-power/igpu";
 // further cards: no fallback, /run/gddr6/vram is always the first GPU
 var VRAM_CMD_STRICT = "cat /run/gddr6/vram-{gpuaddr}";
@@ -568,6 +580,12 @@ function buildOne(gpu, opts, hw) {
         });
         bars.push({ label: tr("Disk used"), sensorId: "disk/all/usedPercent", style: "bar", max: 100, warn: 90, crit: 97, notify: false });
     }
+    // ---- folders: right after the disk tiles, the cache beside /tmp
+    // (in the bar group although it is a value – the order is what counts)
+    if (opts.folders) {
+        bars.push(tmpTile("/tmp"));
+        bars.push(cacheTile(tr("Cache")));
+    }
     // ---- mainboard
     if (opts.board) {
         var b = boardSensors(hw);
@@ -581,6 +599,7 @@ function buildOne(gpu, opts, hw) {
         net.push({ label: tr("Download"), sensorId: "network/all/download", style: "graph" });
         net.push({ label: tr("Upload"), sensorId: "network/all/upload", style: "graph" });
     }
+
 
     var all = rings.concat(graphs, bars, values, wide, net);
     // leave out graphics card tiles whose value the driver does not report

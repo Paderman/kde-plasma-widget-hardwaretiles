@@ -59,8 +59,8 @@ msgstr "重新启动"
 
 #: package/contents/ui/ConfigAbout.qml:70
 #: package/contents/ui/ConfigProfiles.qml:159
-#: package/contents/ui/HardwareInfo.qml:1079
-#: package/contents/ui/ScreenTest.qml:663
+#: package/contents/ui/HardwareInfo.qml:1107
+#: package/contents/ui/ScreenTest.qml:668
 #: package/contents/ui/SetupWizard.qml:383
 msgid "Cancel"
 msgstr "取消"
@@ -1158,9 +1158,9 @@ msgid "GPU comparison: temperature (ring)"
 msgstr "GPU 对比:温度(圆环)"
 
 #: package/contents/ui/ConfigSensors.qml:933
-#: package/contents/ui/Hardware.js:318 package/contents/ui/Hardware.js:323
-#: package/contents/ui/Hardware.js:477 package/contents/ui/Hardware.js:484
-#: package/contents/ui/Hardware.js:500 package/contents/ui/NvidiaKeys.js:22
+#: package/contents/ui/Hardware.js:330 package/contents/ui/Hardware.js:335
+#: package/contents/ui/Hardware.js:489 package/contents/ui/Hardware.js:496
+#: package/contents/ui/Hardware.js:512 package/contents/ui/NvidiaKeys.js:22
 msgid "GPU temperature"
 msgstr "GPU 温度"
 
@@ -1169,9 +1169,9 @@ msgid "GPU comparison: load (graph)"
 msgstr "GPU 对比:负载(图表)"
 
 #: package/contents/ui/ConfigSensors.qml:938
-#: package/contents/ui/Hardware.js:319 package/contents/ui/Hardware.js:324
-#: package/contents/ui/Hardware.js:480 package/contents/ui/Hardware.js:487
-#: package/contents/ui/Hardware.js:493 package/contents/ui/Hardware.js:501
+#: package/contents/ui/Hardware.js:331 package/contents/ui/Hardware.js:336
+#: package/contents/ui/Hardware.js:492 package/contents/ui/Hardware.js:499
+#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:513
 #: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:83
 msgid "GPU load"
@@ -1182,14 +1182,14 @@ msgid "GPU comparison: power (bar)"
 msgstr "GPU 对比:功耗(条形)"
 
 #: package/contents/ui/ConfigSensors.qml:943
-#: package/contents/ui/Hardware.js:320 package/contents/ui/Hardware.js:325
-#: package/contents/ui/Hardware.js:481 package/contents/ui/Hardware.js:488
-#: package/contents/ui/Hardware.js:495
+#: package/contents/ui/Hardware.js:332 package/contents/ui/Hardware.js:337
+#: package/contents/ui/Hardware.js:493 package/contents/ui/Hardware.js:500
+#: package/contents/ui/Hardware.js:507
 msgid "GPU power"
 msgstr "GPU 功耗"
 
 #: package/contents/ui/ConfigSensors.qml:945
-#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
+#: package/contents/ui/Hardware.js:527 package/contents/ui/Hardware.js:537
 msgid "GPU fan curve"
 msgstr "GPU 风扇曲线"
 
@@ -1198,7 +1198,7 @@ msgid "VRAM temperature (gddr6, NVIDIA)"
 msgstr "显存温度(gddr6,NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:946
-#: package/contents/ui/Hardware.js:479 package/contents/ui/Hardware.js:486
+#: package/contents/ui/Hardware.js:491 package/contents/ui/Hardware.js:498
 msgid "VRAM temperature"
 msgstr "显存温度"
 
@@ -1207,9 +1207,9 @@ msgid "VRAM used / total (NVIDIA)"
 msgstr "显存已用 / 总量(NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:947
-#: package/contents/ui/Hardware.js:321 package/contents/ui/Hardware.js:326
-#: package/contents/ui/Hardware.js:482 package/contents/ui/Hardware.js:489
-#: package/contents/ui/Hardware.js:502 package/contents/ui/NvidiaKeys.js:38
+#: package/contents/ui/Hardware.js:333 package/contents/ui/Hardware.js:338
+#: package/contents/ui/Hardware.js:494 package/contents/ui/Hardware.js:501
+#: package/contents/ui/Hardware.js:514 package/contents/ui/NvidiaKeys.js:38
 msgid "VRAM used"
 msgstr "显存已用"
 
@@ -1218,7 +1218,7 @@ msgid "GPU throttling (NVIDIA)"
 msgstr "GPU 降频(NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:948
-#: package/contents/ui/Hardware.js:521 package/contents/ui/Hardware.js:535
+#: package/contents/ui/Hardware.js:533 package/contents/ui/Hardware.js:547
 #: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:136
 msgid "Throttling"
 msgstr "降频"
@@ -1228,7 +1228,7 @@ msgid "CPU temperature (max.)"
 msgstr "CPU 温度(最高)"
 
 #: package/contents/ui/ConfigSensors.qml:949
-#: package/contents/ui/Hardware.js:556
+#: package/contents/ui/Hardware.js:568
 msgid "CPU temperature"
 msgstr "CPU 温度"
 
@@ -1237,7 +1237,7 @@ msgid "CPU power (power service)"
 msgstr "CPU 功耗（功耗服务）"
 
 #: package/contents/ui/ConfigSensors.qml:950
-#: package/contents/ui/Hardware.js:558
+#: package/contents/ui/Hardware.js:570
 msgid "CPU power"
 msgstr "CPU 功耗"
 
@@ -1246,21 +1246,34 @@ msgid "CPU usage (graph)"
 msgstr "CPU 占用(图表)"
 
 #: package/contents/ui/ConfigSensors.qml:951
-#: package/contents/ui/Hardware.js:559
+#: package/contents/ui/Hardware.js:571
 msgid "CPU load"
 msgstr "CPU 负载"
 
 #: package/contents/ui/ConfigSensors.qml:952
-#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:563
+#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:575
 msgid "Memory"
 msgstr "内存"
 
-#: package/contents/ui/ConfigSensors.qml:953
+#: package/contents/ui/ConfigSensors.qml:954
+msgid "Temporary files (/tmp, used)"
+msgstr "临时文件（/tmp，已用）"
+
+#: package/contents/ui/ConfigSensors.qml:955
+msgid "Folder size (~/.cache)"
+msgstr "文件夹大小（~/.cache）"
+
+#: package/contents/ui/ConfigSensors.qml:955
+#: package/contents/ui/Hardware.js:600
+msgid "Cache"
+msgstr "缓存"
+
+#: package/contents/ui/ConfigSensors.qml:956
 msgid "Network download"
 msgstr "网络下载"
 
-#: package/contents/ui/ConfigSensors.qml:953
-#: package/contents/ui/Hardware.js:581 package/contents/ui/HwInfo.js:332
+#: package/contents/ui/ConfigSensors.qml:956
+#: package/contents/ui/Hardware.js:593 package/contents/ui/HwInfo.js:332
 msgid "Download"
 msgstr "下载"
 
@@ -1813,7 +1826,7 @@ msgstr "在设置中编辑 …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:342 package/contents/ui/HwInfo.js:550
+#: package/contents/ui/HardwareInfo.qml:347 package/contents/ui/HwInfo.js:550
 #: package/contents/ui/main.qml:662 package/contents/ui/ScreenTest.qml:36
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -1859,13 +1872,13 @@ msgid "Click for all details of the card"
 msgstr "点击查看显卡的全部详细信息"
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:342
-#: package/contents/ui/HardwareInfo.qml:631
+#: package/contents/ui/HardwareInfo.qml:347
+#: package/contents/ui/HardwareInfo.qml:654
 msgid "Hardware information"
 msgstr "硬件信息"
 
 #: package/contents/ui/HardwareInfo.qml:49
-#: package/contents/ui/HardwareInfo.qml:306
+#: package/contents/ui/HardwareInfo.qml:311
 msgid "Graphics cards"
 msgstr "显卡"
 
@@ -1894,102 +1907,102 @@ msgstr "正在通过 speed.cloudflare.com 测试互联网连接 – 约 15 秒�
 msgid "Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile."
 msgstr "正在测试 %1——约 15 秒。期间 PCIe 磁贴会显示数据。"
 
-#: package/contents/ui/HardwareInfo.qml:294
-#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:353
+#: package/contents/ui/HardwareInfo.qml:299
+#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:365
 #: package/contents/ui/HwInfo.js:519
 msgid "Processor"
 msgstr "处理器"
 
-#: package/contents/ui/HardwareInfo.qml:296 package/contents/ui/HwInfo.js:526
+#: package/contents/ui/HardwareInfo.qml:301 package/contents/ui/HwInfo.js:526
 msgid "Main memory"
 msgstr "主内存"
 
-#: package/contents/ui/HardwareInfo.qml:298
+#: package/contents/ui/HardwareInfo.qml:303
 #: package/contents/ui/Hardware.js:295
 msgid "Network"
 msgstr "网络"
 
-#: package/contents/ui/HardwareInfo.qml:307
+#: package/contents/ui/HardwareInfo.qml:312
 msgid "Speed test"
 msgstr "速度测试"
 
-#: package/contents/ui/HardwareInfo.qml:307
+#: package/contents/ui/HardwareInfo.qml:312
 msgid "Needs an NVIDIA graphics card with the NVIDIA driver"
 msgstr "需要使用 NVIDIA 驱动的 NVIDIA 显卡"
 
-#: package/contents/ui/HardwareInfo.qml:331
+#: package/contents/ui/HardwareInfo.qml:336
 msgid "Saving …"
 msgstr "正在保存 …"
 
-#: package/contents/ui/HardwareInfo.qml:341
+#: package/contents/ui/HardwareInfo.qml:346
 msgid "Device"
 msgstr "设备"
 
-#: package/contents/ui/HardwareInfo.qml:341
+#: package/contents/ui/HardwareInfo.qml:346
 msgid "Property"
 msgstr "属性"
 
-#: package/contents/ui/HardwareInfo.qml:341
+#: package/contents/ui/HardwareInfo.qml:346
 msgid "Value"
 msgstr "值"
 
-#: package/contents/ui/HardwareInfo.qml:356
+#: package/contents/ui/HardwareInfo.qml:361
 msgid "Saved: %1"
 msgstr "已保存：%1"
 
-#: package/contents/ui/HardwareInfo.qml:356
+#: package/contents/ui/HardwareInfo.qml:361
 msgid "Could not save the file"
 msgstr "无法保存文件"
 
-#: package/contents/ui/HardwareInfo.qml:364
+#: package/contents/ui/HardwareInfo.qml:369
 msgid "Save hardware information"
 msgstr "保存硬件信息"
 
-#: package/contents/ui/HardwareInfo.qml:366
+#: package/contents/ui/HardwareInfo.qml:371
 msgid "Text file (*.txt)"
 msgstr "文本文件 (*.txt)"
 
-#: package/contents/ui/HardwareInfo.qml:366
+#: package/contents/ui/HardwareInfo.qml:371
 msgid "CSV table (*.csv)"
 msgstr "CSV 表格 (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:440
+#: package/contents/ui/HardwareInfo.qml:445
 #: package/contents/ui/ScreenTest.qml:36
 msgid "Screen test"
 msgstr "屏幕测试"
 
-#: package/contents/ui/HardwareInfo.qml:440
+#: package/contents/ui/HardwareInfo.qml:445
 msgid "Start test"
 msgstr "开始测试"
 
-#: package/contents/ui/HardwareInfo.qml:445
+#: package/contents/ui/HardwareInfo.qml:450
 msgid ""
 "Screen test in full screen on this monitor: plain colours for pixel faults "
 "and uneven backlight, gradients for banding, a moving bar for ghosting and "
 "skipped frames."
 msgstr "在此显示器上全屏测试：纯色检查坏点和背光不均，渐变检查色带，移动条检查拖影和丢帧。"
 
-#: package/contents/ui/HardwareInfo.qml:446
+#: package/contents/ui/HardwareInfo.qml:451
 msgid ""
 "Contains bright full-screen colours and a moving bar – if you are sensitive "
 "to light, take care."
 msgstr "包含明亮的全屏颜色和移动条——对光敏感者请注意。"
 
-#: package/contents/ui/HardwareInfo.qml:448
+#: package/contents/ui/HardwareInfo.qml:453
 msgid ""
 "Start test: reads, writes and copies large blocks of the main memory for "
 "about 15 seconds and measures how fast that goes. The computer may react "
 "slowly meanwhile."
 msgstr "开始测试：在约 15 秒内读取、写入和复制大块内存，并测量速度。在此期间计算机可能响应较慢。"
 
-#: package/contents/ui/HardwareInfo.qml:450
+#: package/contents/ui/HardwareInfo.qml:455
 msgid ""
 "Start test: compresses text on one core, then on all cores, for about 15 "
 "seconds and watches the clock and the temperature meanwhile. The computer "
 "may react slowly meanwhile."
 msgstr "开始测试：在约 15 秒内先用单核、再用全部核心压缩文本，同时监测频率和温度。在此期间计算机可能响应较慢。"
 
-#: package/contents/ui/HardwareInfo.qml:452
+#: package/contents/ui/HardwareInfo.qml:457
 msgid ""
 "Start test: measures the latency, download and upload to the internet for "
 "about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP "
@@ -1999,91 +2012,91 @@ msgstr ""
 "开始测试：在约 15 秒内测量到互联网的延迟、下载和上传速度。使用服务器 speed.cloudflare.com，它会像任何网站一样看到你的 IP "
 "地址，并视线路情况消耗数百 MB 数据。"
 
-#: package/contents/ui/HardwareInfo.qml:453
+#: package/contents/ui/HardwareInfo.qml:458
 msgid ""
 "Start test: copies data between main memory and the card and within its "
 "video memory for about 15 seconds and measures how fast that goes."
 msgstr "开始测试：在约 15 秒内于内存与显卡之间以及显存内部复制数据，并测量速度。"
 
-#: package/contents/ui/HardwareInfo.qml:608
-#: package/contents/ui/HardwareInfo.qml:1110
+#: package/contents/ui/HardwareInfo.qml:631
+#: package/contents/ui/HardwareInfo.qml:1138
 msgid "Copied"
 msgstr "已复制"
 
-#: package/contents/ui/HardwareInfo.qml:608 package/contents/ui/HwInfo.js:242
+#: package/contents/ui/HardwareInfo.qml:631 package/contents/ui/HwInfo.js:242
 msgid "Copy"
 msgstr "复制"
 
-#: package/contents/ui/HardwareInfo.qml:611
+#: package/contents/ui/HardwareInfo.qml:634
 msgid "Copy the information to the clipboard"
 msgstr "将信息复制到剪贴板"
 
-#: package/contents/ui/HardwareInfo.qml:636
+#: package/contents/ui/HardwareInfo.qml:659
 msgid "Mark equal values"
 msgstr "标记相同的值"
 
-#: package/contents/ui/HardwareInfo.qml:642
+#: package/contents/ui/HardwareInfo.qml:665
 msgid "Only differences"
 msgstr "仅显示差异"
 
-#: package/contents/ui/HardwareInfo.qml:649
+#: package/contents/ui/HardwareInfo.qml:672
 msgid "List"
 msgstr "列表"
 
-#: package/contents/ui/HardwareInfo.qml:656
+#: package/contents/ui/HardwareInfo.qml:679
 msgid "Comparison table"
 msgstr "对比表"
 
-#: package/contents/ui/HardwareInfo.qml:661
+#: package/contents/ui/HardwareInfo.qml:684
 msgid "Graphics cards or monitors side by side, one column each"
 msgstr "显卡或显示器并排显示，每个一列"
 
-#: package/contents/ui/HardwareInfo.qml:980
+#: package/contents/ui/HardwareInfo.qml:1003
 msgid "No differences"
 msgstr "没有差异"
 
-#: package/contents/ui/HardwareInfo.qml:980
+#: package/contents/ui/HardwareInfo.qml:1003
 msgid "No information found"
 msgstr "未找到信息"
 
-#: package/contents/ui/HardwareInfo.qml:1010
+#: package/contents/ui/HardwareInfo.qml:1033
 msgid "Screen test on %1: %2"
 msgstr "%1 上的屏幕测试：%2"
 
-#: package/contents/ui/HardwareInfo.qml:1011
-#: package/contents/ui/ScreenTest.qml:650
+#: package/contents/ui/HardwareInfo.qml:1034
+#: package/contents/ui/ScreenTest.qml:655
 msgid "Screen test on %1"
 msgstr "%1 上的屏幕测试"
 
-#: package/contents/ui/HardwareInfo.qml:1049
-#: package/contents/ui/ScreenTest.qml:661
-msgid "All test pictures"
-msgstr "全部测试画面"
-
-#: package/contents/ui/HardwareInfo.qml:1054
-#: package/contents/ui/ScreenTest.qml:662
-msgid "Without patterns and motion"
-msgstr "不含图案和运动"
-
-#: package/contents/ui/HardwareInfo.qml:1060
+#: package/contents/ui/HardwareInfo.qml:1056
 msgid "Restart measuring"
 msgstr "重新开始测量"
 
-#: package/contents/ui/HardwareInfo.qml:1066
+#: package/contents/ui/HardwareInfo.qml:1083
+#: package/contents/ui/ScreenTest.qml:666
+msgid "All test pictures"
+msgstr "全部测试画面"
+
+#: package/contents/ui/HardwareInfo.qml:1088
+#: package/contents/ui/ScreenTest.qml:667
+msgid "Without patterns and motion"
+msgstr "不含图案和运动"
+
+#: package/contents/ui/HardwareInfo.qml:1094
 #: package/contents/ui/SetupWizard.qml:389
 msgid "Back"
 msgstr "返回"
 
-#: package/contents/ui/HardwareInfo.qml:1073
+#: package/contents/ui/HardwareInfo.qml:1101
 #: package/contents/ui/SetupWizard.qml:397
 msgid "Next"
 msgstr "下一步"
 
-#: package/contents/ui/HardwareInfo.qml:1079
+#: package/contents/ui/HardwareInfo.qml:1107
 msgid "End"
 msgstr "结束"
 
-#: package/contents/ui/HardwareInfo.qml:1092
+#: package/contents/ui/HardwareInfo.qml:1120
 msgid ""
 "Each test takes about 15 seconds and starts with the speedometer next to its"
 " name. The network facts are read when the tab opens; the internet test "
@@ -2091,32 +2104,32 @@ msgid ""
 msgstr ""
 "每项测试约需 15 秒，点击名称旁的速度表即可开始。网络信息在打开标签页时读取；互联网测试仅在请求时连接 speed.cloudflare.com。"
 
-#: package/contents/ui/HardwareInfo.qml:1093
+#: package/contents/ui/HardwareInfo.qml:1121
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "打开窗口时从系统读取——不含序列号。"
 
-#: package/contents/ui/HardwareInfo.qml:1094
+#: package/contents/ui/HardwareInfo.qml:1122
 msgid "Kept up to date while the window is open – without serial numbers."
 msgstr "窗口打开期间保持更新 – 不含序列号。"
 
-#: package/contents/ui/HardwareInfo.qml:1101
+#: package/contents/ui/HardwareInfo.qml:1129
 msgid "Save as …"
 msgstr "另存为 …"
 
-#: package/contents/ui/HardwareInfo.qml:1104
+#: package/contents/ui/HardwareInfo.qml:1132
 msgid "hardware-information"
 msgstr "hardware-information"
 
-#: package/contents/ui/HardwareInfo.qml:1110
+#: package/contents/ui/HardwareInfo.qml:1138
 msgid "Copy all"
 msgstr "全部复制"
 
-#: package/contents/ui/HardwareInfo.qml:1118
+#: package/contents/ui/HardwareInfo.qml:1146
 msgid "Close"
 msgstr "关闭"
 
-#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:417
-#: package/contents/ui/Hardware.js:418
+#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:429
+#: package/contents/ui/Hardware.js:430
 msgid "Fan %1"
 msgstr "风扇 %1"
 
@@ -2195,144 +2208,152 @@ msgstr "通过显卡链路接收和发送的数据"
 msgid "Download and upload"
 msgstr "下载与上传"
 
-#: package/contents/ui/Hardware.js:297
+#: package/contents/ui/Hardware.js:296
+msgid "Temporary files & cache"
+msgstr "临时文件和缓存"
+
+#: package/contents/ui/Hardware.js:296
+msgid "How full /tmp is, size of ~/.cache"
+msgstr "/tmp 的占用情况、~/.cache 的大小"
+
+#: package/contents/ui/Hardware.js:298
 msgid "GPU comparison"
 msgstr "GPU 对比"
 
-#: package/contents/ui/Hardware.js:297
+#: package/contents/ui/Hardware.js:298
 msgid "Temperature, load, power and VRAM of all cards in shared tiles"
 msgstr "所有显卡的温度、负载、功耗和显存显示在共同磁贴中"
 
-#: package/contents/ui/Hardware.js:334
+#: package/contents/ui/Hardware.js:346
 msgid "Mainboard battery"
 msgstr "主板电池"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:527
+#: package/contents/ui/Hardware.js:364 package/contents/ui/HwInfo.js:527
 msgid "Mainboard"
 msgstr "主板"
 
-#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:543
+#: package/contents/ui/Hardware.js:366 package/contents/ui/HwInfo.js:543
 msgid "SSD"
 msgstr "SSD"
 
-#: package/contents/ui/Hardware.js:355
+#: package/contents/ui/Hardware.js:367
 msgid "Chipset / ACPI"
 msgstr "芯片组 / ACPI"
 
-#: package/contents/ui/Hardware.js:356
+#: package/contents/ui/Hardware.js:368
 msgid "Memory module"
 msgstr "内存模块"
 
-#: package/contents/ui/Hardware.js:357
+#: package/contents/ui/Hardware.js:369
 msgid "Hard disk"
 msgstr "硬盘"
 
-#: package/contents/ui/Hardware.js:358 package/contents/ui/HwInfo.js:301
+#: package/contents/ui/Hardware.js:370 package/contents/ui/HwInfo.js:301
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: package/contents/ui/Hardware.js:359
+#: package/contents/ui/Hardware.js:371
 msgid "Power supply"
 msgstr "电源"
 
-#: package/contents/ui/Hardware.js:396
+#: package/contents/ui/Hardware.js:408
 msgid "Voltage %1"
 msgstr "电压 %1"
 
-#: package/contents/ui/Hardware.js:417 package/contents/ui/NvidiaKeys.js:72
+#: package/contents/ui/Hardware.js:429 package/contents/ui/NvidiaKeys.js:72
 #: package/contents/ui/Reader.qml:80
 msgid "RPM"
 msgstr "转/分"
 
-#: package/contents/ui/Hardware.js:424
+#: package/contents/ui/Hardware.js:436
 msgid "Voltages"
 msgstr "电压"
 
-#: package/contents/ui/Hardware.js:425
+#: package/contents/ui/Hardware.js:437
 msgid "Temperatures"
 msgstr "温度"
 
-#: package/contents/ui/Hardware.js:426
+#: package/contents/ui/Hardware.js:438
 msgid "Fans"
 msgstr "风扇"
 
-#: package/contents/ui/Hardware.js:485
+#: package/contents/ui/Hardware.js:497
 msgid "GPU hotspot"
 msgstr "GPU 热点"
 
-#: package/contents/ui/Hardware.js:507 package/contents/ui/Hardware.js:524
-#: package/contents/ui/Hardware.js:541
+#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:536
+#: package/contents/ui/Hardware.js:553
 msgid "GPU fan"
 msgstr "GPU 风扇"
 
-#: package/contents/ui/Hardware.js:511
+#: package/contents/ui/Hardware.js:523
 msgid "GPU fan speed"
 msgstr "GPU 风扇转速"
 
-#: package/contents/ui/Hardware.js:514
+#: package/contents/ui/Hardware.js:526
 msgid "GPU fan %1"
 msgstr "GPU 风扇 %1"
 
-#: package/contents/ui/Hardware.js:517 package/contents/ui/Hardware.js:527
-#: package/contents/ui/Hardware.js:530 package/contents/ui/Hardware.js:542
+#: package/contents/ui/Hardware.js:529 package/contents/ui/Hardware.js:539
+#: package/contents/ui/Hardware.js:542 package/contents/ui/Hardware.js:554
 #: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "GPU 频率"
 
-#: package/contents/ui/Hardware.js:518 package/contents/ui/Hardware.js:528
+#: package/contents/ui/Hardware.js:530 package/contents/ui/Hardware.js:540
 #: package/contents/ui/NvidiaKeys.js:36
 msgid "Memory clock"
 msgstr "显存频率"
 
-#: package/contents/ui/Hardware.js:519
+#: package/contents/ui/Hardware.js:531
 msgid "Video encoding"
 msgstr "视频编码"
 
-#: package/contents/ui/Hardware.js:520
+#: package/contents/ui/Hardware.js:532
 msgid "Video decoding"
 msgstr "视频解码"
 
-#: package/contents/ui/Hardware.js:522
+#: package/contents/ui/Hardware.js:534
 msgid "Performance level"
 msgstr "性能级别"
 
-#: package/contents/ui/Hardware.js:531 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:543 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "3D load"
 msgstr "3D 负载"
 
-#: package/contents/ui/Hardware.js:532 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:544 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "Video load"
 msgstr "视频负载"
 
-#: package/contents/ui/Hardware.js:533 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:545 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:85
 msgid "Graphics memory"
 msgstr "显存"
 
-#: package/contents/ui/Hardware.js:548
+#: package/contents/ui/Hardware.js:560
 msgid "PCIe received"
 msgstr "PCIe 接收"
 
-#: package/contents/ui/Hardware.js:549
+#: package/contents/ui/Hardware.js:561
 msgid "PCIe sent"
 msgstr "PCIe 发送"
 
-#: package/contents/ui/Hardware.js:551
+#: package/contents/ui/Hardware.js:563
 msgid "Graphics card · PCIe"
 msgstr "显卡 · PCIe"
 
-#: package/contents/ui/Hardware.js:569
+#: package/contents/ui/Hardware.js:581
 msgid "Disk used"
 msgstr "磁盘已用"
 
-#: package/contents/ui/Hardware.js:574
+#: package/contents/ui/Hardware.js:586
 msgid "Case temperature"
 msgstr "机箱温度"
 
-#: package/contents/ui/Hardware.js:582 package/contents/ui/HwInfo.js:333
+#: package/contents/ui/Hardware.js:594 package/contents/ui/HwInfo.js:333
 msgid "Upload"
 msgstr "上传"
 
@@ -3288,215 +3309,215 @@ msgstr "恢复默认值 (%1)"
 msgid "Restore default"
 msgstr "恢复默认值"
 
-#: package/contents/ui/ScreenTest.qml:62
+#: package/contents/ui/ScreenTest.qml:66
 msgid ""
 "Bright areas, fine patterns and motion – if you are sensitive to light, end "
 "the test with Esc at any time."
 msgstr "包含明亮区域、细密图案和运动——对光敏感者可随时按 Esc 结束测试。"
 
-#: package/contents/ui/ScreenTest.qml:63
+#: package/contents/ui/ScreenTest.qml:67
 msgid ""
 "The test shows bright full-screen colours, fine striped patterns and a "
 "moving bar. In people with photosensitive epilepsy, high-contrast stripes in"
 " particular can trigger seizures. Esc ends the test at any time."
 msgstr "测试会显示明亮的全屏颜色、细密的条纹图案和移动条。对于光敏性癫痫患者，尤其是高对比度条纹可能诱发发作。按 Esc 可随时结束测试。"
 
-#: package/contents/ui/ScreenTest.qml:66
+#: package/contents/ui/ScreenTest.qml:70
 msgid "Black"
 msgstr "黑色"
 
-#: package/contents/ui/ScreenTest.qml:67
+#: package/contents/ui/ScreenTest.qml:71
 msgid ""
 "Pixels that stay lit show here, and light seeping in at the edges (backlight"
 " bleeding). Best in a dark room."
 msgstr "这里能看到常亮的像素以及边缘漏光（背光渗漏）。最好在暗室中查看。"
 
-#: package/contents/ui/ScreenTest.qml:68
+#: package/contents/ui/ScreenTest.qml:72
 msgid "White"
 msgstr "白色"
 
-#: package/contents/ui/ScreenTest.qml:69
+#: package/contents/ui/ScreenTest.qml:73
 msgid "Pixels that stay dark show here, and uneven brightness."
 msgstr "这里能看到不亮的像素和亮度不均。"
 
-#: package/contents/ui/ScreenTest.qml:70
+#: package/contents/ui/ScreenTest.qml:74
 msgid "Red"
 msgstr "红色"
 
-#: package/contents/ui/ScreenTest.qml:71 package/contents/ui/ScreenTest.qml:73
-#: package/contents/ui/ScreenTest.qml:75
+#: package/contents/ui/ScreenTest.qml:75 package/contents/ui/ScreenTest.qml:77
+#: package/contents/ui/ScreenTest.qml:79
 msgid "Each colour shows pixels whose red, green or blue part is stuck."
 msgstr "每种颜色都能显示红、绿或蓝分量卡住的像素。"
 
-#: package/contents/ui/ScreenTest.qml:72
+#: package/contents/ui/ScreenTest.qml:76
 msgid "Green"
 msgstr "绿色"
 
-#: package/contents/ui/ScreenTest.qml:74
+#: package/contents/ui/ScreenTest.qml:78
 msgid "Blue"
 msgstr "蓝色"
 
-#: package/contents/ui/ScreenTest.qml:76
+#: package/contents/ui/ScreenTest.qml:80
 msgid "Grey"
 msgstr "灰色"
 
-#: package/contents/ui/ScreenTest.qml:77
+#: package/contents/ui/ScreenTest.qml:81
 msgid "Clouds, bands or a colour tint show best on grey."
 msgstr "云斑、条纹或偏色在灰色上最明显。"
 
-#: package/contents/ui/ScreenTest.qml:78
+#: package/contents/ui/ScreenTest.qml:82
 msgid "Gradients"
 msgstr "渐变"
 
-#: package/contents/ui/ScreenTest.qml:79
+#: package/contents/ui/ScreenTest.qml:83
 msgid ""
 "The transitions should be smooth. Visible steps (banding) are normal with 6 "
 "bits per colour, rare with 8 or 10."
 msgstr "过渡应当平滑。每色 6 位时出现可见色阶（色带）属正常，8 位或 10 位时很少见。"
 
-#: package/contents/ui/ScreenTest.qml:80
+#: package/contents/ui/ScreenTest.qml:84
 msgid "Black level"
 msgstr "黑电平"
 
-#: package/contents/ui/ScreenTest.qml:81
+#: package/contents/ui/ScreenTest.qml:85
 msgid ""
 "As many fields as possible should stand out from the black. If the first "
 "ones vanish, brightness or black level is set too low."
 msgstr "应能从黑色中分辨出尽可能多的方块。若前几个看不见，说明亮度或黑电平设得太低。"
 
-#: package/contents/ui/ScreenTest.qml:82
+#: package/contents/ui/ScreenTest.qml:86
 msgid "White level"
 msgstr "白电平"
 
-#: package/contents/ui/ScreenTest.qml:83
+#: package/contents/ui/ScreenTest.qml:87
 msgid ""
 "As many fields as possible should stand out from the white. If the first "
 "ones vanish, contrast is set too high."
 msgstr "应能从白色中分辨出尽可能多的方块。若前几个看不见，说明对比度设得太高。"
 
-#: package/contents/ui/ScreenTest.qml:84
+#: package/contents/ui/ScreenTest.qml:88
 msgid "Test card"
 msgstr "测试卡"
 
-#: package/contents/ui/ScreenTest.qml:85
+#: package/contents/ui/ScreenTest.qml:89
 msgid ""
 "The circle should be round and the squares equal, the frame at the edge "
 "fully visible. Colour bars and grey steps show colour and gradation."
 msgstr "圆应是圆的，方格大小一致，边缘的边框完整可见。彩条和灰阶用于检查颜色和层次。"
 
-#: package/contents/ui/ScreenTest.qml:86
+#: package/contents/ui/ScreenTest.qml:90
 msgid ""
 "The circle should be round and the squares equal, the frame at the edge "
 "fully visible. Colour bars, grey steps and fine lines show colour, gradation"
 " and sharpness."
 msgstr "圆应是圆的，方格大小一致，边缘的边框完整可见。彩条、灰阶和细线用于检查颜色、层次和清晰度。"
 
-#: package/contents/ui/ScreenTest.qml:87
+#: package/contents/ui/ScreenTest.qml:91
 msgid "Text"
 msgstr "文字"
 
-#: package/contents/ui/ScreenTest.qml:88
+#: package/contents/ui/ScreenTest.qml:92
 msgid ""
 "Small text should be sharp and even across the whole screen, in the corners "
 "too. Coloured fringes come from font smoothing, blur from scaling."
 msgstr "小字在整个屏幕上（包括角落）都应清晰均匀。彩色镶边来自字体平滑，模糊来自缩放。"
 
-#: package/contents/ui/ScreenTest.qml:89
+#: package/contents/ui/ScreenTest.qml:93
 msgid "Line patterns"
 msgstr "线条图案"
 
-#: package/contents/ui/ScreenTest.qml:90
+#: package/contents/ui/ScreenTest.qml:94
 msgid ""
 "Lines one and two pixels wide, a checkerboard and hatching: each field "
 "should look even and sharp, without flicker or moiré. Blurred patterns mean "
 "the picture is scaled, e.g. when the native resolution is not set."
 msgstr "1 像素和 2 像素宽的线条、棋盘格和斜线：每个区域都应均匀清晰，没有闪烁或摩尔纹。图案模糊说明画面被缩放，例如未设置原生分辨率。"
 
-#: package/contents/ui/ScreenTest.qml:91
+#: package/contents/ui/ScreenTest.qml:95
 msgid "Motion"
 msgstr "运动"
 
-#: package/contents/ui/ScreenTest.qml:92
+#: package/contents/ui/ScreenTest.qml:96
 msgid ""
 "The edges of the moving bar should stay sharp – a trail behind it is "
 "ghosting."
 msgstr "移动条的边缘应保持清晰——后面的拖尾就是残影。"
 
-#: package/contents/ui/ScreenTest.qml:93
+#: package/contents/ui/ScreenTest.qml:97
 msgid ""
 "Fewer frames than the refresh rate usually mean that Plasma draws the window"
 " more slowly – not a fault of the monitor."
 msgstr "帧数低于刷新率通常是因为 Plasma 绘制窗口较慢，并非显示器故障。"
 
-#: package/contents/ui/ScreenTest.qml:94
+#: package/contents/ui/ScreenTest.qml:98
 msgid ""
 "R restarts the measuring, e.g. to count the missed frames over a minute."
 msgstr "按 R 重新开始测量，例如统计一分钟内的丢帧数。"
 
-#: package/contents/ui/ScreenTest.qml:95
+#: package/contents/ui/ScreenTest.qml:99
 msgid "Speeds"
 msgstr "速度"
 
-#: package/contents/ui/ScreenTest.qml:96
+#: package/contents/ui/ScreenTest.qml:100
 msgid ""
 "Four bars at different speeds: from which speed on does a trail appear "
 "behind the bar?"
 msgstr "四根不同速度的移动条：从哪个速度开始移动条后面出现拖尾？"
 
-#: package/contents/ui/ScreenTest.qml:97
+#: package/contents/ui/ScreenTest.qml:101
 msgid "Overdrive"
 msgstr "过驱动"
 
-#: package/contents/ui/ScreenTest.qml:98
+#: package/contents/ui/ScreenTest.qml:102
 msgid ""
 "The bar on different greys: a bright or dark fringe behind it (inverse "
 "ghosting) means the monitor's overdrive is set too strong – a lower setting "
 "in its menu helps."
 msgstr "移动条在不同灰度上：后面出现亮边或暗边（逆残影）说明显示器的过驱动设得太强——在其菜单中调低即可改善。"
 
-#: package/contents/ui/ScreenTest.qml:99
+#: package/contents/ui/ScreenTest.qml:103
 msgid "Moving text"
 msgstr "滚动文字"
 
-#: package/contents/ui/ScreenTest.qml:100
+#: package/contents/ui/ScreenTest.qml:104
 msgid ""
 "Moving text should stay readable. Smeared or doubled letters come from slow "
 "pixels."
 msgstr "移动的文字应保持可读。字母拖影或重影来自响应慢的像素。"
 
-#: package/contents/ui/ScreenTest.qml:103
+#: package/contents/ui/ScreenTest.qml:107
 msgid "The quick brown fox jumps over the lazy dog. 0123456789"
 msgstr "敏捷的棕色狐狸跳过了那只懒狗。0123456789"
 
-#: package/contents/ui/ScreenTest.qml:106
+#: package/contents/ui/ScreenTest.qml:110
 msgid "Warning"
 msgstr "警告"
 
-#: package/contents/ui/ScreenTest.qml:108
+#: package/contents/ui/ScreenTest.qml:112
 msgid "Refresh rate: %1 Hz"
 msgstr "刷新率：%1 Hz"
 
-#: package/contents/ui/ScreenTest.qml:108
+#: package/contents/ui/ScreenTest.qml:112
 msgid "Refresh rate: unknown"
 msgstr "刷新率：未知"
 
-#: package/contents/ui/ScreenTest.qml:109
+#: package/contents/ui/ScreenTest.qml:113
 msgid "Frames per second: %1"
 msgstr "每秒帧数：%1"
 
-#: package/contents/ui/ScreenTest.qml:110
+#: package/contents/ui/ScreenTest.qml:114
 msgid "Frames missed: %1"
 msgstr "丢失帧数：%1"
 
-#: package/contents/ui/ScreenTest.qml:111
+#: package/contents/ui/ScreenTest.qml:115
 msgid "Measuring time: %1"
 msgstr "测量时间：%1"
 
-#: package/contents/ui/ScreenTest.qml:522
+#: package/contents/ui/ScreenTest.qml:527
 msgid "%1 pixels per second"
 msgstr "每秒 %1 像素"
 
-#: package/contents/ui/ScreenTest.qml:616
+#: package/contents/ui/ScreenTest.qml:621
 msgid "Click, Space or → next · right click or ← back · Esc ends"
 msgstr "单击、空格或 → 下一个 · 右键或 ← 上一个 · Esc 结束"
 

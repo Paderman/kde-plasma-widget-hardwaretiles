@@ -950,6 +950,9 @@ KCM.SimpleKCM {
                     QQC2.MenuItem { text: i18n("CPU power (power service)"); onTriggered: page.add({ label: i18n("CPU power"), source: "command", command: "cat /run/hardwaretiles-power/cpu", unit: "W", style: "value", notify: false }) }
                     QQC2.MenuItem { text: i18n("CPU usage (graph)"); onTriggered: page.add({ label: i18n("CPU load"), sensorId: "cpu/all/usage", style: "graph", max: 100, wide: true }) }
                     QQC2.MenuItem { text: i18n("Memory"); onTriggered: page.add({ label: i18n("Memory"), sensorId: "memory/physical/used", refSensorId: "memory/physical/total", style: "bar", warn: 85, crit: 95, relThresholds: true, notify: false }) }
+                    // folders: see Hardware.tmpTile / cacheTile
+                    QQC2.MenuItem { text: i18n("Temporary files (/tmp, used)"); onTriggered: page.add(Hardware.tmpTile("/tmp")) }
+                    QQC2.MenuItem { text: i18n("Folder size (~/.cache)"); onTriggered: page.add(Hardware.cacheTile(i18n("Cache"))) }
                     QQC2.MenuItem { text: i18n("Network download"); onTriggered: page.add({ label: i18n("Download"), sensorId: "network/all/download", style: "graph" }) }
                 }
             }

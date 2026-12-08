@@ -57,8 +57,8 @@ msgstr ""
 
 #: package/contents/ui/ConfigAbout.qml:70
 #: package/contents/ui/ConfigProfiles.qml:159
-#: package/contents/ui/HardwareInfo.qml:1079
-#: package/contents/ui/ScreenTest.qml:663
+#: package/contents/ui/HardwareInfo.qml:1107
+#: package/contents/ui/ScreenTest.qml:668
 #: package/contents/ui/SetupWizard.qml:383
 msgid "Cancel"
 msgstr ""
@@ -1039,9 +1039,9 @@ msgid "GPU comparison: temperature (ring)"
 msgstr ""
 
 #: package/contents/ui/ConfigSensors.qml:933
-#: package/contents/ui/Hardware.js:318 package/contents/ui/Hardware.js:323
-#: package/contents/ui/Hardware.js:477 package/contents/ui/Hardware.js:484
-#: package/contents/ui/Hardware.js:500 package/contents/ui/NvidiaKeys.js:22
+#: package/contents/ui/Hardware.js:330 package/contents/ui/Hardware.js:335
+#: package/contents/ui/Hardware.js:489 package/contents/ui/Hardware.js:496
+#: package/contents/ui/Hardware.js:512 package/contents/ui/NvidiaKeys.js:22
 msgid "GPU temperature"
 msgstr ""
 
@@ -1050,9 +1050,9 @@ msgid "GPU comparison: load (graph)"
 msgstr ""
 
 #: package/contents/ui/ConfigSensors.qml:938
-#: package/contents/ui/Hardware.js:319 package/contents/ui/Hardware.js:324
-#: package/contents/ui/Hardware.js:480 package/contents/ui/Hardware.js:487
-#: package/contents/ui/Hardware.js:493 package/contents/ui/Hardware.js:501
+#: package/contents/ui/Hardware.js:331 package/contents/ui/Hardware.js:336
+#: package/contents/ui/Hardware.js:492 package/contents/ui/Hardware.js:499
+#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:513
 #: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:83
 msgid "GPU load"
@@ -1063,14 +1063,14 @@ msgid "GPU comparison: power (bar)"
 msgstr ""
 
 #: package/contents/ui/ConfigSensors.qml:943
-#: package/contents/ui/Hardware.js:320 package/contents/ui/Hardware.js:325
-#: package/contents/ui/Hardware.js:481 package/contents/ui/Hardware.js:488
-#: package/contents/ui/Hardware.js:495
+#: package/contents/ui/Hardware.js:332 package/contents/ui/Hardware.js:337
+#: package/contents/ui/Hardware.js:493 package/contents/ui/Hardware.js:500
+#: package/contents/ui/Hardware.js:507
 msgid "GPU power"
 msgstr ""
 
 #: package/contents/ui/ConfigSensors.qml:945
-#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
+#: package/contents/ui/Hardware.js:527 package/contents/ui/Hardware.js:537
 msgid "GPU fan curve"
 msgstr ""
 
@@ -1079,7 +1079,7 @@ msgid "VRAM temperature (gddr6, NVIDIA)"
 msgstr ""
 
 #: package/contents/ui/ConfigSensors.qml:946
-#: package/contents/ui/Hardware.js:479 package/contents/ui/Hardware.js:486
+#: package/contents/ui/Hardware.js:491 package/contents/ui/Hardware.js:498
 msgid "VRAM temperature"
 msgstr ""
 
@@ -1088,9 +1088,9 @@ msgid "VRAM used / total (NVIDIA)"
 msgstr ""
 
 #: package/contents/ui/ConfigSensors.qml:947
-#: package/contents/ui/Hardware.js:321 package/contents/ui/Hardware.js:326
-#: package/contents/ui/Hardware.js:482 package/contents/ui/Hardware.js:489
-#: package/contents/ui/Hardware.js:502 package/contents/ui/NvidiaKeys.js:38
+#: package/contents/ui/Hardware.js:333 package/contents/ui/Hardware.js:338
+#: package/contents/ui/Hardware.js:494 package/contents/ui/Hardware.js:501
+#: package/contents/ui/Hardware.js:514 package/contents/ui/NvidiaKeys.js:38
 msgid "VRAM used"
 msgstr ""
 
@@ -1099,7 +1099,7 @@ msgid "GPU throttling (NVIDIA)"
 msgstr ""
 
 #: package/contents/ui/ConfigSensors.qml:948
-#: package/contents/ui/Hardware.js:521 package/contents/ui/Hardware.js:535
+#: package/contents/ui/Hardware.js:533 package/contents/ui/Hardware.js:547
 #: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:136
 msgid "Throttling"
 msgstr ""
@@ -1109,7 +1109,7 @@ msgid "CPU temperature (max.)"
 msgstr ""
 
 #: package/contents/ui/ConfigSensors.qml:949
-#: package/contents/ui/Hardware.js:556
+#: package/contents/ui/Hardware.js:568
 msgid "CPU temperature"
 msgstr ""
 
@@ -1118,7 +1118,7 @@ msgid "CPU power (power service)"
 msgstr ""
 
 #: package/contents/ui/ConfigSensors.qml:950
-#: package/contents/ui/Hardware.js:558
+#: package/contents/ui/Hardware.js:570
 msgid "CPU power"
 msgstr ""
 
@@ -1127,21 +1127,34 @@ msgid "CPU usage (graph)"
 msgstr ""
 
 #: package/contents/ui/ConfigSensors.qml:951
-#: package/contents/ui/Hardware.js:559
+#: package/contents/ui/Hardware.js:571
 msgid "CPU load"
 msgstr ""
 
 #: package/contents/ui/ConfigSensors.qml:952
-#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:563
+#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:575
 msgid "Memory"
 msgstr ""
 
-#: package/contents/ui/ConfigSensors.qml:953
+#: package/contents/ui/ConfigSensors.qml:954
+msgid "Temporary files (/tmp, used)"
+msgstr ""
+
+#: package/contents/ui/ConfigSensors.qml:955
+msgid "Folder size (~/.cache)"
+msgstr ""
+
+#: package/contents/ui/ConfigSensors.qml:955
+#: package/contents/ui/Hardware.js:600
+msgid "Cache"
+msgstr ""
+
+#: package/contents/ui/ConfigSensors.qml:956
 msgid "Network download"
 msgstr ""
 
-#: package/contents/ui/ConfigSensors.qml:953
-#: package/contents/ui/Hardware.js:581 package/contents/ui/HwInfo.js:332
+#: package/contents/ui/ConfigSensors.qml:956
+#: package/contents/ui/Hardware.js:593 package/contents/ui/HwInfo.js:332
 msgid "Download"
 msgstr ""
 
@@ -1586,7 +1599,7 @@ msgstr ""
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:342 package/contents/ui/HwInfo.js:550
+#: package/contents/ui/HardwareInfo.qml:347 package/contents/ui/HwInfo.js:550
 #: package/contents/ui/main.qml:662 package/contents/ui/ScreenTest.qml:36
 msgid "Hardware Tiles"
 msgstr ""
@@ -1632,13 +1645,13 @@ msgid "Click for all details of the card"
 msgstr ""
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:342
-#: package/contents/ui/HardwareInfo.qml:631
+#: package/contents/ui/HardwareInfo.qml:347
+#: package/contents/ui/HardwareInfo.qml:654
 msgid "Hardware information"
 msgstr ""
 
 #: package/contents/ui/HardwareInfo.qml:49
-#: package/contents/ui/HardwareInfo.qml:306
+#: package/contents/ui/HardwareInfo.qml:311
 msgid "Graphics cards"
 msgstr ""
 
@@ -1662,204 +1675,204 @@ msgstr ""
 msgid "Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile."
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:294 package/contents/ui/Hardware.js:289
-#: package/contents/ui/Hardware.js:353 package/contents/ui/HwInfo.js:519
+#: package/contents/ui/HardwareInfo.qml:299 package/contents/ui/Hardware.js:289
+#: package/contents/ui/Hardware.js:365 package/contents/ui/HwInfo.js:519
 msgid "Processor"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:296 package/contents/ui/HwInfo.js:526
+#: package/contents/ui/HardwareInfo.qml:301 package/contents/ui/HwInfo.js:526
 msgid "Main memory"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:298 package/contents/ui/Hardware.js:295
+#: package/contents/ui/HardwareInfo.qml:303 package/contents/ui/Hardware.js:295
 msgid "Network"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:307
+#: package/contents/ui/HardwareInfo.qml:312
 msgid "Speed test"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:307
+#: package/contents/ui/HardwareInfo.qml:312
 msgid "Needs an NVIDIA graphics card with the NVIDIA driver"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:331
+#: package/contents/ui/HardwareInfo.qml:336
 msgid "Saving …"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:341
+#: package/contents/ui/HardwareInfo.qml:346
 msgid "Device"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:341
+#: package/contents/ui/HardwareInfo.qml:346
 msgid "Property"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:341
+#: package/contents/ui/HardwareInfo.qml:346
 msgid "Value"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:356
+#: package/contents/ui/HardwareInfo.qml:361
 msgid "Saved: %1"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:356
+#: package/contents/ui/HardwareInfo.qml:361
 msgid "Could not save the file"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:364
+#: package/contents/ui/HardwareInfo.qml:369
 msgid "Save hardware information"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:366
+#: package/contents/ui/HardwareInfo.qml:371
 msgid "Text file (*.txt)"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:366
+#: package/contents/ui/HardwareInfo.qml:371
 msgid "CSV table (*.csv)"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:440
+#: package/contents/ui/HardwareInfo.qml:445
 #: package/contents/ui/ScreenTest.qml:36
 msgid "Screen test"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:440
+#: package/contents/ui/HardwareInfo.qml:445
 msgid "Start test"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:445
+#: package/contents/ui/HardwareInfo.qml:450
 msgid "Screen test in full screen on this monitor: plain colours for pixel faults and uneven backlight, gradients for banding, a moving bar for ghosting and skipped frames."
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:446
+#: package/contents/ui/HardwareInfo.qml:451
 msgid "Contains bright full-screen colours and a moving bar – if you are sensitive to light, take care."
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:448
+#: package/contents/ui/HardwareInfo.qml:453
 msgid "Start test: reads, writes and copies large blocks of the main memory for about 15 seconds and measures how fast that goes. The computer may react slowly meanwhile."
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:450
+#: package/contents/ui/HardwareInfo.qml:455
 msgid "Start test: compresses text on one core, then on all cores, for about 15 seconds and watches the clock and the temperature meanwhile. The computer may react slowly meanwhile."
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:452
+#: package/contents/ui/HardwareInfo.qml:457
 msgid "Start test: measures the latency, download and upload to the internet for about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP address like any website – and depending on the line some hundred MB of data."
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:453
+#: package/contents/ui/HardwareInfo.qml:458
 msgid "Start test: copies data between main memory and the card and within its video memory for about 15 seconds and measures how fast that goes."
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:608
-#: package/contents/ui/HardwareInfo.qml:1110
+#: package/contents/ui/HardwareInfo.qml:631
+#: package/contents/ui/HardwareInfo.qml:1138
 msgid "Copied"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:608 package/contents/ui/HwInfo.js:242
+#: package/contents/ui/HardwareInfo.qml:631 package/contents/ui/HwInfo.js:242
 msgid "Copy"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:611
+#: package/contents/ui/HardwareInfo.qml:634
 msgid "Copy the information to the clipboard"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:636
+#: package/contents/ui/HardwareInfo.qml:659
 msgid "Mark equal values"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:642
+#: package/contents/ui/HardwareInfo.qml:665
 msgid "Only differences"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:649
+#: package/contents/ui/HardwareInfo.qml:672
 msgid "List"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:656
+#: package/contents/ui/HardwareInfo.qml:679
 msgid "Comparison table"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:661
+#: package/contents/ui/HardwareInfo.qml:684
 msgid "Graphics cards or monitors side by side, one column each"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:980
+#: package/contents/ui/HardwareInfo.qml:1003
 msgid "No differences"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:980
+#: package/contents/ui/HardwareInfo.qml:1003
 msgid "No information found"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1010
+#: package/contents/ui/HardwareInfo.qml:1033
 msgid "Screen test on %1: %2"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1011
-#: package/contents/ui/ScreenTest.qml:650
+#: package/contents/ui/HardwareInfo.qml:1034
+#: package/contents/ui/ScreenTest.qml:655
 msgid "Screen test on %1"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1049
-#: package/contents/ui/ScreenTest.qml:661
-msgid "All test pictures"
-msgstr ""
-
-#: package/contents/ui/HardwareInfo.qml:1054
-#: package/contents/ui/ScreenTest.qml:662
-msgid "Without patterns and motion"
-msgstr ""
-
-#: package/contents/ui/HardwareInfo.qml:1060
+#: package/contents/ui/HardwareInfo.qml:1056
 msgid "Restart measuring"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1066
+#: package/contents/ui/HardwareInfo.qml:1083
+#: package/contents/ui/ScreenTest.qml:666
+msgid "All test pictures"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:1088
+#: package/contents/ui/ScreenTest.qml:667
+msgid "Without patterns and motion"
+msgstr ""
+
+#: package/contents/ui/HardwareInfo.qml:1094
 #: package/contents/ui/SetupWizard.qml:389
 msgid "Back"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1073
+#: package/contents/ui/HardwareInfo.qml:1101
 #: package/contents/ui/SetupWizard.qml:397
 msgid "Next"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1079
+#: package/contents/ui/HardwareInfo.qml:1107
 msgid "End"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1092
+#: package/contents/ui/HardwareInfo.qml:1120
 msgid "Each test takes about 15 seconds and starts with the speedometer next to its name. The network facts are read when the tab opens; the internet test talks to speed.cloudflare.com only on request."
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1093
+#: package/contents/ui/HardwareInfo.qml:1121
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1094
+#: package/contents/ui/HardwareInfo.qml:1122
 msgid "Kept up to date while the window is open – without serial numbers."
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1101
+#: package/contents/ui/HardwareInfo.qml:1129
 msgid "Save as …"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1104
+#: package/contents/ui/HardwareInfo.qml:1132
 msgid "hardware-information"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1110
+#: package/contents/ui/HardwareInfo.qml:1138
 msgid "Copy all"
 msgstr ""
 
-#: package/contents/ui/HardwareInfo.qml:1118
+#: package/contents/ui/HardwareInfo.qml:1146
 msgid "Close"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:417
-#: package/contents/ui/Hardware.js:418
+#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:429
+#: package/contents/ui/Hardware.js:430
 msgid "Fan %1"
 msgstr ""
 
@@ -1923,144 +1936,152 @@ msgstr ""
 msgid "Download and upload"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:297
+#: package/contents/ui/Hardware.js:296
+msgid "Temporary files & cache"
+msgstr ""
+
+#: package/contents/ui/Hardware.js:296
+msgid "How full /tmp is, size of ~/.cache"
+msgstr ""
+
+#: package/contents/ui/Hardware.js:298
 msgid "GPU comparison"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:297
+#: package/contents/ui/Hardware.js:298
 msgid "Temperature, load, power and VRAM of all cards in shared tiles"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:334
+#: package/contents/ui/Hardware.js:346
 msgid "Mainboard battery"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:527
+#: package/contents/ui/Hardware.js:364 package/contents/ui/HwInfo.js:527
 msgid "Mainboard"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:543
+#: package/contents/ui/Hardware.js:366 package/contents/ui/HwInfo.js:543
 msgid "SSD"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:355
+#: package/contents/ui/Hardware.js:367
 msgid "Chipset / ACPI"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:356
+#: package/contents/ui/Hardware.js:368
 msgid "Memory module"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:357
+#: package/contents/ui/Hardware.js:369
 msgid "Hard disk"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:358 package/contents/ui/HwInfo.js:301
+#: package/contents/ui/Hardware.js:370 package/contents/ui/HwInfo.js:301
 msgid "Wi-Fi"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:359
+#: package/contents/ui/Hardware.js:371
 msgid "Power supply"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:396
+#: package/contents/ui/Hardware.js:408
 msgid "Voltage %1"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:417 package/contents/ui/NvidiaKeys.js:72
+#: package/contents/ui/Hardware.js:429 package/contents/ui/NvidiaKeys.js:72
 #: package/contents/ui/Reader.qml:80
 msgid "RPM"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:424
+#: package/contents/ui/Hardware.js:436
 msgid "Voltages"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:425
+#: package/contents/ui/Hardware.js:437
 msgid "Temperatures"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:426
+#: package/contents/ui/Hardware.js:438
 msgid "Fans"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:485
+#: package/contents/ui/Hardware.js:497
 msgid "GPU hotspot"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:507 package/contents/ui/Hardware.js:524
-#: package/contents/ui/Hardware.js:541
+#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:536
+#: package/contents/ui/Hardware.js:553
 msgid "GPU fan"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:511
+#: package/contents/ui/Hardware.js:523
 msgid "GPU fan speed"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:514
+#: package/contents/ui/Hardware.js:526
 msgid "GPU fan %1"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:517 package/contents/ui/Hardware.js:527
-#: package/contents/ui/Hardware.js:530 package/contents/ui/Hardware.js:542
+#: package/contents/ui/Hardware.js:529 package/contents/ui/Hardware.js:539
+#: package/contents/ui/Hardware.js:542 package/contents/ui/Hardware.js:554
 #: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:518 package/contents/ui/Hardware.js:528
+#: package/contents/ui/Hardware.js:530 package/contents/ui/Hardware.js:540
 #: package/contents/ui/NvidiaKeys.js:36
 msgid "Memory clock"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:519
+#: package/contents/ui/Hardware.js:531
 msgid "Video encoding"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:520
+#: package/contents/ui/Hardware.js:532
 msgid "Video decoding"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:522
+#: package/contents/ui/Hardware.js:534
 msgid "Performance level"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:531 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:543 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "3D load"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:532 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:544 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "Video load"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:533 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:545 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:85
 msgid "Graphics memory"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:548
+#: package/contents/ui/Hardware.js:560
 msgid "PCIe received"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:549
+#: package/contents/ui/Hardware.js:561
 msgid "PCIe sent"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:551
+#: package/contents/ui/Hardware.js:563
 msgid "Graphics card · PCIe"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:569
+#: package/contents/ui/Hardware.js:581
 msgid "Disk used"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:574
+#: package/contents/ui/Hardware.js:586
 msgid "Case temperature"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:582 package/contents/ui/HwInfo.js:333
+#: package/contents/ui/Hardware.js:594 package/contents/ui/HwInfo.js:333
 msgid "Upload"
 msgstr ""
 
@@ -2983,180 +3004,180 @@ msgstr ""
 msgid "Restore default"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:62
+#: package/contents/ui/ScreenTest.qml:66
 msgid "Bright areas, fine patterns and motion – if you are sensitive to light, end the test with Esc at any time."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:63
+#: package/contents/ui/ScreenTest.qml:67
 msgid "The test shows bright full-screen colours, fine striped patterns and a moving bar. In people with photosensitive epilepsy, high-contrast stripes in particular can trigger seizures. Esc ends the test at any time."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:66
+#: package/contents/ui/ScreenTest.qml:70
 msgid "Black"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:67
+#: package/contents/ui/ScreenTest.qml:71
 msgid "Pixels that stay lit show here, and light seeping in at the edges (backlight bleeding). Best in a dark room."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:68
+#: package/contents/ui/ScreenTest.qml:72
 msgid "White"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:69
+#: package/contents/ui/ScreenTest.qml:73
 msgid "Pixels that stay dark show here, and uneven brightness."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:70
+#: package/contents/ui/ScreenTest.qml:74
 msgid "Red"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:71 package/contents/ui/ScreenTest.qml:73
-#: package/contents/ui/ScreenTest.qml:75
+#: package/contents/ui/ScreenTest.qml:75 package/contents/ui/ScreenTest.qml:77
+#: package/contents/ui/ScreenTest.qml:79
 msgid "Each colour shows pixels whose red, green or blue part is stuck."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:72
+#: package/contents/ui/ScreenTest.qml:76
 msgid "Green"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:74
+#: package/contents/ui/ScreenTest.qml:78
 msgid "Blue"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:76
+#: package/contents/ui/ScreenTest.qml:80
 msgid "Grey"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:77
+#: package/contents/ui/ScreenTest.qml:81
 msgid "Clouds, bands or a colour tint show best on grey."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:78
+#: package/contents/ui/ScreenTest.qml:82
 msgid "Gradients"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:79
+#: package/contents/ui/ScreenTest.qml:83
 msgid "The transitions should be smooth. Visible steps (banding) are normal with 6 bits per colour, rare with 8 or 10."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:80
+#: package/contents/ui/ScreenTest.qml:84
 msgid "Black level"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:81
+#: package/contents/ui/ScreenTest.qml:85
 msgid "As many fields as possible should stand out from the black. If the first ones vanish, brightness or black level is set too low."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:82
+#: package/contents/ui/ScreenTest.qml:86
 msgid "White level"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:83
+#: package/contents/ui/ScreenTest.qml:87
 msgid "As many fields as possible should stand out from the white. If the first ones vanish, contrast is set too high."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:84
+#: package/contents/ui/ScreenTest.qml:88
 msgid "Test card"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:85
+#: package/contents/ui/ScreenTest.qml:89
 msgid "The circle should be round and the squares equal, the frame at the edge fully visible. Colour bars and grey steps show colour and gradation."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:86
+#: package/contents/ui/ScreenTest.qml:90
 msgid "The circle should be round and the squares equal, the frame at the edge fully visible. Colour bars, grey steps and fine lines show colour, gradation and sharpness."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:87
+#: package/contents/ui/ScreenTest.qml:91
 msgid "Text"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:88
+#: package/contents/ui/ScreenTest.qml:92
 msgid "Small text should be sharp and even across the whole screen, in the corners too. Coloured fringes come from font smoothing, blur from scaling."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:89
+#: package/contents/ui/ScreenTest.qml:93
 msgid "Line patterns"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:90
+#: package/contents/ui/ScreenTest.qml:94
 msgid "Lines one and two pixels wide, a checkerboard and hatching: each field should look even and sharp, without flicker or moiré. Blurred patterns mean the picture is scaled, e.g. when the native resolution is not set."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:91
+#: package/contents/ui/ScreenTest.qml:95
 msgid "Motion"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:92
+#: package/contents/ui/ScreenTest.qml:96
 msgid "The edges of the moving bar should stay sharp – a trail behind it is ghosting."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:93
+#: package/contents/ui/ScreenTest.qml:97
 msgid "Fewer frames than the refresh rate usually mean that Plasma draws the window more slowly – not a fault of the monitor."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:94
+#: package/contents/ui/ScreenTest.qml:98
 msgid "R restarts the measuring, e.g. to count the missed frames over a minute."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:95
+#: package/contents/ui/ScreenTest.qml:99
 msgid "Speeds"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:96
+#: package/contents/ui/ScreenTest.qml:100
 msgid "Four bars at different speeds: from which speed on does a trail appear behind the bar?"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:97
+#: package/contents/ui/ScreenTest.qml:101
 msgid "Overdrive"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:98
+#: package/contents/ui/ScreenTest.qml:102
 msgid "The bar on different greys: a bright or dark fringe behind it (inverse ghosting) means the monitor's overdrive is set too strong – a lower setting in its menu helps."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:99
+#: package/contents/ui/ScreenTest.qml:103
 msgid "Moving text"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:100
+#: package/contents/ui/ScreenTest.qml:104
 msgid "Moving text should stay readable. Smeared or doubled letters come from slow pixels."
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:103
+#: package/contents/ui/ScreenTest.qml:107
 msgid "The quick brown fox jumps over the lazy dog. 0123456789"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:106
+#: package/contents/ui/ScreenTest.qml:110
 msgid "Warning"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:108
+#: package/contents/ui/ScreenTest.qml:112
 msgid "Refresh rate: %1 Hz"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:108
+#: package/contents/ui/ScreenTest.qml:112
 msgid "Refresh rate: unknown"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:109
+#: package/contents/ui/ScreenTest.qml:113
 msgid "Frames per second: %1"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:110
+#: package/contents/ui/ScreenTest.qml:114
 msgid "Frames missed: %1"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:111
+#: package/contents/ui/ScreenTest.qml:115
 msgid "Measuring time: %1"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:522
+#: package/contents/ui/ScreenTest.qml:527
 msgid "%1 pixels per second"
 msgstr ""
 
-#: package/contents/ui/ScreenTest.qml:616
+#: package/contents/ui/ScreenTest.qml:621
 msgid "Click, Space or → next · right click or ← back · Esc ends"
 msgstr ""
 
