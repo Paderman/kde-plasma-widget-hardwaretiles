@@ -1104,7 +1104,7 @@ Item {
     // graphics cards (as named in the widget) and the system
     readonly property var infoDevices: Hardware.supportedGpus(root.hardware.hw).map(g => {
         const s = root.shownGpus.find(x => x.addr === g.addr);
-        return { key: g.addr, title: s ? s.tag : Hardware.gpuTag(g) };
+        return { key: g.addr, title: s ? s.tag : Hardware.gpuTag(g), name: g.name || "" };
     }).concat([{ key: "monitors", title: i18n("Monitors") }, { key: "system", title: i18n("System") }])
     HardwareInfo {
         id: hwInfo

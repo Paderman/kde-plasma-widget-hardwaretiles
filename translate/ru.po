@@ -550,7 +550,7 @@ msgstr "Подсветка перемещённой плитки:"
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/HwInfo.js:341 package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:394 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "Выкл."
 
@@ -2043,7 +2043,7 @@ msgstr "Изменить в настройках …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:313 package/contents/ui/HwInfo.js:399
+#: package/contents/ui/HardwareInfo.qml:327 package/contents/ui/HwInfo.js:452
 #: package/contents/ui/main.qml:662
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -2091,134 +2091,179 @@ msgid "Click for all details of the card"
 msgstr "Нажмите, чтобы увидеть все сведения о карте"
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:313
-#: package/contents/ui/HardwareInfo.qml:402
+#: package/contents/ui/HardwareInfo.qml:327
+#: package/contents/ui/HardwareInfo.qml:477
 msgid "Hardware information"
 msgstr "Сведения об оборудовании"
 
-#: package/contents/ui/HardwareInfo.qml:43
+#: package/contents/ui/HardwareInfo.qml:49
+#: package/contents/ui/HardwareInfo.qml:291
 msgid "Graphics cards"
 msgstr "Видеокарты"
 
-#: package/contents/ui/HardwareInfo.qml:44
+#: package/contents/ui/HardwareInfo.qml:50
 msgid "Tests"
 msgstr "Тесты"
 
-#: package/contents/ui/HardwareInfo.qml:112
+#: package/contents/ui/HardwareInfo.qml:119
+msgid ""
+"Testing the main memory – about 15 seconds. The computer may react slowly "
+"meanwhile."
+msgstr ""
+"Тестирование оперативной памяти – около 15 секунд. В это время компьютер "
+"может реагировать медленнее."
+
+#: package/contents/ui/HardwareInfo.qml:120
 msgid "Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile."
 msgstr ""
 "Тестирование %1 – около 15 секунд. Тем временем плитки PCIe показывают "
 "данные."
 
-#: package/contents/ui/HardwareInfo.qml:278
+#: package/contents/ui/HardwareInfo.qml:283 package/contents/ui/HwInfo.js:428
+msgid "Main memory"
+msgstr "Оперативная память"
+
+#: package/contents/ui/HardwareInfo.qml:292
 msgid "Speed test"
 msgstr "Тест скорости"
 
-#: package/contents/ui/HardwareInfo.qml:278
+#: package/contents/ui/HardwareInfo.qml:292
 msgid "Needs an NVIDIA graphics card with the NVIDIA driver"
 msgstr "Нужна видеокарта NVIDIA с драйвером NVIDIA"
 
-#: package/contents/ui/HardwareInfo.qml:302
+#: package/contents/ui/HardwareInfo.qml:316
 msgid "Saving …"
 msgstr "Сохранение …"
 
-#: package/contents/ui/HardwareInfo.qml:312
+#: package/contents/ui/HardwareInfo.qml:326
 msgid "Device"
 msgstr "Устройство"
 
-#: package/contents/ui/HardwareInfo.qml:312
+#: package/contents/ui/HardwareInfo.qml:326
 msgid "Property"
 msgstr "Параметр"
 
-#: package/contents/ui/HardwareInfo.qml:312
+#: package/contents/ui/HardwareInfo.qml:326
 msgid "Value"
 msgstr "Значение"
 
-#: package/contents/ui/HardwareInfo.qml:327
+#: package/contents/ui/HardwareInfo.qml:341
 msgid "Saved: %1"
 msgstr "Сохранено: %1"
 
-#: package/contents/ui/HardwareInfo.qml:327
+#: package/contents/ui/HardwareInfo.qml:341
 msgid "Could not save the file"
 msgstr "Не удалось сохранить файл"
 
-#: package/contents/ui/HardwareInfo.qml:335
+#: package/contents/ui/HardwareInfo.qml:349
 msgid "Save hardware information"
 msgstr "Сохранить сведения об оборудовании"
 
-#: package/contents/ui/HardwareInfo.qml:337
+#: package/contents/ui/HardwareInfo.qml:351
 msgid "Text file (*.txt)"
 msgstr "Текстовый файл (*.txt)"
 
-#: package/contents/ui/HardwareInfo.qml:337
+#: package/contents/ui/HardwareInfo.qml:351
 msgid "CSV table (*.csv)"
 msgstr "Таблица CSV (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:381
+#: package/contents/ui/HardwareInfo.qml:414
 msgid "Start test"
 msgstr "Запустить тест"
 
-#: package/contents/ui/HardwareInfo.qml:407
-msgid "Mark equal values"
-msgstr "Выделять одинаковые значения"
-
-#: package/contents/ui/HardwareInfo.qml:413
-msgid "Only differences"
-msgstr "Только различия"
+#: package/contents/ui/HardwareInfo.qml:419
+msgid ""
+"Start test: reads, writes and copies large blocks of the main memory for "
+"about 15 seconds and measures how fast that goes. The computer may react "
+"slowly meanwhile."
+msgstr ""
+"Запустить тест: около 15 секунд читает, записывает и копирует большие блоки "
+"оперативной памяти и измеряет скорость. В это время компьютер может "
+"реагировать медленнее."
 
 #: package/contents/ui/HardwareInfo.qml:420
-msgid "List"
-msgstr "Список"
-
-#: package/contents/ui/HardwareInfo.qml:427
-msgid "Comparison table"
-msgstr "Таблица сравнения"
-
-#: package/contents/ui/HardwareInfo.qml:432
-msgid "Graphics cards or monitors side by side, one column each"
-msgstr "Видеокарты или мониторы рядом, по столбцу на каждый"
-
-#: package/contents/ui/HardwareInfo.qml:710
-msgid "No differences"
-msgstr "Различий нет"
-
-#: package/contents/ui/HardwareInfo.qml:710
-msgid "No information found"
-msgstr "Сведения не найдены"
-
-#: package/contents/ui/HardwareInfo.qml:720
 msgid ""
-"Copies data between main memory and the graphics card and within its video "
-"memory for about 15 seconds per card and measures how fast that goes. The "
-"card is busy meanwhile – the PCIe tiles show the data."
+"Start test: copies data between main memory and the card and within its "
+"video memory for about 15 seconds and measures how fast that goes."
 msgstr ""
-"Около 15 секунд на каждую карту копирует данные между оперативной памятью и "
-"видеокартой, а также внутри её видеопамяти, и измеряет скорость. Карта в это"
-" время занята – плитки PCIe показывают данные."
+"Запустить тест: около 15 секунд копирует данные между оперативной памятью и "
+"картой, а также внутри её видеопамяти, и измеряет скорость."
 
-#: package/contents/ui/HardwareInfo.qml:721
-msgid "Read from the system when the window opens – without serial numbers."
-msgstr "Считано из системы при открытии окна – без серийных номеров."
-
-#: package/contents/ui/HardwareInfo.qml:722
-msgid "Kept up to date while the window is open – without serial numbers."
-msgstr "Обновляется, пока окно открыто, – без серийных номеров."
-
-#: package/contents/ui/HardwareInfo.qml:729
-msgid "Save as …"
-msgstr "Сохранить как …"
-
-#: package/contents/ui/HardwareInfo.qml:732
-msgid "hardware-information"
-msgstr "svedeniya-ob-oborudovanii"
-
-#: package/contents/ui/HardwareInfo.qml:738
+#: package/contents/ui/HardwareInfo.qml:454
+#: package/contents/ui/HardwareInfo.qml:832
 msgid "Copied"
 msgstr "Скопировано"
 
-#: package/contents/ui/HardwareInfo.qml:738
+#: package/contents/ui/HardwareInfo.qml:454 package/contents/ui/HwInfo.js:238
 msgid "Copy"
 msgstr "Копировать"
+
+#: package/contents/ui/HardwareInfo.qml:457
+msgid "Copy the information to the clipboard"
+msgstr "Копировать сведения в буфер обмена"
+
+#: package/contents/ui/HardwareInfo.qml:482
+msgid "Mark equal values"
+msgstr "Выделять одинаковые значения"
+
+#: package/contents/ui/HardwareInfo.qml:488
+msgid "Only differences"
+msgstr "Только различия"
+
+#: package/contents/ui/HardwareInfo.qml:495
+msgid "List"
+msgstr "Список"
+
+#: package/contents/ui/HardwareInfo.qml:502
+msgid "Comparison table"
+msgstr "Таблица сравнения"
+
+#: package/contents/ui/HardwareInfo.qml:507
+msgid "Graphics cards or monitors side by side, one column each"
+msgstr "Видеокарты или мониторы рядом, по столбцу на каждый"
+
+#: package/contents/ui/HardwareInfo.qml:804
+msgid "No differences"
+msgstr "Различий нет"
+
+#: package/contents/ui/HardwareInfo.qml:804
+msgid "No information found"
+msgstr "Сведения не найдены"
+
+#: package/contents/ui/HardwareInfo.qml:814
+msgid ""
+"Each test takes about 15 seconds. Main memory: reads, writes and copies with"
+" all processor threads. Graphics card: copies data between main memory and "
+"the card and within its video memory – the PCIe tiles show the data."
+msgstr ""
+"Каждый тест длится около 15 секунд. Оперативная память: чтение, запись и "
+"копирование всеми потоками процессора. Видеокарта: копирует данные между "
+"оперативной памятью и картой, а также внутри её видеопамяти, – плитки PCIe "
+"показывают данные."
+
+#: package/contents/ui/HardwareInfo.qml:815
+msgid "Read from the system when the window opens – without serial numbers."
+msgstr "Считано из системы при открытии окна – без серийных номеров."
+
+#: package/contents/ui/HardwareInfo.qml:816
+msgid "Kept up to date while the window is open – without serial numbers."
+msgstr "Обновляется, пока окно открыто, – без серийных номеров."
+
+#: package/contents/ui/HardwareInfo.qml:823
+msgid "Save as …"
+msgstr "Сохранить как …"
+
+#: package/contents/ui/HardwareInfo.qml:826
+msgid "hardware-information"
+msgstr "svedeniya-ob-oborudovanii"
+
+#: package/contents/ui/HardwareInfo.qml:832
+msgid "Copy all"
+msgstr "Копировать всё"
+
+#: package/contents/ui/HardwareInfo.qml:840
+msgid "Close"
+msgstr "Закрыть"
 
 #: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:417
 #: package/contents/ui/Hardware.js:418
@@ -2274,7 +2319,7 @@ msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "Вентиляторы и кривая, частоты, троттлинг, кодирование видео …"
 
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:353
-#: package/contents/ui/HwInfo.js:368
+#: package/contents/ui/HwInfo.js:421
 msgid "Processor"
 msgstr "Процессор"
 
@@ -2331,11 +2376,11 @@ msgstr "Температура, загрузка, потребление и VRAM
 msgid "Mainboard battery"
 msgstr "Батарейка материнской платы"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:376
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:429
 msgid "Mainboard"
 msgstr "Материнская плата"
 
-#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:392
+#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:445
 msgid "SSD"
 msgstr "SSD"
 
@@ -2460,7 +2505,7 @@ msgstr "Температура корпуса"
 msgid "Upload"
 msgstr "Отдача"
 
-#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:293
+#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:346
 msgid "Model"
 msgstr "Модель"
 
@@ -2600,7 +2645,7 @@ msgstr ""
 msgid "Resizable BAR"
 msgstr "Resizable BAR"
 
-#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:341
+#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:394
 #: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr "Вкл."
@@ -2629,77 +2674,128 @@ msgstr "подключён"
 msgid "Free outputs"
 msgstr "Свободные выходы"
 
-#: package/contents/ui/HwInfo.js:159 package/contents/ui/HwInfo.js:164
+#: package/contents/ui/HwInfo.js:158 package/contents/ui/HwInfo.js:163
+#: package/contents/ui/HwInfo.js:213 package/contents/ui/HwInfo.js:216
 msgid "Result"
 msgstr "Результат"
 
-#: package/contents/ui/HwInfo.js:159
+#: package/contents/ui/HwInfo.js:158 package/contents/ui/HwInfo.js:213
 msgid "Not measured yet"
 msgstr "Ещё не измерено"
 
-#: package/contents/ui/HwInfo.js:164
+#: package/contents/ui/HwInfo.js:163
 msgid ""
 "Not possible: the CUDA library of the NVIDIA driver (libcuda) is missing"
 msgstr "Невозможно: отсутствует библиотека CUDA драйвера NVIDIA (libcuda)"
 
-#: package/contents/ui/HwInfo.js:165
+#: package/contents/ui/HwInfo.js:164 package/contents/ui/HwInfo.js:216
 msgid "Not possible: not enough free memory"
 msgstr "Невозможно: недостаточно свободной памяти"
 
-#: package/contents/ui/HwInfo.js:166
+#: package/contents/ui/HwInfo.js:165
 msgid "Not possible with this card"
 msgstr "Невозможно с этой картой"
 
-#: package/contents/ui/HwInfo.js:170
+#: package/contents/ui/HwInfo.js:169
 msgid "PCIe link allows"
 msgstr "Шина PCIe позволяет"
 
-#: package/contents/ui/HwInfo.js:170
+#: package/contents/ui/HwInfo.js:169
 msgid "%1 per direction (Gen %2 ×%3)"
 msgstr "%1 в каждую сторону (Gen %2 ×%3)"
 
-#: package/contents/ui/HwInfo.js:176
+#: package/contents/ui/HwInfo.js:175
 #, no-javascript-format
 msgid "%1 % of the link"
 msgstr "%1 % шины"
 
-#: package/contents/ui/HwInfo.js:179
-msgid "before: %1"
-msgstr "ранее: %1"
-
-#: package/contents/ui/HwInfo.js:181
-msgid "Measuring …"
-msgstr "Измерение …"
-
-#: package/contents/ui/HwInfo.js:182
-msgid "Waiting"
-msgstr "Ожидает"
-
-#: package/contents/ui/HwInfo.js:184
+#: package/contents/ui/HwInfo.js:178
 msgid "Main memory → card"
 msgstr "Оперативная память → карта"
 
-#: package/contents/ui/HwInfo.js:185
+#: package/contents/ui/HwInfo.js:179
 msgid "Card → main memory"
 msgstr "Карта → оперативная память"
 
-#: package/contents/ui/HwInfo.js:186
+#: package/contents/ui/HwInfo.js:180
 msgid "Both directions at once"
 msgstr "Оба направления сразу"
 
-#: package/contents/ui/HwInfo.js:186
+#: package/contents/ui/HwInfo.js:180
 msgid "each %1"
 msgstr "по %1"
 
-#: package/contents/ui/HwInfo.js:187
+#: package/contents/ui/HwInfo.js:181
 msgid "Copy within the video memory"
 msgstr "Копирование в видеопамяти"
 
-#: package/contents/ui/HwInfo.js:187
+#: package/contents/ui/HwInfo.js:181
 msgid "%1 (read + write)"
 msgstr "%1 (чтение + запись)"
 
-#: package/contents/ui/HwInfo.js:194
+#: package/contents/ui/HwInfo.js:198
+msgid "before: %1"
+msgstr "ранее: %1"
+
+#: package/contents/ui/HwInfo.js:200
+msgid "Measuring …"
+msgstr "Измерение …"
+
+#: package/contents/ui/HwInfo.js:201
+msgid "Waiting"
+msgstr "Ожидает"
+
+#: package/contents/ui/HwInfo.js:216
+msgid "Not possible"
+msgstr "Невозможно"
+
+#: package/contents/ui/HwInfo.js:223
+msgid "Theoretical maximum"
+msgstr "Теоретический максимум"
+
+#: package/contents/ui/HwInfo.js:223
+msgid "%1 (%2, one channel)"
+msgstr "%1 (%2, один канал)"
+
+#: package/contents/ui/HwInfo.js:224
+msgid "%1 (%2, %3 channels)"
+msgstr "%1 (%2, каналов: %3)"
+
+#: package/contents/ui/HwInfo.js:226
+#, no-javascript-format
+msgid "in practice 65–80 % of it are usual"
+msgstr "на практике обычно 65–80 % от него"
+
+#: package/contents/ui/HwInfo.js:232
+#, no-javascript-format
+msgid "%1 % of the maximum"
+msgstr "%1 % от максимума"
+
+#: package/contents/ui/HwInfo.js:236
+msgid "Read"
+msgstr "Чтение"
+
+#: package/contents/ui/HwInfo.js:237
+msgid "Write"
+msgstr "Запись"
+
+#: package/contents/ui/HwInfo.js:238
+msgid "read + write"
+msgstr "чтение + запись"
+
+#: package/contents/ui/HwInfo.js:240
+msgid "Memory errors"
+msgstr "Ошибки памяти"
+
+#: package/contents/ui/HwInfo.js:240
+msgid ""
+"This test only measures the speed. Errors are found only by a test that has "
+"the memory for itself, e.g. memtest86+ from the boot menu."
+msgstr ""
+"Этот тест измеряет только скорость. Ошибки находит лишь тест, которому вся "
+"память доступна единолично, например memtest86+ из меню загрузки."
+
+#: package/contents/ui/HwInfo.js:247
 msgid ""
 "The card itself does not offer a larger window – a newer graphics BIOS from "
 "the card maker may add Resizable BAR."
@@ -2707,11 +2803,11 @@ msgstr ""
 "Сама карта не поддерживает окно большего размера – новый BIOS видеокарты от "
 "производителя может добавить Resizable BAR."
 
-#: package/contents/ui/HwInfo.js:195
+#: package/contents/ui/HwInfo.js:248
 msgid "The card can use up to %1."
 msgstr "Карта может использовать до %1."
 
-#: package/contents/ui/HwInfo.js:198
+#: package/contents/ui/HwInfo.js:251
 msgid ""
 "Many mainboards have these options twice: a switch in the simple view and "
 "the single options in a submenu (often Advanced → PCI Subsystem Settings). "
@@ -2721,7 +2817,7 @@ msgstr ""
 "простом режиме и отдельные параметры в подменю (часто Advanced → PCI "
 "Subsystem Settings). Оба должны это разрешать – «Auto» считается включённым."
 
-#: package/contents/ui/HwInfo.js:200
+#: package/contents/ui/HwInfo.js:253
 msgid ""
 "The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: "
 "switch off CSM in the mainboard BIOS and start the system in UEFI mode."
@@ -2730,7 +2826,7 @@ msgstr ""
 "UEFI: отключите CSM в BIOS материнской платы и загружайте систему в режиме "
 "UEFI."
 
-#: package/contents/ui/HwInfo.js:202
+#: package/contents/ui/HwInfo.js:255
 msgid ""
 "“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together "
 "with “Re-Size BAR Support”, and switch off CSM."
@@ -2738,7 +2834,7 @@ msgstr ""
 "«Above 4G Decoding» выключено. Включите его в BIOS материнской платы вместе "
 "с «Re-Size BAR Support» и отключите CSM."
 
-#: package/contents/ui/HwInfo.js:204
+#: package/contents/ui/HwInfo.js:257
 msgid ""
 "To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM "
 "off in the mainboard BIOS."
@@ -2746,7 +2842,7 @@ msgstr ""
 "Чтобы включить: в BIOS материнской платы включите «Above 4G Decoding» и «Re-"
 "Size BAR Support» и отключите CSM."
 
-#: package/contents/ui/HwInfo.js:205
+#: package/contents/ui/HwInfo.js:258
 msgid ""
 "“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is "
 "probably still enabled – Resizable BAR only works with CSM switched off (in "
@@ -2756,219 +2852,215 @@ msgstr ""
 "вероятно, ещё активен CSM – Resizable BAR работает только с отключённым CSM "
 "(в BIOS материнской платы, часто в разделе «Boot»)."
 
-#: package/contents/ui/HwInfo.js:285
+#: package/contents/ui/HwInfo.js:338
 msgid "%1 × %2 at %3 Hz"
 msgstr "%1 × %2 при %3 Гц"
 
-#: package/contents/ui/HwInfo.js:290
+#: package/contents/ui/HwInfo.js:343
 msgid "primary monitor"
 msgstr "основной монитор"
 
-#: package/contents/ui/HwInfo.js:292
+#: package/contents/ui/HwInfo.js:345
 msgid "Manufacturer"
 msgstr "Производитель"
 
-#: package/contents/ui/HwInfo.js:294
+#: package/contents/ui/HwInfo.js:347
 msgid "Connected to"
 msgstr "Подключён к"
 
-#: package/contents/ui/HwInfo.js:295
+#: package/contents/ui/HwInfo.js:348
 msgid "State"
 msgstr "Состояние"
 
-#: package/contents/ui/HwInfo.js:295
+#: package/contents/ui/HwInfo.js:348
 msgid "switched off"
 msgstr "выключен"
 
-#: package/contents/ui/HwInfo.js:307
+#: package/contents/ui/HwInfo.js:360
 msgid "Screen size"
 msgstr "Размер экрана"
 
-#: package/contents/ui/HwInfo.js:310
+#: package/contents/ui/HwInfo.js:363
 msgid "Pixel density"
 msgstr "Плотность пикселей"
 
-#: package/contents/ui/HwInfo.js:312
+#: package/contents/ui/HwInfo.js:365
 msgid "Resolution"
 msgstr "Разрешение"
 
-#: package/contents/ui/HwInfo.js:314
+#: package/contents/ui/HwInfo.js:367
 msgid "Native resolution"
 msgstr "Родное разрешение"
 
-#: package/contents/ui/HwInfo.js:321
+#: package/contents/ui/HwInfo.js:374
 msgid "Highest refresh rate"
 msgstr "Макс. частота обновления"
 
-#: package/contents/ui/HwInfo.js:328
+#: package/contents/ui/HwInfo.js:381
 msgid "above %1 Hz only at lower resolutions"
 msgstr "выше %1 Гц только при меньшем разрешении"
 
-#: package/contents/ui/HwInfo.js:329
+#: package/contents/ui/HwInfo.js:382
 msgid "Refresh rate range"
 msgstr "Диапазон частот обновления"
 
-#: package/contents/ui/HwInfo.js:331
+#: package/contents/ui/HwInfo.js:384
 msgid "Variable refresh rate"
 msgstr "Переменная частота обновления"
 
-#: package/contents/ui/HwInfo.js:333
+#: package/contents/ui/HwInfo.js:386
 msgid "digital"
 msgstr "цифровой"
 
-#: package/contents/ui/HwInfo.js:333
+#: package/contents/ui/HwInfo.js:386
 msgid "analogue"
 msgstr "аналоговый"
 
-#: package/contents/ui/HwInfo.js:335 package/contents/ui/HwInfo.js:352
+#: package/contents/ui/HwInfo.js:388 package/contents/ui/HwInfo.js:405
 msgid "%1 bits per colour"
 msgstr "%1 бит на цвет"
 
-#: package/contents/ui/HwInfo.js:336
+#: package/contents/ui/HwInfo.js:389
 msgid "Input"
 msgstr "Вход"
 
-#: package/contents/ui/HwInfo.js:338
+#: package/contents/ui/HwInfo.js:391
 msgid "Scale"
 msgstr "Масштаб"
 
-#: package/contents/ui/HwInfo.js:340
+#: package/contents/ui/HwInfo.js:393
 msgid "Rotation"
 msgstr "Поворот"
 
-#: package/contents/ui/HwInfo.js:340
+#: package/contents/ui/HwInfo.js:393
 msgid "%1°"
 msgstr "%1°"
 
-#: package/contents/ui/HwInfo.js:341
+#: package/contents/ui/HwInfo.js:394
 msgid "HDR"
 msgstr "HDR"
 
-#: package/contents/ui/HwInfo.js:341
+#: package/contents/ui/HwInfo.js:394
 msgid "wide colour gamut"
 msgstr "расширенный цветовой охват"
 
-#: package/contents/ui/HwInfo.js:345
+#: package/contents/ui/HwInfo.js:398
 msgid "up to %1 cd/m²"
 msgstr "до %1 кд/м²"
 
-#: package/contents/ui/HwInfo.js:346
+#: package/contents/ui/HwInfo.js:399
 msgid "darkest %1 cd/m²"
 msgstr "минимум %1 кд/м²"
 
-#: package/contents/ui/HwInfo.js:347
+#: package/contents/ui/HwInfo.js:400
 msgid "HDR capability"
 msgstr "Возможности HDR"
 
-#: package/contents/ui/HwInfo.js:349
+#: package/contents/ui/HwInfo.js:402
 msgid "Colour space"
 msgstr "Цветовое пространство"
 
-#: package/contents/ui/HwInfo.js:350
+#: package/contents/ui/HwInfo.js:403
 msgid "SDR brightness in HDR mode"
 msgstr "Яркость SDR в режиме HDR"
 
-#: package/contents/ui/HwInfo.js:350
+#: package/contents/ui/HwInfo.js:403
 msgid "%1 cd/m²"
 msgstr "%1 кд/м²"
 
-#: package/contents/ui/HwInfo.js:351
+#: package/contents/ui/HwInfo.js:404
 msgid "Brightness"
 msgstr "Яркость"
 
-#: package/contents/ui/HwInfo.js:352
+#: package/contents/ui/HwInfo.js:405
 msgid "Highest colour depth"
 msgstr "Макс. глубина цвета"
 
-#: package/contents/ui/HwInfo.js:353
+#: package/contents/ui/HwInfo.js:406
 msgid "RGB range"
 msgstr "Диапазон RGB"
 
-#: package/contents/ui/HwInfo.js:353
+#: package/contents/ui/HwInfo.js:406
 msgid "automatic"
 msgstr "автоматически"
 
-#: package/contents/ui/HwInfo.js:353
+#: package/contents/ui/HwInfo.js:406
 msgid "full"
 msgstr "полный"
 
-#: package/contents/ui/HwInfo.js:353
+#: package/contents/ui/HwInfo.js:406
 msgid "limited"
 msgstr "ограниченный"
 
-#: package/contents/ui/HwInfo.js:354
+#: package/contents/ui/HwInfo.js:407
 msgid "Colour profile"
 msgstr "Цветовой профиль"
 
-#: package/contents/ui/HwInfo.js:355
+#: package/contents/ui/HwInfo.js:408
 msgid "Gamma"
 msgstr "Гамма"
 
-#: package/contents/ui/HwInfo.js:358
+#: package/contents/ui/HwInfo.js:411
 msgid "Manufactured"
 msgstr "Изготовлен"
 
-#: package/contents/ui/HwInfo.js:358
+#: package/contents/ui/HwInfo.js:411
 msgid "week %1 of %2"
 msgstr "неделя %1 %2 г."
 
-#: package/contents/ui/HwInfo.js:371
+#: package/contents/ui/HwInfo.js:424
 msgid "Cores"
 msgstr "Ядра"
 
-#: package/contents/ui/HwInfo.js:371
+#: package/contents/ui/HwInfo.js:424
 msgid "%1 cores, %2 threads"
 msgstr "%1 ядер, %2 потоков"
 
-#: package/contents/ui/HwInfo.js:373
+#: package/contents/ui/HwInfo.js:426
 msgid "Highest processor clock"
 msgstr "Макс. частота процессора"
 
-#: package/contents/ui/HwInfo.js:374
+#: package/contents/ui/HwInfo.js:427
 msgid "Microcode"
 msgstr "Микрокод"
 
-#: package/contents/ui/HwInfo.js:375
-msgid "Main memory"
-msgstr "Оперативная память"
-
-#: package/contents/ui/HwInfo.js:382
+#: package/contents/ui/HwInfo.js:435
 msgid "BIOS"
 msgstr "BIOS"
 
-#: package/contents/ui/HwInfo.js:382
+#: package/contents/ui/HwInfo.js:435
 msgid "from %1"
 msgstr "от %1"
 
-#: package/contents/ui/HwInfo.js:387 package/contents/ui/HwInfo.js:393
+#: package/contents/ui/HwInfo.js:440 package/contents/ui/HwInfo.js:446
 msgid "firmware %1"
 msgstr "прошивка %1"
 
-#: package/contents/ui/HwInfo.js:388
+#: package/contents/ui/HwInfo.js:441
 msgid "drive can do %1"
 msgstr "накопитель поддерживает %1"
 
-#: package/contents/ui/HwInfo.js:389
+#: package/contents/ui/HwInfo.js:442
 msgid "NVMe drive"
 msgstr "Накопитель NVMe"
 
-#: package/contents/ui/HwInfo.js:392
+#: package/contents/ui/HwInfo.js:445
 msgid "hard disk"
 msgstr "жёсткий диск"
 
-#: package/contents/ui/HwInfo.js:394
+#: package/contents/ui/HwInfo.js:447
 msgid "SATA drive"
 msgstr "Накопитель SATA"
 
-#: package/contents/ui/HwInfo.js:396
+#: package/contents/ui/HwInfo.js:449
 msgid "Operating system"
 msgstr "Операционная система"
 
-#: package/contents/ui/HwInfo.js:397
+#: package/contents/ui/HwInfo.js:450
 msgid "Linux kernel"
 msgstr "Ядро Linux"
 
-#: package/contents/ui/HwInfo.js:398
+#: package/contents/ui/HwInfo.js:451
 msgid "Plasma"
 msgstr "Plasma"
 

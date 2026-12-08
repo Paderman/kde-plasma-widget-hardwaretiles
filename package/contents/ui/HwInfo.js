@@ -151,8 +151,7 @@ function testRows(text, fmt, opts) {
     setup(fmt);
     opts = opts || {};
     var f = parse(text), b = parse(opts.before || ""), rows = [];
-    var waiting = opts.waiting || [];
-    function add(l, v) { if (v) rows.push({ label: l, value: v }); }
+    function add(l, v) { if (v) rows.push({ label: l, value: keepTogether(v) }); }
     function gbs(v) { v = (Number(v) || 0) / 1000; return _num(v, v >= 100 ? 0 : 1) + " GB/s"; }
     var busy = !!opts.running;
     if (!String(text || "").trim() && !busy) {
@@ -175,16 +174,70 @@ function testRows(text, fmt, opts) {
         // xgettext:no-javascript-format
         return gbs(v) + (top ? " (" + tr("%1 % of the link", _num(Math.round(v * 100 / top), 0)) + ")" : "");
     }
-    function row(k, label, show, showBefore) {
-        var was = one(b, k) ? " (" + tr("before: %1", showBefore(one(b, k))) + ")" : "";
-        if (one(f, k)) add(label, show(one(f, k)) + was);
-        else if (opts.running === k) add(label, tr("Measuring …") + was);
-        else if (waiting.indexOf(k) >= 0) add(label, tr("Waiting") + was);
-    }
+    var row = progressRow(f, b, opts, add);
     row("H2D", tr("Main memory → card"), rate, gbs);
     row("D2H", tr("Card → main memory"), rate, gbs);
     row("BIDI", tr("Both directions at once"), function (v) { return tr("each %1", rate(v)); }, function (v) { return tr("each %1", gbs(v)); });
     row("VRAM", tr("Copy within the video memory"), function (v) { return tr("%1 (read + write)", gbs(v)); }, gbs);
+    return rows;
+}
+
+// numbers stay with their unit and ranges stay whole when a line wraps:
+// "65–80 %", "35.6 GB/s", "Gen 3 ×16" (no-break space, word joiner after the dash)
+function keepTogether(v) {
+    return String(v).replace(/(\d) (%|GB\/s|MB\/s|×)/g, "$1\u00a0$2")
+                    .replace(/(\d)–(\d)/g, "$1–\u2060$2")
+                    .replace(/(Gen) (\d)/g, "$1\u00a0$2");
+}
+
+// one row of a test while a run goes on: the result, measuring or waiting,
+// followed by the value of the run before in brackets
+function progressRow(f, b, opts, add) {
+    var waiting = opts.waiting || [];
+    return function (k, label, show, showBefore) {
+        var was = one(b, k) ? " (" + tr("before: %1", showBefore(one(b, k))) + ")" : "";
+        if (one(f, k)) add(label, show(one(f, k)) + was);
+        else if (opts.running === k) add(label, tr("Measuring …") + was);
+        else if (waiting.indexOf(k) >= 0) add(label, tr("Waiting") + was);
+    };
+}
+
+// ---- the "Tests" tab: results of ram-speedtest.py (rates in MB/s), opts as
+// for testRows. Always ends with where to look for memory errors.
+function ramRows(text, fmt, opts) {
+    setup(fmt);
+    opts = opts || {};
+    var f = parse(text), b = parse(opts.before || ""), rows = [];
+    function add(l, v) { if (v) rows.push({ label: l, value: keepTogether(v) }); }
+    function gbs(v) { v = (Number(v) || 0) / 1000; return _num(v, v >= 100 ? 0 : 1) + " GB/s"; }
+    if (!String(text || "").trim() && !opts.running) add(tr("Result"), tr("Not measured yet"));
+    else {
+        if (one(f, "ERR"))
+            add(tr("Result"), one(f, "ERR") === "nomemory" ? tr("Not possible: not enough free memory") : tr("Not possible"));
+        var lim = one(f, "LIMIT") ? f : b;
+        var top = Number(one(lim, "LIMIT")) || 0;
+        if (top) {
+            var kind = one(lim, "LIMIT", 1) + "-" + one(lim, "LIMIT", 2), ch = Number(one(lim, "LIMIT", 3));
+            // on paper: transfers per second × 8 bytes × channels – refresh, commands
+            // and row changes leave about 65–80 % of it in practice
+            add(tr("Theoretical maximum"), (ch === 1 ? tr("%1 (%2, one channel)", gbs(top), kind)
+                                                     : tr("%1 (%2, %3 channels)", gbs(top), kind, String(ch)))
+                                           // xgettext:no-javascript-format
+                                           + " – " + tr("in practice 65–80 % of it are usual"));
+        }
+        // extra: said before the share, in the same brackets
+        function rate(v, extra) {
+            v = Number(v) || 0;
+            // xgettext:no-javascript-format
+            var parts = (extra ? [extra] : []).concat(top ? [tr("%1 % of the maximum", _num(Math.round(v * 100 / top), 0))] : []);
+            return gbs(v) + (parts.length ? " (" + parts.join(", ") + ")" : "");
+        }
+        var row = progressRow(f, b, opts, add);
+        row("READ", tr("Read"), function (v) { return rate(v); }, gbs);
+        row("WRITE", tr("Write"), function (v) { return rate(v); }, gbs);
+        row("COPY", tr("Copy"), function (v) { return rate(v, tr("read + write")); }, gbs);
+    }
+    add(tr("Memory errors"), tr("This test only measures the speed. Errors are found only by a test that has the memory for itself, e.g. memtest86+ from the boot menu."));
     return rows;
 }
 

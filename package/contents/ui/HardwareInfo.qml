@@ -36,12 +36,18 @@ Window {
     property string focusGpu: ""      // the card the window was opened for (marked in the table)
     function isGpuKey(k) { return /^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(k); }
     readonly property var gpuList: devices.filter(d => isGpuKey(d.key))
+    // heading of a card: its full name (the tab keeps the short one); two cards
+    // of the same name get their PCI address
+    function gpuHeading(g) {
+        const n = g.name || g.title;
+        return gpuList.filter(o => (o.name || o.title) === n).length > 1 ? n + " · " + g.key.replace(/^0000:/, "") : n;
+    }
     // several graphics cards share one tab, like the monitors; a single card
     // keeps a tab with its own name
-    // last: the tests (speed test of NVIDIA cards), when there is a card at all
+    // last: the tests (speed of the main memory and of NVIDIA cards)
     readonly property var tabList: (gpuList.length > 1
         ? [{ key: "gpus", title: i18n("Graphics cards") }].concat(devices.filter(d => !isGpuKey(d.key)))
-        : devices).concat(gpuList.length ? [{ key: "tests", title: i18n("Tests") }] : [])
+        : devices).concat(devices.length ? [{ key: "tests", title: i18n("Tests") }] : [])
     property var rows: []
     property bool loading: false
     property bool copied: false
@@ -60,12 +66,12 @@ Window {
         // at worst the EDID facts remain
         if (key === "monitors")
             return "env -u QT_QPA_PLATFORM timeout 5 kscreen-doctor -j 2>/dev/null; echo; echo '#EDID'; sh '" + script + "' monitors";
-        // tests: only which driver each card uses – the results come from the speed test
+        // tests: only which driver each card uses – the results come from the speed tests
         if (key === "tests")
-            return gpuList.map(g => {
+            return ["echo"].concat(gpuList.map(g => {
                 const a = /^[0-9a-fA-F]{4}:/.test(g.key) ? g.key : "0000:" + g.key;
                 return "echo '#GPU " + g.key + "'; d=$(readlink /sys/bus/pci/devices/" + a + "/driver); printf 'driver\\t%s\\n' \"${d##*/}\"";
-            }).join("; ");
+            })).join("; ");
         // all graphics cards: one block per card, each after a "#GPU <address>" line
         if (key === "gpus")
             return gpuList.map(g => "echo '#GPU " + g.key + "'; sh '" + script + "' " + g.key).join("; ");
@@ -75,14 +81,15 @@ Window {
     property string pending: ""       // source whose answer is awaited
     property string lastOut: ""       // the answer for the current tab (rows are rebuilt from it)
 
-    // ---- speed test of NVIDIA cards (code/gpu-speedtest.py) -----------------
-    // results stay while the window is open: { PCI address: lines of the script }
+    // ---- speed tests: main memory ("ram", code/ram-speedtest.py) and NVIDIA
+    // cards (PCI address, code/gpu-speedtest.py) ---------------------------------
+    // results stay while the window is open: { "ram" | PCI address: lines of the script }
     property var speed: ({})
     property var speedBefore: ({})    // the run before, shown in brackets next to the new one
-    property var testQueue: []        // cards still to test
-    property string testing: ""       // the card being tested
+    property var testQueue: []        // what is still to test
+    property string testing: ""       // "ram" or the card being tested
     // one script call per test: each row is filled as soon as its test is done
-    readonly property var testSteps: ["H2D", "D2H", "BIDI", "VRAM"]
+    function stepsFor(key) { return key === "ram" ? ["READ", "WRITE", "COPY"] : ["H2D", "D2H", "BIDI", "VRAM"]; }
     property var stepQueue: []        // tests of the card still to run
     property string testStep: ""      // the test running now
     // the NVIDIA cards in the answer of hw-info.sh (one card or "#GPU" blocks)
@@ -109,12 +116,13 @@ Window {
         testing = testQueue[0];
         testQueue = testQueue.slice(1);
         const g = gpuList.find(d => d.key === testing);
-        status = i18n("Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile.", g ? g.title : testing);
+        status = testing === "ram" ? i18n("Testing the main memory – about 15 seconds. The computer may react slowly meanwhile.")
+               : i18n("Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile.", g ? g.title : testing);
         // the old results move into the brackets; a failed run keeps the one before it
         const old = speed[testing] || "";
-        if (/^(H2D|D2H|BIDI|VRAM)\t/m.test(old)) setSpeed(speedBefore, testing, old, "speedBefore");
+        if (/^(H2D|D2H|BIDI|VRAM|READ|WRITE|COPY)\t/m.test(old)) setSpeed(speedBefore, testing, old, "speedBefore");
         setSpeed(speed, testing, "", "speed");
-        stepQueue = testSteps.slice();
+        stepQueue = stepsFor(testing);
         nextStep();
     }
     function nextStep() {
@@ -122,8 +130,9 @@ Window {
         testStep = stepQueue[0];
         stepQueue = stepQueue.slice(1);
         showTests();
-        const script = Qt.resolvedUrl("../code/gpu-speedtest.py").toString().replace(/^file:\/\//, "");
-        speedExec.connectSource("python3 -I '" + script + "' " + testing + " " + testStep + " #" + Date.now());
+        const ram = testing === "ram";
+        const script = Qt.resolvedUrl(ram ? "../code/ram-speedtest.py" : "../code/gpu-speedtest.py").toString().replace(/^file:\/\//, "");
+        speedExec.connectSource("python3 -I '" + script + "' " + (ram ? "" : testing + " ") + testStep + " #" + Date.now());
     }
     function setSpeed(map, key, text, name) {
         const s = Object.assign({}, map);
@@ -263,19 +272,24 @@ Window {
             return HwInfo.monitorRows(out, fmt, names);
         }
         if (key === "tests") {
-            // one section per NVIDIA card with its results; other cards cannot be tested
+            // main memory first, then one section per NVIDIA card with its results;
+            // other cards cannot be tested
             const nv = nvidiaIn(key, out);
-            let rs = [];
+            const progress = k => ({
+                before: speedBefore[k] || "",
+                running: testing === k ? testStep : "",
+                waiting: testing === k ? stepQueue : []
+            });
+            let rs = [{ label: i18n("Main memory"), value: "", head: true, key: "ram", test: true }]
+                     .concat(HwInfo.ramRows(speed.ram || "", fmt, progress("ram")));
             gpuList.filter(g => nv.indexOf(g.key) >= 0).forEach(g => {
                 // key: the heading gets the start button of this card
-                rs.push({ label: g.title, value: "", head: true, key: g.key });
-                rs = rs.concat(HwInfo.testRows(speed[g.key] || "", fmt, {
-                    before: speedBefore[g.key] || "",
-                    running: testing === g.key ? testStep : "",
-                    waiting: testing === g.key ? stepQueue : []
-                }));
+                rs.push({ label: gpuHeading(g), value: "", head: true, key: g.key, test: true });
+                rs = rs.concat(HwInfo.testRows(speed[g.key] || "", fmt, progress(g.key)));
             });
-            if (!rs.length) rs.push({ label: i18n("Speed test"), value: i18n("Needs an NVIDIA graphics card with the NVIDIA driver") });
+            if (gpuList.length && !nv.length)
+                rs.push({ label: i18n("Graphics cards"), value: "", head: true },
+                        { label: i18n("Speed test"), value: i18n("Needs an NVIDIA graphics card with the NVIDIA driver") });
             return rs;
         }
         if (key === "gpus") {
@@ -290,7 +304,7 @@ Window {
             let rs = [];
             gpuList.forEach(g => {
                 if (!(g.key in blocks)) return;
-                rs.push({ label: g.title, value: "", head: true });
+                rs.push({ label: gpuHeading(g), value: "", head: true, key: g.key });
                 rs = rs.concat(HwInfo.gpuRows(blocks[g.key].join("\n"), fmt));
             });
             return rs;
@@ -354,33 +368,94 @@ Window {
     // (two monitors at 60 Hz, two at 144 Hz) are told apart
     readonly property var groupColors: [Kirigami.Theme.highlightColor, Kirigami.Theme.positiveTextColor,
                                         Kirigami.Theme.neutralTextColor, "#b07cff", "#2fb6c8"]
-    readonly property var tableSections: scroll.sections
+    // tests tab: the table compares the graphics cards only – the main memory
+    // has other rows and stays a section of its own above the table
+    function inTable(sec) { return current !== "tests" || isGpuKey(sec.key); }
+    readonly property var tableSections: scroll.sections.filter(sec => inTable(sec))
     readonly property var tableData: HwInfo.table(tableSections)
     readonly property var tableRows: diffOnly ? tableData.rows.filter(r => r.differs) : tableData.rows
 
     // clipboard: QML has no direct access – a hidden text field copies its text
     TextEdit { id: clip; visible: false }
     function copyAll() {
-        clip.text = tableMode && tableData.columns.length > 1
-                  ? HwInfo.tableText({ columns: tableData.columns, rows: tableRows })
-                  : HwInfo.asText(currentTitle, rows);
-        clip.selectAll();
-        clip.copy();
+        if (tableMode && tableData.columns.length > 1) {
+            // the sections above the table first (tests tab: main memory)
+            const above = scroll.listSections.map(sec => HwInfo.asText(sec.title, sec.rows));
+            toClipboard(above.concat([HwInfo.tableText({ columns: tableData.columns, rows: tableRows })]).join("\n\n"));
+        } else {
+            toClipboard(HwInfo.asText(currentTitle, rows));
+        }
+        copiedPart = "";
         copied = true;
         copiedTimer.restart();
     }
-    Timer { id: copiedTimer; interval: 2500; onTriggered: info.copied = false }
+    // one device: a section of the list or a column of the table
+    property string copiedPart: ""    // title of the device just copied
+    function copySection(sec) {
+        toClipboard(HwInfo.asText(sec.title, sec.rows));
+        copied = false;
+        copiedPart = sec.title;
+        copiedTimer.restart();
+    }
+    function toClipboard(text) {
+        clip.text = text;
+        clip.selectAll();
+        clip.copy();
+    }
+    Timer { id: copiedTimer; interval: 2500; onTriggered: { info.copied = false; info.copiedPart = ""; } }
 
     Shortcut { sequences: [StandardKey.Cancel]; onActivated: info.close() }
 
-    // start button of the speed test of one card (tests tab: in its heading)
-    component TestButton: QQC2.Button {
+    // start button of the speed test of the main memory or of one card (tests tab:
+    // in its heading); the progress shows in the rows
+    component TestButton: QQC2.ToolButton {
         property string cardKey: ""
-        icon.name: "chronometer"
-        // the progress shows in the rows of the card, the button keeps its text
+        icon.name: "speedometer"
         text: i18n("Start test")
+        display: QQC2.AbstractButton.IconOnly
         enabled: !info.testing && !info.loading
+        QQC2.ToolTip.visible: hovered
+        QQC2.ToolTip.text: cardKey === "ram"
+            ? i18n("Start test: reads, writes and copies large blocks of the main memory for about 15 seconds and measures how fast that goes. The computer may react slowly meanwhile.")
+            : i18n("Start test: copies data between main memory and the card and within its video memory for about 15 seconds and measures how fast that goes.")
         onClicked: info.runSpeedTest([cardKey])
+    }
+    // heading of a device: its name, at the right edge of its block (tests tab)
+    // start test and copy – in the list and in the table alike
+    component SectionHeading: RowLayout {
+        property var sec: null
+        property bool mark: false
+        spacing: Kirigami.Units.smallSpacing
+        QQC2.Label {
+            id: headingText
+            // as wide as the name, narrower (wrapped) only when there is no room;
+            // measured in the bold font – implicitWidth was a few pixels short and
+            // broke "System" into "Syste" and "m"
+            Layout.fillWidth: true
+            Layout.maximumWidth: Math.ceil(headingMetrics.advanceWidth) + 2
+            text: sec ? sec.title : ""
+            wrapMode: Text.Wrap
+            font.weight: Font.Bold
+            color: mark ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+            TextMetrics { id: headingMetrics; font: headingText.font; text: headingText.text }
+        }
+        Item { Layout.fillWidth: true }
+        TestButton {
+            visible: !!parent.sec && !!parent.sec.test
+            cardKey: parent.sec ? parent.sec.key : ""
+        }
+        CopyPartButton { sec: parent.sec }
+    }
+    // copies one device (in its heading); a tick for a moment after copying
+    component CopyPartButton: QQC2.ToolButton {
+        property var sec: null
+        readonly property bool done: !!sec && info.copiedPart === sec.title
+        icon.name: done ? "checkmark" : "edit-copy"
+        text: done ? i18n("Copied") : i18n("Copy")
+        display: QQC2.AbstractButton.IconOnly
+        QQC2.ToolTip.visible: hovered
+        QQC2.ToolTip.text: i18n("Copy the information to the clipboard")
+        onClicked: info.copySection(sec)
     }
 
     ColumnLayout {
@@ -471,11 +546,21 @@ Window {
                     let cur = null;
                     for (let i = 0; i < info.rows.length; ++i) {
                         const r = info.rows[i];
-                        if (r.head || !cur) { cur = { title: r.head ? r.label : "", key: r.key || "", rows: [] }; out.push(cur); }
+                        // without headings (system, a single card): the device's name, so it
+                        // has a heading with the copy button like the others
+                        if (r.head || !cur) {
+                            const g = info.gpuList.find(d => d.key === info.current);
+                            cur = r.head ? { title: r.label, key: r.key || "", test: !!r.test, rows: [] }
+                                         : { title: g ? info.gpuHeading(g) : info.currentTitle, key: info.current, test: false, rows: [] };
+                            out.push(cur);
+                        }
                         if (!r.head) cur.rows.push(r);
                     }
                     return out;
                 }
+                // table mode: the sections that are not compared (tests tab: main
+                // memory) – blocks of their own above the compared devices
+                readonly property var listSections: info.tableMode ? sections.filter(sec => !info.inTable(sec)) : []
                 // a wide window shows the sections side by side, like spec pages on
                 // the web: one column per ~26 grid units
                 readonly property int sectionColumns: Math.max(1, Math.min(sections.length,
@@ -503,23 +588,41 @@ Window {
                     id: tableGrid
                     visible: info.tableMode
                     readonly property int cols: info.tableData.columns.length
-                    readonly property real labelW: info.u * 11
-                    readonly property real colW: cols < 1 ? 0 : Math.max(info.u * 12, Math.min(info.u * 22,
-                        (scroll.availableWidth - labelW - columnSpacing * cols) / cols))
-                    readonly property real needed: labelW + cols * (colW + columnSpacing)
+                    readonly property int span: Math.max(1, cols)    // value columns of the grid
+                    // with blocks above the compared devices (tests tab: main memory)
+                    // the widest label of all, so nothing wraps there
+                    readonly property real labelW: scroll.listSections.length ? scroll.labelWidth : info.u * 11
+                    readonly property real colW: Math.max(info.u * 12, Math.min(info.u * 22,
+                        (scroll.availableWidth - labelW - columnSpacing * span) / span))
+                    readonly property real needed: labelW + span * (colW + columnSpacing)
                     width: needed
-                    columns: 1 + cols
+                    columns: 1 + span
                     columnSpacing: info.u
                     rowSpacing: Math.round(Kirigami.Units.smallSpacing * 0.75)
                     Repeater {
                         model: {
                             if (!info.tableMode) return [];
-                            const n = tableGrid.cols, cells = [{ kind: "corner", text: "" }];
+                            const n = tableGrid.cols, all = tableGrid.span, cells = [];
+                            // devices that are not compared (tests tab: main memory) first, each
+                            // as a block of its own in the same style; its values span all columns
+                            scroll.listSections.forEach(sec => {
+                                // its name above the values, like the names of the compared devices
+                                cells.push({ kind: "corner", text: "" }, { kind: "title", text: sec.title, sec: sec, span: all });
+                                cells.push({ kind: "rule", span: 1 + all });
+                                sec.rows.forEach(r => {
+                                    cells.push({ kind: "label", text: r.label },
+                                               { kind: "value", text: r.value || "–", empty: !r.value, dim: false, group: -1, span: all });
+                                    cells.push({ kind: "rule", span: 1 + all, faint: true });
+                                });
+                                cells.push({ kind: "gap", span: 1 + all });
+                            });
+                            if (!n) return cells;
+                            cells.push({ kind: "corner", text: "" });
                             // the card the window was opened for
                             const fg = info.current === "gpus" ? info.gpuList.find(g => g.key === info.focusGpu) : null;
-                            const cur = fg ? info.tableSections.findIndex(s => s.title === fg.title) : -1;
+                            const cur = fg ? info.tableSections.findIndex(s => s.key === fg.key) : -1;
                             info.tableData.columns.forEach((t, i) => cells.push({ kind: "title", text: t, mark: i === cur,
-                                                                                 key: (info.tableSections[i] || {}).key || "" }));
+                                                                                 sec: info.tableSections[i] || null }));
                             cells.push({ kind: "rule", span: 1 + n });
                             info.tableRows.forEach(r => {
                                 cells.push({ kind: "label", text: r.label });
@@ -534,7 +637,7 @@ Window {
                             required property var modelData
                             Layout.alignment: Qt.AlignTop
                             Layout.columnSpan: modelData.span || 1
-                            Layout.fillWidth: modelData.kind === "rule"
+                            Layout.fillWidth: modelData.kind === "rule" || modelData.kind === "gap"
                             // the label column stays in place when the table scrolls
                             // sideways (like a frozen first column in a spreadsheet)
                             readonly property bool frozen: modelData.kind === "label" || modelData.kind === "corner"
@@ -542,25 +645,27 @@ Window {
                             Layout.fillHeight: frozen
                             transform: Translate { x: frozen ? scroll.contentItem.contentX : 0 }
                             readonly property real cellW: modelData.kind === "label" || modelData.kind === "corner" ? tableGrid.labelW
-                                                        : modelData.kind === "rule" ? -1 : tableGrid.colW
+                                                        : modelData.kind === "rule" || modelData.kind === "gap" ? -1
+                                                        : modelData.span > 1 ? modelData.span * tableGrid.colW + (modelData.span - 1) * tableGrid.columnSpacing
+                                                        : tableGrid.colW
                             Layout.preferredWidth: cellW
                             Layout.maximumWidth: cellW < 0 ? Number.POSITIVE_INFINITY : cellW
-                            sourceComponent: modelData.kind === "rule" ? ruleCell : modelData.kind === "value" ? valueCell
-                                           : modelData.kind === "title" && modelData.key ? testTitleCell
+                            sourceComponent: modelData.kind === "rule" ? ruleCell : modelData.kind === "gap" ? gapCell
+                                           : modelData.kind === "value" ? valueCell
+                                           : modelData.kind === "title" ? titleCell
                                            : frozen ? frozenCell : textCell
-                            // tests tab: the column title with the start button of its card
+                            // column title: the heading of its device
                             Component {
-                                id: testTitleCell
-                                ColumnLayout {
-                                    spacing: Kirigami.Units.smallSpacing
-                                    Kirigami.SelectableLabel {
-                                        Layout.fillWidth: true
-                                        text: modelData.text
-                                        wrapMode: Text.Wrap
-                                        font.weight: Font.Bold
-                                    }
-                                    TestButton { cardKey: modelData.key }
+                                id: titleCell
+                                SectionHeading {
+                                    sec: modelData.sec
+                                    mark: !!modelData.mark
                                 }
+                            }
+                            // space between a block and the compared devices
+                            Component {
+                                id: gapCell
+                                Item { implicitHeight: info.u }
                             }
                             Component {
                                 id: ruleCell
@@ -645,7 +750,7 @@ Window {
                     rowSpacing: info.u
                     uniformCellWidths: true
                     Repeater {
-                        model: scroll.sections
+                        model: info.tableMode ? [] : scroll.sections
                         ColumnLayout {
                             id: section
                             required property var modelData
@@ -653,20 +758,19 @@ Window {
                             Layout.preferredWidth: scroll.sectionWidth
                             Layout.maximumWidth: scroll.sectionWidth
                             spacing: Math.round(Kirigami.Units.smallSpacing * 1.5)
-                            RowLayout {
+                            readonly property real contentWidth: {
+                                let w = 0;
+                                modelData.rows.forEach(r => w = Math.max(w, labelMetrics.advanceWidth(r.value)));
+                                return scroll.labelWidth + info.u + Math.ceil(w);
+                            }
+                            SectionHeading {
                                 Layout.fillWidth: true
+                                // as wide as the content (label + longest value), so in a
+                                // section over the whole window (system, a single card) the
+                                // buttons end with the longest line, not at the window's edge
+                                Layout.maximumWidth: Math.max(implicitWidth, section.contentWidth)
                                 visible: section.modelData.title !== ""
-                                Kirigami.SelectableLabel {
-                                    Layout.fillWidth: true
-                                    text: section.modelData.title
-                                    wrapMode: Text.Wrap
-                                    font.weight: Font.Bold
-                                }
-                                // tests tab: start button of this card
-                                TestButton {
-                                    visible: section.modelData.key !== ""
-                                    cardKey: section.modelData.key
-                                }
+                                sec: section.modelData
                             }
                             GridLayout {
                                 Layout.fillWidth: true
@@ -717,7 +821,7 @@ Window {
             QQC2.Label {
                 Layout.fillWidth: true
                 text: info.status || (info.current === "tests"
-                      ? i18n("Copies data between main memory and the graphics card and within its video memory for about 15 seconds per card and measures how fast that goes. The card is busy meanwhile – the PCIe tiles show the data.")
+                      ? i18n("Each test takes about 15 seconds. Main memory: reads, writes and copies with all processor threads. Graphics card: copies data between main memory and the card and within its video memory – the PCIe tiles show the data.")
                       : info.current === "system" ? i18n("Read from the system when the window opens – without serial numbers.")
                       : i18n("Kept up to date while the window is open – without serial numbers."))
                 font: Kirigami.Theme.smallFont
@@ -735,9 +839,16 @@ Window {
             }
             QQC2.Button {
                 icon.name: info.copied ? "checkmark" : "edit-copy"
-                text: info.copied ? i18n("Copied") : i18n("Copy")
+                text: info.copied ? i18n("Copied") : i18n("Copy all")
                 enabled: info.rows.length > 0
                 onClicked: info.copyAll()
+            }
+            // a little apart from the other buttons
+            Item { implicitWidth: Kirigami.Units.gridUnit }
+            QQC2.Button {
+                icon.name: "window-close"
+                text: i18n("Close")
+                onClicked: info.close()
             }
         }
     }
