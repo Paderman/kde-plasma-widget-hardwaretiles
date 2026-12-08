@@ -100,7 +100,10 @@ function gpuRows(text, fmt) {
     }
     var outs = f.output || [];
     outs.filter(function (o) { return o[1] === "1"; }).forEach(function (o) {
-        add(tr("Monitor on %1", o[0]), [o[2], o[3]].filter(function (x) { return !!x; }).join(" · ") || tr("connected"));
+        // one label for every output, so the comparison table puts the monitors of
+        // all cards in one row; the output follows the name
+        var res = (o[3] || "").replace(/^(\d+)x(\d+)$/, "$1 × $2");
+        add(tr("Monitor"), [o[2] || tr("connected"), res, o[0]].filter(function (x) { return !!x; }).join(" · "));
     });
     var free = outs.filter(function (o) { return o[1] !== "1"; }).map(function (o) { return o[0]; });
     if (free.length) add(tr("Free outputs"), free.join(", "));

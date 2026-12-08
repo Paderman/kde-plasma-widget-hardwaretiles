@@ -334,6 +334,18 @@ Window {
                 // the web: one column per ~26 grid units
                 readonly property int sectionColumns: Math.max(1, Math.min(sections.length,
                                                       Math.floor(availableWidth / (info.u * 26))))
+                // side by side each section is at most 30 grid units wide: in a very
+                // wide window they stay next to each other instead of drifting apart
+                // one width for the labels of all sections, so the values start at
+                // the same place in each (the widest label, at most 12 grid units)
+                FontMetrics { id: labelMetrics }
+                readonly property real labelWidth: {
+                    let w = 0;
+                    info.rows.forEach(r => { if (!r.head) w = Math.max(w, labelMetrics.advanceWidth(r.label)); });
+                    return Math.min(info.u * 12, Math.ceil(w) + 2);
+                }
+                readonly property real sectionWidth: sectionColumns < 2 ? availableWidth
+                    : Math.min(info.u * 30, (availableWidth - sectionsGrid.columnSpacing * (sectionColumns - 1)) / sectionColumns)
 
                 // comparison table: a header row with the columns, then one row per
                 // property with a thin rule under it; equal values are dimmed
@@ -465,7 +477,7 @@ Window {
                 GridLayout {
                     id: sectionsGrid
                     visible: !info.tableMode
-                    width: scroll.availableWidth
+                    width: scroll.sectionColumns * scroll.sectionWidth + columnSpacing * (scroll.sectionColumns - 1)
                     columns: scroll.sectionColumns
                     columnSpacing: info.u * 1.5
                     rowSpacing: info.u
@@ -476,8 +488,8 @@ Window {
                             id: section
                             required property var modelData
                             Layout.alignment: Qt.AlignTop
-                            Layout.fillWidth: true
-                            Layout.preferredWidth: 1
+                            Layout.preferredWidth: scroll.sectionWidth
+                            Layout.maximumWidth: scroll.sectionWidth
                             spacing: Math.round(Kirigami.Units.smallSpacing * 1.5)
                             Kirigami.SelectableLabel {
                                 Layout.fillWidth: true
@@ -504,7 +516,8 @@ Window {
                                         required property var modelData
                                         Layout.alignment: Qt.AlignTop
                                         Layout.fillWidth: !modelData.head
-                                        Layout.maximumWidth: modelData.head ? info.u * 12 : -1
+                                        Layout.preferredWidth: modelData.head ? scroll.labelWidth : -1
+                                        Layout.maximumWidth: modelData.head ? scroll.labelWidth : -1
                                         text: modelData.text
                                         wrapMode: Text.Wrap
                                         opacity: modelData.head ? 0.7 : 1
