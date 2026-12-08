@@ -165,14 +165,18 @@ function testRows(text, fmt, opts) {
                         : tr("Not possible with this card"));
     }
     var link = one(f, "LINK") ? f : b;
+    // on paper: what the link of card and slot allows per direction – packet
+    // headers and flow control leave about 70–85 % of it in practice
+    // (Gen 3 ×16: 15.8 GB/s, measured 12–13 GB/s)
     if (one(link, "LINK"))
-        add(tr("PCIe link allows"), tr("%1 per direction (Gen %2 ×%3)", gbs(one(link, "LINK")), one(link, "LINK", 1), one(link, "LINK", 2)));
+        add(tr("Theoretical maximum"), tr("%1 per direction (Gen %2 ×%3)", gbs(one(link, "LINK")), one(link, "LINK", 1), one(link, "LINK", 2))
+                                       // xgettext:no-javascript-format
+                                       + " – " + tr("in practice 70–85 % of it are usual"));
     var top = Number(one(link, "LINK")) || 0;
-    // share of what the link allows: about 75–90 % is what PCIe gives in practice
     function rate(v) {
         v = Number(v) || 0;
         // xgettext:no-javascript-format
-        return gbs(v) + (top ? " (" + tr("%1 % of the link", _num(Math.round(v * 100 / top), 0)) + ")" : "");
+        return gbs(v) + (top ? " (" + tr("%1 % of the maximum", _num(Math.round(v * 100 / top), 0)) + ")" : "");
     }
     var row = progressRow(f, b, opts, add);
     row("H2D", tr("Main memory → card"), rate, gbs);

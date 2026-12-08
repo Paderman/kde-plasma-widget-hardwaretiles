@@ -493,7 +493,7 @@ msgstr "移動したタイルを強調表示:"
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/HwInfo.js:394 package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:398 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "オフ"
 
@@ -1841,7 +1841,7 @@ msgstr "設定で編集 …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:327 package/contents/ui/HwInfo.js:452
+#: package/contents/ui/HardwareInfo.qml:327 package/contents/ui/HwInfo.js:456
 #: package/contents/ui/main.qml:662
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -1911,7 +1911,7 @@ msgstr "メインメモリをテスト中 – 約15秒。その間、コンピ�
 msgid "Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile."
 msgstr "%1 をテスト中 – 約 15 秒。その間 PCIe タイルにデータが表示されます。"
 
-#: package/contents/ui/HardwareInfo.qml:283 package/contents/ui/HwInfo.js:428
+#: package/contents/ui/HardwareInfo.qml:283 package/contents/ui/HwInfo.js:432
 msgid "Main memory"
 msgstr "メインメモリ"
 
@@ -1978,11 +1978,11 @@ msgid ""
 msgstr "テスト開始：約15秒間、メインメモリとカードの間およびビデオメモリ内でデータをコピーし、その速度を測定します。"
 
 #: package/contents/ui/HardwareInfo.qml:454
-#: package/contents/ui/HardwareInfo.qml:832
+#: package/contents/ui/HardwareInfo.qml:842
 msgid "Copied"
 msgstr "コピーしました"
 
-#: package/contents/ui/HardwareInfo.qml:454 package/contents/ui/HwInfo.js:238
+#: package/contents/ui/HardwareInfo.qml:454 package/contents/ui/HwInfo.js:242
 msgid "Copy"
 msgstr "コピー"
 
@@ -2010,15 +2010,15 @@ msgstr "比較表"
 msgid "Graphics cards or monitors side by side, one column each"
 msgstr "グラフィックカードやモニターを1列ずつ並べて表示"
 
-#: package/contents/ui/HardwareInfo.qml:804
+#: package/contents/ui/HardwareInfo.qml:814
 msgid "No differences"
 msgstr "違いはありません"
 
-#: package/contents/ui/HardwareInfo.qml:804
+#: package/contents/ui/HardwareInfo.qml:814
 msgid "No information found"
 msgstr "情報が見つかりません"
 
-#: package/contents/ui/HardwareInfo.qml:814
+#: package/contents/ui/HardwareInfo.qml:824
 msgid ""
 "Each test takes about 15 seconds. Main memory: reads, writes and copies with"
 " all processor threads. Graphics card: copies data between main memory and "
@@ -2027,27 +2027,27 @@ msgstr ""
 "各テストは約15秒かかります。メインメモリ：すべてのプロセッサスレッドで読み取り、書き込み、コピーを行います。グラフィックカード：メインメモリとカードの間、およびビデオメモリ内でデータをコピーします"
 " – PCIe タイルにデータが表示されます。"
 
-#: package/contents/ui/HardwareInfo.qml:815
+#: package/contents/ui/HardwareInfo.qml:825
 msgid "Read from the system when the window opens – without serial numbers."
 msgstr "ウィンドウを開いたときにシステムから読み取ります（シリアル番号は含みません）。"
 
-#: package/contents/ui/HardwareInfo.qml:816
+#: package/contents/ui/HardwareInfo.qml:826
 msgid "Kept up to date while the window is open – without serial numbers."
 msgstr "ウィンドウを開いている間は最新の状態に保たれます – シリアル番号は含みません。"
 
-#: package/contents/ui/HardwareInfo.qml:823
+#: package/contents/ui/HardwareInfo.qml:833
 msgid "Save as …"
 msgstr "名前を付けて保存 …"
 
-#: package/contents/ui/HardwareInfo.qml:826
+#: package/contents/ui/HardwareInfo.qml:836
 msgid "hardware-information"
 msgstr "hardware-information"
 
-#: package/contents/ui/HardwareInfo.qml:832
+#: package/contents/ui/HardwareInfo.qml:842
 msgid "Copy all"
 msgstr "すべてコピー"
 
-#: package/contents/ui/HardwareInfo.qml:840
+#: package/contents/ui/HardwareInfo.qml:850
 msgid "Close"
 msgstr "閉じる"
 
@@ -2101,7 +2101,7 @@ msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "ファンとカーブ、クロック、スロットリング、動画エンコード …"
 
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:353
-#: package/contents/ui/HwInfo.js:421
+#: package/contents/ui/HwInfo.js:425
 msgid "Processor"
 msgstr "プロセッサー"
 
@@ -2157,11 +2157,11 @@ msgstr "全カードの温度、使用率、消費電力、VRAM を共通タイ�
 msgid "Mainboard battery"
 msgstr "マザーボード電池"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:429
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:433
 msgid "Mainboard"
 msgstr "マザーボード"
 
-#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:445
+#: package/contents/ui/Hardware.js:354 package/contents/ui/HwInfo.js:449
 msgid "SSD"
 msgstr "SSD"
 
@@ -2286,7 +2286,7 @@ msgstr "ケース温度"
 msgid "Upload"
 msgstr "送信"
 
-#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:346
+#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:350
 msgid "Model"
 msgstr "モデル"
 
@@ -2425,7 +2425,7 @@ msgstr ""
 msgid "Resizable BAR"
 msgstr "Resizable BAR"
 
-#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:394
+#: package/contents/ui/HwInfo.js:129 package/contents/ui/HwInfo.js:398
 #: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr "オン"
@@ -2455,11 +2455,11 @@ msgid "Free outputs"
 msgstr "空き出力"
 
 #: package/contents/ui/HwInfo.js:158 package/contents/ui/HwInfo.js:163
-#: package/contents/ui/HwInfo.js:213 package/contents/ui/HwInfo.js:216
+#: package/contents/ui/HwInfo.js:217 package/contents/ui/HwInfo.js:220
 msgid "Result"
 msgstr "結果"
 
-#: package/contents/ui/HwInfo.js:158 package/contents/ui/HwInfo.js:213
+#: package/contents/ui/HwInfo.js:158 package/contents/ui/HwInfo.js:217
 msgid "Not measured yet"
 msgstr "未測定"
 
@@ -2468,7 +2468,7 @@ msgid ""
 "Not possible: the CUDA library of the NVIDIA driver (libcuda) is missing"
 msgstr "実行できません：NVIDIA ドライバーの CUDA ライブラリ (libcuda) がありません"
 
-#: package/contents/ui/HwInfo.js:164 package/contents/ui/HwInfo.js:216
+#: package/contents/ui/HwInfo.js:164 package/contents/ui/HwInfo.js:220
 msgid "Not possible: not enough free memory"
 msgstr "実行できません：空きメモリが不足しています"
 
@@ -2476,105 +2476,101 @@ msgstr "実行できません：空きメモリが不足しています"
 msgid "Not possible with this card"
 msgstr "このカードでは実行できません"
 
-#: package/contents/ui/HwInfo.js:169
-msgid "PCIe link allows"
-msgstr "PCIe リンクの上限"
-
-#: package/contents/ui/HwInfo.js:169
-msgid "%1 per direction (Gen %2 ×%3)"
-msgstr "方向ごとに %1 (Gen %2 ×%3)"
-
-#: package/contents/ui/HwInfo.js:175
-#, no-javascript-format
-msgid "%1 % of the link"
-msgstr "リンクの %1 %"
-
-#: package/contents/ui/HwInfo.js:178
-msgid "Main memory → card"
-msgstr "メインメモリ → カード"
-
-#: package/contents/ui/HwInfo.js:179
-msgid "Card → main memory"
-msgstr "カード → メインメモリ"
-
-#: package/contents/ui/HwInfo.js:180
-msgid "Both directions at once"
-msgstr "双方向同時"
-
-#: package/contents/ui/HwInfo.js:180
-msgid "each %1"
-msgstr "各 %1"
-
-#: package/contents/ui/HwInfo.js:181
-msgid "Copy within the video memory"
-msgstr "ビデオメモリ内のコピー"
-
-#: package/contents/ui/HwInfo.js:181
-msgid "%1 (read + write)"
-msgstr "%1（読み取り + 書き込み）"
-
-#: package/contents/ui/HwInfo.js:198
-msgid "before: %1"
-msgstr "前回: %1"
-
-#: package/contents/ui/HwInfo.js:200
-msgid "Measuring …"
-msgstr "測定中 …"
-
-#: package/contents/ui/HwInfo.js:201
-msgid "Waiting"
-msgstr "待機中"
-
-#: package/contents/ui/HwInfo.js:216
-msgid "Not possible"
-msgstr "実行できません"
-
-#: package/contents/ui/HwInfo.js:223
+#: package/contents/ui/HwInfo.js:172 package/contents/ui/HwInfo.js:227
 msgid "Theoretical maximum"
 msgstr "理論上の最大値"
 
-#: package/contents/ui/HwInfo.js:223
-msgid "%1 (%2, one channel)"
-msgstr "%1 (%2、1チャネル)"
+#: package/contents/ui/HwInfo.js:172
+msgid "%1 per direction (Gen %2 ×%3)"
+msgstr "方向ごとに %1 (Gen %2 ×%3)"
 
-#: package/contents/ui/HwInfo.js:224
-msgid "%1 (%2, %3 channels)"
-msgstr "%1 (%2、%3チャネル)"
-
-#: package/contents/ui/HwInfo.js:226
+#: package/contents/ui/HwInfo.js:174
 #, no-javascript-format
-msgid "in practice 65–80 % of it are usual"
-msgstr "実際にはその 65～80 % が一般的です"
+msgid "in practice 70–85 % of it are usual"
+msgstr "実際にはその 70～85 % が一般的です"
 
-#: package/contents/ui/HwInfo.js:232
+#: package/contents/ui/HwInfo.js:179 package/contents/ui/HwInfo.js:236
 #, no-javascript-format
 msgid "%1 % of the maximum"
 msgstr "最大値の %1 %"
 
-#: package/contents/ui/HwInfo.js:236
+#: package/contents/ui/HwInfo.js:182
+msgid "Main memory → card"
+msgstr "メインメモリ → カード"
+
+#: package/contents/ui/HwInfo.js:183
+msgid "Card → main memory"
+msgstr "カード → メインメモリ"
+
+#: package/contents/ui/HwInfo.js:184
+msgid "Both directions at once"
+msgstr "双方向同時"
+
+#: package/contents/ui/HwInfo.js:184
+msgid "each %1"
+msgstr "各 %1"
+
+#: package/contents/ui/HwInfo.js:185
+msgid "Copy within the video memory"
+msgstr "ビデオメモリ内のコピー"
+
+#: package/contents/ui/HwInfo.js:185
+msgid "%1 (read + write)"
+msgstr "%1（読み取り + 書き込み）"
+
+#: package/contents/ui/HwInfo.js:202
+msgid "before: %1"
+msgstr "前回: %1"
+
+#: package/contents/ui/HwInfo.js:204
+msgid "Measuring …"
+msgstr "測定中 …"
+
+#: package/contents/ui/HwInfo.js:205
+msgid "Waiting"
+msgstr "待機中"
+
+#: package/contents/ui/HwInfo.js:220
+msgid "Not possible"
+msgstr "実行できません"
+
+#: package/contents/ui/HwInfo.js:227
+msgid "%1 (%2, one channel)"
+msgstr "%1 (%2、1チャネル)"
+
+#: package/contents/ui/HwInfo.js:228
+msgid "%1 (%2, %3 channels)"
+msgstr "%1 (%2、%3チャネル)"
+
+#: package/contents/ui/HwInfo.js:230
+#, no-javascript-format
+msgid "in practice 65–80 % of it are usual"
+msgstr "実際にはその 65～80 % が一般的です"
+
+#: package/contents/ui/HwInfo.js:240
 msgid "Read"
 msgstr "読み取り"
 
-#: package/contents/ui/HwInfo.js:237
+#: package/contents/ui/HwInfo.js:241
 msgid "Write"
 msgstr "書き込み"
 
-#: package/contents/ui/HwInfo.js:238
+#: package/contents/ui/HwInfo.js:242
 msgid "read + write"
 msgstr "読み取り＋書き込み"
 
-#: package/contents/ui/HwInfo.js:240
+#: package/contents/ui/HwInfo.js:244
 msgid "Memory errors"
 msgstr "メモリエラー"
 
-#: package/contents/ui/HwInfo.js:240
+#: package/contents/ui/HwInfo.js:244
 msgid ""
 "This test only measures the speed. Errors are found only by a test that has "
 "the memory for itself, e.g. memtest86+ from the boot menu."
 msgstr ""
 "このテストは速度のみを測定します。エラーを見つけられるのは、メモリを占有して実行するテスト（ブートメニューの memtest86+ など）だけです。"
 
-#: package/contents/ui/HwInfo.js:247
+#: package/contents/ui/HwInfo.js:251
 msgid ""
 "The card itself does not offer a larger window – a newer graphics BIOS from "
 "the card maker may add Resizable BAR."
@@ -2582,11 +2578,11 @@ msgstr ""
 "カード自体がより大きなウィンドウに対応していません。カードメーカーの新しいグラフィックス BIOS で Resizable BAR "
 "が追加される場合があります。"
 
-#: package/contents/ui/HwInfo.js:248
+#: package/contents/ui/HwInfo.js:252
 msgid "The card can use up to %1."
 msgstr "カードは最大 %1 まで使用できます。"
 
-#: package/contents/ui/HwInfo.js:251
+#: package/contents/ui/HwInfo.js:255
 msgid ""
 "Many mainboards have these options twice: a switch in the simple view and "
 "the single options in a submenu (often Advanced → PCI Subsystem Settings). "
@@ -2595,7 +2591,7 @@ msgstr ""
 "多くのマザーボードではこの設定が二か所にあります：簡易表示のスイッチと、サブメニュー（多くは Advanced → PCI Subsystem "
 "Settings）内の個別の項目です。両方で許可されている必要があります。「Auto」はオンとみなされます。"
 
-#: package/contents/ui/HwInfo.js:253
+#: package/contents/ui/HwInfo.js:257
 msgid ""
 "The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: "
 "switch off CSM in the mainboard BIOS and start the system in UEFI mode."
@@ -2603,7 +2599,7 @@ msgstr ""
 "システムは旧 BIOS モード（CSM）で起動しています。Resizable BAR には UEFI が必要です。マザーボード BIOS で CSM "
 "を無効にし、UEFI モードで起動してください。"
 
-#: package/contents/ui/HwInfo.js:255
+#: package/contents/ui/HwInfo.js:259
 msgid ""
 "“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together "
 "with “Re-Size BAR Support”, and switch off CSM."
@@ -2611,7 +2607,7 @@ msgstr ""
 "「Above 4G Decoding」がオフです。マザーボード BIOS で「Re-Size BAR Support」と一緒に有効にし、CSM "
 "を無効にしてください。"
 
-#: package/contents/ui/HwInfo.js:257
+#: package/contents/ui/HwInfo.js:261
 msgid ""
 "To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM "
 "off in the mainboard BIOS."
@@ -2619,7 +2615,7 @@ msgstr ""
 "有効にするには：マザーボード BIOS で「Above 4G Decoding」と「Re-Size BAR Support」をオン、CSM "
 "をオフにします。"
 
-#: package/contents/ui/HwInfo.js:258
+#: package/contents/ui/HwInfo.js:262
 msgid ""
 "“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is "
 "probably still enabled – Resizable BAR only works with CSM switched off (in "
@@ -2629,215 +2625,215 @@ msgstr ""
 "がまだ有効になっている可能性があります。Resizable BAR は CSM がオフのときだけ動作します（マザーボード BIOS "
 "の「Boot」にあることが多い）。"
 
-#: package/contents/ui/HwInfo.js:338
+#: package/contents/ui/HwInfo.js:342
 msgid "%1 × %2 at %3 Hz"
 msgstr "%1 × %2（%3 Hz）"
 
-#: package/contents/ui/HwInfo.js:343
+#: package/contents/ui/HwInfo.js:347
 msgid "primary monitor"
 msgstr "メインモニター"
 
-#: package/contents/ui/HwInfo.js:345
+#: package/contents/ui/HwInfo.js:349
 msgid "Manufacturer"
 msgstr "メーカー"
 
-#: package/contents/ui/HwInfo.js:347
+#: package/contents/ui/HwInfo.js:351
 msgid "Connected to"
 msgstr "接続先"
 
-#: package/contents/ui/HwInfo.js:348
+#: package/contents/ui/HwInfo.js:352
 msgid "State"
 msgstr "状態"
 
-#: package/contents/ui/HwInfo.js:348
+#: package/contents/ui/HwInfo.js:352
 msgid "switched off"
 msgstr "オフ"
 
-#: package/contents/ui/HwInfo.js:360
+#: package/contents/ui/HwInfo.js:364
 msgid "Screen size"
 msgstr "画面サイズ"
 
-#: package/contents/ui/HwInfo.js:363
+#: package/contents/ui/HwInfo.js:367
 msgid "Pixel density"
 msgstr "画素密度"
 
-#: package/contents/ui/HwInfo.js:365
+#: package/contents/ui/HwInfo.js:369
 msgid "Resolution"
 msgstr "解像度"
 
-#: package/contents/ui/HwInfo.js:367
+#: package/contents/ui/HwInfo.js:371
 msgid "Native resolution"
 msgstr "ネイティブ解像度"
 
-#: package/contents/ui/HwInfo.js:374
+#: package/contents/ui/HwInfo.js:378
 msgid "Highest refresh rate"
 msgstr "最大リフレッシュレート"
 
-#: package/contents/ui/HwInfo.js:381
+#: package/contents/ui/HwInfo.js:385
 msgid "above %1 Hz only at lower resolutions"
 msgstr "%1 Hz を超えるのは低解像度のみ"
 
-#: package/contents/ui/HwInfo.js:382
+#: package/contents/ui/HwInfo.js:386
 msgid "Refresh rate range"
 msgstr "リフレッシュレート範囲"
 
-#: package/contents/ui/HwInfo.js:384
+#: package/contents/ui/HwInfo.js:388
 msgid "Variable refresh rate"
 msgstr "可変リフレッシュレート"
 
-#: package/contents/ui/HwInfo.js:386
+#: package/contents/ui/HwInfo.js:390
 msgid "digital"
 msgstr "デジタル"
 
-#: package/contents/ui/HwInfo.js:386
+#: package/contents/ui/HwInfo.js:390
 msgid "analogue"
 msgstr "アナログ"
 
-#: package/contents/ui/HwInfo.js:388 package/contents/ui/HwInfo.js:405
+#: package/contents/ui/HwInfo.js:392 package/contents/ui/HwInfo.js:409
 msgid "%1 bits per colour"
 msgstr "1 色あたり %1 ビット"
 
-#: package/contents/ui/HwInfo.js:389
+#: package/contents/ui/HwInfo.js:393
 msgid "Input"
 msgstr "入力"
 
-#: package/contents/ui/HwInfo.js:391
+#: package/contents/ui/HwInfo.js:395
 msgid "Scale"
 msgstr "スケール"
 
-#: package/contents/ui/HwInfo.js:393
+#: package/contents/ui/HwInfo.js:397
 msgid "Rotation"
 msgstr "回転"
 
-#: package/contents/ui/HwInfo.js:393
+#: package/contents/ui/HwInfo.js:397
 msgid "%1°"
 msgstr "%1°"
 
-#: package/contents/ui/HwInfo.js:394
+#: package/contents/ui/HwInfo.js:398
 msgid "HDR"
 msgstr "HDR"
 
-#: package/contents/ui/HwInfo.js:394
+#: package/contents/ui/HwInfo.js:398
 msgid "wide colour gamut"
 msgstr "広色域"
 
-#: package/contents/ui/HwInfo.js:398
+#: package/contents/ui/HwInfo.js:402
 msgid "up to %1 cd/m²"
 msgstr "最大 %1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:399
+#: package/contents/ui/HwInfo.js:403
 msgid "darkest %1 cd/m²"
 msgstr "最小 %1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:400
+#: package/contents/ui/HwInfo.js:404
 msgid "HDR capability"
 msgstr "HDR 対応"
 
-#: package/contents/ui/HwInfo.js:402
+#: package/contents/ui/HwInfo.js:406
 msgid "Colour space"
 msgstr "色空間"
 
-#: package/contents/ui/HwInfo.js:403
+#: package/contents/ui/HwInfo.js:407
 msgid "SDR brightness in HDR mode"
 msgstr "HDR モードでの SDR 輝度"
 
-#: package/contents/ui/HwInfo.js:403
+#: package/contents/ui/HwInfo.js:407
 msgid "%1 cd/m²"
 msgstr "%1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:404
+#: package/contents/ui/HwInfo.js:408
 msgid "Brightness"
 msgstr "明るさ"
 
-#: package/contents/ui/HwInfo.js:405
+#: package/contents/ui/HwInfo.js:409
 msgid "Highest colour depth"
 msgstr "最大色深度"
 
-#: package/contents/ui/HwInfo.js:406
+#: package/contents/ui/HwInfo.js:410
 msgid "RGB range"
 msgstr "RGB 範囲"
 
-#: package/contents/ui/HwInfo.js:406
+#: package/contents/ui/HwInfo.js:410
 msgid "automatic"
 msgstr "自動"
 
-#: package/contents/ui/HwInfo.js:406
+#: package/contents/ui/HwInfo.js:410
 msgid "full"
 msgstr "フル"
 
-#: package/contents/ui/HwInfo.js:406
+#: package/contents/ui/HwInfo.js:410
 msgid "limited"
 msgstr "制限"
 
-#: package/contents/ui/HwInfo.js:407
+#: package/contents/ui/HwInfo.js:411
 msgid "Colour profile"
 msgstr "カラープロファイル"
 
-#: package/contents/ui/HwInfo.js:408
+#: package/contents/ui/HwInfo.js:412
 msgid "Gamma"
 msgstr "ガンマ"
 
-#: package/contents/ui/HwInfo.js:411
+#: package/contents/ui/HwInfo.js:415
 msgid "Manufactured"
 msgstr "製造"
 
-#: package/contents/ui/HwInfo.js:411
+#: package/contents/ui/HwInfo.js:415
 msgid "week %1 of %2"
 msgstr "%2 年第 %1 週"
 
-#: package/contents/ui/HwInfo.js:424
+#: package/contents/ui/HwInfo.js:428
 msgid "Cores"
 msgstr "コア"
 
-#: package/contents/ui/HwInfo.js:424
+#: package/contents/ui/HwInfo.js:428
 msgid "%1 cores, %2 threads"
 msgstr "%1 コア、%2 スレッド"
 
-#: package/contents/ui/HwInfo.js:426
+#: package/contents/ui/HwInfo.js:430
 msgid "Highest processor clock"
 msgstr "プロセッサーの最大クロック"
 
-#: package/contents/ui/HwInfo.js:427
+#: package/contents/ui/HwInfo.js:431
 msgid "Microcode"
 msgstr "マイクロコード"
 
-#: package/contents/ui/HwInfo.js:435
+#: package/contents/ui/HwInfo.js:439
 msgid "BIOS"
 msgstr "BIOS"
 
-#: package/contents/ui/HwInfo.js:435
+#: package/contents/ui/HwInfo.js:439
 msgid "from %1"
 msgstr "%1 版"
 
-#: package/contents/ui/HwInfo.js:440 package/contents/ui/HwInfo.js:446
+#: package/contents/ui/HwInfo.js:444 package/contents/ui/HwInfo.js:450
 msgid "firmware %1"
 msgstr "ファームウェア %1"
 
-#: package/contents/ui/HwInfo.js:441
+#: package/contents/ui/HwInfo.js:445
 msgid "drive can do %1"
 msgstr "ドライブは %1 に対応"
 
-#: package/contents/ui/HwInfo.js:442
+#: package/contents/ui/HwInfo.js:446
 msgid "NVMe drive"
 msgstr "NVMe ドライブ"
 
-#: package/contents/ui/HwInfo.js:445
+#: package/contents/ui/HwInfo.js:449
 msgid "hard disk"
 msgstr "ハードディスク"
 
-#: package/contents/ui/HwInfo.js:447
+#: package/contents/ui/HwInfo.js:451
 msgid "SATA drive"
 msgstr "SATA ドライブ"
 
-#: package/contents/ui/HwInfo.js:449
+#: package/contents/ui/HwInfo.js:453
 msgid "Operating system"
 msgstr "オペレーティングシステム"
 
-#: package/contents/ui/HwInfo.js:450
+#: package/contents/ui/HwInfo.js:454
 msgid "Linux kernel"
 msgstr "Linux カーネル"
 
-#: package/contents/ui/HwInfo.js:451
+#: package/contents/ui/HwInfo.js:455
 msgid "Plasma"
 msgstr "Plasma"
 
