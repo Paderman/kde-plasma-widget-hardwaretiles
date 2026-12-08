@@ -418,7 +418,7 @@ msgstr ""
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/HwInfo.js:280 package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:282 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr ""
 
@@ -1580,7 +1580,7 @@ msgstr ""
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:178 package/contents/ui/HwInfo.js:338
+#: package/contents/ui/HardwareInfo.qml:178 package/contents/ui/HwInfo.js:340
 #: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr ""
@@ -1749,7 +1749,7 @@ msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr ""
 
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
-#: package/contents/ui/HwInfo.js:307
+#: package/contents/ui/HwInfo.js:309
 msgid "Processor"
 msgstr ""
 
@@ -1797,11 +1797,11 @@ msgstr ""
 msgid "Mainboard battery"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:315
+#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:317
 msgid "Mainboard"
 msgstr ""
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:331
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:333
 msgid "SSD"
 msgstr ""
 
@@ -1918,7 +1918,7 @@ msgstr ""
 msgid "Upload"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:232
+#: package/contents/ui/HwInfo.js:65 package/contents/ui/HwInfo.js:234
 msgid "Model"
 msgstr ""
 
@@ -2015,276 +2015,280 @@ msgstr ""
 msgid "PCIe link"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:114
+#: package/contents/ui/HwInfo.js:116
 msgid "Resizable BAR"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:114 package/contents/ui/HwInfo.js:280
+#: package/contents/ui/HwInfo.js:116 package/contents/ui/HwInfo.js:282
 #: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:115
+#: package/contents/ui/HwInfo.js:116
+msgid "window %1, covers all of the video memory"
+msgstr ""
+
+#: package/contents/ui/HwInfo.js:117
 msgid "Off – the processor sees %1 of the video memory at a time"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:116
+#: package/contents/ui/HwInfo.js:118
 msgid "Hint"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:123
+#: package/contents/ui/HwInfo.js:125
 msgid "Monitor"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:123
+#: package/contents/ui/HwInfo.js:125
 msgid "connected"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:126
+#: package/contents/ui/HwInfo.js:128
 msgid "Free outputs"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:133
+#: package/contents/ui/HwInfo.js:135
 msgid "The card itself does not offer a larger window – a newer graphics BIOS from the card maker may add Resizable BAR."
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:134
+#: package/contents/ui/HwInfo.js:136
 msgid "The card can use up to %1."
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:137
+#: package/contents/ui/HwInfo.js:139
 msgid "Many mainboards have these options twice: a switch in the simple view and the single options in a submenu (often Advanced → PCI Subsystem Settings). Both must allow it – “Auto” counts as on."
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:139
+#: package/contents/ui/HwInfo.js:141
 msgid "The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: switch off CSM in the mainboard BIOS and start the system in UEFI mode."
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:141
+#: package/contents/ui/HwInfo.js:143
 msgid "“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together with “Re-Size BAR Support”, and switch off CSM."
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:143
+#: package/contents/ui/HwInfo.js:145
 msgid "To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM off in the mainboard BIOS."
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:144
+#: package/contents/ui/HwInfo.js:146
 msgid "“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is probably still enabled – Resizable BAR only works with CSM switched off (in the mainboard BIOS, often under Boot)."
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:224
+#: package/contents/ui/HwInfo.js:226
 msgid "%1 × %2 at %3 Hz"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:229
+#: package/contents/ui/HwInfo.js:231
 msgid "primary monitor"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:231
+#: package/contents/ui/HwInfo.js:233
 msgid "Manufacturer"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:233
+#: package/contents/ui/HwInfo.js:235
 msgid "Connected to"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:234
+#: package/contents/ui/HwInfo.js:236
 msgid "State"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:234
+#: package/contents/ui/HwInfo.js:236
 msgid "switched off"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:246
+#: package/contents/ui/HwInfo.js:248
 msgid "Screen size"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:249
+#: package/contents/ui/HwInfo.js:251
 msgid "Pixel density"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:251
+#: package/contents/ui/HwInfo.js:253
 msgid "Resolution"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:253
+#: package/contents/ui/HwInfo.js:255
 msgid "Native resolution"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:260
+#: package/contents/ui/HwInfo.js:262
 msgid "Highest refresh rate"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:267
+#: package/contents/ui/HwInfo.js:269
 msgid "above %1 Hz only at lower resolutions"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:268
+#: package/contents/ui/HwInfo.js:270
 msgid "Refresh rate range"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:270
+#: package/contents/ui/HwInfo.js:272
 msgid "Variable refresh rate"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:272
+#: package/contents/ui/HwInfo.js:274
 msgid "digital"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:272
+#: package/contents/ui/HwInfo.js:274
 msgid "analogue"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:274 package/contents/ui/HwInfo.js:291
+#: package/contents/ui/HwInfo.js:276 package/contents/ui/HwInfo.js:293
 msgid "%1 bits per colour"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:275
+#: package/contents/ui/HwInfo.js:277
 msgid "Input"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:277
+#: package/contents/ui/HwInfo.js:279
 msgid "Scale"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:279
+#: package/contents/ui/HwInfo.js:281
 msgid "Rotation"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:279
+#: package/contents/ui/HwInfo.js:281
 msgid "%1°"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:280
+#: package/contents/ui/HwInfo.js:282
 msgid "HDR"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:280
+#: package/contents/ui/HwInfo.js:282
 msgid "wide colour gamut"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:284
+#: package/contents/ui/HwInfo.js:286
 msgid "up to %1 cd/m²"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:285
+#: package/contents/ui/HwInfo.js:287
 msgid "darkest %1 cd/m²"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:286
+#: package/contents/ui/HwInfo.js:288
 msgid "HDR capability"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:288
+#: package/contents/ui/HwInfo.js:290
 msgid "Colour space"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:289
+#: package/contents/ui/HwInfo.js:291
 msgid "SDR brightness in HDR mode"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:289
+#: package/contents/ui/HwInfo.js:291
 msgid "%1 cd/m²"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:290
+#: package/contents/ui/HwInfo.js:292
 msgid "Brightness"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:291
+#: package/contents/ui/HwInfo.js:293
 msgid "Highest colour depth"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:292
+#: package/contents/ui/HwInfo.js:294
 msgid "RGB range"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:292
+#: package/contents/ui/HwInfo.js:294
 msgid "automatic"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:292
+#: package/contents/ui/HwInfo.js:294
 msgid "full"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:292
+#: package/contents/ui/HwInfo.js:294
 msgid "limited"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:293
+#: package/contents/ui/HwInfo.js:295
 msgid "Colour profile"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:294
+#: package/contents/ui/HwInfo.js:296
 msgid "Gamma"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:297
+#: package/contents/ui/HwInfo.js:299
 msgid "Manufactured"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:297
+#: package/contents/ui/HwInfo.js:299
 msgid "week %1 of %2"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:310
+#: package/contents/ui/HwInfo.js:312
 msgid "Cores"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:310
+#: package/contents/ui/HwInfo.js:312
 msgid "%1 cores, %2 threads"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:312
+#: package/contents/ui/HwInfo.js:314
 msgid "Highest processor clock"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:313
+#: package/contents/ui/HwInfo.js:315
 msgid "Microcode"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:314
+#: package/contents/ui/HwInfo.js:316
 msgid "Main memory"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:321
+#: package/contents/ui/HwInfo.js:323
 msgid "BIOS"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:321
+#: package/contents/ui/HwInfo.js:323
 msgid "from %1"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:326 package/contents/ui/HwInfo.js:332
+#: package/contents/ui/HwInfo.js:328 package/contents/ui/HwInfo.js:334
 msgid "firmware %1"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:327
+#: package/contents/ui/HwInfo.js:329
 msgid "drive can do %1"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:328
+#: package/contents/ui/HwInfo.js:330
 msgid "NVMe drive"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:331
+#: package/contents/ui/HwInfo.js:333
 msgid "hard disk"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:333
+#: package/contents/ui/HwInfo.js:335
 msgid "SATA drive"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:335
+#: package/contents/ui/HwInfo.js:337
 msgid "Operating system"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:336
+#: package/contents/ui/HwInfo.js:338
 msgid "Linux kernel"
 msgstr ""
 
-#: package/contents/ui/HwInfo.js:337
+#: package/contents/ui/HwInfo.js:339
 msgid "Plasma"
 msgstr ""
 

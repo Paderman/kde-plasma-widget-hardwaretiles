@@ -111,7 +111,9 @@ function gpuRows(text, fmt) {
     if (one(f, "rebar")) {
         var rb = f.rebar[0];
         var on = rb[0] === "1";
-        add(tr("Resizable BAR"), on ? tr("On") + " · " + mib(rb[1])
+        // the window is a power of two: 16 GiB for a 10 GiB card – say that it covers all
+        var larger = Number(rb[1]) > (Number(one(f, "vram")) || 0) && one(f, "vram");
+        add(tr("Resizable BAR"), on ? tr("On") + " · " + (larger ? tr("window %1, covers all of the video memory", mib(rb[1])) : mib(rb[1]))
                                     : tr("Off – the processor sees %1 of the video memory at a time", mib(rb[1])));
         if (!on) add(tr("Hint"), rebarHint(Number(rb[1]) || 0, Number(rb[2]) || 0, rb[3], rb[4]));
     }
