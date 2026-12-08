@@ -248,6 +248,24 @@ if [ -e "$d/max_link_width" ]; then
     cur=$(link "$d" current)
     [ -n "$cur" ] && out pcie "$cur$T$(link "$d" max)$T$(link "$(readlink -f "$d/..")" max)"
 fi
+# PCIe transmission errors since the start: replays (a packet sent again after
+# a fault on the line – NVIDIA through nvidia-smi, AMD through pcie_replay_count)
+# and the errors the kernel counts (AER: corrected, not correctable); all
+# readable without root. Fields: replays, rollovers, corrected, not correctable
+rp=""
+if [ "$drv" = nvidia ] && command -v nvidia-smi >/dev/null 2>&1; then
+    rp=$(nvidia-smi -q -i "$dev" 2>/dev/null | awk -F': *' '
+        /Replays Since Reset/ && r == "" { r = $2 }
+        /Replay Number Rollovers/ && o == "" { o = $2 }
+        END { if (r ~ /^[0-9]+$/) printf "%s\t%s", r, (o ~ /^[0-9]+$/ ? o : "") }')
+elif [ -e "$d/pcie_replay_count" ]; then
+    rp="$(r "$d/pcie_replay_count")$T"
+fi
+aer() { awk -v k="$2" '$1 == k { print $2; exit }' "$d/$1" 2>/dev/null; }
+cor=$(aer aer_dev_correctable TOTAL_ERR_COR)
+nf=$(aer aer_dev_nonfatal TOTAL_ERR_NONFATAL); fa=$(aer aer_dev_fatal TOTAL_ERR_FATAL)
+unc=""; [ -n "$nf$fa" ] && unc=$(( ${nf:-0} + ${fa:-0} ))
+[ -n "$rp$cor$unc" ] && out pcierr "${rp:-$T}$T$cor$T$unc"
 
 # Resizable BAR: the largest memory window of the card covers all of its memory.
 # Also: the largest size the card offers (resourceN_resize, a bit mask of

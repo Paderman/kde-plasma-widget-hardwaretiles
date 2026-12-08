@@ -108,6 +108,19 @@ function gpuRows(text, fmt) {
         if (l[2] && l[2] !== l[1]) extra.push(tr("slot can do %1", l[2]));
         add(tr("PCIe link"), lt + (extra.length ? " (" + extra.join(", ") + ")" : ""));
     }
+    // transmission errors since the start: replays (packets sent again), the
+    // kernel's corrected and not correctable errors
+    if (f.pcierr) {
+        var pe = f.pcierr[0].map(function (x) { return x === "" ? -1 : Number(x) || 0; });
+        var errs = [];
+        if (pe[0] > 0) errs.push(tr("sent again: %1", pe[0]) + (pe[1] > 0 ? " (" + tr("counter ran over %1 times", pe[1]) + ")" : ""));
+        if (pe[2] > 0) errs.push(tr("corrected: %1", pe[2]));
+        if (pe[3] > 0) errs.push(tr("not correctable: %1", pe[3]));
+        add(tr("PCIe errors since the start"), errs.length ? errs.join(" · ") : tr("None"));
+        if (errs.length)
+            // a label of its own: the comparison table joins rows of the same label
+            add(tr("PCIe hint"), tr("A few are harmless. If the numbers keep growing, check that the card sits firmly in the slot and any riser cable – or set the PCIe generation of the slot one step lower in the mainboard BIOS."));
+    }
     if (one(f, "rebar")) {
         var rb = f.rebar[0];
         var on = rb[0] === "1";
