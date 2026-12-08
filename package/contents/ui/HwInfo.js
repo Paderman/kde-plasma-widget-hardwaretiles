@@ -236,7 +236,14 @@ function monitorRows(text, fmt, gpuTitles) {
         });
         if (top > 0) add(tr("Highest refresh rate"), _num(Math.round(top), 0) + " Hz");
         var x = raw[o.name] || {};
-        if (x.vmin && x.vmax) add(tr("Refresh rate range"), _num(x.vmin, 0) + "–" + _num(x.vmax, 0) + " Hz");
+        // the range the monitor names covers all its resolutions: a 60 Hz monitor
+        // may take 75 Hz at 1024 × 768 – said, so it is not read as 75 Hz at full size
+        if (x.vmin && x.vmax) {
+            var range = _num(x.vmin, 0) + "–" + _num(x.vmax, 0) + " Hz";
+            if (top > 0 && x.vmax > Math.round(top) + 1)
+                range += " · " + tr("above %1 Hz only at lower resolutions", _num(Math.round(top), 0));
+            add(tr("Refresh rate range"), range);
+        }
         if (x.vrrMin) add(tr("Variable refresh rate"), _num(x.vrrMin, 0) + "–" + _num(x.vrrMax, 0) + " Hz");
         if (x.digital !== undefined) {
             var inp = [x.digital ? tr("digital") : tr("analogue")];

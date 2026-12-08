@@ -493,7 +493,7 @@ msgstr "移動したタイルを強調表示:"
 
 #: package/contents/ui/ConfigAppearance.qml:216
 #: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/HwInfo.js:250 package/contents/ui/ResetHandler.qml:33
+#: package/contents/ui/HwInfo.js:257 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "オフ"
 
@@ -1830,7 +1830,7 @@ msgstr "設定で編集 …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:149 package/contents/ui/HwInfo.js:308
+#: package/contents/ui/HardwareInfo.qml:149 package/contents/ui/HwInfo.js:315
 #: package/contents/ui/main.qml:660
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -2015,7 +2015,7 @@ msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "ファンとカーブ、クロック、スロットリング、動画エンコード …"
 
 #: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:351
-#: package/contents/ui/HwInfo.js:277
+#: package/contents/ui/HwInfo.js:284
 msgid "Processor"
 msgstr "プロセッサー"
 
@@ -2063,11 +2063,11 @@ msgstr "全カードの温度、使用率、消費電力、VRAM を共通タイ�
 msgid "Mainboard battery"
 msgstr "マザーボード電池"
 
-#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:285
+#: package/contents/ui/Hardware.js:350 package/contents/ui/HwInfo.js:292
 msgid "Mainboard"
 msgstr "マザーボード"
 
-#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:301
+#: package/contents/ui/Hardware.js:352 package/contents/ui/HwInfo.js:308
 msgid "SSD"
 msgstr "SSD"
 
@@ -2261,7 +2261,7 @@ msgstr "PCIe 接続"
 msgid "Resizable BAR"
 msgstr "Resizable BAR"
 
-#: package/contents/ui/HwInfo.js:97 package/contents/ui/HwInfo.js:250
+#: package/contents/ui/HwInfo.js:97 package/contents/ui/HwInfo.js:257
 #: package/contents/ui/ResetHandler.qml:33
 msgid "On"
 msgstr "オン"
@@ -2376,171 +2376,175 @@ msgstr "ネイティブ解像度"
 msgid "Highest refresh rate"
 msgstr "最大リフレッシュレート"
 
-#: package/contents/ui/HwInfo.js:239
+#: package/contents/ui/HwInfo.js:244
+msgid "above %1 Hz only at lower resolutions"
+msgstr "%1 Hz を超えるのは低解像度のみ"
+
+#: package/contents/ui/HwInfo.js:245
 msgid "Refresh rate range"
 msgstr "リフレッシュレート範囲"
 
-#: package/contents/ui/HwInfo.js:240
+#: package/contents/ui/HwInfo.js:247
 msgid "Variable refresh rate"
 msgstr "可変リフレッシュレート"
 
-#: package/contents/ui/HwInfo.js:242
+#: package/contents/ui/HwInfo.js:249
 msgid "digital"
 msgstr "デジタル"
 
-#: package/contents/ui/HwInfo.js:242
+#: package/contents/ui/HwInfo.js:249
 msgid "analogue"
 msgstr "アナログ"
 
-#: package/contents/ui/HwInfo.js:244 package/contents/ui/HwInfo.js:261
+#: package/contents/ui/HwInfo.js:251 package/contents/ui/HwInfo.js:268
 msgid "%1 bits per colour"
 msgstr "1 色あたり %1 ビット"
 
-#: package/contents/ui/HwInfo.js:245
+#: package/contents/ui/HwInfo.js:252
 msgid "Input"
 msgstr "入力"
 
-#: package/contents/ui/HwInfo.js:247
+#: package/contents/ui/HwInfo.js:254
 msgid "Scale"
 msgstr "スケール"
 
-#: package/contents/ui/HwInfo.js:249
+#: package/contents/ui/HwInfo.js:256
 msgid "Rotation"
 msgstr "回転"
 
-#: package/contents/ui/HwInfo.js:249
+#: package/contents/ui/HwInfo.js:256
 msgid "%1°"
 msgstr "%1°"
 
-#: package/contents/ui/HwInfo.js:250
+#: package/contents/ui/HwInfo.js:257
 msgid "HDR"
 msgstr "HDR"
 
-#: package/contents/ui/HwInfo.js:250
+#: package/contents/ui/HwInfo.js:257
 msgid "wide colour gamut"
 msgstr "広色域"
 
-#: package/contents/ui/HwInfo.js:254
+#: package/contents/ui/HwInfo.js:261
 msgid "up to %1 cd/m²"
 msgstr "最大 %1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:255
+#: package/contents/ui/HwInfo.js:262
 msgid "darkest %1 cd/m²"
 msgstr "最小 %1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:256
+#: package/contents/ui/HwInfo.js:263
 msgid "HDR capability"
 msgstr "HDR 対応"
 
-#: package/contents/ui/HwInfo.js:258
+#: package/contents/ui/HwInfo.js:265
 msgid "Colour space"
 msgstr "色空間"
 
-#: package/contents/ui/HwInfo.js:259
+#: package/contents/ui/HwInfo.js:266
 msgid "SDR brightness in HDR mode"
 msgstr "HDR モードでの SDR 輝度"
 
-#: package/contents/ui/HwInfo.js:259
+#: package/contents/ui/HwInfo.js:266
 msgid "%1 cd/m²"
 msgstr "%1 cd/m²"
 
-#: package/contents/ui/HwInfo.js:260
+#: package/contents/ui/HwInfo.js:267
 msgid "Brightness"
 msgstr "明るさ"
 
-#: package/contents/ui/HwInfo.js:261
+#: package/contents/ui/HwInfo.js:268
 msgid "Highest colour depth"
 msgstr "最大色深度"
 
-#: package/contents/ui/HwInfo.js:262
+#: package/contents/ui/HwInfo.js:269
 msgid "RGB range"
 msgstr "RGB 範囲"
 
-#: package/contents/ui/HwInfo.js:262
+#: package/contents/ui/HwInfo.js:269
 msgid "automatic"
 msgstr "自動"
 
-#: package/contents/ui/HwInfo.js:262
+#: package/contents/ui/HwInfo.js:269
 msgid "full"
 msgstr "フル"
 
-#: package/contents/ui/HwInfo.js:262
+#: package/contents/ui/HwInfo.js:269
 msgid "limited"
 msgstr "制限"
 
-#: package/contents/ui/HwInfo.js:263
+#: package/contents/ui/HwInfo.js:270
 msgid "Colour profile"
 msgstr "カラープロファイル"
 
-#: package/contents/ui/HwInfo.js:264
+#: package/contents/ui/HwInfo.js:271
 msgid "Gamma"
 msgstr "ガンマ"
 
-#: package/contents/ui/HwInfo.js:267
+#: package/contents/ui/HwInfo.js:274
 msgid "Manufactured"
 msgstr "製造"
 
-#: package/contents/ui/HwInfo.js:267
+#: package/contents/ui/HwInfo.js:274
 msgid "week %1 of %2"
 msgstr "%2 年第 %1 週"
 
-#: package/contents/ui/HwInfo.js:280
+#: package/contents/ui/HwInfo.js:287
 msgid "Cores"
 msgstr "コア"
 
-#: package/contents/ui/HwInfo.js:280
+#: package/contents/ui/HwInfo.js:287
 msgid "%1 cores, %2 threads"
 msgstr "%1 コア、%2 スレッド"
 
-#: package/contents/ui/HwInfo.js:282
+#: package/contents/ui/HwInfo.js:289
 msgid "Highest processor clock"
 msgstr "プロセッサーの最大クロック"
 
-#: package/contents/ui/HwInfo.js:283
+#: package/contents/ui/HwInfo.js:290
 msgid "Microcode"
 msgstr "マイクロコード"
 
-#: package/contents/ui/HwInfo.js:284
+#: package/contents/ui/HwInfo.js:291
 msgid "Main memory"
 msgstr "メインメモリ"
 
-#: package/contents/ui/HwInfo.js:291
+#: package/contents/ui/HwInfo.js:298
 msgid "BIOS"
 msgstr "BIOS"
 
-#: package/contents/ui/HwInfo.js:291
+#: package/contents/ui/HwInfo.js:298
 msgid "from %1"
 msgstr "%1 版"
 
-#: package/contents/ui/HwInfo.js:296 package/contents/ui/HwInfo.js:302
+#: package/contents/ui/HwInfo.js:303 package/contents/ui/HwInfo.js:309
 msgid "firmware %1"
 msgstr "ファームウェア %1"
 
-#: package/contents/ui/HwInfo.js:297
+#: package/contents/ui/HwInfo.js:304
 msgid "drive can do %1"
 msgstr "ドライブは %1 に対応"
 
-#: package/contents/ui/HwInfo.js:298
+#: package/contents/ui/HwInfo.js:305
 msgid "NVMe drive"
 msgstr "NVMe ドライブ"
 
-#: package/contents/ui/HwInfo.js:301
+#: package/contents/ui/HwInfo.js:308
 msgid "hard disk"
 msgstr "ハードディスク"
 
-#: package/contents/ui/HwInfo.js:303
+#: package/contents/ui/HwInfo.js:310
 msgid "SATA drive"
 msgstr "SATA ドライブ"
 
-#: package/contents/ui/HwInfo.js:305
+#: package/contents/ui/HwInfo.js:312
 msgid "Operating system"
 msgstr "オペレーティングシステム"
 
-#: package/contents/ui/HwInfo.js:306
+#: package/contents/ui/HwInfo.js:313
 msgid "Linux kernel"
 msgstr "Linux カーネル"
 
-#: package/contents/ui/HwInfo.js:307
+#: package/contents/ui/HwInfo.js:314
 msgid "Plasma"
 msgstr "Plasma"
 
