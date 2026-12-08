@@ -39,7 +39,11 @@ var keys = [
     { key: "memory.free",              label: tr("VRAM free"),             unit: "MiB", maxKey: "memory.total", mib: true },
     { key: "memory.total",             label: tr("VRAM total"),           unit: "MiB", mib: true },
     { key: "pstate",                   label: tr("Performance level (P-state)"), kind: "pstate", max: 12 },
-    { key: "clocks_event_reasons.active", label: tr("Throttling"),         kind: "throttle", max: 1 }
+    { key: "clocks_event_reasons.active", label: tr("Throttling"),         kind: "throttle", max: 1 },
+    // data rate over the PCIe link, from the driver library (code/nvml-fans.py --pcie);
+    // the maximum is what the link of card and slot allows ("pcie.max")
+    { key: "pcie.rx",                  label: tr("PCIe received (from the processor)"), unit: "MB/s", nvml: true, rate: true, maxKey: "pcie.max" },
+    { key: "pcie.tx",                  label: tr("PCIe sent (to the processor)"),       unit: "MB/s", nvml: true, rate: true, maxKey: "pcie.max" }
     // PCIe link: see source "pcie" (sysfs) – it also knows the slot's limit
 ];
 
@@ -65,7 +69,7 @@ function indexOf(key) {
 
 // bit -> text (nvmlClocksEventReasons); English, translated in decode().
 // For the translation template only:
-function _units() { return [tr("RPM")]; }
+function _units() { return [tr("RPM"), tr("MB/s"), tr("GB/s")]; }
 function _throttleNames() { return [tr("Power limit"), tr("Hardware slowdown"), tr("Temperature target"), tr("Overheating!"),
                                    tr("Power supply slowdown"), tr("Clock locked"), tr("Synced to other GPU"), tr("Display clock")]; }
 var throttleBits = [
@@ -120,6 +124,11 @@ function decode(key, raw, all, translate) {
     var v = parseFloat(raw);
     return { value: v, text: "" };
 }
+
+// values from the driver library instead of nvidia-smi: fan speeds and the PCIe
+// data rate (pcie.max = highest rate of the link, only used as a maximum)
+function isNvml(key) { return /^fan\.rpm/.test(key || "") || isPcieRate(key); }
+function isPcieRate(key) { return /^pcie\.(rx|tx|max)$/.test(key || ""); }
 
 // "fan.rpm.2" -> 2, "fan.rpm" / "fan.speed" -> 0 (all fans), others -> -1
 function fanNo(key) {

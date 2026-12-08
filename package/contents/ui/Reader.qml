@@ -61,7 +61,7 @@ Item {
     property bool cmdOk: false
 
     readonly property var nvDecoded: !isNvidia || !nvidia || gpuIndex < 0 ? ({ value: NaN, text: "" })
-        : nvMeta.nvml ? ({ value: nvidia.fanRpm(gpuIndex, fanNo), text: "" })
+        : NK.isNvml(key) ? ({ value: nvidia.nvmlValue(gpuIndex, key), text: "" })
         : nvidia.hasGpu(gpuIndex) ? nvidia.decoded(key, gpuIndex) : ({ value: NaN, text: "" })
 
     // ---- fans of an NVIDIA card (fan.speed, fan.rpm, fan.rpm.N)
@@ -161,6 +161,8 @@ Item {
         if (isSensor && u === "V") return v.toLocaleString(Qt.locale(), "f", Math.abs(v) < 100 ? 2 : 1) + " V";
         if (isSensor && v === value && sensor.formattedValue) return sensor.formattedValue;
         if ((isNvidia && nvMeta.mib || igpuMemory) && Math.abs(v) >= 1024) { v = v / 1024; u = "GiB"; }
+        // data rates: "1.2 GB/s" instead of "1,234 MB/s"
+        if (isNvidia && nvMeta.rate && Math.abs(v) >= 1000) { v = Math.round(v / 100) / 10; u = i18n("GB/s"); }
         // small values like 2.75 V keep their second decimal
         const dec = (Number.isInteger(v) || Math.abs(v) >= 100) ? 0
                   : (Math.abs(v) < 10 && Math.abs(v * 10 - Math.round(v * 10)) > 1e-6) ? 2 : 1;

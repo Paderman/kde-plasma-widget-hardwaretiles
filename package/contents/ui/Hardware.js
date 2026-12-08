@@ -447,7 +447,7 @@ function build(gpu, opts, hw, translate) {
     opts = opts || defaultOptions();
     var all = [];
     gpus.forEach(function (g, i) {
-        buildOne(g, { gpuDetails: !!opts.gpuDetails, fansEach: !!opts.fansEach }, hw).forEach(function (t) {
+        buildOne(g, { gpuDetails: !!opts.gpuDetails, fansEach: !!opts.fansEach, pcieRate: !!opts.pcieRate }, hw).forEach(function (t) {
             t.gpu = g.addr;
             if (i > 0 && t.command === VRAM_CMD) t.command = VRAM_CMD_STRICT;
             all.push(t);
@@ -518,6 +518,12 @@ function buildOne(gpu, opts, hw) {
                 bars.push({ label: tr("Video decoding"), source: "nvidia", key: "utilization.decoder", style: "bar", max: 100 });
                 values.push({ label: tr("Throttling"), source: "nvidia", key: "clocks_event_reasons.active", style: "value", warn: 1, notify: false });
                 values.push({ label: tr("Performance level"), source: "nvidia", key: "pstate", style: "value" });
+                // data rate over the PCIe link – like the single fans only a suggestion in
+                // edit mode (opts.pcieRate is not a wizard category)
+                if (opts.pcieRate) {
+                    graphs.push({ label: tr("PCIe received"), source: "nvidia", key: "pcie.rx", style: "graph", notify: false });
+                    graphs.push({ label: tr("PCIe sent"), source: "nvidia", key: "pcie.tx", style: "graph", notify: false });
+                }
             } else if (amd) {
                 values.push({ label: tr("GPU fan"), sensorId: "lmsensors/{gpuhwmon}/fan1", style: "value" });
                 wide.push({ label: tr("GPU fan curve"), sensorId: "gpu/{gpu}/temperature", style: "curve", min: 30, max: 100,

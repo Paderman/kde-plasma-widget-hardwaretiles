@@ -8,10 +8,32 @@
 #   FAN <nvidia-smi index> <fan no, from 1> <rpm|-1> <percent|-1> <target percent|-1>
 # With --probe only the number of fans that report a speed:
 #   NVFANS <nvidia-smi index> <count>
+# With --pcie also the data rate over the PCIe link (the driver samples 20 ms)
+# and the highest rate the link of card and slot allows, in MB/s:
+#   PCIE <nvidia-smi index> <received, from the processor> <sent> <highest>
 # Exit code 1 if the library or the driver is missing.
 
 import ctypes
 import sys
+
+
+# MB/s per lane and direction, after line coding, PCIe generation 1 … 6
+LANE_MBS = {1: 250, 2: 500, 3: 985, 4: 1969, 5: 3938, 6: 7563}
+
+
+def pcie_line(nvml, idx, dev):
+    rx, tx = ctypes.c_uint(), ctypes.c_uint()
+    # counter 0 = TX (sent by the card), 1 = RX (received); values in KB/s
+    if nvml.nvmlDeviceGetPcieThroughput(dev, 1, ctypes.byref(rx)) != 0 or \
+       nvml.nvmlDeviceGetPcieThroughput(dev, 0, ctypes.byref(tx)) != 0:
+        return None
+    # what card and slot together allow (the card alone may do more)
+    gen, width = ctypes.c_uint(), ctypes.c_uint()
+    top = -1
+    if nvml.nvmlDeviceGetMaxPcieLinkGeneration(dev, ctypes.byref(gen)) == 0 and \
+       nvml.nvmlDeviceGetMaxPcieLinkWidth(dev, ctypes.byref(width)) == 0 and gen.value in LANE_MBS:
+        top = LANE_MBS[gen.value] * width.value
+    return "PCIE\t%d\t%d\t%d\t%d" % (idx, rx.value // 1000, tx.value // 1000, top)
 
 
 class FanSpeedInfo(ctypes.Structure):
@@ -21,6 +43,7 @@ class FanSpeedInfo(ctypes.Structure):
 
 def main():
     probe = "--probe" in sys.argv[1:]
+    pcie = "--pcie" in sys.argv[1:] and not probe
     try:
         nvml = ctypes.CDLL("libnvidia-ml.so.1")
     except OSError:
@@ -38,6 +61,10 @@ def main():
             dev = ctypes.c_void_p()
             if nvml.nvmlDeviceGetHandleByIndex_v2(idx, ctypes.byref(dev)) != 0:
                 continue
+            if pcie:
+                line = pcie_line(nvml, idx, dev)
+                if line:
+                    out.append(line)
             fans = ctypes.c_uint()
             if nvml.nvmlDeviceGetNumFans(dev, ctypes.byref(fans)) != 0:
                 continue

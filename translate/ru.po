@@ -1317,7 +1317,7 @@ msgid "GPU power"
 msgstr "Потребление GPU"
 
 #: package/contents/ui/ConfigSensors.qml:945
-#: package/contents/ui/Hardware.js:513 package/contents/ui/Hardware.js:523
+#: package/contents/ui/Hardware.js:513 package/contents/ui/Hardware.js:529
 msgid "GPU fan curve"
 msgstr "Кривая вентиляторов GPU"
 
@@ -1346,7 +1346,7 @@ msgid "GPU throttling (NVIDIA)"
 msgstr "Троттлинг GPU (NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:948
-#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:533
+#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:539
 #: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:136
 msgid "Throttling"
 msgstr "Троттлинг"
@@ -1356,7 +1356,7 @@ msgid "CPU temperature (max.)"
 msgstr "Температура CPU (макс.)"
 
 #: package/contents/ui/ConfigSensors.qml:949
-#: package/contents/ui/Hardware.js:548
+#: package/contents/ui/Hardware.js:554
 msgid "CPU temperature"
 msgstr "Температура CPU"
 
@@ -1365,7 +1365,7 @@ msgid "CPU power (power service)"
 msgstr "Потребление ЦП (служба потребления)"
 
 #: package/contents/ui/ConfigSensors.qml:950
-#: package/contents/ui/Hardware.js:550
+#: package/contents/ui/Hardware.js:556
 msgid "CPU power"
 msgstr "Потребление ЦП"
 
@@ -1374,12 +1374,12 @@ msgid "CPU usage (graph)"
 msgstr "Использование CPU (график)"
 
 #: package/contents/ui/ConfigSensors.qml:951
-#: package/contents/ui/Hardware.js:551
+#: package/contents/ui/Hardware.js:557
 msgid "CPU load"
 msgstr "Загрузка CPU"
 
 #: package/contents/ui/ConfigSensors.qml:952
-#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:555
+#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:561
 msgid "Memory"
 msgstr "Память"
 
@@ -1388,7 +1388,7 @@ msgid "Network download"
 msgstr "Загрузка из сети"
 
 #: package/contents/ui/ConfigSensors.qml:953
-#: package/contents/ui/Hardware.js:573
+#: package/contents/ui/Hardware.js:579
 msgid "Download"
 msgstr "Загрузка"
 
@@ -1611,22 +1611,34 @@ msgstr ""
 
 #: package/contents/ui/Explain.js:85
 msgid ""
+"Data over the PCIe link between processor and graphics card, measured by the"
+" driver over a short moment – it jumps a lot. The maximum is what card and "
+"slot together allow. Games rarely use more than a few GB/s; staying near the"
+" maximum for long means the link slows the card down."
+msgstr ""
+"Данные по шине PCIe между процессором и видеокартой, драйвер измеряет их за "
+"короткий миг – значение сильно скачет. Максимум – это то, что позволяют "
+"карта и слот вместе. Игры редко используют больше нескольких ГБ/с; если "
+"значение долго держится у максимума, шина тормозит карту."
+
+#: package/contents/ui/Explain.js:87
+msgid ""
 "Shows whether and why the graphics card is currently running below its "
 "possible clock."
 msgstr ""
 "Показывает, работает ли видеокарта сейчас ниже возможной частоты и почему."
 
-#: package/contents/ui/Explain.js:89
+#: package/contents/ui/Explain.js:91
 msgid ""
 "Temperature of the hottest processor core. 60–85 °C under load is normal."
 msgstr ""
 "Температура самого горячего ядра процессора. Под нагрузкой 60–85 °C – норма."
 
-#: package/contents/ui/Explain.js:91
+#: package/contents/ui/Explain.js:93
 msgid "Combined usage of all processor cores."
 msgstr "Суммарная загрузка всех ядер процессора."
 
-#: package/contents/ui/Explain.js:93
+#: package/contents/ui/Explain.js:95
 msgid ""
 "Used system memory (RAM). When it runs low, the system swaps to disk and "
 "becomes noticeably slower."
@@ -1634,7 +1646,7 @@ msgstr ""
 "Занятая оперативная память (RAM). Когда её не хватает, система использует "
 "диск и заметно замедляется."
 
-#: package/contents/ui/Explain.js:95
+#: package/contents/ui/Explain.js:97
 msgid ""
 "Used disk space. Above 90 % it is time to clean up – very full SSDs get "
 "slower."
@@ -1642,7 +1654,7 @@ msgstr ""
 "Занятое место на диске. При заполнении более 90 % пора навести порядок – "
 "сильно заполненные SSD работают медленнее."
 
-#: package/contents/ui/Explain.js:97
+#: package/contents/ui/Explain.js:99
 msgid ""
 "Temperature of the SSD. Up to about 70 °C is fine; above that it slows down "
 "to protect itself."
@@ -1650,7 +1662,7 @@ msgstr ""
 "Температура SSD. До примерно 70 °C – без проблем; выше он замедляется для "
 "самозащиты."
 
-#: package/contents/ui/Explain.js:99
+#: package/contents/ui/Explain.js:101
 msgid ""
 "Speed of this fan in revolutions per minute. 0 means it is standing still – "
 "intended for some fans when idle."
@@ -1658,7 +1670,7 @@ msgstr ""
 "Скорость этого вентилятора в оборотах в минуту. 0 означает, что он стоит – "
 "для некоторых вентиляторов в простое это задумано."
 
-#: package/contents/ui/Explain.js:101
+#: package/contents/ui/Explain.js:103
 msgid ""
 "Voltage of the button cell on the mainboard (usually a CR2032). It keeps the"
 " BIOS settings and the clock while the computer is unplugged. New about "
@@ -1670,7 +1682,7 @@ msgstr ""
 "около 3,0–3,3 В; ниже примерно 2,9 В её скоро нужно заменить, ниже 2,7 В "
 "настройки и время могут сброситься."
 
-#: package/contents/ui/Explain.js:104
+#: package/contents/ui/Explain.js:106
 #, no-javascript-format
 msgid ""
 "Voltage of a supply line of the power supply, measured by the mainboard. It "
@@ -1683,7 +1695,7 @@ msgstr ""
 "ошибаются на несколько процентов – постоянное небольшое отклонение "
 "безвредно, резкие просадки под нагрузкой указывают на слабый блок питания."
 
-#: package/contents/ui/Explain.js:106
+#: package/contents/ui/Explain.js:108
 msgid ""
 "Voltage measured by the mainboard. Processor and memory voltages change with"
 " load and BIOS settings."
@@ -1691,7 +1703,7 @@ msgstr ""
 "Напряжение, измеренное материнской платой. Напряжения процессора и памяти "
 "меняются с нагрузкой и настройками BIOS."
 
-#: package/contents/ui/Explain.js:108
+#: package/contents/ui/Explain.js:110
 msgid ""
 "Temperature of the processor or one of its cores. 30–50 °C when idle and up "
 "to 80–90 °C under full load is normal."
@@ -1699,7 +1711,7 @@ msgstr ""
 "Температура процессора или одного из его ядер. 30–50 °C в простое и до 80–90"
 " °C под полной нагрузкой – норма."
 
-#: package/contents/ui/Explain.js:110
+#: package/contents/ui/Explain.js:112
 msgid ""
 "Temperature on the mainboard – a good indicator of the heat inside the case."
 " 30–45 °C is common."
@@ -1707,23 +1719,23 @@ msgstr ""
 "Температура на материнской плате – хороший показатель тепла внутри корпуса. "
 "Обычно 30–45 °C."
 
-#: package/contents/ui/Explain.js:112
+#: package/contents/ui/Explain.js:114
 msgid "Temperature reported by this sensor chip."
 msgstr "Температура, сообщаемая этим датчиком."
 
-#: package/contents/ui/Explain.js:114
+#: package/contents/ui/Explain.js:116
 msgid "Amount of data currently being received over all network connections."
 msgstr "Объём данных, принимаемых сейчас по всем сетевым подключениям."
 
-#: package/contents/ui/Explain.js:116
+#: package/contents/ui/Explain.js:118
 msgid "Amount of data currently being sent over all network connections."
 msgstr "Объём данных, отправляемых сейчас по всем сетевым подключениям."
 
-#: package/contents/ui/Explain.js:123
+#: package/contents/ui/Explain.js:125
 msgid "The card has reached its power limit – normal under load."
 msgstr "Карта достигла предела мощности – нормально под нагрузкой."
 
-#: package/contents/ui/Explain.js:124
+#: package/contents/ui/Explain.js:126
 msgid ""
 "The card holds its target temperature and clocks a little lower to do so. "
 "More airflow in the case helps."
@@ -1731,7 +1743,7 @@ msgstr ""
 "Карта удерживает целевую температуру и для этого немного снижает частоту. "
 "Помогает лучший воздушный поток в корпусе."
 
-#: package/contents/ui/Explain.js:125
+#: package/contents/ui/Explain.js:127
 msgid ""
 "The card is too hot and slows down heavily. Check the cooling: dust, fans, "
 "case ventilation."
@@ -1739,54 +1751,54 @@ msgstr ""
 "Карта слишком горячая и сильно замедляется. Проверьте охлаждение: пыль, "
 "вентиляторы, вентиляцию корпуса."
 
-#: package/contents/ui/Explain.js:126
+#: package/contents/ui/Explain.js:128
 msgid ""
 "The hardware is slowing down – usually due to overheating or a power supply "
 "problem."
 msgstr ""
 "Оборудование замедляется – обычно из-за перегрева или проблемы с питанием."
 
-#: package/contents/ui/Explain.js:127
+#: package/contents/ui/Explain.js:129
 msgid "The power supply reports a problem – check the PSU and power cables."
 msgstr "Питание сообщает о проблеме – проверьте блок питания и кабели."
 
-#: package/contents/ui/Explain.js:128
+#: package/contents/ui/Explain.js:130
 msgid "The clock has been limited by a program or a setting."
 msgstr "Частота ограничена программой или настройкой."
 
-#: package/contents/ui/Explain.js:129
+#: package/contents/ui/Explain.js:131
 msgid ""
 "The clock is synced to other graphics cards (only common in data centres)."
 msgstr ""
 "Частота выравнивается по другим видеокартам (обычно только в центрах "
 "обработки данных)."
 
-#: package/contents/ui/Explain.js:130
+#: package/contents/ui/Explain.js:132
 msgid "Limited by the display output clock."
 msgstr "Ограничено частотой вывода изображения."
 
-#: package/contents/ui/Explain.js:131
+#: package/contents/ui/Explain.js:133
 msgid "Nothing to do – the card clocks down to save power."
 msgstr "Нечего делать – карта снижает частоту для экономии энергии."
 
-#: package/contents/ui/Explain.js:132
+#: package/contents/ui/Explain.js:134
 msgid "The card runs freely, without throttling."
 msgstr "Карта работает свободно, без троттлинга."
 
-#: package/contents/ui/Explain.js:147
+#: package/contents/ui/Explain.js:149
 msgid "Full performance."
 msgstr "Полная производительность."
 
-#: package/contents/ui/Explain.js:148
+#: package/contents/ui/Explain.js:150
 msgid "High performance – typical under load or for compute tasks."
 msgstr ""
 "Высокая производительность – типично под нагрузкой или при вычислениях."
 
-#: package/contents/ui/Explain.js:149
+#: package/contents/ui/Explain.js:151
 msgid "Medium level."
 msgstr "Средний уровень."
 
-#: package/contents/ui/Explain.js:150
+#: package/contents/ui/Explain.js:152
 msgid "Power saving – the card has little to do right now."
 msgstr "Энергосбережение – у карты сейчас мало работы."
 
@@ -1943,7 +1955,7 @@ msgstr ""
 "редактирование."
 
 #: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1070
-#: package/contents/ui/main.qml:618
+#: package/contents/ui/main.qml:621
 msgid "Restore “%1”"
 msgstr "Восстановить «%1»"
 
@@ -1963,7 +1975,7 @@ msgstr "Вправо"
 msgid "Remove tile"
 msgstr "Удалить плитку"
 
-#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:612
+#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:615
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Доступен Hardware Tiles %1 – открыть страницу загрузки"
 
@@ -1975,11 +1987,11 @@ msgstr "Завершить редактирование"
 msgid "Edit tiles"
 msgstr "Редактировать плитки"
 
-#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:630
+#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:633
 msgid "Restore original arrangement"
 msgstr "Восстановить исходное расположение"
 
-#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:636
+#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:639
 msgid "Straighten widget (rotated by %1°)"
 msgstr "Выровнять виджет (повёрнут на %1°)"
 
@@ -2032,7 +2044,7 @@ msgstr "Изменить в настройках …"
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:178 package/contents/ui/HwInfo.js:353
-#: package/contents/ui/main.qml:660
+#: package/contents/ui/main.qml:663
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
@@ -2307,7 +2319,7 @@ msgstr "Блок питания"
 msgid "Voltage %1"
 msgstr "Напряжение %1"
 
-#: package/contents/ui/Hardware.js:415 package/contents/ui/NvidiaKeys.js:68
+#: package/contents/ui/Hardware.js:415 package/contents/ui/NvidiaKeys.js:72
 #: package/contents/ui/Reader.qml:80
 msgid "RPM"
 msgstr "об/мин"
@@ -2328,8 +2340,8 @@ msgstr "Вентиляторы"
 msgid "GPU hotspot"
 msgstr "Хотспот GPU"
 
-#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:522
-#: package/contents/ui/Hardware.js:539
+#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:528
+#: package/contents/ui/Hardware.js:545
 msgid "GPU fan"
 msgstr "Вентилятор GPU"
 
@@ -2341,14 +2353,14 @@ msgstr "Обороты вентилятора GPU"
 msgid "GPU fan %1"
 msgstr "Вентилятор GPU %1"
 
-#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
-#: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:540
+#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:531
+#: package/contents/ui/Hardware.js:534 package/contents/ui/Hardware.js:546
 #: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "Частота GPU"
 
-#: package/contents/ui/Hardware.js:516 package/contents/ui/Hardware.js:526
+#: package/contents/ui/Hardware.js:516 package/contents/ui/Hardware.js:532
 #: package/contents/ui/NvidiaKeys.js:36
 msgid "Memory clock"
 msgstr "Частота памяти"
@@ -2365,34 +2377,42 @@ msgstr "Декодирование видео"
 msgid "Performance level"
 msgstr "Уровень производительности"
 
-#: package/contents/ui/Hardware.js:529 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:524
+msgid "PCIe received"
+msgstr "PCIe принято"
+
+#: package/contents/ui/Hardware.js:525
+msgid "PCIe sent"
+msgstr "PCIe отправлено"
+
+#: package/contents/ui/Hardware.js:535 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "3D load"
 msgstr "Загрузка 3D"
 
-#: package/contents/ui/Hardware.js:530 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:536 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "Video load"
 msgstr "Загрузка видео"
 
-#: package/contents/ui/Hardware.js:531 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:537 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:85
 msgid "Graphics memory"
 msgstr "Графическая память"
 
-#: package/contents/ui/Hardware.js:543
+#: package/contents/ui/Hardware.js:549
 msgid "Graphics card · PCIe"
 msgstr "Видеокарта · PCIe"
 
-#: package/contents/ui/Hardware.js:561
+#: package/contents/ui/Hardware.js:567
 msgid "Disk used"
 msgstr "Занято на диске"
 
-#: package/contents/ui/Hardware.js:566
+#: package/contents/ui/Hardware.js:572
 msgid "Case temperature"
 msgstr "Температура корпуса"
 
-#: package/contents/ui/Hardware.js:574
+#: package/contents/ui/Hardware.js:580
 msgid "Upload"
 msgstr "Отдача"
 
@@ -2477,7 +2497,7 @@ msgid "can be raised to %1"
 msgstr "можно поднять до %1"
 
 #: package/contents/ui/HwInfo.js:101 package/contents/ui/NvidiaKeys.js:34
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:369
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:371
 msgid "Power limit"
 msgstr "Предел мощности"
 
@@ -2513,8 +2533,8 @@ msgstr "неисправимых: %1"
 msgid "PCIe errors since the start"
 msgstr "Ошибки PCIe с момента запуска"
 
-#: package/contents/ui/HwInfo.js:119 package/contents/ui/NvidiaKeys.js:110
-#: package/contents/ui/Reader.qml:373
+#: package/contents/ui/HwInfo.js:119 package/contents/ui/NvidiaKeys.js:114
+#: package/contents/ui/Reader.qml:375
 msgid "None"
 msgstr "Нет"
 
@@ -2850,14 +2870,14 @@ msgstr "Видеокарта %1 (не найдена)"
 msgid "Graphics card %1"
 msgstr "Видеокарта %1"
 
-#: package/contents/ui/main.qml:519
+#: package/contents/ui/main.qml:522
 msgid "Undo last move (%1 step)"
 msgid_plural "Undo last move (%1 steps)"
 msgstr[0] "Отменить последнее перемещение (%1 шаг)"
 msgstr[1] "Отменить последнее перемещение (%1 шага)"
 msgstr[2] "Отменить последнее перемещение (%1 шагов)"
 
-#: package/contents/ui/main.qml:519
+#: package/contents/ui/main.qml:522
 msgid "Undo last move"
 msgstr "Отменить последнее перемещение"
 
@@ -2913,51 +2933,67 @@ msgstr "VRAM всего"
 msgid "Performance level (P-state)"
 msgstr "Уровень производительности (P-state)"
 
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:372
+#: package/contents/ui/NvidiaKeys.js:45
+msgid "PCIe received (from the processor)"
+msgstr "PCIe принято (от процессора)"
+
+#: package/contents/ui/NvidiaKeys.js:46
+msgid "PCIe sent (to the processor)"
+msgstr "PCIe отправлено (процессору)"
+
+#: package/contents/ui/NvidiaKeys.js:72
+msgid "MB/s"
+msgstr "МБ/с"
+
+#: package/contents/ui/NvidiaKeys.js:72 package/contents/ui/Reader.qml:165
+msgid "GB/s"
+msgstr "ГБ/с"
+
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:374
 msgid "Hardware slowdown"
 msgstr "Аппаратное замедление"
 
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:371
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:373
 msgid "Temperature target"
 msgstr "Целевая температура"
 
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:370
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:372
 msgid "Overheating!"
 msgstr "Перегрев!"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Power supply slowdown"
 msgstr "Замедление из-за питания"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Clock locked"
 msgstr "Частота зафиксирована"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Synced to other GPU"
 msgstr "Выровнено по другому GPU"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Display clock"
 msgstr "Частота дисплея"
 
-#: package/contents/ui/NvidiaKeys.js:84
+#: package/contents/ui/NvidiaKeys.js:88
 msgid "Maximum"
 msgstr "Максимум"
 
-#: package/contents/ui/NvidiaKeys.js:85
+#: package/contents/ui/NvidiaKeys.js:89
 msgid "High"
 msgstr "Высокий"
 
-#: package/contents/ui/NvidiaKeys.js:86
+#: package/contents/ui/NvidiaKeys.js:90
 msgid "Medium"
 msgstr "Средний"
 
-#: package/contents/ui/NvidiaKeys.js:87
+#: package/contents/ui/NvidiaKeys.js:91
 msgid "Power saving"
 msgstr "Энергосбережение"
 
-#: package/contents/ui/NvidiaKeys.js:110
+#: package/contents/ui/NvidiaKeys.js:114
 msgid "Idle"
 msgstr "Простой"
 
@@ -3067,34 +3103,34 @@ msgstr "Команда оболочки: %1"
 msgid "PCIe"
 msgstr "PCIe"
 
-#: package/contents/ui/Reader.qml:255
+#: package/contents/ui/Reader.qml:257
 msgid "Gen %1 ×%2"
 msgstr "Gen %1 ×%2"
 
-#: package/contents/ui/Reader.qml:271 package/contents/ui/SetupWizard.qml:39
+#: package/contents/ui/Reader.qml:273 package/contents/ui/SetupWizard.qml:39
 msgid "Built into CPU"
 msgstr "Встроена в ЦП"
 
-#: package/contents/ui/Reader.qml:272 package/contents/ui/SetupWizard.qml:40
+#: package/contents/ui/Reader.qml:274 package/contents/ui/SetupWizard.qml:40
 msgctxt "graphics without PCIe link, built into the mainboard"
 msgid "Built in"
 msgstr "Встроенная"
 
-#: package/contents/ui/Reader.qml:272
+#: package/contents/ui/Reader.qml:274
 msgid "No link"
 msgstr "Нет соединения"
 
-#: package/contents/ui/Reader.qml:273
+#: package/contents/ui/Reader.qml:275
 msgid "Gen %1 · max %2 ×%3"
 msgstr "Gen %1 · макс. %2 ×%3"
 
-#: package/contents/ui/Reader.qml:276
+#: package/contents/ui/Reader.qml:278
 msgid "Graphics built into the processor – uses the main memory, no PCIe slot"
 msgstr ""
 "Графика, встроенная в процессор, – использует оперативную память, без слота "
 "PCIe"
 
-#: package/contents/ui/Reader.qml:277
+#: package/contents/ui/Reader.qml:279
 msgid ""
 "Graphics built into the mainboard – uses the main memory, not connected via "
 "PCIe"
@@ -3102,19 +3138,19 @@ msgstr ""
 "Графика, встроенная в материнскую плату, – использует оперативную память, "
 "без подключения PCIe"
 
-#: package/contents/ui/Reader.qml:281
+#: package/contents/ui/Reader.qml:283
 msgid "Only ×%1 of ×%2 possible lanes – check contact/slot"
 msgstr "Только ×%1 из ×%2 возможных линий – проверьте контакт/слот"
 
-#: package/contents/ui/Reader.qml:283
+#: package/contents/ui/Reader.qml:285
 msgid "Max. %1 · currently power saving"
 msgstr "Макс. %1 · сейчас энергосбережение"
 
-#: package/contents/ui/Reader.qml:285
+#: package/contents/ui/Reader.qml:287
 msgid "Maximum for this slot"
 msgstr "Максимум для этого слота"
 
-#: package/contents/ui/Reader.qml:286
+#: package/contents/ui/Reader.qml:288
 msgid "Card %1 · slot %2"
 msgstr "Карта %1 · слот %2"
 

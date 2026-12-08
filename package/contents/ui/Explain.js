@@ -81,6 +81,8 @@ function about(cfg, translate) {
         return tr("Load of the video decoder (NVDEC). Active when playing videos, e.g. on YouTube or in a video player.");
     if (is(cfg, "pstate"))
         return tr("Power state of the graphics card: P0 is full performance, P8 and above is idle power saving.");
+    if (is(cfg, ["pcie.rx", "pcie.tx"]))
+        return tr("Data over the PCIe link between processor and graphics card, measured by the driver over a short moment – it jumps a lot. The maximum is what card and slot together allow. Games rarely use more than a few GB/s; staying near the maximum for long means the link slows the card down.");
     if (is(cfg, "clocks_event_reasons.active"))
         return tr("Shows whether and why the graphics card is currently running below its possible clock.");
 

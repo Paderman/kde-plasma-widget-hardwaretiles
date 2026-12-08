@@ -77,6 +77,22 @@ QtObject {
     property bool fanWatch: true
     property int fanSlowPercent: 50
 
+    // ---- PCIe data rate, from the same script (--pcie) ------------------------
+    // only asked for while a tile shows it; per GPU index: { rx, tx, max } in MB/s
+    property bool pcieActive: false
+    property var pcie: ({})
+    function pcieRate(idx, key) {
+        revision;
+        const p = pcie[idx >= 0 ? idx : 0];
+        if (!p) return NaN;
+        const v = key === "pcie.rx" ? p.rx : key === "pcie.tx" ? p.tx : p.max;
+        return v >= 0 ? v : NaN;
+    }
+    // a value from the driver library (fan speed or PCIe data rate)
+    function nvmlValue(idx, key) {
+        return NK.isPcieRate(key) ? pcieRate(idx, key) : fanRpm(idx, NK.fanNo(key));
+    }
+
     function fanList(idx) {
         revision;
         return fansOk ? (fans[idx >= 0 ? idx : 0] || []) : [];
@@ -117,11 +133,16 @@ QtObject {
         onNewData: (source, data) => {
             disconnectSource(source);
             const now = Date.now();
-            const r = {};
-            let n = 0;
+            const r = {}, pc = {};
+            let n = 0, np = 0;
             if (data["exit code"] === 0) {
                 String(data["stdout"] || "").trim().split("\n").forEach(line => {
                     const f = line.split("\t");
+                    if (f[0] === "PCIE" && f.length >= 5) {
+                        const i = parseInt(f[1]);
+                        if (!isNaN(i)) { pc[i] = { rx: parseInt(f[2]), tx: parseInt(f[3]), max: parseInt(f[4]) }; np++; }
+                        return;
+                    }
                     if (f[0] !== "FAN" || f.length < 6) return;
                     const idx = parseInt(f[1]), no = parseInt(f[2]);
                     if (isNaN(idx) || isNaN(no)) return;
@@ -157,19 +178,22 @@ QtObject {
             }
             provider.fans = r;
             provider.fansOk = n > 0;
-            provider.fanFailures = n > 0 ? 0 : provider.fanFailures + 1;
+            provider.pcie = pc;
+            // a card without fans (or with fans that report nothing) is no failure while
+            // the PCIe data rate comes
+            provider.fanFailures = n > 0 || np > 0 ? 0 : provider.fanFailures + 1;
             provider.revision++;
         }
     }
     property var _fanTimer: Timer {
-        running: provider.fansActive
+        running: provider.fansActive || provider.pcieActive
         // no python3 or a driver without the library: try again only now and then.
         // Every 3 s at most: each run starts python (about 35 ms of CPU), and fan
         // speeds change slowly – the alarms wait 15 s and longer anyway
         interval: provider.fanFailures >= 3 ? 60000 : Math.max(provider.interval, 3000)
         repeat: true
         triggeredOnStart: true
-        onTriggered: provider._fanExec.connectSource("python3 -I '" + provider.fanScript + "'")
+        onTriggered: provider._fanExec.connectSource("python3 -I '" + provider.fanScript + "'" + (provider.pcieActive ? " --pcie" : ""))
     }
 
     property var _timer: Timer {

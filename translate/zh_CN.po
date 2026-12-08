@@ -1187,7 +1187,7 @@ msgid "GPU power"
 msgstr "GPU 功耗"
 
 #: package/contents/ui/ConfigSensors.qml:945
-#: package/contents/ui/Hardware.js:513 package/contents/ui/Hardware.js:523
+#: package/contents/ui/Hardware.js:513 package/contents/ui/Hardware.js:529
 msgid "GPU fan curve"
 msgstr "GPU 风扇曲线"
 
@@ -1216,7 +1216,7 @@ msgid "GPU throttling (NVIDIA)"
 msgstr "GPU 降频(NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:948
-#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:533
+#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:539
 #: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:136
 msgid "Throttling"
 msgstr "降频"
@@ -1226,7 +1226,7 @@ msgid "CPU temperature (max.)"
 msgstr "CPU 温度(最高)"
 
 #: package/contents/ui/ConfigSensors.qml:949
-#: package/contents/ui/Hardware.js:548
+#: package/contents/ui/Hardware.js:554
 msgid "CPU temperature"
 msgstr "CPU 温度"
 
@@ -1235,7 +1235,7 @@ msgid "CPU power (power service)"
 msgstr "CPU 功耗（功耗服务）"
 
 #: package/contents/ui/ConfigSensors.qml:950
-#: package/contents/ui/Hardware.js:550
+#: package/contents/ui/Hardware.js:556
 msgid "CPU power"
 msgstr "CPU 功耗"
 
@@ -1244,12 +1244,12 @@ msgid "CPU usage (graph)"
 msgstr "CPU 占用(图表)"
 
 #: package/contents/ui/ConfigSensors.qml:951
-#: package/contents/ui/Hardware.js:551
+#: package/contents/ui/Hardware.js:557
 msgid "CPU load"
 msgstr "CPU 负载"
 
 #: package/contents/ui/ConfigSensors.qml:952
-#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:555
+#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:561
 msgid "Memory"
 msgstr "内存"
 
@@ -1258,7 +1258,7 @@ msgid "Network download"
 msgstr "网络下载"
 
 #: package/contents/ui/ConfigSensors.qml:953
-#: package/contents/ui/Hardware.js:573
+#: package/contents/ui/Hardware.js:579
 msgid "Download"
 msgstr "下载"
 
@@ -1427,44 +1427,54 @@ msgstr "显卡的能耗状态:P0 = 全性能,P8 起 = 空闲节能。"
 
 #: package/contents/ui/Explain.js:85
 msgid ""
+"Data over the PCIe link between processor and graphics card, measured by the"
+" driver over a short moment – it jumps a lot. The maximum is what card and "
+"slot together allow. Games rarely use more than a few GB/s; staying near the"
+" maximum for long means the link slows the card down."
+msgstr ""
+"处理器与显卡之间 PCIe 链路上的数据量，由驱动在很短的瞬间测得——数值跳动很大。最大值是显卡和插槽共同允许的速率。游戏很少使用超过几 "
+"GB/s；如果长时间接近最大值，说明链路在拖慢显卡。"
+
+#: package/contents/ui/Explain.js:87
+msgid ""
 "Shows whether and why the graphics card is currently running below its "
 "possible clock."
 msgstr "显示显卡当前是否运行在低于可达频率的状态及其原因。"
 
-#: package/contents/ui/Explain.js:89
+#: package/contents/ui/Explain.js:91
 msgid ""
 "Temperature of the hottest processor core. 60–85 °C under load is normal."
 msgstr "处理器最热核心的温度。负载时 60–85 °C 属正常。"
 
-#: package/contents/ui/Explain.js:91
+#: package/contents/ui/Explain.js:93
 msgid "Combined usage of all processor cores."
 msgstr "处理器所有核心的总负载。"
 
-#: package/contents/ui/Explain.js:93
+#: package/contents/ui/Explain.js:95
 msgid ""
 "Used system memory (RAM). When it runs low, the system swaps to disk and "
 "becomes noticeably slower."
 msgstr "已用内存(RAM)。不足时系统会使用磁盘,速度明显变慢。"
 
-#: package/contents/ui/Explain.js:95
+#: package/contents/ui/Explain.js:97
 msgid ""
 "Used disk space. Above 90 % it is time to clean up – very full SSDs get "
 "slower."
 msgstr "磁盘已用空间。超过 90 % 时应清理 – 非常满的 SSD 会变慢。"
 
-#: package/contents/ui/Explain.js:97
+#: package/contents/ui/Explain.js:99
 msgid ""
 "Temperature of the SSD. Up to about 70 °C is fine; above that it slows down "
 "to protect itself."
 msgstr "SSD 温度。约 70 °C 以内没有问题;更高时会降速自我保护。"
 
-#: package/contents/ui/Explain.js:99
+#: package/contents/ui/Explain.js:101
 msgid ""
 "Speed of this fan in revolutions per minute. 0 means it is standing still – "
 "intended for some fans when idle."
 msgstr "此风扇的转速(每分钟转数)。0 表示停转 – 部分风扇在空闲时有意停转。"
 
-#: package/contents/ui/Explain.js:101
+#: package/contents/ui/Explain.js:103
 msgid ""
 "Voltage of the button cell on the mainboard (usually a CR2032). It keeps the"
 " BIOS settings and the clock while the computer is unplugged. New about "
@@ -1474,7 +1484,7 @@ msgstr ""
 "主板上纽扣电池（通常为 CR2032）的电压。电脑断电时，它保存 BIOS 设置和时钟。新电池约 3.0–3.3 V；低于约 2.9 V "
 "时应尽快更换，低于 2.7 V 时设置和时间可能丢失。"
 
-#: package/contents/ui/Explain.js:104
+#: package/contents/ui/Explain.js:106
 #, no-javascript-format
 msgid ""
 "Voltage of a supply line of the power supply, measured by the mainboard. It "
@@ -1484,96 +1494,96 @@ msgid ""
 msgstr ""
 "电源某一路的电压，由主板测量。应保持在标称值约 ±5% 以内。主板测量常有几个百分点的偏差——稳定的小偏差无害；负载下突然下降则说明电源偏弱。"
 
-#: package/contents/ui/Explain.js:106
+#: package/contents/ui/Explain.js:108
 msgid ""
 "Voltage measured by the mainboard. Processor and memory voltages change with"
 " load and BIOS settings."
 msgstr "主板测量的电压。处理器和内存电压会随负载和 BIOS 设置变化。"
 
-#: package/contents/ui/Explain.js:108
+#: package/contents/ui/Explain.js:110
 msgid ""
 "Temperature of the processor or one of its cores. 30–50 °C when idle and up "
 "to 80–90 °C under full load is normal."
 msgstr "处理器或其某个核心的温度。空闲时 30–50 °C、满载时最高 80–90 °C 属正常。"
 
-#: package/contents/ui/Explain.js:110
+#: package/contents/ui/Explain.js:112
 msgid ""
 "Temperature on the mainboard – a good indicator of the heat inside the case."
 " 30–45 °C is common."
 msgstr "主板上的温度 – 机箱内热量的良好参考。通常 30–45 °C。"
 
-#: package/contents/ui/Explain.js:112
+#: package/contents/ui/Explain.js:114
 msgid "Temperature reported by this sensor chip."
 msgstr "此传感器芯片报告的温度。"
 
-#: package/contents/ui/Explain.js:114
+#: package/contents/ui/Explain.js:116
 msgid "Amount of data currently being received over all network connections."
 msgstr "当前通过所有网络连接接收的数据量。"
 
-#: package/contents/ui/Explain.js:116
+#: package/contents/ui/Explain.js:118
 msgid "Amount of data currently being sent over all network connections."
 msgstr "当前通过所有网络连接发送的数据量。"
 
-#: package/contents/ui/Explain.js:123
+#: package/contents/ui/Explain.js:125
 msgid "The card has reached its power limit – normal under load."
 msgstr "显卡已达到功耗上限 – 负载时属正常。"
 
-#: package/contents/ui/Explain.js:124
+#: package/contents/ui/Explain.js:126
 msgid ""
 "The card holds its target temperature and clocks a little lower to do so. "
 "More airflow in the case helps."
 msgstr "显卡为保持目标温度而略微降低频率。改善机箱风道会有帮助。"
 
-#: package/contents/ui/Explain.js:125
+#: package/contents/ui/Explain.js:127
 msgid ""
 "The card is too hot and slows down heavily. Check the cooling: dust, fans, "
 "case ventilation."
 msgstr "显卡过热并大幅降速。请检查散热:灰尘、风扇、机箱通风。"
 
-#: package/contents/ui/Explain.js:126
+#: package/contents/ui/Explain.js:128
 msgid ""
 "The hardware is slowing down – usually due to overheating or a power supply "
 "problem."
 msgstr "硬件正在降速 – 通常由过热或供电问题引起。"
 
-#: package/contents/ui/Explain.js:127
+#: package/contents/ui/Explain.js:129
 msgid "The power supply reports a problem – check the PSU and power cables."
 msgstr "供电报告了问题 – 请检查电源和线缆。"
 
-#: package/contents/ui/Explain.js:128
+#: package/contents/ui/Explain.js:130
 msgid "The clock has been limited by a program or a setting."
 msgstr "频率受软件或设置限制。"
 
-#: package/contents/ui/Explain.js:129
+#: package/contents/ui/Explain.js:131
 msgid ""
 "The clock is synced to other graphics cards (only common in data centres)."
 msgstr "频率与其他显卡同步(通常仅在数据中心)。"
 
-#: package/contents/ui/Explain.js:130
+#: package/contents/ui/Explain.js:132
 msgid "Limited by the display output clock."
 msgstr "受显示输出频率限制。"
 
-#: package/contents/ui/Explain.js:131
+#: package/contents/ui/Explain.js:133
 msgid "Nothing to do – the card clocks down to save power."
 msgstr "无任务 – 显卡降低频率以节能。"
 
-#: package/contents/ui/Explain.js:132
+#: package/contents/ui/Explain.js:134
 msgid "The card runs freely, without throttling."
 msgstr "显卡自由运行,无降频。"
 
-#: package/contents/ui/Explain.js:147
+#: package/contents/ui/Explain.js:149
 msgid "Full performance."
 msgstr "全性能。"
 
-#: package/contents/ui/Explain.js:148
+#: package/contents/ui/Explain.js:150
 msgid "High performance – typical under load or for compute tasks."
 msgstr "高性能 – 负载或计算时常见。"
 
-#: package/contents/ui/Explain.js:149
+#: package/contents/ui/Explain.js:151
 msgid "Medium level."
 msgstr "中等。"
 
-#: package/contents/ui/Explain.js:150
+#: package/contents/ui/Explain.js:152
 msgid "Power saving – the card has little to do right now."
 msgstr "节能 – 显卡当前工作很少。"
 
@@ -1715,7 +1725,7 @@ msgstr ""
 "添加磁贴。更改会立即保存；按 Esc 结束编辑。"
 
 #: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1070
-#: package/contents/ui/main.qml:618
+#: package/contents/ui/main.qml:621
 msgid "Restore “%1”"
 msgstr "恢复“%1”"
 
@@ -1735,7 +1745,7 @@ msgstr "右移"
 msgid "Remove tile"
 msgstr "删除磁贴"
 
-#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:612
+#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:615
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 可用 – 打开下载页面"
 
@@ -1747,11 +1757,11 @@ msgstr "完成编辑"
 msgid "Edit tiles"
 msgstr "编辑磁贴"
 
-#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:630
+#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:633
 msgid "Restore original arrangement"
 msgstr "恢复原始排列"
 
-#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:636
+#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:639
 msgid "Straighten widget (rotated by %1°)"
 msgstr "将小部件摆正（已旋转 %1°）"
 
@@ -1802,7 +1812,7 @@ msgstr "在设置中编辑 …"
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:178 package/contents/ui/HwInfo.js:353
-#: package/contents/ui/main.qml:660
+#: package/contents/ui/main.qml:663
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
@@ -2065,7 +2075,7 @@ msgstr "电源"
 msgid "Voltage %1"
 msgstr "电压 %1"
 
-#: package/contents/ui/Hardware.js:415 package/contents/ui/NvidiaKeys.js:68
+#: package/contents/ui/Hardware.js:415 package/contents/ui/NvidiaKeys.js:72
 #: package/contents/ui/Reader.qml:80
 msgid "RPM"
 msgstr "转/分"
@@ -2086,8 +2096,8 @@ msgstr "风扇"
 msgid "GPU hotspot"
 msgstr "GPU 热点"
 
-#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:522
-#: package/contents/ui/Hardware.js:539
+#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:528
+#: package/contents/ui/Hardware.js:545
 msgid "GPU fan"
 msgstr "GPU 风扇"
 
@@ -2099,14 +2109,14 @@ msgstr "GPU 风扇转速"
 msgid "GPU fan %1"
 msgstr "GPU 风扇 %1"
 
-#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
-#: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:540
+#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:531
+#: package/contents/ui/Hardware.js:534 package/contents/ui/Hardware.js:546
 #: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "GPU 频率"
 
-#: package/contents/ui/Hardware.js:516 package/contents/ui/Hardware.js:526
+#: package/contents/ui/Hardware.js:516 package/contents/ui/Hardware.js:532
 #: package/contents/ui/NvidiaKeys.js:36
 msgid "Memory clock"
 msgstr "显存频率"
@@ -2123,34 +2133,42 @@ msgstr "视频解码"
 msgid "Performance level"
 msgstr "性能级别"
 
-#: package/contents/ui/Hardware.js:529 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:524
+msgid "PCIe received"
+msgstr "PCIe 接收"
+
+#: package/contents/ui/Hardware.js:525
+msgid "PCIe sent"
+msgstr "PCIe 发送"
+
+#: package/contents/ui/Hardware.js:535 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "3D load"
 msgstr "3D 负载"
 
-#: package/contents/ui/Hardware.js:530 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:536 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "Video load"
 msgstr "视频负载"
 
-#: package/contents/ui/Hardware.js:531 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:537 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:85
 msgid "Graphics memory"
 msgstr "显存"
 
-#: package/contents/ui/Hardware.js:543
+#: package/contents/ui/Hardware.js:549
 msgid "Graphics card · PCIe"
 msgstr "显卡 · PCIe"
 
-#: package/contents/ui/Hardware.js:561
+#: package/contents/ui/Hardware.js:567
 msgid "Disk used"
 msgstr "磁盘已用"
 
-#: package/contents/ui/Hardware.js:566
+#: package/contents/ui/Hardware.js:572
 msgid "Case temperature"
 msgstr "机箱温度"
 
-#: package/contents/ui/Hardware.js:574
+#: package/contents/ui/Hardware.js:580
 msgid "Upload"
 msgstr "上传"
 
@@ -2235,7 +2253,7 @@ msgid "can be raised to %1"
 msgstr "可提高到 %1"
 
 #: package/contents/ui/HwInfo.js:101 package/contents/ui/NvidiaKeys.js:34
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:369
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:371
 msgid "Power limit"
 msgstr "功耗上限"
 
@@ -2271,8 +2289,8 @@ msgstr "不可纠正：%1"
 msgid "PCIe errors since the start"
 msgstr "启动以来的 PCIe 错误"
 
-#: package/contents/ui/HwInfo.js:119 package/contents/ui/NvidiaKeys.js:110
-#: package/contents/ui/Reader.qml:373
+#: package/contents/ui/HwInfo.js:119 package/contents/ui/NvidiaKeys.js:114
+#: package/contents/ui/Reader.qml:375
 msgid "None"
 msgstr "无"
 
@@ -2597,12 +2615,12 @@ msgstr "显卡 %1(未找到)"
 msgid "Graphics card %1"
 msgstr "显卡 %1"
 
-#: package/contents/ui/main.qml:519
+#: package/contents/ui/main.qml:522
 msgid "Undo last move (%1 step)"
 msgid_plural "Undo last move (%1 steps)"
 msgstr[0] "撤销上次移动(还剩 %1 步)"
 
-#: package/contents/ui/main.qml:519
+#: package/contents/ui/main.qml:522
 msgid "Undo last move"
 msgstr "撤销上次移动"
 
@@ -2658,51 +2676,67 @@ msgstr "显存总量"
 msgid "Performance level (P-state)"
 msgstr "性能级别(P-state)"
 
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:372
+#: package/contents/ui/NvidiaKeys.js:45
+msgid "PCIe received (from the processor)"
+msgstr "PCIe 接收（来自处理器）"
+
+#: package/contents/ui/NvidiaKeys.js:46
+msgid "PCIe sent (to the processor)"
+msgstr "PCIe 发送（发往处理器）"
+
+#: package/contents/ui/NvidiaKeys.js:72
+msgid "MB/s"
+msgstr "MB/s"
+
+#: package/contents/ui/NvidiaKeys.js:72 package/contents/ui/Reader.qml:165
+msgid "GB/s"
+msgstr "GB/s"
+
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:374
 msgid "Hardware slowdown"
 msgstr "硬件降速"
 
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:371
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:373
 msgid "Temperature target"
 msgstr "目标温度"
 
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:370
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:372
 msgid "Overheating!"
 msgstr "过热!"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Power supply slowdown"
 msgstr "供电降速"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Clock locked"
 msgstr "频率已锁定"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Synced to other GPU"
 msgstr "与其他 GPU 同步"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Display clock"
 msgstr "显示频率"
 
-#: package/contents/ui/NvidiaKeys.js:84
+#: package/contents/ui/NvidiaKeys.js:88
 msgid "Maximum"
 msgstr "最高"
 
-#: package/contents/ui/NvidiaKeys.js:85
+#: package/contents/ui/NvidiaKeys.js:89
 msgid "High"
 msgstr "高"
 
-#: package/contents/ui/NvidiaKeys.js:86
+#: package/contents/ui/NvidiaKeys.js:90
 msgid "Medium"
 msgstr "中"
 
-#: package/contents/ui/NvidiaKeys.js:87
+#: package/contents/ui/NvidiaKeys.js:91
 msgid "Power saving"
 msgstr "节能"
 
-#: package/contents/ui/NvidiaKeys.js:110
+#: package/contents/ui/NvidiaKeys.js:114
 msgid "Idle"
 msgstr "空闲"
 
@@ -2809,50 +2843,50 @@ msgstr "Shell 命令:%1"
 msgid "PCIe"
 msgstr "PCIe"
 
-#: package/contents/ui/Reader.qml:255
+#: package/contents/ui/Reader.qml:257
 msgid "Gen %1 ×%2"
 msgstr "Gen %1 ×%2"
 
-#: package/contents/ui/Reader.qml:271 package/contents/ui/SetupWizard.qml:39
+#: package/contents/ui/Reader.qml:273 package/contents/ui/SetupWizard.qml:39
 msgid "Built into CPU"
 msgstr "CPU 集成"
 
-#: package/contents/ui/Reader.qml:272 package/contents/ui/SetupWizard.qml:40
+#: package/contents/ui/Reader.qml:274 package/contents/ui/SetupWizard.qml:40
 msgctxt "graphics without PCIe link, built into the mainboard"
 msgid "Built in"
 msgstr "集成"
 
-#: package/contents/ui/Reader.qml:272
+#: package/contents/ui/Reader.qml:274
 msgid "No link"
 msgstr "无连接"
 
-#: package/contents/ui/Reader.qml:273
+#: package/contents/ui/Reader.qml:275
 msgid "Gen %1 · max %2 ×%3"
 msgstr "Gen %1 · 最高 %2 ×%3"
 
-#: package/contents/ui/Reader.qml:276
+#: package/contents/ui/Reader.qml:278
 msgid "Graphics built into the processor – uses the main memory, no PCIe slot"
 msgstr "处理器集成显卡 – 使用系统内存，不占用 PCIe 插槽"
 
-#: package/contents/ui/Reader.qml:277
+#: package/contents/ui/Reader.qml:279
 msgid ""
 "Graphics built into the mainboard – uses the main memory, not connected via "
 "PCIe"
 msgstr "主板集成显卡 – 使用系统内存，不通过 PCIe 连接"
 
-#: package/contents/ui/Reader.qml:281
+#: package/contents/ui/Reader.qml:283
 msgid "Only ×%1 of ×%2 possible lanes – check contact/slot"
 msgstr "仅 ×%1(可达 ×%2)通道 – 请检查接触/插槽"
 
-#: package/contents/ui/Reader.qml:283
+#: package/contents/ui/Reader.qml:285
 msgid "Max. %1 · currently power saving"
 msgstr "最高 %1 · 当前节能中"
 
-#: package/contents/ui/Reader.qml:285
+#: package/contents/ui/Reader.qml:287
 msgid "Maximum for this slot"
 msgstr "此插槽的最大值"
 
-#: package/contents/ui/Reader.qml:286
+#: package/contents/ui/Reader.qml:288
 msgid "Card %1 · slot %2"
 msgstr "显卡 %1 · 插槽 %2"
 

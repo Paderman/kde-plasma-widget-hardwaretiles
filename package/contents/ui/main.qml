@@ -265,6 +265,8 @@ PlasmoidItem {
         fanWatch: Plasmoid.configuration.fanWatch
         fanSlowPercent: Plasmoid.configuration.fanSlowPercent
         fansActive: users.some(it => it.source === "nvidia" && NK.fanNo(it.key) >= 0)
+        pcieActive: users.some(it => (it.source === "nvidia" && NK.isPcieRate(it.key))
+                                     || (it.ySource === "nvidia" && NK.isPcieRate(it.yKey)))
     }
 
     // ---- data sources, keyed by tile id ------------------------------------
@@ -446,6 +448,7 @@ PlasmoidItem {
         const opts = Hardware.defaultOptions();
         for (const k in opts) opts[k] = true;
         opts.fansEach = true;
+        opts.pcieRate = true;
         const gpus = probe.gpus.length ? probe.gpus : [gpu];
         return Hardware.build(gpus.length > 1 ? gpus : gpus[0], opts, probe.hw, tr);
     }

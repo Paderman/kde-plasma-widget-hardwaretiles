@@ -1204,7 +1204,7 @@ msgid "GPU power"
 msgstr "GPU 消費電力"
 
 #: package/contents/ui/ConfigSensors.qml:945
-#: package/contents/ui/Hardware.js:513 package/contents/ui/Hardware.js:523
+#: package/contents/ui/Hardware.js:513 package/contents/ui/Hardware.js:529
 msgid "GPU fan curve"
 msgstr "GPU ファンカーブ"
 
@@ -1233,7 +1233,7 @@ msgid "GPU throttling (NVIDIA)"
 msgstr "GPU スロットリング(NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:948
-#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:533
+#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:539
 #: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:136
 msgid "Throttling"
 msgstr "スロットリング"
@@ -1243,7 +1243,7 @@ msgid "CPU temperature (max.)"
 msgstr "CPU 温度(最大)"
 
 #: package/contents/ui/ConfigSensors.qml:949
-#: package/contents/ui/Hardware.js:548
+#: package/contents/ui/Hardware.js:554
 msgid "CPU temperature"
 msgstr "CPU 温度"
 
@@ -1252,7 +1252,7 @@ msgid "CPU power (power service)"
 msgstr "CPU 消費電力（電力サービス）"
 
 #: package/contents/ui/ConfigSensors.qml:950
-#: package/contents/ui/Hardware.js:550
+#: package/contents/ui/Hardware.js:556
 msgid "CPU power"
 msgstr "CPU 消費電力"
 
@@ -1261,12 +1261,12 @@ msgid "CPU usage (graph)"
 msgstr "CPU 使用率(グラフ)"
 
 #: package/contents/ui/ConfigSensors.qml:951
-#: package/contents/ui/Hardware.js:551
+#: package/contents/ui/Hardware.js:557
 msgid "CPU load"
 msgstr "CPU 使用率"
 
 #: package/contents/ui/ConfigSensors.qml:952
-#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:555
+#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:561
 msgid "Memory"
 msgstr "メモリ"
 
@@ -1275,7 +1275,7 @@ msgid "Network download"
 msgstr "ネットワーク受信"
 
 #: package/contents/ui/ConfigSensors.qml:953
-#: package/contents/ui/Hardware.js:573
+#: package/contents/ui/Hardware.js:579
 msgid "Download"
 msgstr "受信"
 
@@ -1451,44 +1451,55 @@ msgstr "グラフィックカードの電力状態: P0 = 最大性能、P8 以�
 
 #: package/contents/ui/Explain.js:85
 msgid ""
+"Data over the PCIe link between processor and graphics card, measured by the"
+" driver over a short moment – it jumps a lot. The maximum is what card and "
+"slot together allow. Games rarely use more than a few GB/s; staying near the"
+" maximum for long means the link slows the card down."
+msgstr ""
+"プロセッサーとグラフィックカード間の PCIe "
+"リンクを流れるデータ量です。ドライバーがごく短い時間で測定するため、値は大きく変動します。最大値はカードとスロットの組み合わせで可能な値です。ゲームが数"
+" GB/s を超えることはまれです。長時間最大値付近にある場合は、リンクがカードの性能を制限しています。"
+
+#: package/contents/ui/Explain.js:87
+msgid ""
 "Shows whether and why the graphics card is currently running below its "
 "possible clock."
 msgstr "グラフィックカードが現在、可能なクロックより低く動作しているか、その理由を示します。"
 
-#: package/contents/ui/Explain.js:89
+#: package/contents/ui/Explain.js:91
 msgid ""
 "Temperature of the hottest processor core. 60–85 °C under load is normal."
 msgstr "プロセッサーの最も熱いコアの温度。負荷時は 60–85 °C が正常です。"
 
-#: package/contents/ui/Explain.js:91
+#: package/contents/ui/Explain.js:93
 msgid "Combined usage of all processor cores."
 msgstr "プロセッサー全コアの合計使用率。"
 
-#: package/contents/ui/Explain.js:93
+#: package/contents/ui/Explain.js:95
 msgid ""
 "Used system memory (RAM). When it runs low, the system swaps to disk and "
 "becomes noticeably slower."
 msgstr "使用中のメインメモリ(RAM)。不足するとシステムはディスクを使い、動作が大幅に遅くなります。"
 
-#: package/contents/ui/Explain.js:95
+#: package/contents/ui/Explain.js:97
 msgid ""
 "Used disk space. Above 90 % it is time to clean up – very full SSDs get "
 "slower."
 msgstr "ドライブの使用容量。90 % を超えたら整理しましょう – 容量が逼迫した SSD は遅くなります。"
 
-#: package/contents/ui/Explain.js:97
+#: package/contents/ui/Explain.js:99
 msgid ""
 "Temperature of the SSD. Up to about 70 °C is fine; above that it slows down "
 "to protect itself."
 msgstr "SSD の温度。約 70 °C までは問題ありません。それ以上では自己保護のため速度を落とします。"
 
-#: package/contents/ui/Explain.js:99
+#: package/contents/ui/Explain.js:101
 msgid ""
 "Speed of this fan in revolutions per minute. 0 means it is standing still – "
 "intended for some fans when idle."
 msgstr "このファンの回転数(毎分)。0 は停止していることを意味します – 一部のファンはアイドル時に意図的に停止します。"
 
-#: package/contents/ui/Explain.js:101
+#: package/contents/ui/Explain.js:103
 msgid ""
 "Voltage of the button cell on the mainboard (usually a CR2032). It keeps the"
 " BIOS settings and the clock while the computer is unplugged. New about "
@@ -1498,7 +1509,7 @@ msgstr ""
 "マザーボード上のボタン電池（通常は CR2032）の電圧です。電源を抜いている間も BIOS 設定と時計を保持します。新品で約 3.0～3.3 V。約 "
 "2.9 V を下回ったら早めの交換を、2.7 V を下回ると設定や時刻が失われることがあります。"
 
-#: package/contents/ui/Explain.js:104
+#: package/contents/ui/Explain.js:106
 #, no-javascript-format
 msgid ""
 "Voltage of a supply line of the power supply, measured by the mainboard. It "
@@ -1509,96 +1520,96 @@ msgstr ""
 "電源ユニットの各系統の電圧（マザーボードで測定）。定格値の約 ±5 % "
 "以内に収まるべきです。マザーボードの測定値は数パーセントずれることが多く、一定の小さなずれは問題ありません。負荷時に急に下がる場合は電源が弱っている可能性があります。"
 
-#: package/contents/ui/Explain.js:106
+#: package/contents/ui/Explain.js:108
 msgid ""
 "Voltage measured by the mainboard. Processor and memory voltages change with"
 " load and BIOS settings."
 msgstr "マザーボードで測定された電圧。CPU やメモリの電圧は負荷や BIOS 設定によって変わります。"
 
-#: package/contents/ui/Explain.js:108
+#: package/contents/ui/Explain.js:110
 msgid ""
 "Temperature of the processor or one of its cores. 30–50 °C when idle and up "
 "to 80–90 °C under full load is normal."
 msgstr "CPU またはそのコアの温度。アイドル時 30～50 °C、高負荷時 80～90 °C までは正常です。"
 
-#: package/contents/ui/Explain.js:110
+#: package/contents/ui/Explain.js:112
 msgid ""
 "Temperature on the mainboard – a good indicator of the heat inside the case."
 " 30–45 °C is common."
 msgstr "マザーボード上の温度 – ケース内の熱の目安になります。通常 30–45 °C。"
 
-#: package/contents/ui/Explain.js:112
+#: package/contents/ui/Explain.js:114
 msgid "Temperature reported by this sensor chip."
 msgstr "このセンサーチップが報告する温度。"
 
-#: package/contents/ui/Explain.js:114
+#: package/contents/ui/Explain.js:116
 msgid "Amount of data currently being received over all network connections."
 msgstr "すべてのネットワーク接続で現在受信しているデータ量。"
 
-#: package/contents/ui/Explain.js:116
+#: package/contents/ui/Explain.js:118
 msgid "Amount of data currently being sent over all network connections."
 msgstr "すべてのネットワーク接続で現在送信しているデータ量。"
 
-#: package/contents/ui/Explain.js:123
+#: package/contents/ui/Explain.js:125
 msgid "The card has reached its power limit – normal under load."
 msgstr "カードが電力制限に達しています – 負荷時は正常です。"
 
-#: package/contents/ui/Explain.js:124
+#: package/contents/ui/Explain.js:126
 msgid ""
 "The card holds its target temperature and clocks a little lower to do so. "
 "More airflow in the case helps."
 msgstr "カードは目標温度を保つため、少しクロックを下げています。ケース内のエアフロー改善が効果的です。"
 
-#: package/contents/ui/Explain.js:125
+#: package/contents/ui/Explain.js:127
 msgid ""
 "The card is too hot and slows down heavily. Check the cooling: dust, fans, "
 "case ventilation."
 msgstr "カードが熱すぎて大きく速度を落としています。冷却を確認してください: ほこり、ファン、ケースの通気。"
 
-#: package/contents/ui/Explain.js:126
+#: package/contents/ui/Explain.js:128
 msgid ""
 "The hardware is slowing down – usually due to overheating or a power supply "
 "problem."
 msgstr "ハードウェアが速度を落としています – 通常は過熱または電源の問題が原因です。"
 
-#: package/contents/ui/Explain.js:127
+#: package/contents/ui/Explain.js:129
 msgid "The power supply reports a problem – check the PSU and power cables."
 msgstr "電源が問題を報告しています – 電源ユニットとケーブルを確認してください。"
 
-#: package/contents/ui/Explain.js:128
+#: package/contents/ui/Explain.js:130
 msgid "The clock has been limited by a program or a setting."
 msgstr "クロックがソフトウェアまたは設定で制限されています。"
 
-#: package/contents/ui/Explain.js:129
+#: package/contents/ui/Explain.js:131
 msgid ""
 "The clock is synced to other graphics cards (only common in data centres)."
 msgstr "クロックが他のグラフィックカードに合わせられています(通常はデータセンターのみ)。"
 
-#: package/contents/ui/Explain.js:130
+#: package/contents/ui/Explain.js:132
 msgid "Limited by the display output clock."
 msgstr "表示出力のクロックにより制限されています。"
 
-#: package/contents/ui/Explain.js:131
+#: package/contents/ui/Explain.js:133
 msgid "Nothing to do – the card clocks down to save power."
 msgstr "処理がないため、カードは省電力のためクロックを下げています。"
 
-#: package/contents/ui/Explain.js:132
+#: package/contents/ui/Explain.js:134
 msgid "The card runs freely, without throttling."
 msgstr "カードはスロットリングなしで自由に動作しています。"
 
-#: package/contents/ui/Explain.js:147
+#: package/contents/ui/Explain.js:149
 msgid "Full performance."
 msgstr "最大性能。"
 
-#: package/contents/ui/Explain.js:148
+#: package/contents/ui/Explain.js:150
 msgid "High performance – typical under load or for compute tasks."
 msgstr "高性能 – 負荷時や計算時に一般的です。"
 
-#: package/contents/ui/Explain.js:149
+#: package/contents/ui/Explain.js:151
 msgid "Medium level."
 msgstr "中程度。"
 
-#: package/contents/ui/Explain.js:150
+#: package/contents/ui/Explain.js:152
 msgid "Power saving – the card has little to do right now."
 msgstr "省電力 – カードは現在ほとんど作業していません。"
 
@@ -1744,7 +1755,7 @@ msgstr ""
 " または Delete でタイルを削除、+ で追加します。変更はすぐに保存されます。Esc で編集を終了します。"
 
 #: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1070
-#: package/contents/ui/main.qml:618
+#: package/contents/ui/main.qml:621
 msgid "Restore “%1”"
 msgstr "「%1」を復元"
 
@@ -1764,7 +1775,7 @@ msgstr "右へ"
 msgid "Remove tile"
 msgstr "タイルを削除"
 
-#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:612
+#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:615
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 が利用可能です – ダウンロードページを開く"
 
@@ -1776,11 +1787,11 @@ msgstr "編集を終了"
 msgid "Edit tiles"
 msgstr "タイルを編集"
 
-#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:630
+#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:633
 msgid "Restore original arrangement"
 msgstr "元の配置に戻す"
 
-#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:636
+#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:639
 msgid "Straighten widget (rotated by %1°)"
 msgstr "ウィジェットをまっすぐに戻す（%1° 回転中）"
 
@@ -1831,7 +1842,7 @@ msgstr "設定で編集 …"
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:178 package/contents/ui/HwInfo.js:353
-#: package/contents/ui/main.qml:660
+#: package/contents/ui/main.qml:663
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
@@ -2099,7 +2110,7 @@ msgstr "電源ユニット"
 msgid "Voltage %1"
 msgstr "電圧 %1"
 
-#: package/contents/ui/Hardware.js:415 package/contents/ui/NvidiaKeys.js:68
+#: package/contents/ui/Hardware.js:415 package/contents/ui/NvidiaKeys.js:72
 #: package/contents/ui/Reader.qml:80
 msgid "RPM"
 msgstr "RPM"
@@ -2120,8 +2131,8 @@ msgstr "ファン"
 msgid "GPU hotspot"
 msgstr "GPU ホットスポット"
 
-#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:522
-#: package/contents/ui/Hardware.js:539
+#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:528
+#: package/contents/ui/Hardware.js:545
 msgid "GPU fan"
 msgstr "GPU ファン"
 
@@ -2133,14 +2144,14 @@ msgstr "GPU ファン回転数"
 msgid "GPU fan %1"
 msgstr "GPU ファン %1"
 
-#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:525
-#: package/contents/ui/Hardware.js:528 package/contents/ui/Hardware.js:540
+#: package/contents/ui/Hardware.js:515 package/contents/ui/Hardware.js:531
+#: package/contents/ui/Hardware.js:534 package/contents/ui/Hardware.js:546
 #: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:83
 msgid "GPU clock"
 msgstr "GPU クロック"
 
-#: package/contents/ui/Hardware.js:516 package/contents/ui/Hardware.js:526
+#: package/contents/ui/Hardware.js:516 package/contents/ui/Hardware.js:532
 #: package/contents/ui/NvidiaKeys.js:36
 msgid "Memory clock"
 msgstr "メモリクロック"
@@ -2157,34 +2168,42 @@ msgstr "動画デコード"
 msgid "Performance level"
 msgstr "パフォーマンスレベル"
 
-#: package/contents/ui/Hardware.js:529 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:524
+msgid "PCIe received"
+msgstr "PCIe 受信"
+
+#: package/contents/ui/Hardware.js:525
+msgid "PCIe sent"
+msgstr "PCIe 送信"
+
+#: package/contents/ui/Hardware.js:535 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "3D load"
 msgstr "3D 負荷"
 
-#: package/contents/ui/Hardware.js:530 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:536 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:84
 msgid "Video load"
 msgstr "ビデオ負荷"
 
-#: package/contents/ui/Hardware.js:531 package/contents/ui/Reader.qml:136
+#: package/contents/ui/Hardware.js:537 package/contents/ui/Reader.qml:136
 #: package/contents/ui/SourceEditor.qml:85
 msgid "Graphics memory"
 msgstr "グラフィックスメモリー"
 
-#: package/contents/ui/Hardware.js:543
+#: package/contents/ui/Hardware.js:549
 msgid "Graphics card · PCIe"
 msgstr "グラフィックカード · PCIe"
 
-#: package/contents/ui/Hardware.js:561
+#: package/contents/ui/Hardware.js:567
 msgid "Disk used"
 msgstr "ディスク使用量"
 
-#: package/contents/ui/Hardware.js:566
+#: package/contents/ui/Hardware.js:572
 msgid "Case temperature"
 msgstr "ケース温度"
 
-#: package/contents/ui/Hardware.js:574
+#: package/contents/ui/Hardware.js:580
 msgid "Upload"
 msgstr "送信"
 
@@ -2269,7 +2288,7 @@ msgid "can be raised to %1"
 msgstr "%1 まで引き上げ可能"
 
 #: package/contents/ui/HwInfo.js:101 package/contents/ui/NvidiaKeys.js:34
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:369
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:371
 msgid "Power limit"
 msgstr "電力制限"
 
@@ -2305,8 +2324,8 @@ msgstr "訂正不能：%1"
 msgid "PCIe errors since the start"
 msgstr "起動以降の PCIe エラー"
 
-#: package/contents/ui/HwInfo.js:119 package/contents/ui/NvidiaKeys.js:110
-#: package/contents/ui/Reader.qml:373
+#: package/contents/ui/HwInfo.js:119 package/contents/ui/NvidiaKeys.js:114
+#: package/contents/ui/Reader.qml:375
 msgid "None"
 msgstr "なし"
 
@@ -2639,12 +2658,12 @@ msgstr "グラフィックカード %1(見つかりません)"
 msgid "Graphics card %1"
 msgstr "グラフィックカード %1"
 
-#: package/contents/ui/main.qml:519
+#: package/contents/ui/main.qml:522
 msgid "Undo last move (%1 step)"
 msgid_plural "Undo last move (%1 steps)"
 msgstr[0] "最後の移動を元に戻す (残り %1 回)"
 
-#: package/contents/ui/main.qml:519
+#: package/contents/ui/main.qml:522
 msgid "Undo last move"
 msgstr "最後の移動を元に戻す"
 
@@ -2700,51 +2719,67 @@ msgstr "VRAM 合計"
 msgid "Performance level (P-state)"
 msgstr "パフォーマンスレベル(P-state)"
 
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:372
+#: package/contents/ui/NvidiaKeys.js:45
+msgid "PCIe received (from the processor)"
+msgstr "PCIe 受信（プロセッサーから）"
+
+#: package/contents/ui/NvidiaKeys.js:46
+msgid "PCIe sent (to the processor)"
+msgstr "PCIe 送信（プロセッサーへ）"
+
+#: package/contents/ui/NvidiaKeys.js:72
+msgid "MB/s"
+msgstr "MB/s"
+
+#: package/contents/ui/NvidiaKeys.js:72 package/contents/ui/Reader.qml:165
+msgid "GB/s"
+msgstr "GB/s"
+
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:374
 msgid "Hardware slowdown"
 msgstr "ハードウェアによる減速"
 
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:371
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:373
 msgid "Temperature target"
 msgstr "目標温度"
 
-#: package/contents/ui/NvidiaKeys.js:69 package/contents/ui/Reader.qml:370
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:372
 msgid "Overheating!"
 msgstr "過熱!"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Power supply slowdown"
 msgstr "電源による減速"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Clock locked"
 msgstr "クロック固定"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Synced to other GPU"
 msgstr "他の GPU に同期"
 
-#: package/contents/ui/NvidiaKeys.js:70
+#: package/contents/ui/NvidiaKeys.js:74
 msgid "Display clock"
 msgstr "ディスプレイクロック"
 
-#: package/contents/ui/NvidiaKeys.js:84
+#: package/contents/ui/NvidiaKeys.js:88
 msgid "Maximum"
 msgstr "最大"
 
-#: package/contents/ui/NvidiaKeys.js:85
+#: package/contents/ui/NvidiaKeys.js:89
 msgid "High"
 msgstr "高"
 
-#: package/contents/ui/NvidiaKeys.js:86
+#: package/contents/ui/NvidiaKeys.js:90
 msgid "Medium"
 msgstr "中"
 
-#: package/contents/ui/NvidiaKeys.js:87
+#: package/contents/ui/NvidiaKeys.js:91
 msgid "Power saving"
 msgstr "省電力"
 
-#: package/contents/ui/NvidiaKeys.js:110
+#: package/contents/ui/NvidiaKeys.js:114
 msgid "Idle"
 msgstr "アイドル"
 
@@ -2851,50 +2886,50 @@ msgstr "シェルコマンド: %1"
 msgid "PCIe"
 msgstr "PCIe"
 
-#: package/contents/ui/Reader.qml:255
+#: package/contents/ui/Reader.qml:257
 msgid "Gen %1 ×%2"
 msgstr "Gen %1 ×%2"
 
-#: package/contents/ui/Reader.qml:271 package/contents/ui/SetupWizard.qml:39
+#: package/contents/ui/Reader.qml:273 package/contents/ui/SetupWizard.qml:39
 msgid "Built into CPU"
 msgstr "CPU内蔵"
 
-#: package/contents/ui/Reader.qml:272 package/contents/ui/SetupWizard.qml:40
+#: package/contents/ui/Reader.qml:274 package/contents/ui/SetupWizard.qml:40
 msgctxt "graphics without PCIe link, built into the mainboard"
 msgid "Built in"
 msgstr "内蔵"
 
-#: package/contents/ui/Reader.qml:272
+#: package/contents/ui/Reader.qml:274
 msgid "No link"
 msgstr "接続なし"
 
-#: package/contents/ui/Reader.qml:273
+#: package/contents/ui/Reader.qml:275
 msgid "Gen %1 · max %2 ×%3"
 msgstr "Gen %1 · 最大 %2 ×%3"
 
-#: package/contents/ui/Reader.qml:276
+#: package/contents/ui/Reader.qml:278
 msgid "Graphics built into the processor – uses the main memory, no PCIe slot"
 msgstr "プロセッサー内蔵グラフィックス – メインメモリを使用、PCIe スロットなし"
 
-#: package/contents/ui/Reader.qml:277
+#: package/contents/ui/Reader.qml:279
 msgid ""
 "Graphics built into the mainboard – uses the main memory, not connected via "
 "PCIe"
 msgstr "マザーボード内蔵グラフィックス – メインメモリを使用、PCIe 接続なし"
 
-#: package/contents/ui/Reader.qml:281
+#: package/contents/ui/Reader.qml:283
 msgid "Only ×%1 of ×%2 possible lanes – check contact/slot"
 msgstr "可能な ×%2 レーンのうち ×%1 のみ – 接触/スロットを確認してください"
 
-#: package/contents/ui/Reader.qml:283
+#: package/contents/ui/Reader.qml:285
 msgid "Max. %1 · currently power saving"
 msgstr "最大 %1 · 現在省電力中"
 
-#: package/contents/ui/Reader.qml:285
+#: package/contents/ui/Reader.qml:287
 msgid "Maximum for this slot"
 msgstr "このスロットの最大値"
 
-#: package/contents/ui/Reader.qml:286
+#: package/contents/ui/Reader.qml:288
 msgid "Card %1 · slot %2"
 msgstr "カード %1 · スロット %2"
 
