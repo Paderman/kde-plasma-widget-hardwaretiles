@@ -1841,7 +1841,7 @@ msgstr "設定で編集 …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:249 package/contents/ui/HwInfo.js:386
+#: package/contents/ui/HardwareInfo.qml:248 package/contents/ui/HwInfo.js:386
 #: package/contents/ui/main.qml:662
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -1887,8 +1887,8 @@ msgid "Click for all details of the card"
 msgstr "クリックするとカードの詳細をすべて表示"
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:249
-#: package/contents/ui/HardwareInfo.qml:328
+#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:336
 msgid "Hardware information"
 msgstr "ハードウェア情報"
 
@@ -1901,116 +1901,116 @@ msgid "Tests"
 msgstr "テスト"
 
 #: package/contents/ui/HardwareInfo.qml:107
-msgid "Testing %1 – about 10 seconds. The PCIe tiles show the data meanwhile."
-msgstr "%1 をテスト中 – 約 10 秒。その間 PCIe タイルにデータが表示されます。"
+msgid "Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile."
+msgstr "%1 をテスト中 – 約 15 秒。その間 PCIe タイルにデータが表示されます。"
 
-#: package/contents/ui/HardwareInfo.qml:214
+#: package/contents/ui/HardwareInfo.qml:213
 msgid "Speed test"
 msgstr "速度テスト"
 
-#: package/contents/ui/HardwareInfo.qml:214
+#: package/contents/ui/HardwareInfo.qml:213
 msgid "Needs an NVIDIA graphics card with the NVIDIA driver"
 msgstr "NVIDIA ドライバーを使用する NVIDIA グラフィックカードが必要です"
 
-#: package/contents/ui/HardwareInfo.qml:238
+#: package/contents/ui/HardwareInfo.qml:237
 msgid "Saving …"
 msgstr "保存中 …"
 
-#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:247
 msgid "Device"
 msgstr "デバイス"
 
-#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:247
 msgid "Property"
 msgstr "項目"
 
-#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:247
 msgid "Value"
 msgstr "値"
 
-#: package/contents/ui/HardwareInfo.qml:263
+#: package/contents/ui/HardwareInfo.qml:262
 msgid "Saved: %1"
 msgstr "保存しました: %1"
 
-#: package/contents/ui/HardwareInfo.qml:263
+#: package/contents/ui/HardwareInfo.qml:262
 msgid "Could not save the file"
 msgstr "ファイルを保存できませんでした"
 
-#: package/contents/ui/HardwareInfo.qml:271
+#: package/contents/ui/HardwareInfo.qml:270
 msgid "Save hardware information"
 msgstr "ハードウェア情報を保存"
 
-#: package/contents/ui/HardwareInfo.qml:273
+#: package/contents/ui/HardwareInfo.qml:272
 msgid "Text file (*.txt)"
 msgstr "テキストファイル (*.txt)"
 
-#: package/contents/ui/HardwareInfo.qml:273
+#: package/contents/ui/HardwareInfo.qml:272
 msgid "CSV table (*.csv)"
 msgstr "CSV 表 (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:333
-msgid "Mark equal values"
-msgstr "同じ値を強調"
-
-#: package/contents/ui/HardwareInfo.qml:339
-msgid "Only differences"
-msgstr "違いのみ"
-
-#: package/contents/ui/HardwareInfo.qml:346
-msgid "List"
-msgstr "リスト"
-
-#: package/contents/ui/HardwareInfo.qml:353
-msgid "Comparison table"
-msgstr "比較表"
-
-#: package/contents/ui/HardwareInfo.qml:358
-msgid "Graphics cards or monitors side by side, one column each"
-msgstr "グラフィックカードやモニターを1列ずつ並べて表示"
-
-#: package/contents/ui/HardwareInfo.qml:612
-msgid "No differences"
-msgstr "違いはありません"
-
-#: package/contents/ui/HardwareInfo.qml:612
-msgid "No information found"
-msgstr "情報が見つかりません"
-
-#: package/contents/ui/HardwareInfo.qml:622
-msgid ""
-"Copies data between main memory and the graphics card and within its video "
-"memory for about 10 seconds per card and measures how fast that goes. The "
-"card is busy meanwhile – the PCIe tiles show the data."
-msgstr ""
-"カードごとに約 10 "
-"秒間、メインメモリとグラフィックカードの間およびビデオメモリ内でデータをコピーし、その速度を測定します。その間カードは使用中になり、PCIe "
-"タイルにデータが表示されます。"
-
-#: package/contents/ui/HardwareInfo.qml:623
-msgid "Read from the system when the window opens – without serial numbers."
-msgstr "ウィンドウを開いたときにシステムから読み取ります（シリアル番号は含みません）。"
-
-#: package/contents/ui/HardwareInfo.qml:632
+#: package/contents/ui/HardwareInfo.qml:315
 msgid "Testing …"
 msgstr "テスト中…"
 
-#: package/contents/ui/HardwareInfo.qml:632
+#: package/contents/ui/HardwareInfo.qml:315
 msgid "Start test"
 msgstr "テストを開始"
 
-#: package/contents/ui/HardwareInfo.qml:638
+#: package/contents/ui/HardwareInfo.qml:341
+msgid "Mark equal values"
+msgstr "同じ値を強調"
+
+#: package/contents/ui/HardwareInfo.qml:347
+msgid "Only differences"
+msgstr "違いのみ"
+
+#: package/contents/ui/HardwareInfo.qml:354
+msgid "List"
+msgstr "リスト"
+
+#: package/contents/ui/HardwareInfo.qml:361
+msgid "Comparison table"
+msgstr "比較表"
+
+#: package/contents/ui/HardwareInfo.qml:366
+msgid "Graphics cards or monitors side by side, one column each"
+msgstr "グラフィックカードやモニターを1列ずつ並べて表示"
+
+#: package/contents/ui/HardwareInfo.qml:644
+msgid "No differences"
+msgstr "違いはありません"
+
+#: package/contents/ui/HardwareInfo.qml:644
+msgid "No information found"
+msgstr "情報が見つかりません"
+
+#: package/contents/ui/HardwareInfo.qml:654
+msgid ""
+"Copies data between main memory and the graphics card and within its video "
+"memory for about 15 seconds per card and measures how fast that goes. The "
+"card is busy meanwhile – the PCIe tiles show the data."
+msgstr ""
+"カードごとに約 15 "
+"秒間、メインメモリとグラフィックカードの間およびビデオメモリ内でデータをコピーし、その速度を測定します。その間カードは使用中になり、PCIe "
+"タイルにデータが表示されます。"
+
+#: package/contents/ui/HardwareInfo.qml:655
+msgid "Read from the system when the window opens – without serial numbers."
+msgstr "ウィンドウを開いたときにシステムから読み取ります（シリアル番号は含みません）。"
+
+#: package/contents/ui/HardwareInfo.qml:662
 msgid "Save as …"
 msgstr "名前を付けて保存 …"
 
-#: package/contents/ui/HardwareInfo.qml:641
+#: package/contents/ui/HardwareInfo.qml:665
 msgid "hardware-information"
 msgstr "hardware-information"
 
-#: package/contents/ui/HardwareInfo.qml:647
+#: package/contents/ui/HardwareInfo.qml:671
 msgid "Copied"
 msgstr "コピーしました"
 
-#: package/contents/ui/HardwareInfo.qml:647
+#: package/contents/ui/HardwareInfo.qml:671
 msgid "Copy"
 msgstr "コピー"
 

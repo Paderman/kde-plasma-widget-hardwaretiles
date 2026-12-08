@@ -2045,7 +2045,7 @@ msgstr "In den Einstellungen bearbeiten …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:249 package/contents/ui/HwInfo.js:386
+#: package/contents/ui/HardwareInfo.qml:248 package/contents/ui/HwInfo.js:386
 #: package/contents/ui/main.qml:662
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -2092,8 +2092,8 @@ msgid "Click for all details of the card"
 msgstr "Klicken für alle Details der Karte"
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:249
-#: package/contents/ui/HardwareInfo.qml:328
+#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:336
 msgid "Hardware information"
 msgstr "Hardware-Informationen"
 
@@ -2106,118 +2106,118 @@ msgid "Tests"
 msgstr "Tests"
 
 #: package/contents/ui/HardwareInfo.qml:107
-msgid "Testing %1 – about 10 seconds. The PCIe tiles show the data meanwhile."
+msgid "Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile."
 msgstr ""
-"Teste %1 – etwa 10 Sekunden. Die PCIe-Kacheln zeigen die Daten "
+"Teste %1 – etwa 15 Sekunden. Die PCIe-Kacheln zeigen die Daten "
 "währenddessen."
 
-#: package/contents/ui/HardwareInfo.qml:214
+#: package/contents/ui/HardwareInfo.qml:213
 msgid "Speed test"
 msgstr "Geschwindigkeitstest"
 
-#: package/contents/ui/HardwareInfo.qml:214
+#: package/contents/ui/HardwareInfo.qml:213
 msgid "Needs an NVIDIA graphics card with the NVIDIA driver"
 msgstr "Benötigt eine NVIDIA-Grafikkarte mit dem NVIDIA-Treiber"
 
-#: package/contents/ui/HardwareInfo.qml:238
+#: package/contents/ui/HardwareInfo.qml:237
 msgid "Saving …"
 msgstr "Wird gespeichert …"
 
-#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:247
 msgid "Device"
 msgstr "Gerät"
 
-#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:247
 msgid "Property"
 msgstr "Eigenschaft"
 
-#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:247
 msgid "Value"
 msgstr "Wert"
 
-#: package/contents/ui/HardwareInfo.qml:263
+#: package/contents/ui/HardwareInfo.qml:262
 msgid "Saved: %1"
 msgstr "Gespeichert: %1"
 
-#: package/contents/ui/HardwareInfo.qml:263
+#: package/contents/ui/HardwareInfo.qml:262
 msgid "Could not save the file"
 msgstr "Die Datei konnte nicht gespeichert werden"
 
-#: package/contents/ui/HardwareInfo.qml:271
+#: package/contents/ui/HardwareInfo.qml:270
 msgid "Save hardware information"
 msgstr "Hardware-Informationen speichern"
 
-#: package/contents/ui/HardwareInfo.qml:273
+#: package/contents/ui/HardwareInfo.qml:272
 msgid "Text file (*.txt)"
 msgstr "Textdatei (*.txt)"
 
-#: package/contents/ui/HardwareInfo.qml:273
+#: package/contents/ui/HardwareInfo.qml:272
 msgid "CSV table (*.csv)"
 msgstr "CSV-Tabelle (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:333
-msgid "Mark equal values"
-msgstr "Gleiche Werte markieren"
-
-#: package/contents/ui/HardwareInfo.qml:339
-msgid "Only differences"
-msgstr "Nur Unterschiede"
-
-#: package/contents/ui/HardwareInfo.qml:346
-msgid "List"
-msgstr "Liste"
-
-#: package/contents/ui/HardwareInfo.qml:353
-msgid "Comparison table"
-msgstr "Vergleichstabelle"
-
-#: package/contents/ui/HardwareInfo.qml:358
-msgid "Graphics cards or monitors side by side, one column each"
-msgstr "Grafikkarten oder Monitore nebeneinander, je eine Spalte"
-
-#: package/contents/ui/HardwareInfo.qml:612
-msgid "No differences"
-msgstr "Keine Unterschiede"
-
-#: package/contents/ui/HardwareInfo.qml:612
-msgid "No information found"
-msgstr "Keine Informationen gefunden"
-
-#: package/contents/ui/HardwareInfo.qml:622
-msgid ""
-"Copies data between main memory and the graphics card and within its video "
-"memory for about 10 seconds per card and measures how fast that goes. The "
-"card is busy meanwhile – the PCIe tiles show the data."
-msgstr ""
-"Kopiert pro Karte etwa 10 Sekunden lang Daten zwischen Arbeitsspeicher und "
-"Grafikkarte sowie innerhalb ihres Grafikspeichers und misst, wie schnell das"
-" geht. Die Karte ist dabei ausgelastet – die PCIe-Kacheln zeigen die Daten."
-
-#: package/contents/ui/HardwareInfo.qml:623
-msgid "Read from the system when the window opens – without serial numbers."
-msgstr "Beim Öffnen des Fensters aus dem System gelesen – ohne Seriennummern."
-
-#: package/contents/ui/HardwareInfo.qml:632
+#: package/contents/ui/HardwareInfo.qml:315
 msgid "Testing …"
 msgstr "Teste …"
 
-#: package/contents/ui/HardwareInfo.qml:632
+#: package/contents/ui/HardwareInfo.qml:315
 msgid "Start test"
 msgstr "Test starten"
 
-#: package/contents/ui/HardwareInfo.qml:638
+#: package/contents/ui/HardwareInfo.qml:341
+msgid "Mark equal values"
+msgstr "Gleiche Werte markieren"
+
+#: package/contents/ui/HardwareInfo.qml:347
+msgid "Only differences"
+msgstr "Nur Unterschiede"
+
+#: package/contents/ui/HardwareInfo.qml:354
+msgid "List"
+msgstr "Liste"
+
+#: package/contents/ui/HardwareInfo.qml:361
+msgid "Comparison table"
+msgstr "Vergleichstabelle"
+
+#: package/contents/ui/HardwareInfo.qml:366
+msgid "Graphics cards or monitors side by side, one column each"
+msgstr "Grafikkarten oder Monitore nebeneinander, je eine Spalte"
+
+#: package/contents/ui/HardwareInfo.qml:644
+msgid "No differences"
+msgstr "Keine Unterschiede"
+
+#: package/contents/ui/HardwareInfo.qml:644
+msgid "No information found"
+msgstr "Keine Informationen gefunden"
+
+#: package/contents/ui/HardwareInfo.qml:654
+msgid ""
+"Copies data between main memory and the graphics card and within its video "
+"memory for about 15 seconds per card and measures how fast that goes. The "
+"card is busy meanwhile – the PCIe tiles show the data."
+msgstr ""
+"Kopiert pro Karte etwa 15 Sekunden lang Daten zwischen Arbeitsspeicher und "
+"Grafikkarte sowie innerhalb ihres Grafikspeichers und misst, wie schnell das"
+" geht. Die Karte ist dabei ausgelastet – die PCIe-Kacheln zeigen die Daten."
+
+#: package/contents/ui/HardwareInfo.qml:655
+msgid "Read from the system when the window opens – without serial numbers."
+msgstr "Beim Öffnen des Fensters aus dem System gelesen – ohne Seriennummern."
+
+#: package/contents/ui/HardwareInfo.qml:662
 msgid "Save as …"
 msgstr "Speichern unter …"
 
-#: package/contents/ui/HardwareInfo.qml:641
+#: package/contents/ui/HardwareInfo.qml:665
 msgid "hardware-information"
 msgstr "hardware-informationen"
 
-#: package/contents/ui/HardwareInfo.qml:647
+#: package/contents/ui/HardwareInfo.qml:671
 msgid "Copied"
 msgstr "Kopiert"
 
-#: package/contents/ui/HardwareInfo.qml:647
+#: package/contents/ui/HardwareInfo.qml:671
 msgid "Copy"
 msgstr "Kopieren"
 

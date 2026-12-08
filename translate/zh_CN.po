@@ -1811,7 +1811,7 @@ msgstr "在设置中编辑 …"
 
 #: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:249 package/contents/ui/HwInfo.js:386
+#: package/contents/ui/HardwareInfo.qml:248 package/contents/ui/HwInfo.js:386
 #: package/contents/ui/main.qml:662
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
@@ -1857,8 +1857,8 @@ msgid "Click for all details of the card"
 msgstr "点击查看显卡的全部详细信息"
 
 #: package/contents/ui/HardwareInfo.qml:25
-#: package/contents/ui/HardwareInfo.qml:249
-#: package/contents/ui/HardwareInfo.qml:328
+#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:336
 msgid "Hardware information"
 msgstr "硬件信息"
 
@@ -1871,113 +1871,113 @@ msgid "Tests"
 msgstr "测试"
 
 #: package/contents/ui/HardwareInfo.qml:107
-msgid "Testing %1 – about 10 seconds. The PCIe tiles show the data meanwhile."
-msgstr "正在测试 %1——约 10 秒。期间 PCIe 磁贴会显示数据。"
+msgid "Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile."
+msgstr "正在测试 %1——约 15 秒。期间 PCIe 磁贴会显示数据。"
 
-#: package/contents/ui/HardwareInfo.qml:214
+#: package/contents/ui/HardwareInfo.qml:213
 msgid "Speed test"
 msgstr "速度测试"
 
-#: package/contents/ui/HardwareInfo.qml:214
+#: package/contents/ui/HardwareInfo.qml:213
 msgid "Needs an NVIDIA graphics card with the NVIDIA driver"
 msgstr "需要使用 NVIDIA 驱动的 NVIDIA 显卡"
 
-#: package/contents/ui/HardwareInfo.qml:238
+#: package/contents/ui/HardwareInfo.qml:237
 msgid "Saving …"
 msgstr "正在保存 …"
 
-#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:247
 msgid "Device"
 msgstr "设备"
 
-#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:247
 msgid "Property"
 msgstr "属性"
 
-#: package/contents/ui/HardwareInfo.qml:248
+#: package/contents/ui/HardwareInfo.qml:247
 msgid "Value"
 msgstr "值"
 
-#: package/contents/ui/HardwareInfo.qml:263
+#: package/contents/ui/HardwareInfo.qml:262
 msgid "Saved: %1"
 msgstr "已保存：%1"
 
-#: package/contents/ui/HardwareInfo.qml:263
+#: package/contents/ui/HardwareInfo.qml:262
 msgid "Could not save the file"
 msgstr "无法保存文件"
 
-#: package/contents/ui/HardwareInfo.qml:271
+#: package/contents/ui/HardwareInfo.qml:270
 msgid "Save hardware information"
 msgstr "保存硬件信息"
 
-#: package/contents/ui/HardwareInfo.qml:273
+#: package/contents/ui/HardwareInfo.qml:272
 msgid "Text file (*.txt)"
 msgstr "文本文件 (*.txt)"
 
-#: package/contents/ui/HardwareInfo.qml:273
+#: package/contents/ui/HardwareInfo.qml:272
 msgid "CSV table (*.csv)"
 msgstr "CSV 表格 (*.csv)"
 
-#: package/contents/ui/HardwareInfo.qml:333
-msgid "Mark equal values"
-msgstr "标记相同的值"
-
-#: package/contents/ui/HardwareInfo.qml:339
-msgid "Only differences"
-msgstr "仅显示差异"
-
-#: package/contents/ui/HardwareInfo.qml:346
-msgid "List"
-msgstr "列表"
-
-#: package/contents/ui/HardwareInfo.qml:353
-msgid "Comparison table"
-msgstr "对比表"
-
-#: package/contents/ui/HardwareInfo.qml:358
-msgid "Graphics cards or monitors side by side, one column each"
-msgstr "显卡或显示器并排显示，每个一列"
-
-#: package/contents/ui/HardwareInfo.qml:612
-msgid "No differences"
-msgstr "没有差异"
-
-#: package/contents/ui/HardwareInfo.qml:612
-msgid "No information found"
-msgstr "未找到信息"
-
-#: package/contents/ui/HardwareInfo.qml:622
-msgid ""
-"Copies data between main memory and the graphics card and within its video "
-"memory for about 10 seconds per card and measures how fast that goes. The "
-"card is busy meanwhile – the PCIe tiles show the data."
-msgstr "每张显卡约 10 秒，在主内存与显卡之间以及显存内部复制数据并测量速度。期间显卡处于忙碌状态——PCIe 磁贴会显示数据。"
-
-#: package/contents/ui/HardwareInfo.qml:623
-msgid "Read from the system when the window opens – without serial numbers."
-msgstr "打开窗口时从系统读取——不含序列号。"
-
-#: package/contents/ui/HardwareInfo.qml:632
+#: package/contents/ui/HardwareInfo.qml:315
 msgid "Testing …"
 msgstr "正在测试…"
 
-#: package/contents/ui/HardwareInfo.qml:632
+#: package/contents/ui/HardwareInfo.qml:315
 msgid "Start test"
 msgstr "开始测试"
 
-#: package/contents/ui/HardwareInfo.qml:638
+#: package/contents/ui/HardwareInfo.qml:341
+msgid "Mark equal values"
+msgstr "标记相同的值"
+
+#: package/contents/ui/HardwareInfo.qml:347
+msgid "Only differences"
+msgstr "仅显示差异"
+
+#: package/contents/ui/HardwareInfo.qml:354
+msgid "List"
+msgstr "列表"
+
+#: package/contents/ui/HardwareInfo.qml:361
+msgid "Comparison table"
+msgstr "对比表"
+
+#: package/contents/ui/HardwareInfo.qml:366
+msgid "Graphics cards or monitors side by side, one column each"
+msgstr "显卡或显示器并排显示，每个一列"
+
+#: package/contents/ui/HardwareInfo.qml:644
+msgid "No differences"
+msgstr "没有差异"
+
+#: package/contents/ui/HardwareInfo.qml:644
+msgid "No information found"
+msgstr "未找到信息"
+
+#: package/contents/ui/HardwareInfo.qml:654
+msgid ""
+"Copies data between main memory and the graphics card and within its video "
+"memory for about 15 seconds per card and measures how fast that goes. The "
+"card is busy meanwhile – the PCIe tiles show the data."
+msgstr "每张显卡约 15 秒，在主内存与显卡之间以及显存内部复制数据并测量速度。期间显卡处于忙碌状态——PCIe 磁贴会显示数据。"
+
+#: package/contents/ui/HardwareInfo.qml:655
+msgid "Read from the system when the window opens – without serial numbers."
+msgstr "打开窗口时从系统读取——不含序列号。"
+
+#: package/contents/ui/HardwareInfo.qml:662
 msgid "Save as …"
 msgstr "另存为 …"
 
-#: package/contents/ui/HardwareInfo.qml:641
+#: package/contents/ui/HardwareInfo.qml:665
 msgid "hardware-information"
 msgstr "hardware-information"
 
-#: package/contents/ui/HardwareInfo.qml:647
+#: package/contents/ui/HardwareInfo.qml:671
 msgid "Copied"
 msgstr "已复制"
 
-#: package/contents/ui/HardwareInfo.qml:647
+#: package/contents/ui/HardwareInfo.qml:671
 msgid "Copy"
 msgstr "复制"
 

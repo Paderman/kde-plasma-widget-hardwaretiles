@@ -189,8 +189,9 @@ QtObject {
         running: provider.fansActive || provider.pcieActive
         // no python3 or a driver without the library: try again only now and then.
         // Every 3 s at most: each run starts python (about 35 ms of CPU), and fan
-        // speeds change slowly – the alarms wait 15 s and longer anyway
-        interval: provider.fanFailures >= 3 ? 60000 : Math.max(provider.interval, 3000)
+        // speeds change slowly – the alarms wait 15 s and longer anyway. The PCIe
+        // data rate jumps quickly: while a tile shows it, at the normal interval
+        interval: provider.fanFailures >= 3 ? 60000 : provider.pcieActive ? provider.interval : Math.max(provider.interval, 3000)
         repeat: true
         triggeredOnStart: true
         onTriggered: provider._fanExec.connectSource("python3 -I '" + provider.fanScript + "'" + (provider.pcieActive ? " --pcie" : ""))

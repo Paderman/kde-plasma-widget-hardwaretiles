@@ -78,7 +78,6 @@ Window {
     // ---- speed test of NVIDIA cards (code/gpu-speedtest.py) -----------------
     // results stay while the window is open: { PCI address: lines of the script }
     property var speed: ({})
-    property var nvCards: []          // NVIDIA cards of the current tab (PCI addresses)
     property var testQueue: []
     property string testing: ""       // the card being tested
     // the NVIDIA cards in the answer of hw-info.sh (one card or "#GPU" blocks)
@@ -95,8 +94,9 @@ Window {
         }
         return isGpuKey(key) && /^driver\tnvidia$/m.test(out) ? [key] : [];
     }
-    function runSpeedTest() {
-        testQueue = nvCards.slice();
+    // keys: the cards to test (PCI addresses), one after the other
+    function runSpeedTest(keys) {
+        testQueue = keys.slice();
         nextTest();
     }
     function nextTest() {
@@ -104,7 +104,7 @@ Window {
         testing = testQueue[0];
         testQueue = testQueue.slice(1);
         const g = gpuList.find(d => d.key === testing);
-        status = i18n("Testing %1 – about 10 seconds. The PCIe tiles show the data meanwhile.", g ? g.title : testing);
+        status = i18n("Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile.", g ? g.title : testing);
         const script = Qt.resolvedUrl("../code/gpu-speedtest.py").toString().replace(/^file:\/\//, "");
         speedExec.connectSource("python3 -I '" + script + "' " + testing + " #" + Date.now());
     }
@@ -139,7 +139,6 @@ Window {
     function load() {
         rows = [];
         lastOut = "";
-        nvCards = [];
         copied = false;
         const cmd = commandFor(current);
         if (!cmd) { loading = false; pending = ""; return; }
@@ -167,7 +166,6 @@ Window {
             if (source !== info.pending) return;   // an older request (other tab)
             info.loading = false;
             info.lastOut = String(data["stdout"] || "");
-            info.nvCards = info.nvidiaIn(info.current, info.lastOut);
             info.rows = info.rowsFor(info.current, info.lastOut);
         }
     }
@@ -208,7 +206,8 @@ Window {
             const nv = nvidiaIn(key, out);
             let rs = [];
             gpuList.filter(g => nv.indexOf(g.key) >= 0).forEach(g => {
-                rs.push({ label: g.title, value: "", head: true });
+                // key: the heading gets the start button of this card
+                rs.push({ label: g.title, value: "", head: true, key: g.key });
                 rs = rs.concat(HwInfo.testRows(speed[g.key] || "", fmt));
             });
             if (!rs.length) rs.push({ label: i18n("Speed test"), value: i18n("Needs an NVIDIA graphics card with the NVIDIA driver") });
@@ -309,6 +308,15 @@ Window {
 
     Shortcut { sequences: [StandardKey.Cancel]; onActivated: info.close() }
 
+    // start button of the speed test of one card (tests tab: in its heading)
+    component TestButton: QQC2.Button {
+        property string cardKey: ""
+        icon.name: "chronometer"
+        text: info.testing === cardKey ? i18n("Testing …") : i18n("Start test")
+        enabled: !info.testing && !info.loading
+        onClicked: info.runSpeedTest([cardKey])
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: Kirigami.Units.largeSpacing * 2
@@ -397,7 +405,7 @@ Window {
                     let cur = null;
                     for (let i = 0; i < info.rows.length; ++i) {
                         const r = info.rows[i];
-                        if (r.head || !cur) { cur = { title: r.head ? r.label : "", rows: [] }; out.push(cur); }
+                        if (r.head || !cur) { cur = { title: r.head ? r.label : "", key: r.key || "", rows: [] }; out.push(cur); }
                         if (!r.head) cur.rows.push(r);
                     }
                     return out;
@@ -444,7 +452,8 @@ Window {
                             // the card the window was opened for
                             const fg = info.current === "gpus" ? info.gpuList.find(g => g.key === info.focusGpu) : null;
                             const cur = fg ? info.tableSections.findIndex(s => s.title === fg.title) : -1;
-                            info.tableData.columns.forEach((t, i) => cells.push({ kind: "title", text: t, mark: i === cur }));
+                            info.tableData.columns.forEach((t, i) => cells.push({ kind: "title", text: t, mark: i === cur,
+                                                                                 key: (info.tableSections[i] || {}).key || "" }));
                             cells.push({ kind: "rule", span: 1 + n });
                             info.tableRows.forEach(r => {
                                 cells.push({ kind: "label", text: r.label });
@@ -471,7 +480,22 @@ Window {
                             Layout.preferredWidth: cellW
                             Layout.maximumWidth: cellW < 0 ? Number.POSITIVE_INFINITY : cellW
                             sourceComponent: modelData.kind === "rule" ? ruleCell : modelData.kind === "value" ? valueCell
+                                           : modelData.kind === "title" && modelData.key ? testTitleCell
                                            : frozen ? frozenCell : textCell
+                            // tests tab: the column title with the start button of its card
+                            Component {
+                                id: testTitleCell
+                                ColumnLayout {
+                                    spacing: Kirigami.Units.smallSpacing
+                                    Kirigami.SelectableLabel {
+                                        Layout.fillWidth: true
+                                        text: modelData.text
+                                        wrapMode: Text.Wrap
+                                        font.weight: Font.Bold
+                                    }
+                                    TestButton { cardKey: modelData.key }
+                                }
+                            }
                             Component {
                                 id: ruleCell
                                 Rectangle {
@@ -563,12 +587,20 @@ Window {
                             Layout.preferredWidth: scroll.sectionWidth
                             Layout.maximumWidth: scroll.sectionWidth
                             spacing: Math.round(Kirigami.Units.smallSpacing * 1.5)
-                            Kirigami.SelectableLabel {
+                            RowLayout {
                                 Layout.fillWidth: true
-                                visible: text !== ""
-                                text: section.modelData.title
-                                wrapMode: Text.Wrap
-                                font.weight: Font.Bold
+                                visible: section.modelData.title !== ""
+                                Kirigami.SelectableLabel {
+                                    Layout.fillWidth: true
+                                    text: section.modelData.title
+                                    wrapMode: Text.Wrap
+                                    font.weight: Font.Bold
+                                }
+                                // tests tab: start button of this card
+                                TestButton {
+                                    visible: section.modelData.key !== ""
+                                    cardKey: section.modelData.key
+                                }
                             }
                             GridLayout {
                                 Layout.fillWidth: true
@@ -619,19 +651,11 @@ Window {
             QQC2.Label {
                 Layout.fillWidth: true
                 text: info.status || (info.current === "tests"
-                      ? i18n("Copies data between main memory and the graphics card and within its video memory for about 10 seconds per card and measures how fast that goes. The card is busy meanwhile – the PCIe tiles show the data.")
+                      ? i18n("Copies data between main memory and the graphics card and within its video memory for about 15 seconds per card and measures how fast that goes. The card is busy meanwhile – the PCIe tiles show the data.")
                       : i18n("Read from the system when the window opens – without serial numbers."))
                 font: Kirigami.Theme.smallFont
                 wrapMode: Text.Wrap
                 opacity: 0.6
-            }
-            // only on the tests tab with an NVIDIA card: copies data for a few seconds
-            QQC2.Button {
-                visible: info.current === "tests" && info.nvCards.length > 0
-                icon.name: "chronometer"
-                text: info.testing ? i18n("Testing …") : i18n("Start test")
-                enabled: !info.testing && !info.loading
-                onClicked: info.runSpeedTest()
             }
             QQC2.Button {
                 icon.name: "document-save-as"

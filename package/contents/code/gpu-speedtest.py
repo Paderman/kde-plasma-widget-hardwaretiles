@@ -22,7 +22,7 @@ import ctypes
 import sys
 import time
 
-SECONDS = 2.5                     # per test
+SECONDS = 4.0                     # per test: the PCIe tiles (every 1.5 s) catch each one
 HOST_BUF = 128 << 20              # page-locked main memory per buffer
 VRAM_BUF = 256 << 20              # per buffer for the copy on the card
 
