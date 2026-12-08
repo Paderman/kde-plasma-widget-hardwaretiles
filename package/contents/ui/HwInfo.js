@@ -68,14 +68,23 @@ function gpuRows(text, fmt) {
     add(tr("Card made by"), board && Hardware.shortVendor(board) !== Hardware.shortVendor(one(f, "vendor")) ? board : "");
     add(tr("Device ID"), one(f, "ids"));
     var drv = one(f, "driver");
-    if (drv) add(tr("Driver"), drv + (one(f, "drvver") ? " " + one(f, "drvver") : "")
+    // Mesa (the graphics driver of AMD and Intel cards in user space) with its version
+    var mesa = (one(f, "vkdriver").match(/^Mesa (\d+(\.\d+)*)/) || [])[1];
+    if (drv) add(tr("Driver"), drv + (one(f, "drvver") ? " " + one(f, "drvver") : "") + (mesa ? " · Mesa " + mesa : "")
                               + (!one(f, "drvver") && one(f, "kernel") ? " (" + tr("Linux kernel %1", one(f, "kernel")) + ")" : ""));
     add(tr("Graphics BIOS"), one(f, "vbios"));
     if (one(f, "vram")) add(tr("Video memory"), mib(one(f, "vram")));
     else if (one(f, "shared")) add(tr("Video memory"), tr("Uses part of the main memory"));
     if (one(f, "maxclock")) add(tr("Highest GPU clock"), _num(one(f, "maxclock"), 0) + " MHz");
+    // Intel: the same row as the other cards' highest clock, so the comparison table
+    // puts them side by side; the lowest clock after it
+    else if (one(f, "clockrange"))
+        add(tr("Highest GPU clock"), _num(one(f, "clockrange", 1), 0) + " MHz · "
+                                     + tr("lowest %1 MHz", _num(one(f, "clockrange", 0), 0)));
     if (one(f, "maxmem")) add(tr("Highest memory clock"), _num(one(f, "maxmem"), 0) + " MHz");
-    if (one(f, "clockrange")) add(tr("GPU clock"), tr("%1 to %2 MHz", _num(one(f, "clockrange", 0), 0), _num(one(f, "clockrange", 1), 0)));
+    var vk = one(f, "vulkan").match(/^(\d+)\.(\d+)/);
+    if (vk) add(tr("Vulkan"), vk[1] + "." + vk[2]);
+    add(tr("CUDA compute capability"), one(f, "cuda").trim());
     if (one(f, "power")) {
         var p = f.power[0];
         var t = watts(p[0]);

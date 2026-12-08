@@ -138,6 +138,8 @@ if [ "$drv" = nvidia ] && command -v nvidia-smi >/dev/null 2>&1; then
         printf "name\t%s\ndrvver\t%s\nvbios\t%s\nvram\t%s\nmaxclock\t%s\nmaxmem\t%s\npower\t%s\t%s\t%s\n", $1, $2, $3, $4, $5, $6, $9, $7, $8
     }'
     vram=$(nvidia-smi -i "$dev" --format=csv,noheader,nounits --query-gpu=memory.total 2>/dev/null)
+    # a field of its own: older drivers do not know it and would fail the query above
+    out cuda "$(nvidia-smi -i "$dev" --format=csv,noheader --query-gpu=compute_cap 2>/dev/null)"
 elif [ -e "$d/mem_info_vram_total" ]; then          # amdgpu
     vram=$(( $(r "$d/mem_info_vram_total") / 1048576 ))
     out vram "$vram"
@@ -145,6 +147,22 @@ elif [ -e "$d/mem_info_vram_total" ]; then          # amdgpu
     sc=$(tail -n1 "$d/pp_dpm_sclk" 2>/dev/null | awk '{ print $2 }' | tr -dc 0-9)
     mc=$(tail -n1 "$d/pp_dpm_mclk" 2>/dev/null | awk '{ print $2 }' | tr -dc 0-9)
     out maxclock "$sc"; out maxmem "$mc"
+fi
+# Vulkan: the version the driver offers, and the Mesa version (AMD/Intel);
+# the device found by its vendor and device id
+if command -v vulkaninfo >/dev/null 2>&1; then
+    ven=$(( $(r "$d/vendor") )); did=$(( $(r "$d/device") ))
+    timeout 3 vulkaninfo --summary 2>/dev/null | awk -v ven="$ven" -v did="$did" '
+        function hex(s,   i, c, n) { n = 0; s = tolower(s); sub(/^0x/, "", s)
+            for (i = 1; i <= length(s); i++) { c = index("0123456789abcdef", substr(s, i, 1)); if (!c) break; n = n * 16 + c - 1 }
+            return n }
+        /^GPU[0-9]+:/ { if (hit) exit; api = ""; v = -1; dv = -1; info = "" }
+        $1 == "apiVersion" { api = $3 }
+        $1 == "vendorID" { v = hex($3) }
+        $1 == "deviceID" { dv = hex($3) }
+        $1 == "driverInfo" { info = $0; sub(/^[^=]*= */, "", info) }
+        v == ven && dv == did && api != "" && info != "" && !hit { hit = 1; printf "vulkan\t%s\nvkdriver\t%s\n", api, info }
+    '
 fi
 # Intel graphics in the processor: clock range from the kernel driver
 for c in "$d"/drm/card*; do
