@@ -180,6 +180,8 @@ Rectangle {
                     lines.push(i18n("Highest since start: %1", card.src.reader.format(card.src.peak)));
             }
             if (card.src.detailText) lines.push(card.src.detailText);
+            if (card.src.reader.chargeUnknown) lines.push(i18n("This controller does not report its charge while it is charging."));
+            if (card.src.reader.supplyText) lines.push(card.src.reader.supplyText);
             if (card.src.reader.player > 0) lines.push(i18n("Player %1", card.src.reader.player));
             if (card.src.reader.clientsText) lines.push(card.src.reader.clientsText);
             if (card.src.reader.fansText) lines.push(card.src.reader.fansText);

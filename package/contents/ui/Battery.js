@@ -17,11 +17,11 @@ var LOW_WARN = 20, LOW_CRIT = 10;
 
 // one line of batteries.sh, split at the tabs -> device, null = not readable
 function device(f) {
-    if (f.length < 8 || !/^\d+$/.test(f[0])) return null;
+    if (f.length < 9 || !/^\d+$/.test(f[0])) return null;
     var model = "";
-    try { model = String(JSON.parse(f.slice(7).join("\t")) || "").trim(); } catch (e) { }
+    try { model = String(JSON.parse(f.slice(8).join("\t")) || "").trim(); } catch (e) { }
     return { key: f[0], type: Number(f[1]), percent: Number(f[2]), state: Number(f[3]),
-             level: Number(f[4]), driver: f[5], lights: f[6] === "-" ? "" : f[6], model: model };
+             level: Number(f[4]), driver: f[5], lights: f[6] === "-" ? "" : f[6], power: f[7], model: model };
 }
 
 // a device can be listed twice (kernel driver and Bluetooth): the first one counts
@@ -36,8 +36,29 @@ function parse(out) {
 }
 
 // a controller without a charge value yet (just connected) reports 0 % and no state
-function known(d) { return !isNaN(d.percent) && !(d.percent === 0 && d.state === 0); }
-function charging(d) { return d.state === 1 || d.state === 5; }
+function known(d) { return !isNaN(d.percent) && !(d.percent === 0 && d.state === 0) && !blind(d); }
+// The kernel's word first: UPower calls every battery at 100 % full, also one
+// that is being charged
+function charging(d) {
+    var s = d.power.charAt(0);
+    return s === "C" || (s !== "F" && (d.state === 1 || d.state === 5));
+}
+// PS3 controllers do not tell their charge while charging, the driver then says 100 %
+function blind(d) { return d.driver === "sony" && charging(d); }
+// full and still on the cable: can be unplugged
+function full(d) { return !charging(d) && d.power.charAt(0) === "F"; }
+// "Running on battery · Bluetooth" for the tooltip, "" = nothing known. Battery or
+// cable only from the kernel: UPower calls every battery at 100 % full, and one
+// whose device does not report charging discharging
+function supply(d, translate) {
+    _tr = translate || null;
+    var s = d.power.charAt(0), out = [];
+    if (charging(d) || full(d)) out.push(tr("Charging cable connected"));
+    else if (s === "D") out.push(tr("Running on battery"));
+    if (d.power.charAt(1) === "B") out.push("Bluetooth");
+    if (d.power.charAt(1) === "U") out.push("USB");
+    return out.join(" · ");
+}
 // devices that only know steps: the English word, "" = exact percentage
 function levelWord(d) {
     return ({ 3: "Low", 4: "Critical", 6: "Normal", 7: "High", 8: "Full" })[d.level] || "";

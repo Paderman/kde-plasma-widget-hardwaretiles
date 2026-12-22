@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Batteries known to UPower: controllers, mice, keyboards, headsets, laptops.
 # One tab separated line per device:
-#   <id> <type> <percent> <state> <level> <driver> <lights> <model as JSON string>
+#   <id> <type> <percent> <state> <level> <driver> <lights> <power> <model as JSON string>
 #   id     checksum of the serial number (for Bluetooth devices their address) –
 #          the same after every reconnect; the number itself is not handed on
 #   type   UPower device type (2 laptop battery, 5 mouse, 6 keyboard, 12 controller …)
@@ -13,6 +13,8 @@
 #   lights what a controller shows, from the kernel: "0100" = second of four player
 #          lights is on, "#000040" = colour of the light bar, both joined with ";",
 #          - = none
+#   power  two letters from the kernel: C charging, F full and still on the cable,
+#          D running on battery, - unknown; then B Bluetooth, U USB, - unknown
 # Exit code 1: UPower does not answer.
 
 UP=org.freedesktop.UPower
@@ -41,6 +43,29 @@ lights() {
     printf %s "${out:--}"
 }
 
+# power <kernel name of the battery>
+power() {
+    s=- c=-
+    d=/sys/class/power_supply/$1
+    if [ -r "$d/status" ]; then
+        read -r st < "$d/status"
+        case $st in
+            Charging) s=C ;;
+            # the general HID driver says "Discharging" for every device that does not
+            # report charging (many keyboards), also while it is on the cable
+            Discharging) case $1 in hid-*) ;; *) s=D ;; esac ;;
+            Full) case $1 in hid-*) ;; *) s=F ;; esac ;;
+        esac
+        # bus number of the HID device. 0003 also stands for the USB receiver of a
+        # wireless mouse: only said for controllers, which have a cable
+        case $(basename "$(readlink -f "$d/device")") in
+            0005:*) c=B ;;
+            0003:*) case $1 in ps-controller-*|sony_controller_*|nintendo_*) c=U ;; esac ;;
+        esac
+    fi
+    printf %s "$s$c"
+}
+
 for p in $(printf '%s\n' "$list" | grep -o '/org/freedesktop/UPower/devices/[A-Za-z0-9_]*'); do
     # one line {"type":…,"data":…} per property, in this order
     props=$(busctl --system --timeout=3 --json=short get-property $UP "$p" $UP.Device \
@@ -56,9 +81,14 @@ EOT
     id=$(printf %s "$id" | tr 'A-F' 'a-f' | cksum | cut -d' ' -f1)
     case $native in
         *ps-controller-battery*) driver=playstation ;;
+        *sony_controller_battery*) driver=sony ;;
         *) driver=- ;;
     esac
     name=${native#\"}; name=${name%\"}
-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$type" "$percent" "$state" "$level" "$driver" "$(lights "${name##*/}")" "$model"
+    case $name in
+        /org/bluez/*) pw=-B ;;
+        *) pw=$(power "${name##*/}") ;;
+    esac
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$type" "$percent" "$state" "$level" "$driver" "$(lights "${name##*/}")" "$pw" "$model"
 done
 exit 0

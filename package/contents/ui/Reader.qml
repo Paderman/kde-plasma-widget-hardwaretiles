@@ -202,6 +202,9 @@ Item {
     // player lights / light bar of a controller, see Battery.dots()
     readonly property string lights: isBattery && battery.dev ? battery.dev.lights : ""
     readonly property int player: Battery.player(lights)
+    readonly property bool chargeUnknown: isBattery && !!battery.dev && Battery.blind(battery.dev)
+    // tooltip: battery or cable, Bluetooth or USB
+    readonly property string supplyText: isBattery && battery.dev ? Battery.supply(battery.dev, (...a) => i18n(...a)) : ""
     // switched off or out of reach: the tile stays, but dimmed
     readonly property bool absent: isBattery && battery.asked && !battery.dev
     QtObject {
@@ -210,7 +213,7 @@ Item {
         property bool asked: false      // the first answer is there
         property bool failed: false     // UPower does not answer
         readonly property string detail: !asked ? "" : failed ? i18n("UPower does not answer")
-            : !dev ? i18n("Not connected") : reader.charging ? i18n("Charging") : ""
+            : !dev ? i18n("Not connected") : reader.charging ? i18n("Charging") : Battery.full(dev) ? i18n("Full") : ""
     }
     P5Support.DataSource {
         id: batteryExec
