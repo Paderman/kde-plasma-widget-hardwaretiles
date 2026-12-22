@@ -38,7 +38,8 @@ als Ringe, Balken und Verlaufsgraphen.
   angeschlossene Monitore – bzw. Prozessor, Mainboard, BIOS und Laufwerke. Mehrere Grafikkarten teilen sich einen Reiter
   „Grafikkarten“, im breiten Fenster nebeneinander. Ein Reiter „Monitore“ zeigt
   Hersteller, Modell, Größe, Pixeldichte, Auflösung und Bildwiederholrate, Skalierung, Drehung, HDR-Fähigkeit und
-  Baujahr. Eine Vergleichstabelle stellt alle Grafikkarten oder alle Monitore nebeneinander, markiert auf
+  Baujahr. Der Reiter „Bluetooth“ zeigt den Adapter und die gekoppelten oder verbundenen Geräte mit Zustand,
+  Treiber und Akku (ohne Adressen; kopierter Text lässt persönliche Gerätenamen weg). Eine Vergleichstabelle stellt alle Grafikkarten oder alle Monitore nebeneinander, markiert auf
   Wunsch gleiche Werte und kann nur die Unterschiede zeigen. „Kopieren“ legt es in die Zwischenablage,
   „Speichern unter …“ schreibt alle Geräte in eine TXT- oder CSV-Datei – für Foren und Fehlerberichte (ohne
   Seriennummern). Ist Resizable BAR aus, nennt ein Hinweis die wahrscheinliche Ursache (z. B. CSM noch aktiv)

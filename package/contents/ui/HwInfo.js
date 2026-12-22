@@ -1,5 +1,6 @@
 .pragma library
 .import "Hardware.js" as Hardware
+.import "Battery.js" as Battery
 
 // SPDX-FileCopyrightText: 2026 Paderman
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -511,6 +512,101 @@ function monitorRows(text, fmt, gpuTitles) {
     return rows;
 }
 
+// Bluetooth: adapters, then the devices (code/bluetooth.sh)
+// version numbers of the Bluetooth standard as the adapter reports them
+var BT_VERSIONS = ["1.0b", "1.1", "1.2", "2.0", "2.1", "3.0", "4.0", "4.1", "4.2", "5.0", "5.1", "5.2", "5.3", "5.4", "6.0"];
+function btKind(icon) {
+    return ({ "input-gaming": tr("Gamepad"), "input-keyboard": tr("Keyboard"), "input-mouse": tr("Mouse"),
+              "input-tablet": tr("Graphics tablet"), "audio-headset": tr("Headset"), "audio-headphones": tr("Headphones"),
+              "audio-card": tr("Audio device"), "phone": tr("Phone"), "computer": tr("Computer") })[icon] || tr("Bluetooth device");
+}
+// "85 % · Running on battery", "Charging", "Low"
+function btBattery(d) {
+    var word = Battery.levelWord(d);
+    var out = [word ? tr(word) : Battery.known(d) ? _num(Math.round(d.percent), 0) + " %" : ""];
+    if (Battery.charging(d)) out.push(tr("Charging"));
+    else if (Battery.full(d)) out.push(tr("Full"));
+    else if (d.power.charAt(0) === "D") out.push(tr("Running on battery"));
+    return out.filter(function (x, i) { return x && out.indexOf(x) === i; }).join(" · ");
+}
+function bluetoothRows(text, fmt) {
+    setup(fmt);
+    var f = parse(text), rows = [], batteries = {};
+    function add(l, v) { if (v) rows.push({ label: l, value: v }); }
+    function yes(v) { return v ? tr("Yes") : tr("No"); }
+    // BlueZ's answer {"data":[{"Name":{"data":…}}]} -> { Name: … }
+    function props(json) {
+        var o = {};
+        try {
+            var d = JSON.parse(json).data[0];
+            Object.keys(d).forEach(function (k) { o[k] = d[k].data; });
+        } catch (e) { return null; }
+        return o;
+    }
+    (f.battery || []).forEach(function (b) {
+        var d = Battery.device(b);
+        if (d && !batteries[d.key]) batteries[d.key] = d;
+    });
+    (f.adapter || []).forEach(function (a) {
+        var p = props(a[6]);
+        rows.push({ label: tr("Bluetooth adapter") + (f.adapter.length > 1 ? " · " + a[0] : ""), value: "", head: true, key: "adapter" });
+        add(tr("Manufacturer"), a[4]);
+        add(tr("Model"), a[5]);
+        add(tr("Connection"), [a[1] ? a[1].toUpperCase() : "", a[2]].filter(function (x) { return !!x; }).join(" · "));
+        add(tr("Driver"), a[3]);
+        if (!p) { add(tr("State"), f.noservice ? tr("The Bluetooth service does not answer") : ""); return; }
+        if (p.Version !== undefined) add(tr("Bluetooth version"), BT_VERSIONS[p.Version] || "");
+        add(tr("State"), p.Powered ? tr("On") : tr("Off"));
+        if (p.Powered) {
+            add(tr("Visible to other devices"), yes(p.Discoverable));
+            add(tr("Searching for devices"), yes(p.Discovering));
+        }
+    });
+    var list = (f.device || []).map(function (d) {
+        return { bat: batteries[d[0]] || null, driver: d[1], maker: d[2], p: props(d.slice(3).join("\t")) };
+    }).filter(function (d) { return !!d.p; });
+    var seen = {}, seenPlain = {};
+    function numbered(map, n) { map[n] = (map[n] || 0) + 1; return map[n] > 1 ? n + " " + map[n] : n; }
+    list.forEach(function (d) {
+        var p = d.p, kind = btKind(p.Icon);
+        var m = String(p.Modalias || "").match(/^\w+:v([0-9A-F]{4})p([0-9A-F]{4})/i);
+        d.id = m ? (m[1] + ":" + m[2]).toUpperCase() : "";
+        d.kind = kind;
+        // PlayStation controllers call themselves just "Wireless Controller"
+        var ps = { "054C:0268": "PS3", "054C:05C4": "PS4", "054C:09CC": "PS4", "054C:0CE6": "PS5", "054C:0DF2": "PS5" }[d.id];
+        var known = ps ? tr("%1 controller", ps) : "";
+        var own = p.Alias && p.Alias !== p.Name ? p.Alias : "";     // renamed by the user
+        d.title = own || known || p.Name || kind;
+        // names are often personal ("Anna's phone"): what is copied and saved
+        // says the kind and the model number instead
+        d.plain = known || kind + (d.id ? " (" + d.id + ")" : "");
+    });
+    // connected ones first, then by name
+    list.sort(function (a, b) { return (b.p.Connected ? 1 : 0) - (a.p.Connected ? 1 : 0) || a.title.localeCompare(b.title); });
+    list.forEach(function (d) {
+        var p = d.p;
+        rows.push({ label: numbered(seen, d.title), plain: numbered(seenPlain, d.plain), value: "", head: true, key: "bluetooth" });
+        add(tr("Kind"), d.kind);
+        add(tr("Manufacturer"), d.maker);
+        add(tr("Model number"), d.id);
+        // a radio link alone is no input device yet: BlueZ refuses unpaired ones
+        add(tr("State"), p.Blocked ? tr("Blocked") : !p.Connected ? tr("Not connected")
+            : /^input-/.test(p.Icon || "") && !d.driver ? tr("Radio link only – not set up as an input device") : tr("Connected"));
+        add(tr("Paired"), p.Paired ? tr("Yes") : p.CablePairing ? tr("Set up by cable") : tr("No"));
+        add(tr("Trusted"), yes(p.Trusted));
+        add(tr("Driver"), d.driver);
+        if (d.bat && p.Connected) {
+            add(tr("Battery"), btBattery(d.bat));
+            var pl = Battery.player(d.bat.lights);
+            if (pl) add(tr("Player"), String(pl));
+        }
+    });
+    return rows;
+}
+
+// heading of a device in copied and saved text, without personal names
+function headText(r) { return r.plain || r.label; }
+
 // processor, memory, mainboard, drives, software
 function systemRows(text, fmt, version) {
     setup(fmt);
@@ -556,7 +652,7 @@ function asText(title, rows) {
     var w = 0;
     rows.forEach(function (r) { if (!r.head) w = Math.max(w, r.label.length); });
     return title + "\n" + rows.map(function (r) {
-        if (r.head) return "\n  " + r.label;
+        if (r.head) return "\n  " + headText(r);
         return "  " + r.label + ":" + new Array(w - r.label.length + 2).join(" ") + r.value;
     }).join("\n").replace(/^\n/, "");
 }
@@ -574,7 +670,7 @@ function asCsv(sections, sep, heads) {
     sections.forEach(function (s) {
         var sub = "";   // a heading row (one monitor) names the device of the rows below it
         s.rows.forEach(function (r) {
-            if (r.head) { sub = r.label; return; }
+            if (r.head) { sub = headText(r); return; }
             lines.push([sub ? s.title + " · " + sub : s.title, r.label, r.value].map(q).join(sep));
         });
     });

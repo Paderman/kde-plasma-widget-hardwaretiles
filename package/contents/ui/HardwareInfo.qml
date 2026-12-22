@@ -32,7 +32,15 @@ Window {
     minimumHeight: Math.round(u * 20)
 
     property var devices: []          // [{ key: PCI address | "monitors" | "system", title }]
-    property string current: ""       // the tab: "gpus" | PCI address | "monitors" | "system"
+    // a Bluetooth adapter is there (looked up each time the window opens)
+    property bool bluetooth: false
+    // the Bluetooth tab after the monitors
+    readonly property var otherDevices: {
+        const l = devices.filter(d => !isGpuKey(d.key));
+        if (bluetooth) l.splice(l.findIndex(d => d.key === "monitors") + 1, 0, { key: "bluetooth", title: i18n("Bluetooth") });
+        return l;
+    }
+    property string current: ""       // the tab: "gpus" | PCI address | "monitors" | "bluetooth" | "system" | "tests"
     property string focusGpu: ""      // the card the window was opened for (marked in the table)
     function isGpuKey(k) { return /^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(k); }
     readonly property var gpuList: devices.filter(d => isGpuKey(d.key))
@@ -46,8 +54,8 @@ Window {
     // keeps a tab with its own name
     // last: the tests (speed of the main memory and of NVIDIA cards)
     readonly property var tabList: (gpuList.length > 1
-        ? [{ key: "gpus", title: i18n("Graphics cards") }].concat(devices.filter(d => !isGpuKey(d.key)))
-        : devices).concat(devices.length ? [{ key: "tests", title: i18n("Tests") }] : [])
+        ? [{ key: "gpus", title: i18n("Graphics cards") }]
+        : gpuList).concat(otherDevices).concat(devices.length ? [{ key: "tests", title: i18n("Tests") }] : [])
     property var rows: []
     property bool loading: false
     property bool copied: false
@@ -67,6 +75,8 @@ Window {
         // at worst the EDID facts remain
         if (key === "monitors")
             return "env -u QT_QPA_PLATFORM timeout 5 kscreen-doctor -j 2>/dev/null; echo; echo '#EDID'; sh '" + script + "' monitors";
+        if (key === "bluetooth")
+            return "sh '" + codePath("bluetooth.sh") + "'";
         // tests: the local network facts (cable or Wi-Fi, ping to the router) and
         // which driver each card uses – the results come from the speed tests
         if (key === "tests")
@@ -176,6 +186,7 @@ Window {
         if (isGpuKey(key) && gpuList.length > 1) key = "gpus";
         current = tabList.some(d => d.key === key) ? key : (tabList.length ? tabList[0].key : "");
         load();
+        exec.connectSource(bluetoothProbe);
         if (!visible) {
             width = Math.round(u * 40);
             height = Math.round(u * 32);
@@ -184,6 +195,7 @@ Window {
         raise();
         requestActivate();
     }
+    readonly property string bluetoothProbe: "ls /sys/class/bluetooth 2>/dev/null #probe"
     function load() {
         rows = [];
         lastOut = "";
@@ -213,7 +225,7 @@ Window {
         interval: info.current === "monitors" ? 2000 : 5000
         repeat: true
         running: info.visible && !info.exporting
-                 && (info.current === "monitors" || info.current === "gpus" || info.isGpuKey(info.current))
+                 && (info.current === "monitors" || info.current === "bluetooth" || info.current === "gpus" || info.isGpuKey(info.current))
         onTriggered: {
             if (info.loading || info.liveSource) return;
             const cmd = info.commandFor(info.current);
@@ -236,6 +248,10 @@ Window {
         connectedSources: []
         onNewData: (source, data) => {
             disconnectSource(source);
+            if (source === info.bluetoothProbe) {
+                info.bluetooth = /^hci/m.test(String(data["stdout"] || ""));
+                return;
+            }
             const job = info.jobs.find(j => source in j.wait);
             if (job) { info.jobPart(job, source, String(data["stdout"] || "")); return; }
             if (source === info.liveSource) {
@@ -244,7 +260,9 @@ Window {
                 // an empty answer (a tool hanging, timeout) keeps what is shown
                 if (out.trim() && out !== info.lastOut) {
                     info.lastOut = out;
-                    info.rows = info.rowsFor(info.current, out);
+                    // the Bluetooth answer also holds values that are not shown
+                    const rs = info.rowsFor(info.current, out);
+                    if (JSON.stringify(rs) !== JSON.stringify(info.rows)) info.rows = rs;
                 }
                 return;
             }
@@ -281,6 +299,7 @@ Window {
     property string status: ""
     function rowsFor(key, out) {
         if (key === "system") return HwInfo.systemRows(out, fmt, UpdateCheck.current);
+        if (key === "bluetooth") return HwInfo.bluetoothRows(out, fmt);
         if (key === "monitors") {
             const names = {};
             devices.forEach(d => names[d.key] = d.title);
@@ -393,6 +412,7 @@ Window {
     // tests tab: compared only when there are two cards or more; the rest are
     // blocks of their own (side by side when there is room)
     function inTable(sec) {
+        if (current === "bluetooth") return sec.key !== "adapter";
         return current !== "tests" || (isGpuKey(sec.key) && scroll.sections.filter(o => isGpuKey(o.key)).length > 1);
     }
     readonly property var tableSections: scroll.sections.filter(sec => inTable(sec))
@@ -405,7 +425,7 @@ Window {
         if (tableMode && tableData.columns.length > 1) {
             // the sections above the table first (tests tab: main memory)
             const above = scroll.listSections.map(sec => HwInfo.asText(sec.title, sec.rows));
-            toClipboard(above.concat([HwInfo.tableText({ columns: tableData.columns, rows: tableRows })]).join("\n\n"));
+            toClipboard(above.concat([HwInfo.tableText({ columns: tableSections.map(s => s.plain || s.title), rows: tableRows })]).join("\n\n"));
         } else {
             toClipboard(HwInfo.asText(currentTitle, rows));
         }
@@ -416,7 +436,7 @@ Window {
     // one device: a section of the list or a column of the table
     property string copiedPart: ""    // title of the device just copied
     function copySection(sec) {
-        toClipboard(HwInfo.asText(sec.title, sec.rows));
+        toClipboard(HwInfo.asText(sec.plain || sec.title, sec.rows));
         copied = false;
         copiedPart = sec.title;
         copiedTimer.restart();
@@ -644,6 +664,7 @@ Window {
             Layout.fillWidth: true
             Kirigami.Icon {
                 source: info.current === "system" ? "computer" : info.current === "monitors" ? "preferences-desktop-display"
+                      : info.current === "bluetooth" ? "preferences-system-bluetooth"
                       : info.current === "tests" ? "chronometer" : "video-display"
                 implicitWidth: Kirigami.Units.iconSizes.medium
                 implicitHeight: implicitWidth
@@ -727,7 +748,7 @@ Window {
                         // has a heading with the copy button like the others
                         if (r.head || !cur) {
                             const g = info.gpuList.find(d => d.key === info.current);
-                            cur = r.head ? { title: r.label, key: r.key || "", test: !!r.test, hz: r.hz || 0, rows: [] }
+                            cur = r.head ? { title: r.label, plain: r.plain || "", key: r.key || "", test: !!r.test, hz: r.hz || 0, rows: [] }
                                          : { title: g ? info.gpuHeading(g) : info.currentTitle, key: info.current, test: false, rows: [] };
                             out.push(cur);
                         }
