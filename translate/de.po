@@ -19,22 +19,70 @@ msgstr ""
 msgid "Sensors"
 msgstr "Sensoren"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1280
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1289
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1249
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1258
 msgid "Appearance"
 msgstr "Darstellung"
 
 #: package/contents/config/config.qml:24
-#: package/contents/ui/ConfigSensors.qml:79
+#: package/contents/ui/ConfigSensors.qml:80
 msgid "Profiles"
 msgstr "Profile"
 
 #: package/contents/config/config.qml:29
 msgid "About & updates"
 msgstr "Info & Updates"
+
+#: package/contents/ui/Battery.js:49 package/contents/ui/Battery.js:51
+msgid "%1 controller"
+msgstr "%1-Controller"
+
+#: package/contents/ui/Battery.js:53
+msgid "Battery"
+msgstr "Akku"
+
+#: package/contents/ui/Battery.js:53
+msgid "Mouse"
+msgstr "Maus"
+
+#: package/contents/ui/Battery.js:53
+msgid "Keyboard"
+msgstr "Tastatur"
+
+#: package/contents/ui/Battery.js:54
+msgid "Controller"
+msgstr "Controller"
+
+#: package/contents/ui/Battery.js:54
+msgid "Headphones"
+msgstr "Kopfhörer"
+
+#: package/contents/ui/Battery.js:54
+msgid "Device with battery"
+msgstr "Gerät mit Akku"
+
+#: package/contents/ui/Battery.js:97
+msgid "Low"
+msgstr "Niedrig"
+
+#: package/contents/ui/Battery.js:97
+msgid "Critical"
+msgstr "Kritisch"
+
+#: package/contents/ui/Battery.js:97
+msgid "Normal"
+msgstr "Normal"
+
+#: package/contents/ui/Battery.js:97 package/contents/ui/NvidiaKeys.js:89
+msgid "High"
+msgstr "Hoch"
+
+#: package/contents/ui/Battery.js:97
+msgid "Full"
+msgstr "Voll"
 
 #: package/contents/ui/ConfigAbout.qml:51
 msgid "Exit code %1"
@@ -45,15 +93,8 @@ msgid "Restart Plasma desktop?"
 msgstr "Plasma-Arbeitsfläche neu starten?"
 
 #: package/contents/ui/ConfigAbout.qml:57
-msgid ""
-"Desktop, panels and widgets disappear for a few seconds and then start "
-"again. Open programs keep running. This settings window closes – changes "
-"that have not been applied are lost."
-msgstr ""
-"Arbeitsfläche, Kontrollleisten und Widgets verschwinden für ein paar "
-"Sekunden und starten dann neu. Geöffnete Programme laufen weiter. Dieses "
-"Einstellungsfenster schließt sich – nicht übernommene Änderungen gehen "
-"verloren."
+msgid "Desktop, panels and widgets disappear for a few seconds and then start again. Open programs keep running. This settings window closes – changes that have not been applied are lost."
+msgstr "Arbeitsfläche, Kontrollleisten und Widgets verschwinden für ein paar Sekunden und starten dann neu. Geöffnete Programme laufen weiter. Dieses Einstellungsfenster schließt sich – nicht übernommene Änderungen gehen verloren."
 
 #: package/contents/ui/ConfigAbout.qml:61
 msgid "Restart"
@@ -63,7 +104,7 @@ msgstr "Neu starten"
 #: package/contents/ui/ConfigProfiles.qml:159
 #: package/contents/ui/HardwareInfo.qml:1107
 #: package/contents/ui/ScreenTest.qml:668
-#: package/contents/ui/SetupWizard.qml:383
+#: package/contents/ui/SetupWizard.qml:384
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -92,11 +133,8 @@ msgid "Hardware not detected"
 msgstr "Hardware nicht erkannt"
 
 #: package/contents/ui/ConfigAbout.qml:121
-msgid ""
-"“Report a problem” and “Hardware not detected” each open a form on GitHub."
-msgstr ""
-"„Problem melden“ und „Hardware nicht erkannt“ öffnen jeweils ein Formular "
-"auf GitHub."
+msgid "“Report a problem” and “Hardware not detected” each open a form on GitHub."
+msgstr "„Problem melden“ und „Hardware nicht erkannt“ öffnen jeweils ein Formular auf GitHub."
 
 #: package/contents/ui/ConfigAbout.qml:128
 msgid "Updates:"
@@ -107,12 +145,8 @@ msgid "Look for new versions once a week"
 msgstr "Einmal pro Woche nach neuen Versionen suchen"
 
 #: package/contents/ui/ConfigAbout.qml:136
-msgid ""
-"Once a week the widget asks GitHub for the newest version number and shows a"
-" note in the widget when a new version is out."
-msgstr ""
-"Einmal pro Woche fragt das Widget bei GitHub die neueste Versionsnummer ab "
-"und zeigt im Widget einen Hinweis, wenn eine neue Version da ist."
+msgid "Once a week the widget asks GitHub for the newest version number and shows a note in the widget when a new version is out."
+msgstr "Einmal pro Woche fragt das Widget bei GitHub die neueste Versionsnummer ab und zeigt im Widget einen Hinweis, wenn eine neue Version da ist."
 
 #: package/contents/ui/ConfigAbout.qml:141
 msgid "Check now"
@@ -134,32 +168,17 @@ msgstr "Es wurde noch keine Version veröffentlicht."
 msgid "GitHub could not be reached (%1)."
 msgstr "GitHub war nicht erreichbar (%1)."
 
-#: package/contents/ui/ConfigAbout.qml:165
-#: package/contents/ui/FullView.qml:588
+#: package/contents/ui/ConfigAbout.qml:165 package/contents/ui/FullView.qml:588
 msgid "Open download page"
 msgstr "Download-Seite öffnen"
 
 #: package/contents/ui/ConfigAbout.qml:170
-msgid ""
-"Installed via “Get New Widgets” or Discover? Then Discover installs updates "
-"for you – the check here only informs you."
-msgstr ""
-"Über „Neue Widgets holen“ oder Discover installiert? Dann installiert "
-"Discover die Updates – die Prüfung hier informiert nur."
+msgid "Installed via “Get New Widgets” or Discover? Then Discover installs updates for you – the check here only informs you."
+msgstr "Über „Neue Widgets holen“ oder Discover installiert? Dann installiert Discover die Updates – die Prüfung hier informiert nur."
 
 #: package/contents/ui/ConfigAbout.qml:180
-msgid ""
-"Privacy: the check only runs when you allow it or click “Check now”. Your "
-"computer then asks api.github.com for the newest version number. GitHub sees"
-" your IP address, as with any website visit; Hardware Tiles sends no other "
-"data and keeps no statistics. Details: <a href=\"%1\">GitHub privacy "
-"statement</a>."
-msgstr ""
-"Datenschutz: Die Prüfung läuft nur, wenn sie erlaubt ist oder „Jetzt prüfen“"
-" geklickt wird. Der Computer fragt dann bei api.github.com die neueste "
-"Versionsnummer ab. GitHub sieht dabei die IP-Adresse, wie bei jedem Website-"
-"Besuch; Hardware Tiles sendet keine weiteren Daten und führt keine "
-"Statistik. Details: <a href=\"%1\">Datenschutzerklärung von GitHub</a>."
+msgid "Privacy: the check only runs when you allow it or click “Check now”. Your computer then asks api.github.com for the newest version number. GitHub sees your IP address, as with any website visit; Hardware Tiles sends no other data and keeps no statistics. Details: <a href=\"%1\">GitHub privacy statement</a>."
+msgstr "Datenschutz: Die Prüfung läuft nur, wenn sie erlaubt ist oder „Jetzt prüfen“ geklickt wird. Der Computer fragt dann bei api.github.com die neueste Versionsnummer ab. GitHub sieht dabei die IP-Adresse, wie bei jedem Website-Besuch; Hardware Tiles sendet keine weiteren Daten und führt keine Statistik. Details: <a href=\"%1\">Datenschutzerklärung von GitHub</a>."
 
 #: package/contents/ui/ConfigAbout.qml:187
 msgid "Troubleshooting:"
@@ -170,217 +189,176 @@ msgid "Restart Plasma desktop …"
 msgstr "Plasma-Arbeitsfläche neu starten …"
 
 #: package/contents/ui/ConfigAbout.qml:194
-msgid ""
-"Helps when the widget or the desktop no longer reacts properly, e.g. after "
-"an update. Same as “systemctl --user restart plasma-plasmashell” in a "
-"terminal. If it happens again, please report it with “Report a problem”."
-msgstr ""
-"Hilft, wenn das Widget oder die Arbeitsfläche nicht mehr richtig reagiert, "
-"z. B. nach einem Update. Entspricht “systemctl --user restart plasma-"
-"plasmashell” im Terminal. Tritt es wieder auf, bitte über „Problem melden“ "
-"melden."
+msgid "Helps when the widget or the desktop no longer reacts properly, e.g. after an update. Same as “systemctl --user restart plasma-plasmashell” in a terminal. If it happens again, please report it with “Report a problem”."
+msgstr "Hilft, wenn das Widget oder die Arbeitsfläche nicht mehr richtig reagiert, z. B. nach einem Update. Entspricht “systemctl --user restart plasma-plasmashell” im Terminal. Tritt es wieder auf, bitte über „Problem melden“ melden."
 
 #: package/contents/ui/ConfigAbout.qml:202
 msgid "Plasma could not be restarted: %1"
 msgstr "Plasma konnte nicht neu gestartet werden: %1"
 
-#: package/contents/ui/ConfigAlerts.qml:41
+#: package/contents/ui/ConfigAlerts.qml:43
 msgid "Notifications:"
 msgstr "Benachrichtigungen:"
 
-#: package/contents/ui/ConfigAlerts.qml:45
+#: package/contents/ui/ConfigAlerts.qml:47
 msgid "Notify on critical values"
 msgstr "Bei kritischen Werten benachrichtigen"
 
-#: package/contents/ui/ConfigAlerts.qml:48
-msgid ""
-"Critical notifications stay until you close them and also appear in “Do not "
-"disturb” mode."
-msgstr ""
-"Kritische Meldungen bleiben stehen, bis sie geschlossen werden, und "
-"erscheinen auch im „Nicht stören“-Modus."
+#: package/contents/ui/ConfigAlerts.qml:50
+msgid "Critical notifications stay until you close them and also appear in “Do not disturb” mode."
+msgstr "Kritische Meldungen bleiben stehen, bis sie geschlossen werden, und erscheinen auch im „Nicht stören“-Modus."
 
-#: package/contents/ui/ConfigAlerts.qml:56
+#: package/contents/ui/ConfigAlerts.qml:58
 msgid "Also when the warning threshold is reached"
 msgstr "Auch bei Erreichen der Warnschwelle"
 
-#: package/contents/ui/ConfigAlerts.qml:59
-msgid ""
-"Without this, only critical values (red) notify. With it, the warning "
-"threshold (orange) notifies too."
-msgstr ""
-"Ohne diese Option melden sich nur kritische Werte (rot). Mit ihr meldet sich"
-" auch die Warnschwelle (orange)."
+#: package/contents/ui/ConfigAlerts.qml:61
+msgid "Without this, only critical values (red) notify. With it, the warning threshold (orange) notifies too."
+msgstr "Ohne diese Option melden sich nur kritische Werte (rot). Mit ihr meldet sich auch die Warnschwelle (orange)."
 
-#: package/contents/ui/ConfigAlerts.qml:67
+#: package/contents/ui/ConfigAlerts.qml:69
 msgid "All-clear when the value is back to normal"
 msgstr "Entwarnung, wenn der Wert wieder normal ist"
 
-#: package/contents/ui/ConfigAlerts.qml:70
-msgid ""
-"One more notification as soon as the value drops below the threshold again."
-msgstr ""
-"Eine weitere Meldung, sobald der Wert wieder unter die Schwelle fällt."
+#: package/contents/ui/ConfigAlerts.qml:72
+msgid "One more notification as soon as the value drops below the threshold again."
+msgstr "Eine weitere Meldung, sobald der Wert wieder unter die Schwelle fällt."
 
-#: package/contents/ui/ConfigAlerts.qml:77
+#: package/contents/ui/ConfigAlerts.qml:79
 msgid "Trigger after:"
 msgstr "Auslösen nach:"
 
-#: package/contents/ui/ConfigAlerts.qml:83
+#: package/contents/ui/ConfigAlerts.qml:85
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] "%1 Sekunde"
 msgstr[1] "%1 Sekunden"
 
-#: package/contents/ui/ConfigAlerts.qml:88
-msgid ""
-"A notification is triggered when a value stays above its threshold for this "
-"long – short spikes are ignored."
-msgstr ""
-"Ausgelöst wird, wenn ein Wert die Schwelle so lange überschreitet – kurze "
-"Spitzen werden ignoriert."
+#: package/contents/ui/ConfigAlerts.qml:90
+msgid "A notification is triggered when a value stays above its threshold for this long – short spikes are ignored."
+msgstr "Ausgelöst wird, wenn ein Wert die Schwelle so lange überschreitet – kurze Spitzen werden ignoriert."
 
-#: package/contents/ui/ConfigAlerts.qml:92
+#: package/contents/ui/ConfigAlerts.qml:94
 msgid "Warn again only:"
 msgstr "Erneut warnen erst:"
 
-#: package/contents/ui/ConfigAlerts.qml:98
+#: package/contents/ui/ConfigAlerts.qml:100
 msgid "%1 below the threshold"
 msgstr "%1 unter der Schwelle"
 
-#: package/contents/ui/ConfigAlerts.qml:103
-msgid ""
-"You are warned again only after the value has dropped below the threshold by"
-" this margin in between – in the sensor's unit, e.g. 3 °C or 3 %."
-msgstr ""
-"Erneut gewarnt wird erst, wenn der Wert zwischendurch um diesen Abstand "
-"unter die Schwelle gefallen ist – in der Einheit des Sensors, also z. B. 3 "
-"°C oder 3 %."
+#: package/contents/ui/ConfigAlerts.qml:105
+msgid "You are warned again only after the value has dropped below the threshold by this margin in between – in the sensor's unit, e.g. 3 °C or 3 %."
+msgstr "Erneut gewarnt wird erst, wenn der Wert zwischendurch um diesen Abstand unter die Schwelle gefallen ist – in der Einheit des Sensors, also z. B. 3 °C oder 3 %."
 
-#: package/contents/ui/ConfigAlerts.qml:107
+#: package/contents/ui/ConfigAlerts.qml:109
 msgid "Repeat at the earliest after:"
 msgstr "Wiederholen frühestens nach:"
 
-#: package/contents/ui/ConfigAlerts.qml:113
+#: package/contents/ui/ConfigAlerts.qml:115
 msgid "%1 minute"
 msgid_plural "%1 minutes"
 msgstr[0] "%1 Minute"
 msgstr[1] "%1 Minuten"
 
-#: package/contents/ui/ConfigAlerts.qml:118
-msgid ""
-"The same sensor notifies at the same level at most once within this time. If"
-" it gets worse – from warning to critical – you are notified at once."
-msgstr ""
-"Derselbe Sensor meldet sich auf derselben Stufe höchstens einmal in dieser "
-"Zeit. Wird es schlimmer – von Warnung zu kritisch –, kommt die Meldung "
-"sofort."
+#: package/contents/ui/ConfigAlerts.qml:120
+msgid "The same sensor notifies at the same level at most once within this time. If it gets worse – from warning to critical – you are notified at once."
+msgstr "Derselbe Sensor meldet sich auf derselben Stufe höchstens einmal in dieser Zeit. Wird es schlimmer – von Warnung zu kritisch –, kommt die Meldung sofort."
 
-#: package/contents/ui/ConfigAlerts.qml:126
-msgid ""
-"Thresholds and the “Notify” switch are set per sensor on the “Sensors” page."
-msgstr ""
-"Schwellen und der Schalter „Benachrichtigen“ werden pro Sensor auf der Seite"
-" „Sensoren“ festgelegt."
+#: package/contents/ui/ConfigAlerts.qml:128
+msgid "Thresholds and the “Notify” switch are set per sensor on the “Sensors” page."
+msgstr "Schwellen und der Schalter „Benachrichtigen“ werden pro Sensor auf der Seite „Sensoren“ festgelegt."
 
-#: package/contents/ui/ConfigAlerts.qml:129
+#: package/contents/ui/ConfigAlerts.qml:131
 msgid "Graphics card fans"
 msgstr "Grafikkarten-Lüfter"
 
-#: package/contents/ui/ConfigAlerts.qml:132
+#: package/contents/ui/ConfigAlerts.qml:134
 msgid "Monitor fans:"
 msgstr "Lüfter überwachen:"
 
-#: package/contents/ui/ConfigAlerts.qml:136
+#: package/contents/ui/ConfigAlerts.qml:138
 msgid "Warn when a fan stands still or runs too slowly"
 msgstr "Warnen, wenn ein Lüfter stillsteht oder zu langsam dreht"
 
-#: package/contents/ui/ConfigAlerts.qml:139
-msgid ""
-"For NVIDIA cards whose driver reports the measured fan speed. A fan that "
-"stands still for 15 seconds although the card wants it to turn is critical. "
-"A fan that runs clearly slower than the other fans of the card at the same "
-"setting for 30 seconds is a warning – the comparison needs at least two "
-"fans. Fans that the card switches off when idle do not trigger anything."
-msgstr ""
-"Für NVIDIA-Karten, deren Treiber die gemessene Lüfterdrehzahl meldet. Steht "
-"ein Lüfter 15 Sekunden still, obwohl die Karte ihn braucht, ist das "
-"kritisch. Dreht ein Lüfter 30 Sekunden lang deutlich langsamer als die "
-"anderen Lüfter der Karte bei gleicher Vorgabe, gibt es eine Warnung – der "
-"Vergleich braucht mindestens zwei Lüfter. Lüfter, die die Karte im Leerlauf "
-"abschaltet, lösen nichts aus."
+#: package/contents/ui/ConfigAlerts.qml:141
+msgid "For NVIDIA cards whose driver reports the measured fan speed. A fan that stands still for 15 seconds although the card wants it to turn is critical. A fan that runs clearly slower than the other fans of the card at the same setting for 30 seconds is a warning – the comparison needs at least two fans. Fans that the card switches off when idle do not trigger anything."
+msgstr "Für NVIDIA-Karten, deren Treiber die gemessene Lüfterdrehzahl meldet. Steht ein Lüfter 15 Sekunden still, obwohl die Karte ihn braucht, ist das kritisch. Dreht ein Lüfter 30 Sekunden lang deutlich langsamer als die anderen Lüfter der Karte bei gleicher Vorgabe, gibt es eine Warnung – der Vergleich braucht mindestens zwei Lüfter. Lüfter, die die Karte im Leerlauf abschaltet, lösen nichts aus."
 
-#: package/contents/ui/ConfigAlerts.qml:143
+#: package/contents/ui/ConfigAlerts.qml:145
 msgid "Too slow below:"
 msgstr "Zu langsam unter:"
 
-#: package/contents/ui/ConfigAlerts.qml:149
+#: package/contents/ui/ConfigAlerts.qml:151
 msgid "Off (standstill only)"
 msgstr "Aus (nur Stillstand)"
 
-#: package/contents/ui/ConfigAlerts.qml:151
+#: package/contents/ui/ConfigAlerts.qml:153
 #, no-javascript-format
 msgid "%1 % of the fastest fan"
 msgstr "%1 % des schnellsten Lüfters"
 
-#: package/contents/ui/ConfigAlerts.qml:156
-msgid ""
-"A fan counts as too slow when it turns slower than this share of the fastest"
-" fan of the card. “Off”: only a fan that stands still is reported."
-msgstr ""
-"Ein Lüfter gilt als zu langsam, wenn er langsamer dreht als dieser Anteil "
-"des schnellsten Lüfters der Karte. „Aus“: Gemeldet wird nur ein Lüfter, der "
-"stillsteht."
+#: package/contents/ui/ConfigAlerts.qml:158
+msgid "A fan counts as too slow when it turns slower than this share of the fastest fan of the card. “Off”: only a fan that stands still is reported."
+msgstr "Ein Lüfter gilt als zu langsam, wenn er langsamer dreht als dieser Anteil des schnellsten Lüfters der Karte. „Aus“: Gemeldet wird nur ein Lüfter, der stillsteht."
+
+#: package/contents/ui/ConfigAlerts.qml:162
+#: package/contents/ui/ConfigSensors.qml:936
+#: package/contents/ui/Hardware.js:301
+msgid "Devices with battery"
+msgstr "Geräte mit Akku"
 
 #: package/contents/ui/ConfigAlerts.qml:165
+msgid "New devices:"
+msgstr "Neue Geräte:"
+
+#: package/contents/ui/ConfigAlerts.qml:172
+msgid "Ask first"
+msgstr "Erst nachfragen"
+
+#: package/contents/ui/ConfigAlerts.qml:173
+msgid "Add a tile automatically"
+msgstr "Kachel automatisch hinzufügen"
+
+#: package/contents/ui/ConfigAlerts.qml:174
+msgid "Do nothing"
+msgstr "Nichts tun"
+
+#: package/contents/ui/ConfigAlerts.qml:180
+msgid "What happens when a controller, mouse, keyboard or headset with a battery connects for the first time. Every device is handled only once – a tile you remove does not come back by itself."
+msgstr "Was geschieht, wenn sich ein Controller, eine Maus, eine Tastatur oder ein Headset mit Akku zum ersten Mal verbindet. Jedes Gerät wird nur einmal behandelt – eine entfernte Kachel kommt nicht von selbst zurück."
+
+#: package/contents/ui/ConfigAlerts.qml:189
 msgid "Send test notification"
 msgstr "Test-Benachrichtigung senden"
 
-#: package/contents/ui/ConfigAlerts.qml:169
-msgid ""
-"Sends a sample notification, so you can see what it looks like and whether "
-"it arrives."
-msgstr ""
-"Schickt eine Beispielmeldung, damit du siehst, wie sie aussieht und ob sie "
-"ankommt."
+#: package/contents/ui/ConfigAlerts.qml:193
+msgid "Sends a sample notification, so you can see what it looks like and whether it arrives."
+msgstr "Schickt eine Beispielmeldung, damit du siehst, wie sie aussieht und ob sie ankommt."
 
-#: package/contents/ui/ConfigAlerts.qml:179
+#: package/contents/ui/ConfigAlerts.qml:203
 #: package/contents/ui/ConfigAppearance.qml:349
-msgid ""
-"Reset a single setting: right-click it, or click it with the middle mouse "
-"button (scroll wheel)."
-msgstr ""
-"Einzelne Einstellung zurücksetzen: Rechtsklick darauf oder mit der mittleren"
-" Maustaste (Mausrad) daraufklicken."
+msgid "Reset a single setting: right-click it, or click it with the middle mouse button (scroll wheel)."
+msgstr "Einzelne Einstellung zurücksetzen: Rechtsklick darauf oder mit der mittleren Maustaste (Mausrad) daraufklicken."
 
-#: package/contents/ui/ConfigAlerts.qml:184
+#: package/contents/ui/ConfigAlerts.qml:208
 #: package/contents/ui/ConfigAppearance.qml:354
 msgid "Restore defaults"
 msgstr "Standardwerte wiederherstellen"
 
-#: package/contents/ui/ConfigAlerts.qml:195
+#: package/contents/ui/ConfigAlerts.qml:219
 #: package/contents/ui/ConfigAppearance.qml:365
-msgid ""
-"Reset. It takes effect only after “Apply” – “Cancel” keeps everything as it "
-"was."
-msgstr ""
-"Zurückgesetzt. Übernommen wird es erst mit „Anwenden“ – „Abbrechen“ lässt "
-"alles beim Alten."
+msgid "Reset. It takes effect only after “Apply” – “Cancel” keeps everything as it was."
+msgstr "Zurückgesetzt. Übernommen wird es erst mit „Anwenden“ – „Abbrechen“ lässt alles beim Alten."
 
-#: package/contents/ui/ConfigAlerts.qml:196
-msgid ""
-"Only affects the general settings on this page – your sensor tiles, their "
-"thresholds and the per-sensor “Notify” switch are kept."
-msgstr ""
-"Betrifft nur die allgemeinen Einstellungen dieser Seite – die Sensor-"
-"Kacheln, ihre Schwellen und der Schalter „Benachrichtigen“ pro Sensor "
-"bleiben erhalten."
+#: package/contents/ui/ConfigAlerts.qml:220
+msgid "Only affects the general settings on this page – your sensor tiles, their thresholds and the per-sensor “Notify” switch are kept."
+msgstr "Betrifft nur die allgemeinen Einstellungen dieser Seite – die Sensor-Kacheln, ihre Schwellen und der Schalter „Benachrichtigen“ pro Sensor bleiben erhalten."
 
-#: package/contents/ui/ConfigAlerts.qml:206
+#: package/contents/ui/ConfigAlerts.qml:230
 msgid "VRAM temperature critical: 102 °C"
 msgstr "VRAM-Temperatur kritisch: 102 °C"
 
-#: package/contents/ui/ConfigAlerts.qml:207
+#: package/contents/ui/ConfigAlerts.qml:231
 msgid ""
 "Critical threshold of 100 °C exceeded.\n"
 "(This is just a test from Hardware Tiles.)"
@@ -393,18 +371,14 @@ msgid "Columns:"
 msgstr "Spalten:"
 
 #: package/contents/ui/ConfigAppearance.qml:85
-#: package/contents/ui/ConfigSensors.qml:480
-#: package/contents/ui/ConfigSensors.qml:679
+#: package/contents/ui/ConfigSensors.qml:484
+#: package/contents/ui/ConfigSensors.qml:683
 msgid "Automatic"
 msgstr "Automatisch"
 
 #: package/contents/ui/ConfigAppearance.qml:90
-msgid ""
-"“Automatic”: the number of columns at which the tiles get biggest in the "
-"widget's size."
-msgstr ""
-"„Automatisch“: die Spaltenzahl, bei der die Kacheln in der Größe des Widgets"
-" am größten werden."
+msgid "“Automatic”: the number of columns at which the tiles get biggest in the widget's size."
+msgstr "„Automatisch“: die Spaltenzahl, bei der die Kacheln in der Größe des Widgets am größten werden."
 
 #: package/contents/ui/ConfigAppearance.qml:94
 msgid "On the desktop:"
@@ -415,47 +389,36 @@ msgid "Shrink tiles so everything fits without scrolling"
 msgstr "Kacheln verkleinern, damit alles ohne Scrollen passt"
 
 #: package/contents/ui/ConfigAppearance.qml:101
-msgid ""
-"All tiles get smaller together until they fit into the widget – no scroll "
-"bar needed. Without it, the tiles keep their size and the view can be "
-"scrolled."
-msgstr ""
-"Alle Kacheln werden gemeinsam kleiner, bis sie ins Widget passen – ohne "
-"Scrollbalken. Ohne diese Option behalten die Kacheln ihre Größe, und die "
-"Ansicht lässt sich scrollen."
+msgid "All tiles get smaller together until they fit into the widget – no scroll bar needed. Without it, the tiles keep their size and the view can be scrolled."
+msgstr "Alle Kacheln werden gemeinsam kleiner, bis sie ins Widget passen – ohne Scrollbalken. Ohne diese Option behalten die Kacheln ihre Größe, und die Ansicht lässt sich scrollen."
 
 #: package/contents/ui/ConfigAppearance.qml:105
 msgid "Tile style:"
 msgstr "Kachelstil:"
 
 #: package/contents/ui/ConfigAppearance.qml:112
-#: package/contents/ui/FullView.qml:1145
+#: package/contents/ui/FullView.qml:1154
 msgid "Glass (subtle)"
 msgstr "Glas (dezent)"
 
 #: package/contents/ui/ConfigAppearance.qml:113
-#: package/contents/ui/FullView.qml:1146
+#: package/contents/ui/FullView.qml:1155
 msgid "Filled"
 msgstr "Gefüllt"
 
 #: package/contents/ui/ConfigAppearance.qml:114
-#: package/contents/ui/FullView.qml:1147
+#: package/contents/ui/FullView.qml:1156
 msgid "Outline (accent colour)"
 msgstr "Kontur (Akzentfarbe)"
 
 #: package/contents/ui/ConfigAppearance.qml:115
-#: package/contents/ui/FullView.qml:1148
+#: package/contents/ui/FullView.qml:1157
 msgid "Transparent (frame only)"
 msgstr "Transparent (nur Rahmen)"
 
 #: package/contents/ui/ConfigAppearance.qml:121
-msgid ""
-"Glass: subtly see-through · Filled: solid surface · Outline: only a frame in"
-" the accent colour · Transparent: no surface, values with a soft shadow"
-msgstr ""
-"Glas: dezent durchscheinend · Gefüllt: deckende Fläche · Kontur: nur ein "
-"Rahmen in der Akzentfarbe · Transparent: keine Fläche, Werte mit weichem "
-"Schatten"
+msgid "Glass: subtly see-through · Filled: solid surface · Outline: only a frame in the accent colour · Transparent: no surface, values with a soft shadow"
+msgstr "Glas: dezent durchscheinend · Gefüllt: deckende Fläche · Kontur: nur ein Rahmen in der Akzentfarbe · Transparent: keine Fläche, Werte mit weichem Schatten"
 
 #: package/contents/ui/ConfigAppearance.qml:125
 msgid "Text:"
@@ -474,12 +437,8 @@ msgid "Always dark"
 msgstr "Immer dunkel"
 
 #: package/contents/ui/ConfigAppearance.qml:141
-msgid ""
-"Without a tile surface the wallpaper decides what is readable: light text "
-"for dark wallpapers, dark text for light ones"
-msgstr ""
-"Ohne Kachelfläche entscheidet das Hintergrundbild, was lesbar ist: helle "
-"Schrift für dunkle Hintergrundbilder, dunkle für helle"
+msgid "Without a tile surface the wallpaper decides what is readable: light text for dark wallpapers, dark text for light ones"
+msgstr "Ohne Kachelfläche entscheidet das Hintergrundbild, was lesbar ist: helle Schrift für dunkle Hintergrundbilder, dunkle für helle"
 
 #: package/contents/ui/ConfigAppearance.qml:145
 msgid "Size:"
@@ -494,15 +453,8 @@ msgid "Background opacity:"
 msgstr "Deckkraft des Hintergrunds:"
 
 #: package/contents/ui/ConfigAppearance.qml:167
-msgid ""
-"Only on the desktop. The less background, the more solid the tiles get, so "
-"values stay readable on any wallpaper – “Tile opacity” sets how solid they "
-"are at 0 %. 100 % background is the normal Plasma background."
-msgstr ""
-"Nur auf dem Desktop. Je weniger Hintergrund, desto kräftiger werden die "
-"Kacheln – so bleiben die Werte auf jedem Hintergrundbild lesbar. „Deckkraft "
-"der Kacheln“ legt fest, wie kräftig sie bei 0 % sind. 100 % Hintergrund ist "
-"der normale Plasma-Hintergrund."
+msgid "Only on the desktop. The less background, the more solid the tiles get, so values stay readable on any wallpaper – “Tile opacity” sets how solid they are at 0 %. 100 % background is the normal Plasma background."
+msgstr "Nur auf dem Desktop. Je weniger Hintergrund, desto kräftiger werden die Kacheln – so bleiben die Werte auf jedem Hintergrundbild lesbar. „Deckkraft der Kacheln“ legt fest, wie kräftig sie bei 0 % sind. 100 % Hintergrund ist der normale Plasma-Hintergrund."
 
 #: package/contents/ui/ConfigAppearance.qml:171
 msgid "Tile opacity:"
@@ -510,12 +462,8 @@ msgstr "Deckkraft der Kacheln:"
 
 #: package/contents/ui/ConfigAppearance.qml:182
 #, no-javascript-format
-msgid ""
-"How solid the tiles get when the background is faded out completely. Only "
-"available below 100 % background."
-msgstr ""
-"Wie deckend die Kacheln werden, wenn der Hintergrund ganz ausgeblendet ist. "
-"Nur unter 100 % Hintergrund verfügbar."
+msgid "How solid the tiles get when the background is faded out completely. Only available below 100 % background."
+msgstr "Wie deckend die Kacheln werden, wenn der Hintergrund ganz ausgeblendet ist. Nur unter 100 % Hintergrund verfügbar."
 
 #: package/contents/ui/ConfigAppearance.qml:186
 msgid "Tooltips:"
@@ -526,12 +474,8 @@ msgid "Show details when the mouse pointer rests on a tile"
 msgstr "Details anzeigen, wenn der Mauszeiger auf einer Kachel ruht"
 
 #: package/contents/ui/ConfigAppearance.qml:193
-msgid ""
-"The tooltip shows the full name, the current values and a short explanation "
-"of the tile."
-msgstr ""
-"Der Tooltip zeigt den vollen Namen, die aktuellen Werte und eine kurze "
-"Erklärung der Kachel."
+msgid "The tooltip shows the full name, the current values and a short explanation of the tile."
+msgstr "Der Tooltip zeigt den vollen Namen, die aktuellen Werte und eine kurze Erklärung der Kachel."
 
 #: package/contents/ui/ConfigAppearance.qml:197
 msgid "Tooltip delay:"
@@ -552,11 +496,8 @@ msgid "Immediately"
 msgstr "Sofort"
 
 #: package/contents/ui/ConfigAppearance.qml:211
-msgid ""
-"How long the mouse pointer has to rest on a tile before its tooltip appears."
-msgstr ""
-"Wie lange der Mauszeiger auf einer Kachel ruhen muss, bis ihr Tooltip "
-"erscheint."
+msgid "How long the mouse pointer has to rest on a tile before its tooltip appears."
+msgstr "Wie lange der Mauszeiger auf einer Kachel ruhen muss, bis ihr Tooltip erscheint."
 
 #: package/contents/ui/ConfigAppearance.qml:215
 msgid "Tooltip duration:"
@@ -568,12 +509,8 @@ msgid "Unlimited"
 msgstr "Unbegrenzt"
 
 #: package/contents/ui/ConfigAppearance.qml:231
-msgid ""
-"“Unlimited”: the tooltip stays as long as the mouse pointer rests on the "
-"tile."
-msgstr ""
-"„Unbegrenzt“: Die Kurzinfo bleibt, solange der Mauszeiger auf der Kachel "
-"ruht."
+msgid "“Unlimited”: the tooltip stays as long as the mouse pointer rests on the tile."
+msgstr "„Unbegrenzt“: Die Kurzinfo bleibt, solange der Mauszeiger auf der Kachel ruht."
 
 #: package/contents/ui/ConfigAppearance.qml:235
 msgid "Highlight moved tile:"
@@ -586,56 +523,43 @@ msgid "Off"
 msgstr "Aus"
 
 #: package/contents/ui/ConfigAppearance.qml:244
-msgid ""
-"In “Edit tiles”: how long a tile flashes at its new place after it was "
-"moved."
-msgstr ""
-"In „Kacheln bearbeiten“: wie lange eine Kachel nach dem Verschieben an ihrem"
-" neuen Platz aufleuchtet."
+msgid "In “Edit tiles”: how long a tile flashes at its new place after it was moved."
+msgstr "In „Kacheln bearbeiten“: wie lange eine Kachel nach dem Verschieben an ihrem neuen Platz aufleuchtet."
 
 #: package/contents/ui/ConfigAppearance.qml:248
 msgid "Fade out removed tile:"
 msgstr "Entfernte Kachel ausblenden:"
 
 #: package/contents/ui/ConfigAppearance.qml:257
-msgid ""
-"In “Edit tiles”: how long a removed tile (× or Delete) turns red and fades "
-"out before the others move up. “Off”: it disappears at once."
-msgstr ""
-"In „Kacheln bearbeiten“: wie lange sich eine entfernte Kachel (× oder Entf) "
-"rot färbt und ausblendet, bevor die anderen nachrücken. „Aus“: Sie "
-"verschwindet sofort."
+msgid "In “Edit tiles”: how long a removed tile (× or Delete) turns red and fades out before the others move up. “Off”: it disappears at once."
+msgstr "In „Kacheln bearbeiten“: wie lange sich eine entfernte Kachel (× oder Entf) rot färbt und ausblendet, bevor die anderen nachrücken. „Aus“: Sie verschwindet sofort."
 
 #: package/contents/ui/ConfigAppearance.qml:262
 msgid "Sections per graphics card:"
 msgstr "Abschnitte je Grafikkarte:"
 
 #: package/contents/ui/ConfigAppearance.qml:269
-#: package/contents/ui/FullView.qml:1157
+#: package/contents/ui/FullView.qml:1166
 msgid "From two graphics cards"
 msgstr "Ab zwei Grafikkarten"
 
 #: package/contents/ui/ConfigAppearance.qml:270
-#: package/contents/ui/FullView.qml:1158
+#: package/contents/ui/FullView.qml:1167
 msgid "Always (even with one card)"
 msgstr "Immer (auch bei einer Karte)"
 
 #: package/contents/ui/ConfigAppearance.qml:271
-#: package/contents/ui/FullView.qml:1159
+#: package/contents/ui/FullView.qml:1168
 msgid "Never (several cards: coloured edge)"
 msgstr "Nie (mehrere Karten: farbiger Rand)"
 
 #: package/contents/ui/ConfigAppearance.qml:277
 msgid "Every graphics card gets its own heading, its tiles below it."
-msgstr ""
-"Jede Grafikkarte bekommt eine eigene Überschrift, darunter ihre Kacheln."
+msgstr "Jede Grafikkarte bekommt eine eigene Überschrift, darunter ihre Kacheln."
 
 #: package/contents/ui/ConfigAppearance.qml:285
-msgid ""
-"Move, remove or add tiles right in the widget: right-click → “Edit tiles”."
-msgstr ""
-"Kacheln direkt im Widget verschieben, entfernen oder hinzufügen: Rechtsklick"
-" → „Kacheln bearbeiten“."
+msgid "Move, remove or add tiles right in the widget: right-click → “Edit tiles”."
+msgstr "Kacheln direkt im Widget verschieben, entfernen oder hinzufügen: Rechtsklick → „Kacheln bearbeiten“."
 
 #: package/contents/ui/ConfigAppearance.qml:291
 msgid "Update:"
@@ -646,12 +570,8 @@ msgid "every %1 s"
 msgstr "alle %1 s"
 
 #: package/contents/ui/ConfigAppearance.qml:301
-msgid ""
-"How often the values are read. Shorter looks smoother but costs a little "
-"more computing time."
-msgstr ""
-"Wie oft die Werte gelesen werden. Kürzer wirkt flüssiger, kostet aber etwas "
-"mehr Rechenzeit."
+msgid "How often the values are read. Shorter looks smoother but costs a little more computing time."
+msgstr "Wie oft die Werte gelesen werden. Kürzer wirkt flüssiger, kostet aber etwas mehr Rechenzeit."
 
 #: package/contents/ui/ConfigAppearance.qml:305
 msgid "History in graphs:"
@@ -678,13 +598,8 @@ msgid "Show mini rings"
 msgstr "Mini-Ringe anzeigen"
 
 #: package/contents/ui/ConfigAppearance.qml:329
-msgid ""
-"Which sensors appear in the panel is set per entry on the “Sensors” page. "
-"The widget's background on the desktop can be switched in edit mode."
-msgstr ""
-"Welche Sensoren im Panel erscheinen, wird auf der Seite „Sensoren“ pro "
-"Eintrag festgelegt. Der Hintergrund des Widgets auf dem Desktop lässt sich "
-"im Bearbeitungsmodus umschalten."
+msgid "Which sensors appear in the panel is set per entry on the “Sensors” page. The widget's background on the desktop can be switched in edit mode."
+msgstr "Welche Sensoren im Panel erscheinen, wird auf der Seite „Sensoren“ pro Eintrag festgelegt. Der Hintergrund des Widgets auf dem Desktop lässt sich im Bearbeitungsmodus umschalten."
 
 #: package/contents/ui/ConfigAppearance.qml:336
 msgid "Show labels"
@@ -695,30 +610,18 @@ msgid "Shows the name of the sensor next to the value in the panel."
 msgstr "Zeigt den Namen des Sensors neben dem Wert im Panel."
 
 #: package/contents/ui/ConfigAppearance.qml:366
-msgid ""
-"Only affects the settings on this page – your sensor tiles and notifications"
-" are kept."
-msgstr ""
-"Betrifft nur die Einstellungen dieser Seite – die Sensor-Kacheln und "
-"Benachrichtigungen bleiben erhalten."
+msgid "Only affects the settings on this page – your sensor tiles and notifications are kept."
+msgstr "Betrifft nur die Einstellungen dieser Seite – die Sensor-Kacheln und Benachrichtigungen bleiben erhalten."
 
 #: package/contents/ui/ConfigProfiles.qml:43
 msgid "Saved as “%1”."
 msgstr "Gespeichert als „%1“."
 
 #: package/contents/ui/ConfigProfiles.qml:48
-msgid ""
-"“%2” loaded. %1 tile belongs to a graphics card this computer does not have "
-"– it stays empty."
-msgid_plural ""
-"“%2” loaded. %1 tiles belong to a graphics card this computer does not have "
-"– they stay empty."
-msgstr[0] ""
-"„%2“ geladen. %1 Kachel gehört zu einer Grafikkarte, die dieser Computer "
-"nicht hat – sie bleibt leer."
-msgstr[1] ""
-"„%2“ geladen. %1 Kacheln gehören zu einer Grafikkarte, die dieser Computer "
-"nicht hat – sie bleiben leer."
+msgid "“%2” loaded. %1 tile belongs to a graphics card this computer does not have – it stays empty."
+msgid_plural "“%2” loaded. %1 tiles belong to a graphics card this computer does not have – they stay empty."
+msgstr[0] "„%2“ geladen. %1 Kachel gehört zu einer Grafikkarte, die dieser Computer nicht hat – sie bleibt leer."
+msgstr[1] "„%2“ geladen. %1 Kacheln gehören zu einer Grafikkarte, die dieser Computer nicht hat – sie bleiben leer."
 
 #: package/contents/ui/ConfigProfiles.qml:51
 msgid "“%1” loaded."
@@ -770,12 +673,8 @@ msgid "This profile runs commands"
 msgstr "Dieses Profil führt Befehle aus"
 
 #: package/contents/ui/ConfigProfiles.qml:148
-msgid ""
-"Some tiles in it run these shell commands on this computer every few "
-"seconds:"
-msgstr ""
-"Einige Kacheln darin führen alle paar Sekunden diese Shell-Befehle auf "
-"diesem Computer aus:"
+msgid "Some tiles in it run these shell commands on this computer every few seconds:"
+msgstr "Einige Kacheln darin führen alle paar Sekunden diese Shell-Befehle auf diesem Computer aus:"
 
 #: package/contents/ui/ConfigProfiles.qml:150
 msgid "Only import profiles from sources you trust."
@@ -799,30 +698,22 @@ msgstr "Profil ersetzen"
 
 #: package/contents/ui/ConfigProfiles.qml:177
 msgid "A profile named “%1” already exists. Replace it with the current view?"
-msgstr ""
-"Ein Profil namens „%1“ gibt es bereits. Durch die aktuelle Ansicht ersetzen?"
+msgstr "Ein Profil namens „%1“ gibt es bereits. Durch die aktuelle Ansicht ersetzen?"
 
 #: package/contents/ui/ConfigProfiles.qml:184
 msgid "Rename profile"
 msgstr "Profil umbenennen"
 
 #: package/contents/ui/ConfigProfiles.qml:200
-msgid ""
-"A profile stores the current view: tiles and their order, appearance and "
-"notification settings. Loading a profile replaces the view at once – the "
-"previous one can be restored."
-msgstr ""
-"Ein Profil speichert die aktuelle Ansicht: Kacheln und ihre Reihenfolge, "
-"Darstellung und Benachrichtigungen. Das Laden eines Profils ersetzt die "
-"Ansicht sofort – die vorherige lässt sich wiederherstellen."
+msgid "A profile stores the current view: tiles and their order, appearance and notification settings. Loading a profile replaces the view at once – the previous one can be restored."
+msgstr "Ein Profil speichert die aktuelle Ansicht: Kacheln und ihre Reihenfolge, Darstellung und Benachrichtigungen. Das Laden eines Profils ersetzt die Ansicht sofort – die vorherige lässt sich wiederherstellen."
 
 #: package/contents/ui/ConfigProfiles.qml:213
 msgid "The view before the last profile was loaded can be restored."
-msgstr ""
-"Die Ansicht vor dem letzten Laden eines Profils lässt sich wiederherstellen."
+msgstr "Die Ansicht vor dem letzten Laden eines Profils lässt sich wiederherstellen."
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1192
+#: package/contents/ui/FullView.qml:1201
 msgid "Undo profile change"
 msgstr "Profilwechsel rückgängig machen"
 
@@ -893,958 +784,712 @@ msgid "Export all …"
 msgstr "Alle exportieren …"
 
 #: package/contents/ui/ConfigProfiles.qml:350
-msgid ""
-"Exported files can be imported on another computer. Tiles of a graphics card"
-" that computer does not have are moved to a card of the same maker; learned "
-"fan curves are not part of a profile."
-msgstr ""
-"Exportierte Dateien lassen sich auf einem anderen Computer importieren. "
-"Kacheln einer Grafikkarte, die dieser Computer nicht hat, wandern auf eine "
-"Karte desselben Herstellers; gelernte Lüfterkurven gehören nicht zum Profil."
+msgid "Exported files can be imported on another computer. Tiles of a graphics card that computer does not have are moved to a card of the same maker; learned fan curves are not part of a profile."
+msgstr "Exportierte Dateien lassen sich auf einem anderen Computer importieren. Kacheln einer Grafikkarte, die dieser Computer nicht hat, wandern auf eine Karte desselben Herstellers; gelernte Lüfterkurven gehören nicht zum Profil."
 
-#: package/contents/ui/ConfigSensors.qml:43
-#: package/contents/ui/FullView.qml:1253
+#: package/contents/ui/ConfigSensors.qml:44
+#: package/contents/ui/FullView.qml:1262
 msgid "Ring"
 msgstr "Ring"
 
-#: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1258
+#: package/contents/ui/ConfigSensors.qml:45
+#: package/contents/ui/FullView.qml:1267
 msgid "Bar"
 msgstr "Balken"
 
-#: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1263
+#: package/contents/ui/ConfigSensors.qml:46
+#: package/contents/ui/FullView.qml:1272
 msgid "History graph"
 msgstr "Verlaufsgraph"
 
-#: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1268
+#: package/contents/ui/ConfigSensors.qml:47
+#: package/contents/ui/FullView.qml:1277
 msgid "Value only"
 msgstr "Nur Wert"
 
-#: package/contents/ui/ConfigSensors.qml:47
+#: package/contents/ui/ConfigSensors.qml:48
 msgid "Fan curve"
 msgstr "Lüfterkurve"
 
-#: package/contents/ui/ConfigSensors.qml:112
+#: package/contents/ui/ConfigSensors.qml:113
 msgid "New tile"
 msgstr "Neue Kachel"
 
-#: package/contents/ui/ConfigSensors.qml:203
+#: package/contents/ui/ConfigSensors.qml:204
 msgid "Main card (%1)"
 msgstr "Hauptkarte (%1)"
 
-#: package/contents/ui/ConfigSensors.qml:210
+#: package/contents/ui/ConfigSensors.qml:211
 msgid "System overview"
 msgstr "Systemübersicht"
 
-#: package/contents/ui/ConfigSensors.qml:211
-msgid ""
-"Default tiles for your hardware: graphics card, processor, memory, SSDs, "
-"fans"
-msgstr ""
-"Standard-Kacheln für diese Hardware: Grafikkarte, Prozessor, "
-"Arbeitsspeicher, SSDs, Lüfter"
+#: package/contents/ui/ConfigSensors.qml:212
+msgid "Default tiles for your hardware: graphics card, processor, memory, SSDs, fans"
+msgstr "Standard-Kacheln für diese Hardware: Grafikkarte, Prozessor, Arbeitsspeicher, SSDs, Lüfter"
 
-#: package/contents/ui/ConfigSensors.qml:214
+#: package/contents/ui/ConfigSensors.qml:215
 msgid "All graphics cards"
 msgstr "Alle Grafikkarten"
 
-#: package/contents/ui/ConfigSensors.qml:215
+#: package/contents/ui/ConfigSensors.qml:216
 msgid "One section per graphics card, plus comparison tiles and system"
-msgstr ""
-"Je Grafikkarte ein eigener Abschnitt, dazu Vergleichskacheln und System"
+msgstr "Je Grafikkarte ein eigener Abschnitt, dazu Vergleichskacheln und System"
 
-#: package/contents/ui/ConfigSensors.qml:218
+#: package/contents/ui/ConfigSensors.qml:219
 msgid "GPU focus"
 msgstr "GPU-Fokus"
 
-#: package/contents/ui/ConfigSensors.qml:219
+#: package/contents/ui/ConfigSensors.qml:220
 msgid "Only the selected graphics card, with all of its values"
 msgstr "Nur die gewählte Grafikkarte, mit allen ihren Werten"
 
-#: package/contents/ui/ConfigSensors.qml:224
+#: package/contents/ui/ConfigSensors.qml:225
 msgid "Setup wizard"
 msgstr "Einrichtungsassistent"
 
-#: package/contents/ui/ConfigSensors.qml:273
-#: package/contents/ui/ConfigSensors.qml:763
+#: package/contents/ui/ConfigSensors.qml:277
 #: package/contents/ui/ConfigSensors.qml:767
+#: package/contents/ui/ConfigSensors.qml:771
 msgid "off"
 msgstr "aus"
 
-#: package/contents/ui/ConfigSensors.qml:276
-#: package/contents/ui/ConfigSensors.qml:713
-#: package/contents/ui/ConfigSensors.qml:714
-#: package/contents/ui/ConfigSensors.qml:725
-#: package/contents/ui/ConfigSensors.qml:726
+#: package/contents/ui/ConfigSensors.qml:280
+#: package/contents/ui/ConfigSensors.qml:717
+#: package/contents/ui/ConfigSensors.qml:718
+#: package/contents/ui/ConfigSensors.qml:729
+#: package/contents/ui/ConfigSensors.qml:730
 msgid "auto"
 msgstr "auto"
 
-#: package/contents/ui/ConfigSensors.qml:300
+#: package/contents/ui/ConfigSensors.qml:304
 msgid "Layout:"
 msgstr "Layout:"
 
-#: package/contents/ui/ConfigSensors.qml:310
+#: package/contents/ui/ConfigSensors.qml:314
 msgid "(modified)"
 msgstr "(geändert)"
 
-#: package/contents/ui/ConfigSensors.qml:323
+#: package/contents/ui/ConfigSensors.qml:327
 msgid "Is loaded and unchanged."
 msgstr "Ist geladen und unverändert."
 
-#: package/contents/ui/ConfigSensors.qml:324
+#: package/contents/ui/ConfigSensors.qml:328
 msgid "Clicking restores the template – your changes will be lost."
-msgstr ""
-"Klicken stellt die Vorlage wieder her – eigene Änderungen gehen dabei "
-"verloren."
+msgstr "Klicken stellt die Vorlage wieder her – eigene Änderungen gehen dabei verloren."
 
-#: package/contents/ui/ConfigSensors.qml:325
+#: package/contents/ui/ConfigSensors.qml:329
 msgid "Clicking replaces all tiles with this template."
 msgstr "Klicken ersetzt alle Kacheln durch diese Vorlage."
 
-#: package/contents/ui/ConfigSensors.qml:347
+#: package/contents/ui/ConfigSensors.qml:351
 msgid "Created by the setup wizard – unchanged."
 msgstr "Vom Einrichtungsassistenten erstellt – unverändert."
 
-#: package/contents/ui/ConfigSensors.qml:348
+#: package/contents/ui/ConfigSensors.qml:352
 msgid "Template “%1” is loaded – unchanged."
 msgstr "Vorlage „%1“ ist geladen – unverändert."
 
-#: package/contents/ui/ConfigSensors.qml:350
+#: package/contents/ui/ConfigSensors.qml:354
 msgid "Customised: based on “%1”, tiles have been changed."
 msgstr "Angepasst: basiert auf „%1“, Kacheln wurden geändert."
 
-#: package/contents/ui/ConfigSensors.qml:351
+#: package/contents/ui/ConfigSensors.qml:355
 msgid "Custom layout."
 msgstr "Eigenes Layout."
 
-#: package/contents/ui/ConfigSensors.qml:354
-msgid ""
-"A template replaces all tiles – “System overview” restores the default tiles"
-" for your hardware. The widget shows every change right away as a preview; "
-"it is saved only with “Apply”, “Cancel” keeps everything as it was."
-msgstr ""
-"Eine Vorlage ersetzt alle Kacheln – „Systemübersicht“ stellt die Standard-"
-"Kacheln für diese Hardware wieder her. Das Widget zeigt jede Änderung sofort"
-" als Vorschau; gespeichert wird erst mit „Anwenden“, „Abbrechen“ lässt alles"
-" beim Alten."
+#: package/contents/ui/ConfigSensors.qml:358
+msgid "A template replaces all tiles – “System overview” restores the default tiles for your hardware. The widget shows every change right away as a preview; it is saved only with “Apply”, “Cancel” keeps everything as it was."
+msgstr "Eine Vorlage ersetzt alle Kacheln – „Systemübersicht“ stellt die Standard-Kacheln für diese Hardware wieder her. Das Widget zeigt jede Änderung sofort als Vorschau; gespeichert wird erst mit „Anwenden“, „Abbrechen“ lässt alles beim Alten."
 
-#: package/contents/ui/ConfigSensors.qml:367
+#: package/contents/ui/ConfigSensors.qml:371
 msgid "Main card:"
 msgstr "Hauptkarte:"
 
-#: package/contents/ui/ConfigSensors.qml:367
-#: package/contents/ui/ConfigSensors.qml:522
+#: package/contents/ui/ConfigSensors.qml:371
+#: package/contents/ui/ConfigSensors.qml:526
 msgid "Graphics card:"
 msgstr "Grafikkarte:"
 
-#: package/contents/ui/ConfigSensors.qml:377
+#: package/contents/ui/ConfigSensors.qml:381
 msgid "Searching …"
 msgstr "Suche …"
 
-#: package/contents/ui/ConfigSensors.qml:377
+#: package/contents/ui/ConfigSensors.qml:381
 msgid "No supported graphics card found"
 msgstr "Keine unterstützte Grafikkarte gefunden"
 
-#: package/contents/ui/ConfigSensors.qml:383
+#: package/contents/ui/ConfigSensors.qml:387
 msgid "Search again"
 msgstr "Erneut suchen"
 
-#: package/contents/ui/ConfigSensors.qml:393
-msgid ""
-"GPU tiles without their own assignment show this card. Each tile can be set "
-"to another card below – or the “All graphics cards” layout (above) creates a"
-" separate section for each card."
-msgstr ""
-"GPU-Kacheln ohne eigene Zuordnung zeigen diese Karte. Jede Kachel kann unten"
-" auf eine andere Karte gestellt werden – oder das Layout „Alle Grafikkarten“"
-" (oben) legt für jede Karte einen eigenen Abschnitt an."
+#: package/contents/ui/ConfigSensors.qml:397
+msgid "GPU tiles without their own assignment show this card. Each tile can be set to another card below – or the “All graphics cards” layout (above) creates a separate section for each card."
+msgstr "GPU-Kacheln ohne eigene Zuordnung zeigen diese Karte. Jede Kachel kann unten auf eine andere Karte gestellt werden – oder das Layout „Alle Grafikkarten“ (oben) legt für jede Karte einen eigenen Abschnitt an."
 
-#: package/contents/ui/ConfigSensors.qml:394
+#: package/contents/ui/ConfigSensors.qml:398
 msgid "All GPU tiles refer to this card."
 msgstr "Alle GPU-Kacheln beziehen sich auf diese Karte."
 
-#: package/contents/ui/ConfigSensors.qml:400
+#: package/contents/ui/ConfigSensors.qml:404
 msgid "Start setup wizard"
 msgstr "Einrichtungsassistent starten"
 
-#: package/contents/ui/ConfigSensors.qml:407
+#: package/contents/ui/ConfigSensors.qml:411
 msgid "Appears in the widget after “Apply”."
 msgstr "Erscheint nach „Anwenden“ im Widget."
 
-#: package/contents/ui/ConfigSensors.qml:420
-msgid ""
-"Tiles can also be edited directly in the widget: right-click → “Edit tiles”."
-msgstr ""
-"Kacheln lassen sich auch direkt im Widget bearbeiten: Rechtsklick → „Kacheln"
-" bearbeiten“."
+#: package/contents/ui/ConfigSensors.qml:424
+msgid "Tiles can also be edited directly in the widget: right-click → “Edit tiles”."
+msgstr "Kacheln lassen sich auch direkt im Widget bearbeiten: Rechtsklick → „Kacheln bearbeiten“."
 
-#: package/contents/ui/ConfigSensors.qml:423
-msgid ""
-"Sources: system sensors (ksystemstats – CPU, fans, NVMe, RAM …), NVIDIA "
-"values directly from nvidia-smi, or a shell command. On AMD GPUs the VRAM "
-"temperature is listed under “amdgpu … mem”."
-msgstr ""
-"Quellen: Systemsensoren (ksystemstats – CPU, Lüfter, NVMe, RAM …), NVIDIA-"
-"Werte direkt von nvidia-smi oder ein Shell-Befehl. Bei AMD-GPUs liegt die "
-"VRAM-Temperatur unter „amdgpu … mem“."
+#: package/contents/ui/ConfigSensors.qml:427
+msgid "Sources: system sensors (ksystemstats – CPU, fans, NVMe, RAM …), NVIDIA values directly from nvidia-smi, or a shell command. On AMD GPUs the VRAM temperature is listed under “amdgpu … mem”."
+msgstr "Quellen: Systemsensoren (ksystemstats – CPU, Lüfter, NVMe, RAM …), NVIDIA-Werte direkt von nvidia-smi oder ein Shell-Befehl. Bei AMD-GPUs liegt die VRAM-Temperatur unter „amdgpu … mem“."
 
-#: package/contents/ui/ConfigSensors.qml:485
+#: package/contents/ui/ConfigSensors.qml:489
 msgid "Label (empty = automatic)"
 msgstr "Bezeichnung (leer = automatisch)"
 
-#: package/contents/ui/ConfigSensors.qml:493
-#: package/contents/ui/FullView.qml:957
+#: package/contents/ui/ConfigSensors.qml:497
+#: package/contents/ui/FullView.qml:966
 msgid "Move up"
 msgstr "Nach oben"
 
-#: package/contents/ui/ConfigSensors.qml:499
-#: package/contents/ui/FullView.qml:961
+#: package/contents/ui/ConfigSensors.qml:503
+#: package/contents/ui/FullView.qml:970
 msgid "Move down"
 msgstr "Nach unten"
 
-#: package/contents/ui/ConfigSensors.qml:509
+#: package/contents/ui/ConfigSensors.qml:513
 msgid "Duplicate"
 msgstr "Duplizieren"
 
-#: package/contents/ui/ConfigSensors.qml:514
-#: package/contents/ui/FullView.qml:656
+#: package/contents/ui/ConfigSensors.qml:518
+#: package/contents/ui/FullView.qml:659
 msgid "Remove"
 msgstr "Entfernen"
 
-#: package/contents/ui/ConfigSensors.qml:535
+#: package/contents/ui/ConfigSensors.qml:539
 msgid "Not found (PCI %1)"
 msgstr "Nicht gefunden (PCI %1)"
 
-#: package/contents/ui/ConfigSensors.qml:539
-msgid ""
-"Which graphics card this tile shows. Not available while “Compare all cards”"
-" is on."
-msgstr ""
-"Welche Grafikkarte diese Kachel zeigt. Nicht verfügbar, solange „Alle Karten"
-" vergleichen“ an ist."
+#: package/contents/ui/ConfigSensors.qml:543
+msgid "Which graphics card this tile shows. Not available while “Compare all cards” is on."
+msgstr "Welche Grafikkarte diese Kachel zeigt. Nicht verfügbar, solange „Alle Karten vergleichen“ an ist."
 
-#: package/contents/ui/ConfigSensors.qml:542
+#: package/contents/ui/ConfigSensors.qml:546
 msgid "Compare all cards"
 msgstr "Alle Karten vergleichen"
 
-#: package/contents/ui/ConfigSensors.qml:548
-msgid ""
-"Shows the value of every graphics card in this tile – ring: one arc per "
-"card, graph: one line per card, bar/value: one row per card."
-msgstr ""
-"Zeigt den Wert jeder Grafikkarte in dieser Kachel – Ring: ein Bogen pro "
-"Karte, Graph: eine Linie pro Karte, Balken/Wert: eine Zeile pro Karte."
+#: package/contents/ui/ConfigSensors.qml:552
+msgid "Shows the value of every graphics card in this tile – ring: one arc per card, graph: one line per card, bar/value: one row per card."
+msgstr "Zeigt den Wert jeder Grafikkarte in dieser Kachel – Ring: ein Bogen pro Karte, Graph: eine Linie pro Karte, Balken/Wert: eine Zeile pro Karte."
 
-#: package/contents/ui/ConfigSensors.qml:555
+#: package/contents/ui/ConfigSensors.qml:559
 msgid "Temperature (X):"
 msgstr "Temperatur (X):"
 
-#: package/contents/ui/ConfigSensors.qml:555
-#: package/contents/ui/SourceEditor.qml:19
+#: package/contents/ui/ConfigSensors.qml:559
+#: package/contents/ui/SourceEditor.qml:20
 msgid "Source:"
 msgstr "Quelle:"
 
-#: package/contents/ui/ConfigSensors.qml:570
+#: package/contents/ui/ConfigSensors.qml:574
 msgid "Fan (Y):"
 msgstr "Lüfter (Y):"
 
-#: package/contents/ui/ConfigSensors.qml:591
+#: package/contents/ui/ConfigSensors.qml:595
 msgid "Total value:"
 msgstr "Gesamtwert:"
 
-#: package/contents/ui/ConfigSensors.qml:595
-#: package/contents/ui/ConfigSensors.qml:864
+#: package/contents/ui/ConfigSensors.qml:599
+#: package/contents/ui/ConfigSensors.qml:868
 msgid "none"
 msgstr "keiner"
 
-#: package/contents/ui/ConfigSensors.qml:620
-msgid ""
-"Optional, e.g. “Total VRAM” → shows “1.0 / 10 GiB” and sets the maximum for "
-"bar/ring. NVIDIA values bring their total automatically."
-msgstr ""
-"Optional, z. B. „Gesamter VRAM“ → Anzeige „1,0 / 10 GiB“ und Maximum für "
-"Balken/Ring. NVIDIA-Werte bringen ihren Gesamtwert automatisch mit."
+#: package/contents/ui/ConfigSensors.qml:624
+msgid "Optional, e.g. “Total VRAM” → shows “1.0 / 10 GiB” and sets the maximum for bar/ring. NVIDIA values bring their total automatically."
+msgstr "Optional, z. B. „Gesamter VRAM“ → Anzeige „1,0 / 10 GiB“ und Maximum für Balken/Ring. NVIDIA-Werte bringen ihren Gesamtwert automatisch mit."
 
-#: package/contents/ui/ConfigSensors.qml:626
+#: package/contents/ui/ConfigSensors.qml:630
 msgid "Style:"
 msgstr "Darstellung:"
 
-#: package/contents/ui/ConfigSensors.qml:647
-#: package/contents/ui/FullView.qml:1273
+#: package/contents/ui/ConfigSensors.qml:651
+#: package/contents/ui/FullView.qml:1282
 msgid "Double width"
 msgstr "Doppelt breit"
 
-#: package/contents/ui/ConfigSensors.qml:653
+#: package/contents/ui/ConfigSensors.qml:657
 msgid "The tile takes two columns – good for graphs."
 msgstr "Die Kachel belegt zwei Spalten – gut für Graphen."
 
-#: package/contents/ui/ConfigSensors.qml:656
+#: package/contents/ui/ConfigSensors.qml:660
 msgid "In panel"
 msgstr "Im Panel"
 
-#: package/contents/ui/ConfigSensors.qml:662
+#: package/contents/ui/ConfigSensors.qml:666
 msgid "Also shows this value when the widget sits in a panel."
 msgstr "Zeigt diesen Wert auch, wenn das Widget in einem Panel sitzt."
 
-#: package/contents/ui/ConfigSensors.qml:665
+#: package/contents/ui/ConfigSensors.qml:669
 msgid "Notify"
 msgstr "Benachrichtigen"
 
-#: package/contents/ui/ConfigSensors.qml:673
+#: package/contents/ui/ConfigSensors.qml:677
 msgid "Desktop notification when a threshold is exceeded"
 msgstr "Desktop-Benachrichtigung, wenn eine Schwelle überschritten wird"
 
-#: package/contents/ui/ConfigSensors.qml:680
+#: package/contents/ui/ConfigSensors.qml:684
 msgid "Accent colour"
 msgstr "Akzentfarbe"
 
-#: package/contents/ui/ConfigSensors.qml:686
+#: package/contents/ui/ConfigSensors.qml:690
 msgid "Automatic colour"
 msgstr "Automatische Farbe"
 
-#: package/contents/ui/ConfigSensors.qml:691
+#: package/contents/ui/ConfigSensors.qml:695
 msgid "Temperature axis:"
 msgstr "Temperatur-Achse:"
 
-#: package/contents/ui/ConfigSensors.qml:691
+#: package/contents/ui/ConfigSensors.qml:695
 msgid "Range:"
 msgstr "Bereich:"
 
-#: package/contents/ui/ConfigSensors.qml:694
+#: package/contents/ui/ConfigSensors.qml:698
 msgid "min %1, max %2"
 msgstr "Min %1, Max %2"
 
-#: package/contents/ui/ConfigSensors.qml:699
+#: package/contents/ui/ConfigSensors.qml:703
 msgid "Min"
 msgstr "Min"
 
-#: package/contents/ui/ConfigSensors.qml:708
+#: package/contents/ui/ConfigSensors.qml:712
 msgid "Max"
 msgstr "Max"
 
-#: package/contents/ui/ConfigSensors.qml:719
+#: package/contents/ui/ConfigSensors.qml:723
 msgid "Fan max"
 msgstr "Lüfter max"
 
-#: package/contents/ui/ConfigSensors.qml:733
-msgid ""
-"Range of ring and bar. Max “auto”: the total value or the maximum the source"
-" reports, otherwise 100."
-msgstr ""
-"Bereich für Ring und Balken. Max „auto“: der Gesamtwert oder der Höchstwert,"
-" den die Quelle meldet, sonst 100."
-
 #: package/contents/ui/ConfigSensors.qml:737
-msgid ""
-"Top of the fan axis in the fan curve. “auto”: the maximum the source "
-"reports, otherwise 100."
-msgstr ""
-"Oberes Ende der Lüfterachse in der Lüfterkurve. „auto“: der Höchstwert, den "
-"die Quelle meldet, sonst 100."
+msgid "Range of ring and bar. Max “auto”: the total value or the maximum the source reports, otherwise 100."
+msgstr "Bereich für Ring und Balken. Max „auto“: der Gesamtwert oder der Höchstwert, den die Quelle meldet, sonst 100."
 
-#: package/contents/ui/ConfigSensors.qml:742
+#: package/contents/ui/ConfigSensors.qml:741
+msgid "Top of the fan axis in the fan curve. “auto”: the maximum the source reports, otherwise 100."
+msgstr "Oberes Ende der Lüfterachse in der Lüfterkurve. „auto“: der Höchstwert, den die Quelle meldet, sonst 100."
+
+#: package/contents/ui/ConfigSensors.qml:746
 msgid "Warn above:"
 msgstr "Warnen über:"
 
-#: package/contents/ui/ConfigSensors.qml:746
-#: package/contents/ui/ConfigSensors.qml:821
+#: package/contents/ui/ConfigSensors.qml:750
+#: package/contents/ui/ConfigSensors.qml:825
 msgid "warning %1, critical %2"
 msgstr "Warnung %1, kritisch %2"
 
-#: package/contents/ui/ConfigSensors.qml:800
+#: package/contents/ui/ConfigSensors.qml:804
 msgid "First field: warning (orange), second field: critical (red). 0 = off."
 msgstr "Erstes Feld: Warnung (orange), zweites Feld: kritisch (rot). 0 = aus."
 
-#: package/contents/ui/ConfigSensors.qml:805
+#: package/contents/ui/ConfigSensors.qml:809
 #, no-javascript-format
 msgid "in % of the total value"
 msgstr "in % des Gesamtwerts"
 
-#: package/contents/ui/ConfigSensors.qml:812
+#: package/contents/ui/ConfigSensors.qml:816
 #, no-javascript-format
-msgid ""
-"The thresholds count as a share of the total value – e.g. 85 % of the "
-"installed memory. They then fit every computer, whatever its size."
-msgstr ""
-"Die Schwellwerte gelten als Anteil am Gesamtwert – z. B. 85 % des "
-"eingebauten Arbeitsspeichers. So passen sie zu jedem Rechner, egal wie viel "
-"er hat."
+msgid "The thresholds count as a share of the total value – e.g. 85 % of the installed memory. They then fit every computer, whatever its size."
+msgstr "Die Schwellwerte gelten als Anteil am Gesamtwert – z. B. 85 % des eingebauten Arbeitsspeichers. So passen sie zu jedem Rechner, egal wie viel er hat."
 
-#: package/contents/ui/ConfigSensors.qml:817
+#: package/contents/ui/ConfigSensors.qml:821
 msgid "Warn below:"
 msgstr "Warnen unter:"
 
-#: package/contents/ui/ConfigSensors.qml:857
+#: package/contents/ui/ConfigSensors.qml:861
 msgid "For values that must not drop, e.g. battery or supply voltages."
-msgstr ""
-"Für Werte, die nicht absinken dürfen, z. B. Batterie- oder "
-"Netzteilspannungen."
+msgstr "Für Werte, die nicht absinken dürfen, z. B. Batterie- oder Netzteilspannungen."
 
-#: package/contents/ui/ConfigSensors.qml:862
+#: package/contents/ui/ConfigSensors.qml:866
 msgid "Reference curve:"
 msgstr "Referenzkurve:"
 
-#: package/contents/ui/ConfigSensors.qml:880
-msgid ""
-"Optional: points “temperature:fan”, drawn dashed – e.g. your curve from "
-"GreenWithEnvy or CoolerControl. The solid line is learned by the widget from"
-" the measurements."
-msgstr ""
-"Optional: Punkte „Temperatur:Lüfter“, gestrichelt eingezeichnet – z. B. eine"
-" Kurve aus GreenWithEnvy oder CoolerControl. Die durchgezogene Linie lernt "
-"das Widget selbst aus den Messwerten."
+#: package/contents/ui/ConfigSensors.qml:884
+msgid "Optional: points “temperature:fan”, drawn dashed – e.g. your curve from GreenWithEnvy or CoolerControl. The solid line is learned by the widget from the measurements."
+msgstr "Optional: Punkte „Temperatur:Lüfter“, gestrichelt eingezeichnet – z. B. eine Kurve aus GreenWithEnvy oder CoolerControl. Die durchgezogene Linie lernt das Widget selbst aus den Messwerten."
 
-#: package/contents/ui/ConfigSensors.qml:894
+#: package/contents/ui/ConfigSensors.qml:898
 msgid "Add sensor"
 msgstr "Sensor hinzufügen"
 
-#: package/contents/ui/ConfigSensors.qml:899
+#: package/contents/ui/ConfigSensors.qml:903
 msgid "Template …"
 msgstr "Vorlage …"
 
-#: package/contents/ui/ConfigSensors.qml:906
-#: package/contents/ui/FullView.qml:1410
+#: package/contents/ui/ConfigSensors.qml:910
+#: package/contents/ui/FullView.qml:1419
 msgid "Mainboard & other sensors"
 msgstr "Mainboard & weitere Sensoren"
 
-#: package/contents/ui/ConfigSensors.qml:931
+#: package/contents/ui/ConfigSensors.qml:951
 msgid "GPU comparison: temperature (ring)"
 msgstr "GPU-Vergleich: Temperatur (Ring)"
 
-#: package/contents/ui/ConfigSensors.qml:933
-#: package/contents/ui/Hardware.js:330 package/contents/ui/Hardware.js:335
-#: package/contents/ui/Hardware.js:489 package/contents/ui/Hardware.js:496
-#: package/contents/ui/Hardware.js:512 package/contents/ui/NvidiaKeys.js:22
+#: package/contents/ui/ConfigSensors.qml:953
+#: package/contents/ui/Hardware.js:334 package/contents/ui/Hardware.js:339
+#: package/contents/ui/Hardware.js:493 package/contents/ui/Hardware.js:500
+#: package/contents/ui/Hardware.js:516 package/contents/ui/NvidiaKeys.js:22
 msgid "GPU temperature"
 msgstr "GPU-Temperatur"
 
-#: package/contents/ui/ConfigSensors.qml:936
+#: package/contents/ui/ConfigSensors.qml:956
 msgid "GPU comparison: load (graph)"
 msgstr "GPU-Vergleich: Last (Graph)"
 
-#: package/contents/ui/ConfigSensors.qml:938
-#: package/contents/ui/Hardware.js:331 package/contents/ui/Hardware.js:336
-#: package/contents/ui/Hardware.js:492 package/contents/ui/Hardware.js:499
-#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:513
-#: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:83
+#: package/contents/ui/ConfigSensors.qml:958
+#: package/contents/ui/Hardware.js:335 package/contents/ui/Hardware.js:340
+#: package/contents/ui/Hardware.js:496 package/contents/ui/Hardware.js:503
+#: package/contents/ui/Hardware.js:509 package/contents/ui/Hardware.js:517
+#: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:141
+#: package/contents/ui/SourceEditor.qml:85
 msgid "GPU load"
 msgstr "GPU-Last"
 
-#: package/contents/ui/ConfigSensors.qml:941
+#: package/contents/ui/ConfigSensors.qml:961
 msgid "GPU comparison: power (bar)"
 msgstr "GPU-Vergleich: Verbrauch (Balken)"
 
-#: package/contents/ui/ConfigSensors.qml:943
-#: package/contents/ui/Hardware.js:332 package/contents/ui/Hardware.js:337
-#: package/contents/ui/Hardware.js:493 package/contents/ui/Hardware.js:500
-#: package/contents/ui/Hardware.js:507
+#: package/contents/ui/ConfigSensors.qml:963
+#: package/contents/ui/Hardware.js:336 package/contents/ui/Hardware.js:341
+#: package/contents/ui/Hardware.js:497 package/contents/ui/Hardware.js:504
+#: package/contents/ui/Hardware.js:511
 msgid "GPU power"
 msgstr "GPU-Verbrauch"
 
-#: package/contents/ui/ConfigSensors.qml:945
-#: package/contents/ui/Hardware.js:527 package/contents/ui/Hardware.js:537
+#: package/contents/ui/ConfigSensors.qml:965
+#: package/contents/ui/Hardware.js:531 package/contents/ui/Hardware.js:541
 msgid "GPU fan curve"
 msgstr "GPU-Lüfterkurve"
 
-#: package/contents/ui/ConfigSensors.qml:946
+#: package/contents/ui/ConfigSensors.qml:966
 msgid "VRAM temperature (gddr6, NVIDIA)"
 msgstr "VRAM-Temperatur (gddr6, NVIDIA)"
 
-#: package/contents/ui/ConfigSensors.qml:946
-#: package/contents/ui/Hardware.js:491 package/contents/ui/Hardware.js:498
+#: package/contents/ui/ConfigSensors.qml:966
+#: package/contents/ui/Hardware.js:495 package/contents/ui/Hardware.js:502
 msgid "VRAM temperature"
 msgstr "VRAM-Temperatur"
 
-#: package/contents/ui/ConfigSensors.qml:947
+#: package/contents/ui/ConfigSensors.qml:967
 msgid "VRAM used / total (NVIDIA)"
 msgstr "VRAM belegt / gesamt (NVIDIA)"
 
-#: package/contents/ui/ConfigSensors.qml:947
-#: package/contents/ui/Hardware.js:333 package/contents/ui/Hardware.js:338
-#: package/contents/ui/Hardware.js:494 package/contents/ui/Hardware.js:501
-#: package/contents/ui/Hardware.js:514 package/contents/ui/NvidiaKeys.js:38
+#: package/contents/ui/ConfigSensors.qml:967
+#: package/contents/ui/Hardware.js:337 package/contents/ui/Hardware.js:342
+#: package/contents/ui/Hardware.js:498 package/contents/ui/Hardware.js:505
+#: package/contents/ui/Hardware.js:518 package/contents/ui/NvidiaKeys.js:38
 msgid "VRAM used"
 msgstr "VRAM belegt"
 
-#: package/contents/ui/ConfigSensors.qml:948
+#: package/contents/ui/ConfigSensors.qml:968
 msgid "GPU throttling (NVIDIA)"
 msgstr "GPU-Taktbremse (NVIDIA)"
 
-#: package/contents/ui/ConfigSensors.qml:948
-#: package/contents/ui/Hardware.js:533 package/contents/ui/Hardware.js:547
-#: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:136
+#: package/contents/ui/ConfigSensors.qml:968
+#: package/contents/ui/Hardware.js:537 package/contents/ui/Hardware.js:551
+#: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:141
 msgid "Throttling"
 msgstr "Taktbremse"
 
-#: package/contents/ui/ConfigSensors.qml:949
+#: package/contents/ui/ConfigSensors.qml:969
 msgid "CPU temperature (max.)"
 msgstr "CPU-Temperatur (max.)"
 
-#: package/contents/ui/ConfigSensors.qml:949
-#: package/contents/ui/Hardware.js:568
+#: package/contents/ui/ConfigSensors.qml:969
+#: package/contents/ui/Hardware.js:572
 msgid "CPU temperature"
 msgstr "CPU-Temperatur"
 
-#: package/contents/ui/ConfigSensors.qml:950
+#: package/contents/ui/ConfigSensors.qml:970
 msgid "CPU power (power service)"
 msgstr "CPU-Verbrauch (Verbrauchs-Dienst)"
 
-#: package/contents/ui/ConfigSensors.qml:950
-#: package/contents/ui/Hardware.js:570
+#: package/contents/ui/ConfigSensors.qml:970
+#: package/contents/ui/Hardware.js:574
 msgid "CPU power"
 msgstr "CPU-Verbrauch"
 
-#: package/contents/ui/ConfigSensors.qml:951
+#: package/contents/ui/ConfigSensors.qml:971
 msgid "CPU usage (graph)"
 msgstr "CPU-Auslastung (Graph)"
 
-#: package/contents/ui/ConfigSensors.qml:951
-#: package/contents/ui/Hardware.js:571
+#: package/contents/ui/ConfigSensors.qml:971
+#: package/contents/ui/Hardware.js:575
 msgid "CPU load"
 msgstr "CPU-Last"
 
-#: package/contents/ui/ConfigSensors.qml:952
-#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:575
+#: package/contents/ui/ConfigSensors.qml:972
+#: package/contents/ui/Hardware.js:293 package/contents/ui/Hardware.js:579
 msgid "Memory"
 msgstr "Arbeitsspeicher"
 
-#: package/contents/ui/ConfigSensors.qml:954
+#: package/contents/ui/ConfigSensors.qml:974
 msgid "Temporary files (/tmp, used)"
 msgstr "Temporäre Dateien (/tmp, belegt)"
 
-#: package/contents/ui/ConfigSensors.qml:955
+#: package/contents/ui/ConfigSensors.qml:975
 msgid "Folder size (~/.cache)"
 msgstr "Ordnergröße (~/.cache)"
 
-#: package/contents/ui/ConfigSensors.qml:955
-#: package/contents/ui/Hardware.js:587
+#: package/contents/ui/ConfigSensors.qml:975
+#: package/contents/ui/Hardware.js:591
 msgid "Cache"
 msgstr "Cache"
 
-#: package/contents/ui/ConfigSensors.qml:956
+#: package/contents/ui/ConfigSensors.qml:976
 msgid "Network download"
 msgstr "Netzwerk Download"
 
-#: package/contents/ui/ConfigSensors.qml:956
-#: package/contents/ui/Hardware.js:599 package/contents/ui/HwInfo.js:332
+#: package/contents/ui/ConfigSensors.qml:976
+#: package/contents/ui/Hardware.js:606 package/contents/ui/HwInfo.js:332
 msgid "Download"
 msgstr "Download"
 
-#: package/contents/ui/Defaults.js:152
+#: package/contents/ui/Defaults.js:157
 msgid "NVMe · Temperature"
 msgstr "NVMe · Temperatur"
 
-#: package/contents/ui/Defaults.js:152
+#: package/contents/ui/Defaults.js:157
 msgid "%1-SSD · Temperature"
 msgstr "%1-SSD · Temperatur"
 
 #: package/contents/ui/Explain.js:31
-msgid ""
-"Shows how fast the graphics card fans spin at which temperature. The widget "
-"learns the line from the measurements; the dot is the current state."
-msgstr ""
-"Zeigt, wie stark die Grafikkarten-Lüfter bei welcher Temperatur drehen. Die "
-"Linie lernt das Widget aus den Messwerten, der Punkt ist der aktuelle "
-"Zustand."
+msgid "Shows how fast the graphics card fans spin at which temperature. The widget learns the line from the measurements; the dot is the current state."
+msgstr "Zeigt, wie stark die Grafikkarten-Lüfter bei welcher Temperatur drehen. Die Linie lernt das Widget aus den Messwerten, der Punkt ist der aktuelle Zustand."
 
 #: package/contents/ui/Explain.js:33
-msgid ""
-"Current power draw of the graphics built into the processor. Near 0 W when "
-"idle, a few to about 15 W under load."
-msgstr ""
-"Aktueller Stromverbrauch der Grafik im Prozessor. Im Leerlauf fast 0 W, "
-"unter Last einige bis etwa 15 W."
+msgid "Current power draw of the graphics built into the processor. Near 0 W when idle, a few to about 15 W under load."
+msgstr "Aktueller Stromverbrauch der Grafik im Prozessor. Im Leerlauf fast 0 W, unter Last einige bis etwa 15 W."
 
 #: package/contents/ui/Explain.js:35
-msgid ""
-"Current power draw of the processor, averaged over one second. Low when "
-"idle, much higher under full load – the maximum depends on the processor."
-msgstr ""
-"Aktueller Stromverbrauch des Prozessors, gemittelt über eine Sekunde. Im "
-"Leerlauf niedrig, unter Volllast deutlich höher – das Maximum hängt vom "
-"Prozessor ab."
+msgid "Current power draw of the processor, averaged over one second. Low when idle, much higher under full load – the maximum depends on the processor."
+msgstr "Aktueller Stromverbrauch des Prozessors, gemittelt über eine Sekunde. Im Leerlauf niedrig, unter Volllast deutlich höher – das Maximum hängt vom Prozessor ab."
 
 #: package/contents/ui/Explain.js:37
-msgid ""
-"How busy the 3D and compute unit of the graphics built into the processor is"
-" – games, desktop effects, browsers. Only programs of your user are counted."
-msgstr ""
-"Wie stark die 3D- und Recheneinheit der Grafik im Prozessor arbeitet – "
-"Spiele, Desktop-Effekte, Browser. Gezählt werden nur Programme des "
-"angemeldeten Benutzers."
+msgid "How busy the 3D and compute unit of the graphics built into the processor is – games, desktop effects, browsers. Only programs of your user are counted."
+msgstr "Wie stark die 3D- und Recheneinheit der Grafik im Prozessor arbeitet – Spiele, Desktop-Effekte, Browser. Gezählt werden nur Programme des angemeldeten Benutzers."
 
 #: package/contents/ui/Explain.js:39
-msgid ""
-"How busy the video unit of the graphics built into the processor is – "
-"playing, recording or converting videos. Only programs of your user are "
-"counted."
-msgstr ""
-"Wie stark die Videoeinheit der Grafik im Prozessor arbeitet – Videos "
-"abspielen, aufnehmen oder umwandeln. Gezählt werden nur Programme des "
-"angemeldeten Benutzers."
+msgid "How busy the video unit of the graphics built into the processor is – playing, recording or converting videos. Only programs of your user are counted."
+msgstr "Wie stark die Videoeinheit der Grafik im Prozessor arbeitet – Videos abspielen, aufnehmen oder umwandeln. Gezählt werden nur Programme des angemeldeten Benutzers."
 
 #: package/contents/ui/Explain.js:41
-msgid ""
-"Graphics built into the processor have no memory of their own – they use "
-"part of the main memory. This shows how much the programs using them occupy "
-"right now."
-msgstr ""
-"Die Grafik im Prozessor hat keinen eigenen Speicher – sie nutzt einen Teil "
-"des Arbeitsspeichers. Angezeigt wird, wie viel die Programme darauf gerade "
-"belegen."
+msgid "Graphics built into the processor have no memory of their own – they use part of the main memory. This shows how much the programs using them occupy right now."
+msgstr "Die Grafik im Prozessor hat keinen eigenen Speicher – sie nutzt einen Teil des Arbeitsspeichers. Angezeigt wird, wie viel die Programme darauf gerade belegen."
 
 #: package/contents/ui/Explain.js:43
-msgid ""
-"Shows whether and why the graphics built into the processor is currently "
-"running below its possible clock."
-msgstr ""
-"Zeigt, ob und warum die im Prozessor eingebaute Grafik gerade unter ihrem "
-"möglichen Takt läuft."
+msgid "Shows whether and why the graphics built into the processor is currently running below its possible clock."
+msgstr "Zeigt, ob und warum die im Prozessor eingebaute Grafik gerade unter ihrem möglichen Takt läuft."
 
 #: package/contents/ui/Explain.js:45
-msgid ""
-"Current clock of the graphics built into the processor. 0 MHz means it is "
-"asleep – normal when it has nothing to do."
-msgstr ""
-"Aktueller Takt der Grafik im Prozessor. 0 MHz heißt, sie schläft – normal, "
-"wenn sie nichts zu tun hat."
+msgid "Current clock of the graphics built into the processor. 0 MHz means it is asleep – normal when it has nothing to do."
+msgstr "Aktueller Takt der Grafik im Prozessor. 0 MHz heißt, sie schläft – normal, wenn sie nichts zu tun hat."
 
 #: package/contents/ui/Explain.js:47
-msgid ""
-"How busy the graphics built into the processor is. Measured as the share of "
-"time it is not asleep to save power – a good estimate, not an exact value."
-msgstr ""
-"Wie stark die Grafik im Prozessor gerade arbeitet. Gemessen als Anteil der "
-"Zeit, in der sie nicht im Stromsparschlaf ist – eine gute Schätzung, kein "
-"exakter Wert."
+msgid "How busy the graphics built into the processor is. Measured as the share of time it is not asleep to save power – a good estimate, not an exact value."
+msgstr "Wie stark die Grafik im Prozessor gerade arbeitet. Gemessen als Anteil der Zeit, in der sie nicht im Stromsparschlaf ist – eine gute Schätzung, kein exakter Wert."
 
 #: package/contents/ui/Explain.js:49
-msgid ""
-"Link between graphics card and mainboard: generation (Gen) and number of "
-"data lanes (×). When idle the card often drops to a lower generation to save"
-" power – that is normal."
-msgstr ""
-"Verbindung der Grafikkarte zum Mainboard: Generation (Gen) und Zahl der "
-"Datenleitungen (×). Im Leerlauf schaltet die Karte oft auf eine niedrigere "
-"Generation zurück, um Strom zu sparen – das ist normal."
+msgid "Battery charge of this device, as it reports it itself. Many controllers only know coarse steps, so the value jumps. While the device is switched off, the tile stays dimmed."
+msgstr "Akkustand dieses Geräts, wie es ihn selbst meldet. Viele Controller kennen nur grobe Stufen, der Wert springt daher. Solange das Gerät ausgeschaltet ist, bleibt die Kachel gedämpft."
 
-#: package/contents/ui/Explain.js:53
-msgid ""
-"Temperature of the graphics memory (VRAM). It usually runs hotter than the "
-"graphics chip – 80–95 °C under load is common."
-msgstr ""
-"Temperatur des Grafikspeichers (VRAM). Er wird meist wärmer als der "
-"Grafikchip – unter Last sind 80–95 °C üblich."
+#: package/contents/ui/Explain.js:51
+msgid "Link between graphics card and mainboard: generation (Gen) and number of data lanes (×). When idle the card often drops to a lower generation to save power – that is normal."
+msgstr "Verbindung der Grafikkarte zum Mainboard: Generation (Gen) und Zahl der Datenleitungen (×). Im Leerlauf schaltet die Karte oft auf eine niedrigere Generation zurück, um Strom zu sparen – das ist normal."
 
 #: package/contents/ui/Explain.js:55
-msgid ""
-"Hottest spot on the graphics chip. Usually 10–20 °C above the GPU "
-"temperature."
-msgstr ""
-"Heißeste Stelle auf dem Grafikchip. Liegt meist 10–20 °C über der GPU-"
-"Temperatur."
+msgid "Temperature of the graphics memory (VRAM). It usually runs hotter than the graphics chip – 80–95 °C under load is common."
+msgstr "Temperatur des Grafikspeichers (VRAM). Er wird meist wärmer als der Grafikchip – unter Last sind 80–95 °C üblich."
 
 #: package/contents/ui/Explain.js:57
+msgid "Hottest spot on the graphics chip. Usually 10–20 °C above the GPU temperature."
+msgstr "Heißeste Stelle auf dem Grafikchip. Liegt meist 10–20 °C über der GPU-Temperatur."
+
+#: package/contents/ui/Explain.js:59
 msgid "Temperature of the graphics chip. 60–80 °C under load is normal."
 msgstr "Temperatur des Grafikchips. Unter Last sind 60–80 °C normal."
 
-#: package/contents/ui/Explain.js:59
-msgid ""
-"Measured speed of the graphics card fans in revolutions per minute. 0 when "
-"idle is normal for cards that switch their fans off – if the card wants them"
-" to turn and they do not, the tile turns red."
-msgstr ""
-"Gemessene Drehzahl der Grafikkarten-Lüfter in Umdrehungen pro Minute. 0 im "
-"Leerlauf ist normal bei Karten, die ihre Lüfter abschalten – will die Karte,"
-" dass sie drehen, und sie tun es nicht, wird die Kachel rot."
-
 #: package/contents/ui/Explain.js:61
-msgid ""
-"Speed of the graphics card fans. 0 when idle is normal – many cards switch "
-"the fans off completely then."
-msgstr ""
-"Drehzahl der Grafikkarten-Lüfter. 0 im Leerlauf ist normal – viele Karten "
-"schalten die Lüfter dann ganz ab."
+msgid "Measured speed of the graphics card fans in revolutions per minute. 0 when idle is normal for cards that switch their fans off – if the card wants them to turn and they do not, the tile turns red."
+msgstr "Gemessene Drehzahl der Grafikkarten-Lüfter in Umdrehungen pro Minute. 0 im Leerlauf ist normal bei Karten, die ihre Lüfter abschalten – will die Karte, dass sie drehen, und sie tun es nicht, wird die Kachel rot."
 
 #: package/contents/ui/Explain.js:63
-msgid ""
-"How busy the graphics chip is right now. 95–100 % while gaming is normal and"
-" desired."
-msgstr ""
-"Wie stark der Grafikchip gerade beschäftigt ist. Beim Spielen sind 95–100 % "
-"normal und erwünscht."
+msgid "Speed of the graphics card fans. 0 when idle is normal – many cards switch the fans off completely then."
+msgstr "Drehzahl der Grafikkarten-Lüfter. 0 im Leerlauf ist normal – viele Karten schalten die Lüfter dann ganz ab."
 
 #: package/contents/ui/Explain.js:65
-msgid ""
-"Current power draw of the graphics card. The second value is its power limit"
-" – when it reaches it, it lowers its clock (see Throttling)."
-msgstr ""
-"Aktueller Stromverbrauch der Grafikkarte. Der zweite Wert ist ihr "
-"Leistungslimit – erreicht sie es, senkt sie den Takt (siehe Taktbremse)."
+msgid "How busy the graphics chip is right now. 95–100 % while gaming is normal and desired."
+msgstr "Wie stark der Grafikchip gerade beschäftigt ist. Beim Spielen sind 95–100 % normal und erwünscht."
 
 #: package/contents/ui/Explain.js:67
-msgid ""
-"Maximum allowed power draw of the graphics card. Above it, the card lowers "
-"its clock."
-msgstr ""
-"Höchstens erlaubter Stromverbrauch der Grafikkarte. Darüber senkt sie den "
-"Takt."
+msgid "Current power draw of the graphics card. The second value is its power limit – when it reaches it, it lowers its clock (see Throttling)."
+msgstr "Aktueller Stromverbrauch der Grafikkarte. Der zweite Wert ist ihr Leistungslimit – erreicht sie es, senkt sie den Takt (siehe Taktbremse)."
 
 #: package/contents/ui/Explain.js:69
-msgid ""
-"Graphics memory (VRAM) for textures, images and compute data. When it is "
-"full, games have to fall back to slower system memory – that can cause "
-"stutter."
-msgstr ""
-"Grafikspeicher (VRAM) für Texturen, Bilder und Rechendaten. Ist er voll, "
-"müssen Spiele auf den langsameren Arbeitsspeicher ausweichen – das kann "
-"ruckeln."
+msgid "Maximum allowed power draw of the graphics card. Above it, the card lowers its clock."
+msgstr "Höchstens erlaubter Stromverbrauch der Grafikkarte. Darüber senkt sie den Takt."
 
 #: package/contents/ui/Explain.js:71
-msgid "Share of time in which the graphics memory is being read or written."
-msgstr ""
-"Anteil der Zeit, in der der Grafikspeicher gerade gelesen oder beschrieben "
-"wird."
+msgid "Graphics memory (VRAM) for textures, images and compute data. When it is full, games have to fall back to slower system memory – that can cause stutter."
+msgstr "Grafikspeicher (VRAM) für Texturen, Bilder und Rechendaten. Ist er voll, müssen Spiele auf den langsameren Arbeitsspeicher ausweichen – das kann ruckeln."
 
 #: package/contents/ui/Explain.js:73
-msgid ""
-"Current clock of the graphics chip. It changes constantly: high under load, "
-"low when idle. The second value is the maximum clock."
-msgstr ""
-"Aktueller Takt des Grafikchips. Er schwankt ständig: hoch unter Last, "
-"niedrig im Leerlauf. Der zweite Wert ist der Höchsttakt."
+msgid "Share of time in which the graphics memory is being read or written."
+msgstr "Anteil der Zeit, in der der Grafikspeicher gerade gelesen oder beschrieben wird."
 
 #: package/contents/ui/Explain.js:75
-msgid ""
-"Clock of the graphics memory. When idle the card lowers it a lot to save "
-"power."
-msgstr ""
-"Takt des Grafikspeichers. Im Leerlauf senkt die Karte ihn stark ab, um Strom"
-" zu sparen."
+msgid "Current clock of the graphics chip. It changes constantly: high under load, low when idle. The second value is the maximum clock."
+msgstr "Aktueller Takt des Grafikchips. Er schwankt ständig: hoch unter Last, niedrig im Leerlauf. Der zweite Wert ist der Höchsttakt."
 
 #: package/contents/ui/Explain.js:77
+msgid "Clock of the graphics memory. When idle the card lowers it a lot to save power."
+msgstr "Takt des Grafikspeichers. Im Leerlauf senkt die Karte ihn stark ab, um Strom zu sparen."
+
+#: package/contents/ui/Explain.js:79
 msgid "Clock of the video units that encode and decode videos."
 msgstr "Takt der Video-Einheiten, die Videos kodieren und dekodieren."
 
-#: package/contents/ui/Explain.js:79
-msgid ""
-"Load of the video encoder (NVENC). Active when recording the screen, "
-"streaming or exporting video, e.g. with OBS."
-msgstr ""
-"Auslastung des Video-Encoders (NVENC). Aktiv bei Bildschirmaufnahme, "
-"Streaming oder Video-Export, z. B. mit OBS."
-
 #: package/contents/ui/Explain.js:81
-msgid ""
-"Load of the video decoder (NVDEC). Active when playing videos, e.g. on "
-"YouTube or in a video player."
-msgstr ""
-"Auslastung des Video-Decoders (NVDEC). Aktiv beim Abspielen von Videos, z. "
-"B. auf YouTube oder im Videoplayer."
+msgid "Load of the video encoder (NVENC). Active when recording the screen, streaming or exporting video, e.g. with OBS."
+msgstr "Auslastung des Video-Encoders (NVENC). Aktiv bei Bildschirmaufnahme, Streaming oder Video-Export, z. B. mit OBS."
 
 #: package/contents/ui/Explain.js:83
-msgid ""
-"Power state of the graphics card: P0 is full performance, P8 and above is "
-"idle power saving."
-msgstr ""
-"Energiezustand der Grafikkarte: P0 ist volle Leistung, ab P8 Sparmodus im "
-"Leerlauf."
+msgid "Load of the video decoder (NVDEC). Active when playing videos, e.g. on YouTube or in a video player."
+msgstr "Auslastung des Video-Decoders (NVDEC). Aktiv beim Abspielen von Videos, z. B. auf YouTube oder im Videoplayer."
 
 #: package/contents/ui/Explain.js:85
-msgid ""
-"Data over the PCIe link between processor and graphics card, measured by the"
-" driver over a short moment – it jumps a lot. The maximum is what card and "
-"slot together allow. Games rarely use more than a few GB/s; staying near the"
-" maximum for long means the link slows the card down."
-msgstr ""
-"Daten über die PCIe-Verbindung zwischen Prozessor und Grafikkarte, vom "
-"Treiber jeweils über einen kurzen Moment gemessen – der Wert springt stark. "
-"Das Maximum ist, was Karte und Steckplatz zusammen erlauben. Spiele nutzen "
-"selten mehr als ein paar GB/s; bleibt der Wert lange nahe am Maximum, bremst"
-" die Verbindung die Karte aus."
+msgid "Power state of the graphics card: P0 is full performance, P8 and above is idle power saving."
+msgstr "Energiezustand der Grafikkarte: P0 ist volle Leistung, ab P8 Sparmodus im Leerlauf."
 
 #: package/contents/ui/Explain.js:87
-msgid ""
-"Shows whether and why the graphics card is currently running below its "
-"possible clock."
-msgstr ""
-"Zeigt, ob und warum die Grafikkarte gerade unter ihrem möglichen Takt läuft."
+msgid "Data over the PCIe link between processor and graphics card, measured by the driver over a short moment – it jumps a lot. The maximum is what card and slot together allow. Games rarely use more than a few GB/s; staying near the maximum for long means the link slows the card down."
+msgstr "Daten über die PCIe-Verbindung zwischen Prozessor und Grafikkarte, vom Treiber jeweils über einen kurzen Moment gemessen – der Wert springt stark. Das Maximum ist, was Karte und Steckplatz zusammen erlauben. Spiele nutzen selten mehr als ein paar GB/s; bleibt der Wert lange nahe am Maximum, bremst die Verbindung die Karte aus."
 
-#: package/contents/ui/Explain.js:91
-msgid ""
-"Temperature of the hottest processor core. 60–85 °C under load is normal."
-msgstr ""
-"Temperatur des heißesten Prozessorkerns. Unter Last sind 60–85 °C normal."
+#: package/contents/ui/Explain.js:89
+msgid "Shows whether and why the graphics card is currently running below its possible clock."
+msgstr "Zeigt, ob und warum die Grafikkarte gerade unter ihrem möglichen Takt läuft."
 
 #: package/contents/ui/Explain.js:93
+msgid "Temperature of the hottest processor core. 60–85 °C under load is normal."
+msgstr "Temperatur des heißesten Prozessorkerns. Unter Last sind 60–85 °C normal."
+
+#: package/contents/ui/Explain.js:95
 msgid "Combined usage of all processor cores."
 msgstr "Auslastung aller Prozessorkerne zusammen."
 
-#: package/contents/ui/Explain.js:95
-msgid ""
-"Used system memory (RAM). When it runs low, the system swaps to disk and "
-"becomes noticeably slower."
-msgstr ""
-"Belegter Arbeitsspeicher (RAM). Wird er knapp, lagert das System auf den "
-"Datenträger aus und wird spürbar langsamer."
-
 #: package/contents/ui/Explain.js:97
-msgid ""
-"Used disk space. Above 90 % it is time to clean up – very full SSDs get "
-"slower."
-msgstr ""
-"Belegter Speicherplatz. Über 90 % sollte man aufräumen – sehr volle SSDs "
-"werden langsamer."
+msgid "Used system memory (RAM). When it runs low, the system swaps to disk and becomes noticeably slower."
+msgstr "Belegter Arbeitsspeicher (RAM). Wird er knapp, lagert das System auf den Datenträger aus und wird spürbar langsamer."
 
 #: package/contents/ui/Explain.js:99
-msgid ""
-"Temperature of the SSD. Up to about 70 °C is fine; above that it slows down "
-"to protect itself."
-msgstr ""
-"Temperatur der SSD. Bis etwa 70 °C ist unbedenklich, darüber verlangsamt sie"
-" sich zum Schutz."
+msgid "Used disk space. Above 90 % it is time to clean up – very full SSDs get slower."
+msgstr "Belegter Speicherplatz. Über 90 % sollte man aufräumen – sehr volle SSDs werden langsamer."
 
 #: package/contents/ui/Explain.js:101
-msgid ""
-"Speed of this fan in revolutions per minute. 0 means it is standing still – "
-"intended for some fans when idle."
-msgstr ""
-"Drehzahl dieses Lüfters in Umdrehungen pro Minute. 0 heißt, er steht still –"
-" bei manchen Lüftern im Leerlauf gewollt."
+msgid "Temperature of the SSD. Up to about 70 °C is fine; above that it slows down to protect itself."
+msgstr "Temperatur der SSD. Bis etwa 70 °C ist unbedenklich, darüber verlangsamt sie sich zum Schutz."
 
 #: package/contents/ui/Explain.js:103
-msgid ""
-"Voltage of the button cell on the mainboard (usually a CR2032). It keeps the"
-" BIOS settings and the clock while the computer is unplugged. New about "
-"3.0–3.3 V; below about 2.9 V it should be replaced soon, below 2.7 V "
-"settings and time may get lost."
-msgstr ""
-"Spannung der Knopfzelle auf dem Mainboard (meist eine CR2032). Sie erhält "
-"BIOS-Einstellungen und Uhrzeit, solange der Rechner vom Strom getrennt ist. "
-"Neu etwa 3,0–3,3 V; unter etwa 2,9 V sollte sie bald getauscht werden, unter"
-" 2,7 V können Einstellungen und Uhrzeit verloren gehen."
+msgid "Speed of this fan in revolutions per minute. 0 means it is standing still – intended for some fans when idle."
+msgstr "Drehzahl dieses Lüfters in Umdrehungen pro Minute. 0 heißt, er steht still – bei manchen Lüftern im Leerlauf gewollt."
 
-#: package/contents/ui/Explain.js:106
-#, no-javascript-format
-msgid ""
-"Voltage of a supply line of the power supply, measured by the mainboard. It "
-"should stay within about ±5 % of its nominal value. Mainboard measurements "
-"are often off by a few percent – a steady small deviation is harmless, "
-"sudden drops under load point to a weak power supply."
-msgstr ""
-"Spannung einer Leitung des Netzteils, gemessen vom Mainboard. Sie sollte "
-"höchstens etwa ±5 % vom Sollwert abweichen. Mainboards messen oft ein paar "
-"Prozent daneben – eine gleichbleibende kleine Abweichung ist harmlos, "
-"plötzliche Einbrüche unter Last deuten auf ein schwaches Netzteil."
+#: package/contents/ui/Explain.js:105
+msgid "Voltage of the button cell on the mainboard (usually a CR2032). It keeps the BIOS settings and the clock while the computer is unplugged. New about 3.0–3.3 V; below about 2.9 V it should be replaced soon, below 2.7 V settings and time may get lost."
+msgstr "Spannung der Knopfzelle auf dem Mainboard (meist eine CR2032). Sie erhält BIOS-Einstellungen und Uhrzeit, solange der Rechner vom Strom getrennt ist. Neu etwa 3,0–3,3 V; unter etwa 2,9 V sollte sie bald getauscht werden, unter 2,7 V können Einstellungen und Uhrzeit verloren gehen."
 
 #: package/contents/ui/Explain.js:108
-msgid ""
-"Voltage measured by the mainboard. Processor and memory voltages change with"
-" load and BIOS settings."
-msgstr ""
-"Vom Mainboard gemessene Spannung. Prozessor- und Speicherspannungen ändern "
-"sich mit Last und BIOS-Einstellungen."
+#, no-javascript-format
+msgid "Voltage of a supply line of the power supply, measured by the mainboard. It should stay within about ±5 % of its nominal value. Mainboard measurements are often off by a few percent – a steady small deviation is harmless, sudden drops under load point to a weak power supply."
+msgstr "Spannung einer Leitung des Netzteils, gemessen vom Mainboard. Sie sollte höchstens etwa ±5 % vom Sollwert abweichen. Mainboards messen oft ein paar Prozent daneben – eine gleichbleibende kleine Abweichung ist harmlos, plötzliche Einbrüche unter Last deuten auf ein schwaches Netzteil."
 
 #: package/contents/ui/Explain.js:110
-msgid ""
-"Temperature of the processor or one of its cores. 30–50 °C when idle and up "
-"to 80–90 °C under full load is normal."
-msgstr ""
-"Temperatur des Prozessors oder eines seiner Kerne. 30–50 °C im Leerlauf und "
-"bis 80–90 °C unter Volllast sind normal."
+msgid "Voltage measured by the mainboard. Processor and memory voltages change with load and BIOS settings."
+msgstr "Vom Mainboard gemessene Spannung. Prozessor- und Speicherspannungen ändern sich mit Last und BIOS-Einstellungen."
 
 #: package/contents/ui/Explain.js:112
-msgid ""
-"Temperature on the mainboard – a good indicator of the heat inside the case."
-" 30–45 °C is common."
-msgstr ""
-"Temperatur auf dem Mainboard – ein guter Hinweis auf die Wärme im Gehäuse. "
-"Üblich sind 30–45 °C."
+msgid "Temperature of the processor or one of its cores. 30–50 °C when idle and up to 80–90 °C under full load is normal."
+msgstr "Temperatur des Prozessors oder eines seiner Kerne. 30–50 °C im Leerlauf und bis 80–90 °C unter Volllast sind normal."
 
 #: package/contents/ui/Explain.js:114
+msgid "Temperature on the mainboard – a good indicator of the heat inside the case. 30–45 °C is common."
+msgstr "Temperatur auf dem Mainboard – ein guter Hinweis auf die Wärme im Gehäuse. Üblich sind 30–45 °C."
+
+#: package/contents/ui/Explain.js:116
 msgid "Temperature reported by this sensor chip."
 msgstr "Von diesem Sensorchip gemeldete Temperatur."
 
-#: package/contents/ui/Explain.js:116
+#: package/contents/ui/Explain.js:118
 msgid "Amount of data currently being received over all network connections."
 msgstr "Datenmenge, die gerade über alle Netzwerkverbindungen empfangen wird."
 
-#: package/contents/ui/Explain.js:118
+#: package/contents/ui/Explain.js:120
 msgid "Amount of data currently being sent over all network connections."
 msgstr "Datenmenge, die gerade über alle Netzwerkverbindungen gesendet wird."
 
-#: package/contents/ui/Explain.js:125
+#: package/contents/ui/Explain.js:127
 msgid "The card has reached its power limit – normal under load."
 msgstr "Die Karte hat ihr Leistungslimit erreicht – unter Last normal."
 
-#: package/contents/ui/Explain.js:126
-msgid ""
-"The card holds its target temperature and clocks a little lower to do so. "
-"More airflow in the case helps."
-msgstr ""
-"Die Karte hält ihre Zieltemperatur und taktet dafür etwas niedriger. Mehr "
-"Luftstrom im Gehäuse hilft."
-
-#: package/contents/ui/Explain.js:127
-msgid ""
-"The card is too hot and slows down heavily. Check the cooling: dust, fans, "
-"case ventilation."
-msgstr ""
-"Die Karte ist zu heiß und bremst stark. Kühlung prüfen: Staub, Lüfter, "
-"Gehäusebelüftung."
-
 #: package/contents/ui/Explain.js:128
-msgid ""
-"The hardware is slowing down – usually due to overheating or a power supply "
-"problem."
-msgstr ""
-"Die Hardware bremst – meist wegen Überhitzung oder einem Problem mit der "
-"Stromversorgung."
+msgid "The card holds its target temperature and clocks a little lower to do so. More airflow in the case helps."
+msgstr "Die Karte hält ihre Zieltemperatur und taktet dafür etwas niedriger. Mehr Luftstrom im Gehäuse hilft."
 
 #: package/contents/ui/Explain.js:129
-msgid "The power supply reports a problem – check the PSU and power cables."
-msgstr ""
-"Die Stromversorgung meldet ein Problem – Netzteil und Stromkabel prüfen."
+msgid "The card is too hot and slows down heavily. Check the cooling: dust, fans, case ventilation."
+msgstr "Die Karte ist zu heiß und bremst stark. Kühlung prüfen: Staub, Lüfter, Gehäusebelüftung."
 
 #: package/contents/ui/Explain.js:130
+msgid "The hardware is slowing down – usually due to overheating or a power supply problem."
+msgstr "Die Hardware bremst – meist wegen Überhitzung oder einem Problem mit der Stromversorgung."
+
+#: package/contents/ui/Explain.js:131
+msgid "The power supply reports a problem – check the PSU and power cables."
+msgstr "Die Stromversorgung meldet ein Problem – Netzteil und Stromkabel prüfen."
+
+#: package/contents/ui/Explain.js:132
 msgid "The clock has been limited by a program or a setting."
 msgstr "Der Takt wurde von einem Programm oder per Einstellung begrenzt."
 
-#: package/contents/ui/Explain.js:131
-msgid ""
-"The clock is synced to other graphics cards (only common in data centres)."
-msgstr ""
-"Der Takt wird an andere Grafikkarten angeglichen (nur in Rechenzentren "
-"üblich)."
+#: package/contents/ui/Explain.js:133
+msgid "The clock is synced to other graphics cards (only common in data centres)."
+msgstr "Der Takt wird an andere Grafikkarten angeglichen (nur in Rechenzentren üblich)."
 
-#: package/contents/ui/Explain.js:132
+#: package/contents/ui/Explain.js:134
 msgid "Limited by the display output clock."
 msgstr "Begrenzt durch den Takt der Bildschirmausgabe."
 
-#: package/contents/ui/Explain.js:133
+#: package/contents/ui/Explain.js:135
 msgid "Nothing to do – the card clocks down to save power."
 msgstr "Nichts zu tun – die Karte taktet herunter, um Strom zu sparen."
 
-#: package/contents/ui/Explain.js:134
+#: package/contents/ui/Explain.js:136
 msgid "The card runs freely, without throttling."
 msgstr "Die Karte läuft frei, ohne Bremse."
 
-#: package/contents/ui/Explain.js:149
+#: package/contents/ui/Explain.js:151
 msgid "Full performance."
 msgstr "Volle Leistung."
 
-#: package/contents/ui/Explain.js:150
+#: package/contents/ui/Explain.js:152
 msgid "High performance – typical under load or for compute tasks."
 msgstr "Hohe Leistung – typisch bei Last oder Rechenaufgaben."
 
-#: package/contents/ui/Explain.js:151
+#: package/contents/ui/Explain.js:153
 msgid "Medium level."
 msgstr "Mittlere Stufe."
 
-#: package/contents/ui/Explain.js:152
+#: package/contents/ui/Explain.js:154
 msgid "Power saving – the card has little to do right now."
 msgstr "Sparmodus – die Karte hat gerade wenig zu tun."
 
@@ -1858,8 +1503,7 @@ msgstr "Bisher nur %1–%2 °C gemessen."
 
 #: package/contents/ui/FanCurve.qml:204
 msgid "The curve grows as the graphics card gets warmer, e.g. while gaming."
-msgstr ""
-"Die Kurve wächst, wenn die Grafikkarte wärmer wird, z. B. beim Spielen."
+msgstr "Die Kurve wächst, wenn die Grafikkarte wärmer wird, z. B. beim Spielen."
 
 #: package/contents/ui/FanCurve.qml:215
 msgid "No data from the sensors"
@@ -1873,20 +1517,13 @@ msgstr "Sammle Messpunkte …"
 msgid "Comparison"
 msgstr "Vergleich"
 
-#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1109
+#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1118
 msgid "System"
 msgstr "System"
 
 #: package/contents/ui/FullView.qml:571
-msgid ""
-"Should Hardware Tiles look for new versions once a week? It then connects to"
-" github.com – GitHub sees your IP address, as with any website visit; "
-"nothing else is sent. You can change this any time in the settings."
-msgstr ""
-"Soll Hardware Tiles einmal pro Woche nach neuen Versionen suchen? Dafür wird"
-" github.com kontaktiert – GitHub sieht die IP-Adresse, wie bei jedem "
-"Website-Besuch; sonst wird nichts gesendet. Das lässt sich jederzeit in den "
-"Einstellungen ändern."
+msgid "Should Hardware Tiles look for new versions once a week? It then connects to github.com – GitHub sees your IP address, as with any website visit; nothing else is sent. You can change this any time in the settings."
+msgstr "Soll Hardware Tiles einmal pro Woche nach neuen Versionen suchen? Dafür wird github.com kontaktiert – GitHub sieht die IP-Adresse, wie bei jedem Website-Besuch; sonst wird nichts gesendet. Das lässt sich jederzeit in den Einstellungen ändern."
 
 #: package/contents/ui/FullView.qml:572
 msgid "Hardware Tiles %1 is available (installed: %2)."
@@ -1900,225 +1537,206 @@ msgstr "Ja, wöchentlich prüfen"
 msgid "No, thanks"
 msgstr "Nein, danke"
 
-#: package/contents/ui/FullView.qml:614
+#: package/contents/ui/FullView.qml:615
 msgid "Hardware moved – the tiles now follow it: %1"
 msgstr "Hardware umgesteckt – die Kacheln folgen ihr jetzt: %1"
 
-#: package/contents/ui/FullView.qml:615
-msgid ""
-"Identical devices cannot be told apart – please check that each section "
-"shows the right one."
-msgstr ""
-"Baugleiche Geräte lassen sich nicht unterscheiden – bitte prüfe, ob jeder "
-"Abschnitt das richtige zeigt."
+#: package/contents/ui/FullView.qml:616
+msgid "Identical devices cannot be told apart – please check that each section shows the right one."
+msgstr "Baugleiche Geräte lassen sich nicht unterscheiden – bitte prüfe, ob jeder Abschnitt das richtige zeigt."
 
-#: package/contents/ui/FullView.qml:620
-msgid ""
-"Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. "
-"Move the tiles to the new card?"
-msgstr ""
-"Grafikkarte getauscht? %1 (PCI %2) wird nicht mehr gefunden, %3 (PCI %4) ist"
-" neu. Die Kacheln auf die neue Karte umstellen?"
+#: package/contents/ui/FullView.qml:621
+msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. Move the tiles to the new card?"
+msgstr "Grafikkarte getauscht? %1 (PCI %2) wird nicht mehr gefunden, %3 (PCI %4) ist neu. Die Kacheln auf die neue Karte umstellen?"
 
-#: package/contents/ui/FullView.qml:622
-msgid ""
-"Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. "
-"It reports other values – make new tiles for it?"
-msgstr ""
-"Grafikkarte getauscht? %1 (PCI %2) wird nicht mehr gefunden, %3 (PCI %4) ist"
-" neu. Sie liefert andere Werte – neue Kacheln für sie anlegen?"
+#: package/contents/ui/FullView.qml:623
+msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. It reports other values – make new tiles for it?"
+msgstr "Grafikkarte getauscht? %1 (PCI %2) wird nicht mehr gefunden, %3 (PCI %4) ist neu. Sie liefert andere Werte – neue Kacheln für sie anlegen?"
 
-#: package/contents/ui/FullView.qml:625
+#: package/contents/ui/FullView.qml:626
 msgid "New graphics card found: %1 (PCI %2). Add tiles for it?"
 msgstr "Neue Grafikkarte gefunden: %1 (PCI %2). Kacheln für sie hinzufügen?"
 
-#: package/contents/ui/FullView.qml:627
+#: package/contents/ui/FullView.qml:628
 msgid "New SSD found: %1. Add a temperature tile for it?"
 msgstr "Neue SSD gefunden: %1. Eine Temperatur-Kachel für sie hinzufügen?"
 
-#: package/contents/ui/FullView.qml:629
-msgid "Graphics card no longer found: %2 (PCI %3). Remove its tile?"
-msgid_plural ""
-"Graphics card no longer found: %2 (PCI %3). Remove its %1 tiles?"
-msgstr[0] ""
-"Grafikkarte nicht mehr gefunden: %2 (PCI %3). Ihre Kachel entfernen?"
-msgstr[1] ""
-"Grafikkarte nicht mehr gefunden: %2 (PCI %3). Ihre %1 Kacheln entfernen?"
+#: package/contents/ui/FullView.qml:630
+msgid "New device with battery: %1. Add a tile for it?"
+msgstr "Neues Gerät mit Akku: %1. Eine Kachel dafür hinzufügen?"
 
 #: package/contents/ui/FullView.qml:632
+msgid "Graphics card no longer found: %2 (PCI %3). Remove its tile?"
+msgid_plural "Graphics card no longer found: %2 (PCI %3). Remove its %1 tiles?"
+msgstr[0] "Grafikkarte nicht mehr gefunden: %2 (PCI %3). Ihre Kachel entfernen?"
+msgstr[1] "Grafikkarte nicht mehr gefunden: %2 (PCI %3). Ihre %1 Kacheln entfernen?"
+
+#: package/contents/ui/FullView.qml:635
 msgid "SSD no longer found: %2. Remove its tile?"
 msgid_plural "SSD no longer found: %2. Remove its %1 tiles?"
 msgstr[0] "SSD nicht mehr gefunden: %2. Ihre Kachel entfernen?"
 msgstr[1] "SSD nicht mehr gefunden: %2. Ihre %1 Kacheln entfernen?"
 
-#: package/contents/ui/FullView.qml:640
+#: package/contents/ui/FullView.qml:643
 msgid "Undo"
 msgstr "Rückgängig"
 
-#: package/contents/ui/FullView.qml:646
+#: package/contents/ui/FullView.qml:649
 msgid "OK"
 msgstr "OK"
 
-#: package/contents/ui/FullView.qml:653
+#: package/contents/ui/FullView.qml:656
 msgid "Move tiles"
 msgstr "Kacheln umstellen"
 
-#: package/contents/ui/FullView.qml:653
+#: package/contents/ui/FullView.qml:656
 msgid "Make new tiles"
 msgstr "Neue Kacheln anlegen"
 
-#: package/contents/ui/FullView.qml:654
+#: package/contents/ui/FullView.qml:657
 msgid "Add tiles"
 msgstr "Kacheln hinzufügen"
 
-#: package/contents/ui/FullView.qml:655 package/contents/ui/FullView.qml:781
-#: package/contents/ui/FullView.qml:818
+#: package/contents/ui/FullView.qml:658 package/contents/ui/FullView.qml:790
+#: package/contents/ui/FullView.qml:827
 msgid "Add tile"
 msgstr "Kachel hinzufügen"
 
-#: package/contents/ui/FullView.qml:663 package/contents/ui/HwInfo.js:280
+#: package/contents/ui/FullView.qml:665
+msgid "Always add"
+msgstr "Immer hinzufügen"
+
+#: package/contents/ui/FullView.qml:672 package/contents/ui/HwInfo.js:280
 msgid "No"
 msgstr "Nein"
 
-#: package/contents/ui/FullView.qml:664
+#: package/contents/ui/FullView.qml:673
 msgid "Ignore"
 msgstr "Ignorieren"
 
-#: package/contents/ui/FullView.qml:665
+#: package/contents/ui/FullView.qml:674
 msgid "Keep"
 msgstr "Behalten"
 
-#: package/contents/ui/FullView.qml:682
-msgid ""
-"Drag a tile or use its arrows to move it within its section. Keyboard: the "
-"arrow keys choose a tile, Space picks it up and puts it down again – on “+” "
-"it opens the list. × or Delete removes a tile, + adds one. Changes are saved"
-" at once; Esc ends editing."
-msgstr ""
-"Kachel ziehen oder ihre Pfeile nutzen, um sie innerhalb ihres Abschnitts zu "
-"verschieben. Tastatur: Pfeiltasten wählen eine Kachel, die Leertaste nimmt "
-"sie auf und legt sie wieder ab – auf „+“ öffnet sie die Liste. × oder Entf "
-"entfernt eine Kachel, + fügt eine hinzu. Änderungen werden sofort "
-"gespeichert; Esc beendet das Bearbeiten."
+#: package/contents/ui/FullView.qml:691
+msgid "Drag a tile or use its arrows to move it within its section. Keyboard: the arrow keys choose a tile, Space picks it up and puts it down again – on “+” it opens the list. × or Delete removes a tile, + adds one. Changes are saved at once; Esc ends editing."
+msgstr "Kachel ziehen oder ihre Pfeile nutzen, um sie innerhalb ihres Abschnitts zu verschieben. Tastatur: Pfeiltasten wählen eine Kachel, die Leertaste nimmt sie auf und legt sie wieder ab – auf „+“ öffnet sie die Liste. × oder Entf entfernt eine Kachel, + fügt eine hinzu. Änderungen werden sofort gespeichert; Esc beendet das Bearbeiten."
 
-#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1071
-#: package/contents/ui/main.qml:620
+#: package/contents/ui/FullView.qml:695 package/contents/ui/FullView.qml:1080
+#: package/contents/ui/main.qml:688
 msgid "Restore “%1”"
 msgstr "„%1“ wiederherstellen"
 
-#: package/contents/ui/FullView.qml:697
+#: package/contents/ui/FullView.qml:706
 msgid "Done"
 msgstr "Fertig"
 
-#: package/contents/ui/FullView.qml:965
+#: package/contents/ui/FullView.qml:974
 msgid "Move left"
 msgstr "Nach links"
 
-#: package/contents/ui/FullView.qml:969
+#: package/contents/ui/FullView.qml:978
 msgid "Move right"
 msgstr "Nach rechts"
 
-#: package/contents/ui/FullView.qml:983 package/contents/ui/FullView.qml:1003
+#: package/contents/ui/FullView.qml:992 package/contents/ui/FullView.qml:1012
 msgid "Remove tile"
 msgstr "Kachel entfernen"
 
-#: package/contents/ui/FullView.qml:1065 package/contents/ui/main.qml:614
+#: package/contents/ui/FullView.qml:1074 package/contents/ui/main.qml:682
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 ist verfügbar – Download-Seite öffnen"
 
-#: package/contents/ui/FullView.qml:1077
+#: package/contents/ui/FullView.qml:1086
 msgid "Finish editing"
 msgstr "Bearbeiten beenden"
 
-#: package/contents/ui/FullView.qml:1077
+#: package/contents/ui/FullView.qml:1086
 msgid "Edit tiles"
 msgstr "Kacheln bearbeiten"
 
-#: package/contents/ui/FullView.qml:1089 package/contents/ui/main.qml:632
+#: package/contents/ui/FullView.qml:1098 package/contents/ui/main.qml:700
 msgid "Restore original arrangement"
 msgstr "Ursprüngliche Anordnung wiederherstellen"
 
-#: package/contents/ui/FullView.qml:1095 package/contents/ui/main.qml:638
+#: package/contents/ui/FullView.qml:1104 package/contents/ui/main.qml:706
 msgid "Straighten widget (rotated by %1°)"
 msgstr "Widget gerade ausrichten (um %1° gedreht)"
 
-#: package/contents/ui/FullView.qml:1101
+#: package/contents/ui/FullView.qml:1110
 msgid "Hardware information …"
 msgstr "Hardware-Informationen …"
 
-#: package/contents/ui/FullView.qml:1109
+#: package/contents/ui/FullView.qml:1118
 msgid "Monitors"
 msgstr "Monitore"
 
-#: package/contents/ui/FullView.qml:1115
+#: package/contents/ui/FullView.qml:1124
 msgid "Configure Hardware Tiles …"
 msgstr "Hardware Tiles einrichten …"
 
-#: package/contents/ui/FullView.qml:1142
+#: package/contents/ui/FullView.qml:1151
 msgid "Tile style"
 msgstr "Kachelstil"
 
-#: package/contents/ui/FullView.qml:1154
+#: package/contents/ui/FullView.qml:1163
 msgid "Sections per graphics card"
 msgstr "Abschnitte je Grafikkarte"
 
-#: package/contents/ui/FullView.qml:1169
+#: package/contents/ui/FullView.qml:1178
 msgid "Profile"
 msgstr "Profil"
 
-#: package/contents/ui/FullView.qml:1172
+#: package/contents/ui/FullView.qml:1181
 msgid "No profiles saved yet"
 msgstr "Noch keine Profile gespeichert"
 
-#: package/contents/ui/FullView.qml:1182
+#: package/contents/ui/FullView.qml:1191
 msgid "changed"
 msgstr "geändert"
 
-#: package/contents/ui/FullView.qml:1198
+#: package/contents/ui/FullView.qml:1207
 msgid "Manage profiles …"
 msgstr "Profile verwalten …"
 
-#: package/contents/ui/FullView.qml:1209
+#: package/contents/ui/FullView.qml:1218
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
-msgstr ""
-"Tipp: Lange auf eine freie Stelle drücken – Widget verschieben, Größe "
-"ändern, entfernen"
+msgstr "Tipp: Lange auf eine freie Stelle drücken – Widget verschieben, Größe ändern, entfernen"
 
-#: package/contents/ui/FullView.qml:1240
+#: package/contents/ui/FullView.qml:1249
 msgid "Edit in settings …"
 msgstr "In den Einstellungen bearbeiten …"
 
-#: package/contents/ui/FullView.qml:1289 package/contents/ui/FullView.qml:1430
+#: package/contents/ui/FullView.qml:1298 package/contents/ui/FullView.qml:1439
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:347 package/contents/ui/HwInfo.js:550
-#: package/contents/ui/main.qml:662 package/contents/ui/ScreenTest.qml:36
+#: package/contents/ui/main.qml:730 package/contents/ui/ScreenTest.qml:36
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1387
+#: package/contents/ui/FullView.qml:1396
 msgid "Suggestions for your hardware"
 msgstr "Vorschläge für diese Hardware"
 
-#: package/contents/ui/FullView.qml:1387
+#: package/contents/ui/FullView.qml:1396
 msgid "No further suggestions"
 msgstr "Keine weiteren Vorschläge"
 
-#: package/contents/ui/FullView.qml:1416
+#: package/contents/ui/FullView.qml:1425
 msgid "Own tile …"
 msgstr "Eigene Kachel …"
 
-#: package/contents/ui/FullView.qml:1603
+#: package/contents/ui/FullView.qml:1612
 msgid "No sensors configured"
 msgstr "Keine Sensoren konfiguriert"
 
-#: package/contents/ui/FullView.qml:1609
+#: package/contents/ui/FullView.qml:1618
 msgid "Configure …"
 msgstr "Einrichten …"
 
 #: package/contents/ui/GpuSectionHeader.qml:147
 msgid "Click for details about processor, memory, mainboard and drives"
-msgstr ""
-"Klicken für Details zu Prozessor, Arbeitsspeicher, Mainboard und Laufwerken"
+msgstr "Klicken für Details zu Prozessor, Arbeitsspeicher, Mainboard und Laufwerken"
 
 #: package/contents/ui/GpuSectionHeader.qml:149
 msgid "PCI address: %1"
@@ -2152,36 +1770,23 @@ msgid "Tests"
 msgstr "Tests"
 
 #: package/contents/ui/HardwareInfo.qml:127
-msgid ""
-"Testing the main memory – about 15 seconds. The computer may react slowly "
-"meanwhile."
-msgstr ""
-"Teste den Arbeitsspeicher – etwa 15 Sekunden. Der Computer reagiert "
-"währenddessen eventuell langsamer."
+msgid "Testing the main memory – about 15 seconds. The computer may react slowly meanwhile."
+msgstr "Teste den Arbeitsspeicher – etwa 15 Sekunden. Der Computer reagiert währenddessen eventuell langsamer."
 
 #: package/contents/ui/HardwareInfo.qml:128
-msgid ""
-"Testing the processor – about 15 seconds. The computer may react slowly "
-"meanwhile."
-msgstr ""
-"Teste den Prozessor – etwa 15 Sekunden. Der Computer reagiert währenddessen "
-"eventuell langsamer."
+msgid "Testing the processor – about 15 seconds. The computer may react slowly meanwhile."
+msgstr "Teste den Prozessor – etwa 15 Sekunden. Der Computer reagiert währenddessen eventuell langsamer."
 
 #: package/contents/ui/HardwareInfo.qml:129
-msgid ""
-"Testing the internet connection via speed.cloudflare.com – about 15 seconds."
-msgstr ""
-"Teste die Internetverbindung über speed.cloudflare.com – etwa 15 Sekunden."
+msgid "Testing the internet connection via speed.cloudflare.com – about 15 seconds."
+msgstr "Teste die Internetverbindung über speed.cloudflare.com – etwa 15 Sekunden."
 
 #: package/contents/ui/HardwareInfo.qml:130
 msgid "Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile."
-msgstr ""
-"Teste %1 – etwa 15 Sekunden. Die PCIe-Kacheln zeigen die Daten "
-"währenddessen."
+msgstr "Teste %1 – etwa 15 Sekunden. Die PCIe-Kacheln zeigen die Daten währenddessen."
 
-#: package/contents/ui/HardwareInfo.qml:299
-#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:365
-#: package/contents/ui/HwInfo.js:519
+#: package/contents/ui/HardwareInfo.qml:299 package/contents/ui/Hardware.js:292
+#: package/contents/ui/Hardware.js:369 package/contents/ui/HwInfo.js:519
 msgid "Processor"
 msgstr "Prozessor"
 
@@ -2189,8 +1794,7 @@ msgstr "Prozessor"
 msgid "Main memory"
 msgstr "Arbeitsspeicher"
 
-#: package/contents/ui/HardwareInfo.qml:303
-#: package/contents/ui/Hardware.js:295
+#: package/contents/ui/HardwareInfo.qml:303 package/contents/ui/Hardware.js:298
 msgid "Network"
 msgstr "Netzwerk"
 
@@ -2248,62 +1852,28 @@ msgid "Start test"
 msgstr "Test starten"
 
 #: package/contents/ui/HardwareInfo.qml:450
-msgid ""
-"Screen test in full screen on this monitor: plain colours for pixel faults "
-"and uneven backlight, gradients for banding, a moving bar for ghosting and "
-"skipped frames."
-msgstr ""
-"Bildschirm-Test im Vollbild auf diesem Monitor: Farbflächen für Pixelfehler "
-"und ungleichmäßige Ausleuchtung, Verläufe für Abstufungen, ein bewegter "
-"Balken für Schlieren und ausgelassene Bilder."
+msgid "Screen test in full screen on this monitor: plain colours for pixel faults and uneven backlight, gradients for banding, a moving bar for ghosting and skipped frames."
+msgstr "Bildschirm-Test im Vollbild auf diesem Monitor: Farbflächen für Pixelfehler und ungleichmäßige Ausleuchtung, Verläufe für Abstufungen, ein bewegter Balken für Schlieren und ausgelassene Bilder."
 
 #: package/contents/ui/HardwareInfo.qml:451
-msgid ""
-"Contains bright full-screen colours and a moving bar – if you are sensitive "
-"to light, take care."
-msgstr ""
-"Enthält helle Vollbildfarben und einen bewegten Balken – wer "
-"lichtempfindlich ist, sollte vorsichtig sein."
+msgid "Contains bright full-screen colours and a moving bar – if you are sensitive to light, take care."
+msgstr "Enthält helle Vollbildfarben und einen bewegten Balken – wer lichtempfindlich ist, sollte vorsichtig sein."
 
 #: package/contents/ui/HardwareInfo.qml:453
-msgid ""
-"Start test: reads, writes and copies large blocks of the main memory for "
-"about 15 seconds and measures how fast that goes. The computer may react "
-"slowly meanwhile."
-msgstr ""
-"Test starten: liest, schreibt und kopiert etwa 15 Sekunden lang große Blöcke"
-" im Arbeitsspeicher und misst, wie schnell das geht. Der Computer reagiert "
-"währenddessen eventuell langsamer."
+msgid "Start test: reads, writes and copies large blocks of the main memory for about 15 seconds and measures how fast that goes. The computer may react slowly meanwhile."
+msgstr "Test starten: liest, schreibt und kopiert etwa 15 Sekunden lang große Blöcke im Arbeitsspeicher und misst, wie schnell das geht. Der Computer reagiert währenddessen eventuell langsamer."
 
 #: package/contents/ui/HardwareInfo.qml:455
-msgid ""
-"Start test: compresses text on one core, then on all cores, for about 15 "
-"seconds and watches the clock and the temperature meanwhile. The computer "
-"may react slowly meanwhile."
-msgstr ""
-"Test starten: komprimiert etwa 15 Sekunden lang Text, erst auf einem Kern, "
-"dann auf allen, und beobachtet dabei Takt und Temperatur. Der Computer "
-"reagiert währenddessen eventuell langsamer."
+msgid "Start test: compresses text on one core, then on all cores, for about 15 seconds and watches the clock and the temperature meanwhile. The computer may react slowly meanwhile."
+msgstr "Test starten: komprimiert etwa 15 Sekunden lang Text, erst auf einem Kern, dann auf allen, und beobachtet dabei Takt und Temperatur. Der Computer reagiert währenddessen eventuell langsamer."
 
 #: package/contents/ui/HardwareInfo.qml:457
-msgid ""
-"Start test: measures the latency, download and upload to the internet for "
-"about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP "
-"address like any website – and depending on the line some hundred MB of "
-"data."
-msgstr ""
-"Test starten: misst etwa 15 Sekunden lang Latenz, Download und Upload ins "
-"Internet. Nutzt den Server speed.cloudflare.com, der dabei wie jede Website "
-"deine IP-Adresse sieht – und je nach Leitung einige hundert MB Daten."
+msgid "Start test: measures the latency, download and upload to the internet for about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP address like any website – and depending on the line some hundred MB of data."
+msgstr "Test starten: misst etwa 15 Sekunden lang Latenz, Download und Upload ins Internet. Nutzt den Server speed.cloudflare.com, der dabei wie jede Website deine IP-Adresse sieht – und je nach Leitung einige hundert MB Daten."
 
 #: package/contents/ui/HardwareInfo.qml:458
-msgid ""
-"Start test: copies data between main memory and the card and within its "
-"video memory for about 15 seconds and measures how fast that goes."
-msgstr ""
-"Test starten: kopiert etwa 15 Sekunden lang Daten zwischen Arbeitsspeicher "
-"und Karte sowie innerhalb ihres Grafikspeichers und misst, wie schnell das "
-"geht."
+msgid "Start test: copies data between main memory and the card and within its video memory for about 15 seconds and measures how fast that goes."
+msgstr "Test starten: kopiert etwa 15 Sekunden lang Daten zwischen Arbeitsspeicher und Karte sowie innerhalb ihres Grafikspeichers und misst, wie schnell das geht."
 
 #: package/contents/ui/HardwareInfo.qml:631
 #: package/contents/ui/HardwareInfo.qml:1138
@@ -2370,12 +1940,12 @@ msgid "Without patterns and motion"
 msgstr "Ohne Muster und Bewegung"
 
 #: package/contents/ui/HardwareInfo.qml:1094
-#: package/contents/ui/SetupWizard.qml:389
+#: package/contents/ui/SetupWizard.qml:390
 msgid "Back"
 msgstr "Zurück"
 
 #: package/contents/ui/HardwareInfo.qml:1101
-#: package/contents/ui/SetupWizard.qml:397
+#: package/contents/ui/SetupWizard.qml:398
 msgid "Next"
 msgstr "Weiter"
 
@@ -2384,14 +1954,8 @@ msgid "End"
 msgstr "Beenden"
 
 #: package/contents/ui/HardwareInfo.qml:1120
-msgid ""
-"Each test takes about 15 seconds and starts with the speedometer next to its"
-" name. The network facts are read when the tab opens; the internet test "
-"talks to speed.cloudflare.com only on request."
-msgstr ""
-"Jeder Test dauert etwa 15 Sekunden und startet mit dem Tacho neben seinem "
-"Namen. Die Netzwerkdaten werden beim Öffnen des Tabs gelesen; der "
-"Internettest fragt speed.cloudflare.com nur auf Wunsch."
+msgid "Each test takes about 15 seconds and starts with the speedometer next to its name. The network facts are read when the tab opens; the internet test talks to speed.cloudflare.com only on request."
+msgstr "Jeder Test dauert etwa 15 Sekunden und startet mit dem Tacho neben seinem Namen. Die Netzwerkdaten werden beim Öffnen des Tabs gelesen; der Internettest fragt speed.cloudflare.com nur auf Wunsch."
 
 #: package/contents/ui/HardwareInfo.qml:1121
 msgid "Read from the system when the window opens – without serial numbers."
@@ -2399,8 +1963,7 @@ msgstr "Beim Öffnen des Fensters aus dem System gelesen – ohne Seriennummern.
 
 #: package/contents/ui/HardwareInfo.qml:1122
 msgid "Kept up to date while the window is open – without serial numbers."
-msgstr ""
-"Wird aktuell gehalten, solange das Fenster offen ist – ohne Seriennummern."
+msgstr "Wird aktuell gehalten, solange das Fenster offen ist – ohne Seriennummern."
 
 #: package/contents/ui/HardwareInfo.qml:1129
 msgid "Save as …"
@@ -2418,242 +1981,221 @@ msgstr "Alles kopieren"
 msgid "Close"
 msgstr "Schließen"
 
-#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:429
-#: package/contents/ui/Hardware.js:430
+#: package/contents/ui/Hardware.js:243 package/contents/ui/Hardware.js:433
+#: package/contents/ui/Hardware.js:434
 msgid "Fan %1"
 msgstr "Lüfter %1"
 
-#: package/contents/ui/Hardware.js:273
-msgid ""
-"No fan sensors were found. Hardware Tiles can set up the sensor support for "
-"you: it installs the package “%1” and detects the sensor chip of your "
-"mainboard. You will be asked for your password."
-msgstr ""
-"Es wurden keine Lüfter-Sensoren gefunden. Hardware Tiles kann die Sensor-"
-"Unterstützung einrichten: Es installiert das Paket „%1“ und erkennt den "
-"Sensorchip des Mainboards. Dafür wird das Passwort abgefragt."
-
-#: package/contents/ui/Hardware.js:275
-msgid ""
-"No fan sensors were found. Hardware Tiles can detect the sensor chip of your"
-" mainboard and load its driver. You will be asked for your password."
-msgstr ""
-"Es wurden keine Lüfter-Sensoren gefunden. Hardware Tiles kann den Sensorchip"
-" des Mainboards erkennen und seinen Treiber laden. Dafür wird das Passwort "
-"abgefragt."
+#: package/contents/ui/Hardware.js:276
+msgid "No fan sensors were found. Hardware Tiles can set up the sensor support for you: it installs the package “%1” and detects the sensor chip of your mainboard. You will be asked for your password."
+msgstr "Es wurden keine Lüfter-Sensoren gefunden. Hardware Tiles kann die Sensor-Unterstützung einrichten: Es installiert das Paket „%1“ und erkennt den Sensorchip des Mainboards. Dafür wird das Passwort abgefragt."
 
 #: package/contents/ui/Hardware.js:278
-msgid ""
-"No fan sensors were found. On this system, programs are installed "
-"differently (image-based system): add “lm-sensors”, run “sudo sensors-"
-"detect” once and restart – more in the README under “Mainboard sensors”."
-msgstr ""
-"Es wurden keine Lüfter-Sensoren gefunden. Auf diesem System werden Programme"
-" anders installiert (Image-basiertes System): „lm-sensors“ hinzufügen, "
-"einmal „sudo sensors-detect“ ausführen und neu starten – mehr dazu in der "
-"README unter „Mainboard sensors“."
+msgid "No fan sensors were found. Hardware Tiles can detect the sensor chip of your mainboard and load its driver. You will be asked for your password."
+msgstr "Es wurden keine Lüfter-Sensoren gefunden. Hardware Tiles kann den Sensorchip des Mainboards erkennen und seinen Treiber laden. Dafür wird das Passwort abgefragt."
 
-#: package/contents/ui/Hardware.js:279
-msgid ""
-"No fan sensors were found. Install “lm-sensors” with your software center, "
-"run “sudo sensors-detect” once and restart – more in the README under "
-"“Mainboard sensors”."
-msgstr ""
-"Es wurden keine Lüfter-Sensoren gefunden. Abhilfe: „lm-sensors“ über die "
-"Softwareverwaltung installieren, einmal „sudo sensors-detect“ ausführen und "
-"neu starten – mehr dazu in der README unter „Mainboard sensors“."
+#: package/contents/ui/Hardware.js:281
+msgid "No fan sensors were found. On this system, programs are installed differently (image-based system): add “lm-sensors”, run “sudo sensors-detect” once and restart – more in the README under “Mainboard sensors”."
+msgstr "Es wurden keine Lüfter-Sensoren gefunden. Auf diesem System werden Programme anders installiert (Image-basiertes System): „lm-sensors“ hinzufügen, einmal „sudo sensors-detect“ ausführen und neu starten – mehr dazu in der README unter „Mainboard sensors“."
 
-#: package/contents/ui/Hardware.js:288
+#: package/contents/ui/Hardware.js:282
+msgid "No fan sensors were found. Install “lm-sensors” with your software center, run “sudo sensors-detect” once and restart – more in the README under “Mainboard sensors”."
+msgstr "Es wurden keine Lüfter-Sensoren gefunden. Abhilfe: „lm-sensors“ über die Softwareverwaltung installieren, einmal „sudo sensors-detect“ ausführen und neu starten – mehr dazu in der README unter „Mainboard sensors“."
+
+#: package/contents/ui/Hardware.js:291
 msgid "Graphics card – details"
 msgstr "Grafikkarte – Details"
 
-#: package/contents/ui/Hardware.js:288
+#: package/contents/ui/Hardware.js:291
 msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "Lüfter & Lüfterkurve, Takte, Taktbremse, Video-Kodierung …"
 
-#: package/contents/ui/Hardware.js:289
+#: package/contents/ui/Hardware.js:292
 msgid "Temperature and usage"
 msgstr "Temperatur und Auslastung"
 
-#: package/contents/ui/Hardware.js:290
+#: package/contents/ui/Hardware.js:293
 msgid "Used and total, swap space"
 msgstr "Belegt und gesamt, Auslagerungsspeicher"
 
-#: package/contents/ui/Hardware.js:291
+#: package/contents/ui/Hardware.js:294
 msgid "SSDs & drives"
 msgstr "SSDs & Datenträger"
 
-#: package/contents/ui/Hardware.js:291
+#: package/contents/ui/Hardware.js:294
 msgid "NVMe temperatures, disk space"
 msgstr "NVMe-Temperaturen, Speicherplatz"
 
-#: package/contents/ui/Hardware.js:292
+#: package/contents/ui/Hardware.js:295
 msgid "Mainboard & fans"
 msgstr "Mainboard & Lüfter"
 
-#: package/contents/ui/Hardware.js:292
+#: package/contents/ui/Hardware.js:295
 msgid "Case temperature, fan speeds, mainboard battery"
 msgstr "Gehäusetemperatur, Lüfterdrehzahlen, Mainboard-Batterie"
 
-#: package/contents/ui/Hardware.js:294
+#: package/contents/ui/Hardware.js:297
 msgid "PCIe data rate"
 msgstr "PCIe-Datenrate"
 
-#: package/contents/ui/Hardware.js:294
+#: package/contents/ui/Hardware.js:297
 msgid "Data received and sent over the link of the graphics card"
 msgstr "Empfangene und gesendete Daten über die Verbindung der Grafikkarte"
 
-#: package/contents/ui/Hardware.js:295
+#: package/contents/ui/Hardware.js:298
 msgid "Download and upload"
 msgstr "Download und Upload"
 
-#: package/contents/ui/Hardware.js:296
+#: package/contents/ui/Hardware.js:299
 msgid "Temporary files & cache"
 msgstr "Temporäre Dateien & Cache"
 
-#: package/contents/ui/Hardware.js:296
+#: package/contents/ui/Hardware.js:299
 msgid "How full /tmp is, size of ~/.cache"
 msgstr "Wie voll /tmp ist, Größe von ~/.cache"
 
-#: package/contents/ui/Hardware.js:298
+#: package/contents/ui/Hardware.js:301
+msgid "Charge of controllers, mice, keyboards, headsets"
+msgstr "Akkustand von Controllern, Mäusen, Tastaturen, Headsets"
+
+#: package/contents/ui/Hardware.js:303
 msgid "GPU comparison"
 msgstr "GPU-Vergleich"
 
-#: package/contents/ui/Hardware.js:298
+#: package/contents/ui/Hardware.js:303
 msgid "Temperature, load, power and VRAM of all cards in shared tiles"
-msgstr ""
-"Temperatur, Last, Leistung und VRAM aller Karten in gemeinsamen Kacheln"
+msgstr "Temperatur, Last, Leistung und VRAM aller Karten in gemeinsamen Kacheln"
 
-#: package/contents/ui/Hardware.js:346
+#: package/contents/ui/Hardware.js:350
 msgid "Mainboard battery"
 msgstr "Mainboard-Batterie"
 
-#: package/contents/ui/Hardware.js:364 package/contents/ui/HwInfo.js:527
+#: package/contents/ui/Hardware.js:368 package/contents/ui/HwInfo.js:527
 msgid "Mainboard"
 msgstr "Mainboard"
 
-#: package/contents/ui/Hardware.js:366 package/contents/ui/HwInfo.js:543
+#: package/contents/ui/Hardware.js:370 package/contents/ui/HwInfo.js:543
 msgid "SSD"
 msgstr "SSD"
 
-#: package/contents/ui/Hardware.js:367
+#: package/contents/ui/Hardware.js:371
 msgid "Chipset / ACPI"
 msgstr "Chipsatz / ACPI"
 
-#: package/contents/ui/Hardware.js:368
+#: package/contents/ui/Hardware.js:372
 msgid "Memory module"
 msgstr "Speichermodul"
 
-#: package/contents/ui/Hardware.js:369
+#: package/contents/ui/Hardware.js:373
 msgid "Hard disk"
 msgstr "Festplatte"
 
-#: package/contents/ui/Hardware.js:370 package/contents/ui/HwInfo.js:301
+#: package/contents/ui/Hardware.js:374 package/contents/ui/HwInfo.js:301
 msgid "Wi-Fi"
 msgstr "WLAN"
 
-#: package/contents/ui/Hardware.js:371
+#: package/contents/ui/Hardware.js:375
 msgid "Power supply"
 msgstr "Netzteil"
 
-#: package/contents/ui/Hardware.js:408
+#: package/contents/ui/Hardware.js:412
 msgid "Voltage %1"
 msgstr "Spannung %1"
 
-#: package/contents/ui/Hardware.js:429 package/contents/ui/NvidiaKeys.js:72
-#: package/contents/ui/Reader.qml:80
+#: package/contents/ui/Hardware.js:433 package/contents/ui/NvidiaKeys.js:72
+#: package/contents/ui/Reader.qml:83
 msgid "RPM"
 msgstr "U/min"
 
-#: package/contents/ui/Hardware.js:436
+#: package/contents/ui/Hardware.js:440
 msgid "Voltages"
 msgstr "Spannungen"
 
-#: package/contents/ui/Hardware.js:437
+#: package/contents/ui/Hardware.js:441
 msgid "Temperatures"
 msgstr "Temperaturen"
 
-#: package/contents/ui/Hardware.js:438
+#: package/contents/ui/Hardware.js:442
 msgid "Fans"
 msgstr "Lüfter"
 
-#: package/contents/ui/Hardware.js:497
+#: package/contents/ui/Hardware.js:501
 msgid "GPU hotspot"
 msgstr "GPU-Hotspot"
 
-#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:536
-#: package/contents/ui/Hardware.js:553
+#: package/contents/ui/Hardware.js:523 package/contents/ui/Hardware.js:540
+#: package/contents/ui/Hardware.js:557
 msgid "GPU fan"
 msgstr "GPU-Lüfter"
 
-#: package/contents/ui/Hardware.js:523
+#: package/contents/ui/Hardware.js:527
 msgid "GPU fan speed"
 msgstr "GPU-Lüfterdrehzahl"
 
-#: package/contents/ui/Hardware.js:526
+#: package/contents/ui/Hardware.js:530
 msgid "GPU fan %1"
 msgstr "GPU-Lüfter %1"
 
-#: package/contents/ui/Hardware.js:529 package/contents/ui/Hardware.js:539
-#: package/contents/ui/Hardware.js:542 package/contents/ui/Hardware.js:554
-#: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:83
+#: package/contents/ui/Hardware.js:533 package/contents/ui/Hardware.js:543
+#: package/contents/ui/Hardware.js:546 package/contents/ui/Hardware.js:558
+#: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:141
+#: package/contents/ui/SourceEditor.qml:85
 msgid "GPU clock"
 msgstr "GPU-Takt"
 
-#: package/contents/ui/Hardware.js:530 package/contents/ui/Hardware.js:540
+#: package/contents/ui/Hardware.js:534 package/contents/ui/Hardware.js:544
 #: package/contents/ui/NvidiaKeys.js:36
 msgid "Memory clock"
 msgstr "Speichertakt"
 
-#: package/contents/ui/Hardware.js:531
+#: package/contents/ui/Hardware.js:535
 msgid "Video encoding"
 msgstr "Video-Kodierung"
 
-#: package/contents/ui/Hardware.js:532
+#: package/contents/ui/Hardware.js:536
 msgid "Video decoding"
 msgstr "Video-Dekodierung"
 
-#: package/contents/ui/Hardware.js:534
+#: package/contents/ui/Hardware.js:538
 msgid "Performance level"
 msgstr "Leistungsstufe"
 
-#: package/contents/ui/Hardware.js:543 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:84
+#: package/contents/ui/Hardware.js:547 package/contents/ui/Reader.qml:141
+#: package/contents/ui/SourceEditor.qml:86
 msgid "3D load"
 msgstr "3D-Last"
 
-#: package/contents/ui/Hardware.js:544 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:84
+#: package/contents/ui/Hardware.js:548 package/contents/ui/Reader.qml:141
+#: package/contents/ui/SourceEditor.qml:86
 msgid "Video load"
 msgstr "Video-Last"
 
-#: package/contents/ui/Hardware.js:545 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:85
+#: package/contents/ui/Hardware.js:549 package/contents/ui/Reader.qml:141
+#: package/contents/ui/SourceEditor.qml:87
 msgid "Graphics memory"
 msgstr "Grafikspeicher"
 
-#: package/contents/ui/Hardware.js:560
+#: package/contents/ui/Hardware.js:564
 msgid "PCIe received"
 msgstr "PCIe empfangen"
 
-#: package/contents/ui/Hardware.js:561
+#: package/contents/ui/Hardware.js:565
 msgid "PCIe sent"
 msgstr "PCIe gesendet"
 
-#: package/contents/ui/Hardware.js:563
+#: package/contents/ui/Hardware.js:567
 msgid "Graphics card · PCIe"
 msgstr "Grafikkarte · PCIe"
 
-#: package/contents/ui/Hardware.js:581
+#: package/contents/ui/Hardware.js:585
 msgid "Disk used"
 msgstr "Datenträger belegt"
 
-#: package/contents/ui/Hardware.js:592
+#: package/contents/ui/Hardware.js:599
 msgid "Case temperature"
 msgstr "Gehäuse-Temperatur"
 
-#: package/contents/ui/Hardware.js:600 package/contents/ui/HwInfo.js:333
+#: package/contents/ui/Hardware.js:607 package/contents/ui/HwInfo.js:333
 msgid "Upload"
 msgstr "Upload"
 
@@ -2738,7 +2280,7 @@ msgid "can be raised to %1"
 msgstr "erhöhbar auf %1"
 
 #: package/contents/ui/HwInfo.js:101 package/contents/ui/NvidiaKeys.js:34
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:371
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:416
 msgid "Power limit"
 msgstr "Power-Limit"
 
@@ -2750,7 +2292,7 @@ msgstr "Karte kann %1"
 msgid "slot can do %1"
 msgstr "Steckplatz kann %1"
 
-#: package/contents/ui/HwInfo.js:109 package/contents/ui/Reader.qml:112
+#: package/contents/ui/HwInfo.js:109 package/contents/ui/Reader.qml:116
 msgid "PCIe link"
 msgstr "PCIe-Verbindung"
 
@@ -2775,7 +2317,7 @@ msgid "PCIe errors since the start"
 msgstr "PCIe-Fehler seit dem Start"
 
 #: package/contents/ui/HwInfo.js:119 package/contents/ui/NvidiaKeys.js:114
-#: package/contents/ui/Reader.qml:375
+#: package/contents/ui/Reader.qml:420
 msgid "None"
 msgstr "Keine"
 
@@ -2784,14 +2326,8 @@ msgid "PCIe hint"
 msgstr "PCIe-Hinweis"
 
 #: package/contents/ui/HwInfo.js:122
-msgid ""
-"A few are harmless. If the numbers keep growing, check that the card sits "
-"firmly in the slot and any riser cable – or set the PCIe generation of the "
-"slot one step lower in the mainboard BIOS."
-msgstr ""
-"Einige wenige sind harmlos. Steigen die Zahlen weiter, prüfe, ob die Karte "
-"fest im Steckplatz sitzt, und ein eventuelles Riser-Kabel – oder stelle die "
-"PCIe-Generation des Steckplatzes im Mainboard-BIOS eine Stufe niedriger."
+msgid "A few are harmless. If the numbers keep growing, check that the card sits firmly in the slot and any riser cable – or set the PCIe generation of the slot one step lower in the mainboard BIOS."
+msgstr "Einige wenige sind harmlos. Steigen die Zahlen weiter, prüfe, ob die Karte fest im Steckplatz sitzt, und ein eventuelles Riser-Kabel – oder stelle die PCIe-Generation des Steckplatzes im Mainboard-BIOS eine Stufe niedriger."
 
 #: package/contents/ui/HwInfo.js:129
 msgid "Resizable BAR"
@@ -2838,10 +2374,8 @@ msgid "Not measured yet"
 msgstr "Noch nicht gemessen"
 
 #: package/contents/ui/HwInfo.js:163
-msgid ""
-"Not possible: the CUDA library of the NVIDIA driver (libcuda) is missing"
-msgstr ""
-"Nicht möglich: Die CUDA-Bibliothek des NVIDIA-Treibers (libcuda) fehlt"
+msgid "Not possible: the CUDA library of the NVIDIA driver (libcuda) is missing"
+msgstr "Nicht möglich: Die CUDA-Bibliothek des NVIDIA-Treibers (libcuda) fehlt"
 
 #: package/contents/ui/HwInfo.js:164 package/contents/ui/HwInfo.js:220
 msgid "Not possible: not enough free memory"
@@ -2939,12 +2473,8 @@ msgid "Memory errors"
 msgstr "Speicherfehler"
 
 #: package/contents/ui/HwInfo.js:244
-msgid ""
-"This test only measures the speed. Errors are found only by a test that has "
-"the memory for itself, e.g. memtest86+ from the boot menu."
-msgstr ""
-"Dieser Test misst nur die Geschwindigkeit. Fehler findet nur ein Test, der "
-"den Speicher für sich allein hat, z. B. memtest86+ aus dem Bootmenü."
+msgid "This test only measures the speed. Errors are found only by a test that has the memory for itself, e.g. memtest86+ from the boot menu."
+msgstr "Dieser Test misst nur die Geschwindigkeit. Fehler findet nur ein Test, der den Speicher für sich allein hat, z. B. memtest86+ aus dem Bootmenü."
 
 #: package/contents/ui/HwInfo.js:263
 msgid "One core"
@@ -3060,61 +2590,32 @@ msgid "Latency to the internet"
 msgstr "Latenz zum Internet"
 
 #: package/contents/ui/HwInfo.js:340
-msgid ""
-"The card itself does not offer a larger window – a newer graphics BIOS from "
-"the card maker may add Resizable BAR."
-msgstr ""
-"Die Karte selbst bietet kein größeres Fenster an – ein neueres Grafik-BIOS "
-"vom Kartenhersteller kann Resizable BAR nachrüsten."
+msgid "The card itself does not offer a larger window – a newer graphics BIOS from the card maker may add Resizable BAR."
+msgstr "Die Karte selbst bietet kein größeres Fenster an – ein neueres Grafik-BIOS vom Kartenhersteller kann Resizable BAR nachrüsten."
 
 #: package/contents/ui/HwInfo.js:341
 msgid "The card can use up to %1."
 msgstr "Die Karte kann bis zu %1 nutzen."
 
 #: package/contents/ui/HwInfo.js:344
-msgid ""
-"Many mainboards have these options twice: a switch in the simple view and "
-"the single options in a submenu (often Advanced → PCI Subsystem Settings). "
-"Both must allow it – “Auto” counts as on."
-msgstr ""
-"Viele Mainboards haben diese Optionen doppelt: einen Schalter in der "
-"einfachen Ansicht und die einzelnen Optionen in einem Untermenü (oft "
-"Advanced → PCI Subsystem Settings). Beide müssen es erlauben – „Auto“ zählt "
-"als an."
+msgid "Many mainboards have these options twice: a switch in the simple view and the single options in a submenu (often Advanced → PCI Subsystem Settings). Both must allow it – “Auto” counts as on."
+msgstr "Viele Mainboards haben diese Optionen doppelt: einen Schalter in der einfachen Ansicht und die einzelnen Optionen in einem Untermenü (oft Advanced → PCI Subsystem Settings). Beide müssen es erlauben – „Auto“ zählt als an."
 
 #: package/contents/ui/HwInfo.js:346
-msgid ""
-"The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: "
-"switch off CSM in the mainboard BIOS and start the system in UEFI mode."
-msgstr ""
-"Das System startet im alten BIOS-Modus (CSM). Resizable BAR braucht UEFI: "
-"CSM im Mainboard-BIOS ausschalten und das System im UEFI-Modus starten."
+msgid "The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: switch off CSM in the mainboard BIOS and start the system in UEFI mode."
+msgstr "Das System startet im alten BIOS-Modus (CSM). Resizable BAR braucht UEFI: CSM im Mainboard-BIOS ausschalten und das System im UEFI-Modus starten."
 
 #: package/contents/ui/HwInfo.js:348
-msgid ""
-"“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together "
-"with “Re-Size BAR Support”, and switch off CSM."
-msgstr ""
-"„Above 4G Decoding“ ist aus. Im Mainboard-BIOS einschalten, zusammen mit "
-"„Re-Size BAR Support“, und CSM ausschalten."
+msgid "“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together with “Re-Size BAR Support”, and switch off CSM."
+msgstr "„Above 4G Decoding“ ist aus. Im Mainboard-BIOS einschalten, zusammen mit „Re-Size BAR Support“, und CSM ausschalten."
 
 #: package/contents/ui/HwInfo.js:350
-msgid ""
-"To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM "
-"off in the mainboard BIOS."
-msgstr ""
-"Zum Einschalten: Im Mainboard-BIOS „Above 4G Decoding“ und „Re-Size BAR "
-"Support“ an und CSM aus."
+msgid "To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM off in the mainboard BIOS."
+msgstr "Zum Einschalten: Im Mainboard-BIOS „Above 4G Decoding“ und „Re-Size BAR Support“ an und CSM aus."
 
 #: package/contents/ui/HwInfo.js:351
-msgid ""
-"“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is "
-"probably still enabled – Resizable BAR only works with CSM switched off (in "
-"the mainboard BIOS, often under Boot)."
-msgstr ""
-"„Above 4G Decoding“ ist an. Ist „Re-Size BAR Support“ ebenfalls an, ist "
-"vermutlich noch CSM aktiv – Resizable BAR funktioniert nur mit "
-"ausgeschaltetem CSM (im Mainboard-BIOS, oft unter „Boot“)."
+msgid "“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is probably still enabled – Resizable BAR only works with CSM switched off (in the mainboard BIOS, often under Boot)."
+msgstr "„Above 4G Decoding“ ist an. Ist „Re-Size BAR Support“ ebenfalls an, ist vermutlich noch CSM aktiv – Resizable BAR funktioniert nur mit ausgeschaltetem CSM (im Mainboard-BIOS, oft unter „Boot“)."
 
 #: package/contents/ui/HwInfo.js:431
 msgid "%1 × %2 at %3 Hz"
@@ -3328,25 +2829,25 @@ msgstr "Linux-Kernel"
 msgid "Plasma"
 msgstr "Plasma"
 
-#: package/contents/ui/main.qml:81
+#: package/contents/ui/main.qml:82
 msgid "Graphics card"
 msgstr "Grafikkarte"
 
-#: package/contents/ui/main.qml:82
+#: package/contents/ui/main.qml:83
 msgid "Graphics card %1 (not found)"
 msgstr "Grafikkarte %1 (nicht gefunden)"
 
-#: package/contents/ui/main.qml:83
+#: package/contents/ui/main.qml:84
 msgid "Graphics card %1"
 msgstr "Grafikkarte %1"
 
-#: package/contents/ui/main.qml:521
+#: package/contents/ui/main.qml:589
 msgid "Undo last move (%1 step)"
 msgid_plural "Undo last move (%1 steps)"
 msgstr[0] "Letzte Verschiebung rückgängig (%1 Schritt)"
 msgstr[1] "Letzte Verschiebung rückgängig (%1 Schritte)"
 
-#: package/contents/ui/main.qml:521
+#: package/contents/ui/main.qml:589
 msgid "Undo last move"
 msgstr "Letzte Verschiebung rückgängig"
 
@@ -3414,19 +2915,19 @@ msgstr "PCIe gesendet (zum Prozessor)"
 msgid "MB/s"
 msgstr "MB/s"
 
-#: package/contents/ui/NvidiaKeys.js:72 package/contents/ui/Reader.qml:165
+#: package/contents/ui/NvidiaKeys.js:72 package/contents/ui/Reader.qml:171
 msgid "GB/s"
 msgstr "GB/s"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:374
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:419
 msgid "Hardware slowdown"
 msgstr "Hardware-Notbremse"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:373
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:418
 msgid "Temperature target"
 msgstr "Temperaturziel"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:372
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:417
 msgid "Overheating!"
 msgstr "Überhitzung!"
 
@@ -3450,10 +2951,6 @@ msgstr "Display-Takt"
 msgid "Maximum"
 msgstr "Maximum"
 
-#: package/contents/ui/NvidiaKeys.js:89
-msgid "High"
-msgstr "Hoch"
-
 #: package/contents/ui/NvidiaKeys.js:90
 msgid "Medium"
 msgstr "Mittel"
@@ -3466,156 +2963,162 @@ msgstr "Sparmodus"
 msgid "Idle"
 msgstr "Leerlauf"
 
-#: package/contents/ui/Reader.qml:50
+#: package/contents/ui/Reader.qml:53
 msgid "In use by: %1"
 msgstr "Genutzt von: %1"
 
-#: package/contents/ui/Reader.qml:51
+#: package/contents/ui/Reader.qml:54
 msgid "Opened, but idle: %1"
 msgstr "Geöffnet, aber untätig: %1"
 
-#: package/contents/ui/Reader.qml:74
+#: package/contents/ui/Reader.qml:77
 #, no-javascript-format
 msgid "The fan is not turning, although the card wants %1 %."
 msgstr "Der Lüfter dreht nicht, obwohl die Karte %1 % möchte."
 
-#: package/contents/ui/Reader.qml:76
+#: package/contents/ui/Reader.qml:79
 #, no-javascript-format
 msgid "Fan %1 is not turning, although the card wants %2 %."
 msgstr "Lüfter %1 dreht nicht, obwohl die Karte %2 % möchte."
 
-#: package/contents/ui/Reader.qml:77
+#: package/contents/ui/Reader.qml:80
 msgid "Fans %1 are not turning, although the card wants them to."
 msgstr "Die Lüfter %1 drehen nicht, obwohl die Karte es möchte."
 
-#: package/contents/ui/Reader.qml:82
+#: package/contents/ui/Reader.qml:85
 msgid "Fan %1 runs much slower than fan %2 (%3 instead of %4)."
 msgstr "Lüfter %1 dreht deutlich langsamer als Lüfter %2 (%3 statt %4)."
 
-#: package/contents/ui/Reader.qml:96
+#: package/contents/ui/Reader.qml:99
 msgid "Fan %1: %2"
 msgstr "Lüfter %1: %2"
 
-#: package/contents/ui/Reader.qml:111
+#: package/contents/ui/Reader.qml:115
 msgid "PCIe device %1 on slot port %2"
 msgstr "PCIe-Gerät %1 am Slot-Anschluss %2"
 
-#: package/contents/ui/Reader.qml:113
-msgid ""
-"Throttling of the graphics built into the processor (from the kernel driver)"
+#: package/contents/ui/Reader.qml:117
+msgid "Throttling of the graphics built into the processor (from the kernel driver)"
 msgstr "Taktbremse der im Prozessor eingebauten Grafik (vom Kerneltreiber)"
 
-#: package/contents/ui/Reader.qml:114
-msgid ""
-"Current clock of the graphics built into the processor (from the kernel "
-"driver)"
+#: package/contents/ui/Reader.qml:118
+msgid "Current clock of the graphics built into the processor (from the kernel driver)"
 msgstr "Aktueller Takt der Grafik im Prozessor (vom Kernel-Treiber)"
 
-#: package/contents/ui/Reader.qml:115
+#: package/contents/ui/Reader.qml:119
 msgid "Main memory used by programs on the graphics built into the processor"
 msgstr "Arbeitsspeicher, den Programme auf der Grafik im Prozessor belegen"
 
-#: package/contents/ui/Reader.qml:116
+#: package/contents/ui/Reader.qml:120
 msgid "3D and compute unit of the graphics built into the processor"
 msgstr "3D- und Recheneinheit der Grafik im Prozessor"
 
-#: package/contents/ui/Reader.qml:117
-msgid ""
-"Video unit (encoding/decoding) of the graphics built into the processor"
+#: package/contents/ui/Reader.qml:121
+msgid "Video unit (encoding/decoding) of the graphics built into the processor"
 msgstr "Videoeinheit (Kodieren/Dekodieren) der Grafik im Prozessor"
 
-#: package/contents/ui/Reader.qml:118
+#: package/contents/ui/Reader.qml:122
 msgid "Unit “%1” of the graphics built into the processor"
 msgstr "Einheit „%1“ der Grafik im Prozessor"
 
-#: package/contents/ui/Reader.qml:119
+#: package/contents/ui/Reader.qml:123
 msgid "Load of the graphics built into the processor (from the kernel driver)"
 msgstr "Auslastung der Grafik im Prozessor (vom Kernel-Treiber)"
 
-#: package/contents/ui/Reader.qml:126
+#: package/contents/ui/Reader.qml:124 package/contents/ui/Reader.qml:141
+msgid "Battery charge"
+msgstr "Akkustand"
+
+#: package/contents/ui/Reader.qml:131
 msgid "Memory temperature (VRAM), measured by the gddr6 service"
 msgstr "Speichertemperatur (VRAM), gemessen vom gddr6-Dienst"
 
-#: package/contents/ui/Reader.qml:127
+#: package/contents/ui/Reader.qml:132
 msgid "Graphics card PCI %1"
 msgstr "Grafikkarte PCI %1"
 
-#: package/contents/ui/Reader.qml:129
+#: package/contents/ui/Reader.qml:134
 msgid "Power draw of the graphics built into the processor"
 msgstr "Stromverbrauch der Grafik im Prozessor"
 
-#: package/contents/ui/Reader.qml:130
+#: package/contents/ui/Reader.qml:135
 msgid "Power draw of the processor cores"
 msgstr "Stromverbrauch der Prozessorkerne"
 
-#: package/contents/ui/Reader.qml:131
+#: package/contents/ui/Reader.qml:136
 msgid "Power draw of the memory"
 msgstr "Stromverbrauch des Arbeitsspeichers"
 
-#: package/contents/ui/Reader.qml:132
+#: package/contents/ui/Reader.qml:137
 msgid "Power draw of the whole processor"
 msgstr "Stromverbrauch des ganzen Prozessors"
 
-#: package/contents/ui/Reader.qml:133
-msgid ""
-"measured by the processor, published by the Hardware Tiles power service"
-msgstr ""
-"gemessen vom Prozessor, bereitgestellt vom Hardware-Tiles-Verbrauchsdienst"
+#: package/contents/ui/Reader.qml:138
+msgid "measured by the processor, published by the Hardware Tiles power service"
+msgstr "gemessen vom Prozessor, bereitgestellt vom Hardware-Tiles-Verbrauchsdienst"
 
-#: package/contents/ui/Reader.qml:134
+#: package/contents/ui/Reader.qml:139
 msgid "Shell command: %1"
 msgstr "Shell-Befehl: %1"
 
-#: package/contents/ui/Reader.qml:136
+#: package/contents/ui/Reader.qml:141
 msgid "PCIe"
 msgstr "PCIe"
 
-#: package/contents/ui/Reader.qml:257
+#: package/contents/ui/Reader.qml:209
+msgid "UPower does not answer"
+msgstr "UPower antwortet nicht"
+
+#: package/contents/ui/Reader.qml:210 package/contents/ui/SourceEditor.qml:107
+msgid "Not connected"
+msgstr "Nicht verbunden"
+
+#: package/contents/ui/Reader.qml:210
+msgid "Charging"
+msgstr "Wird geladen"
+
+#: package/contents/ui/Reader.qml:302
 msgid "Gen %1 ×%2"
 msgstr "Gen %1 ×%2"
 
-#: package/contents/ui/Reader.qml:273 package/contents/ui/SetupWizard.qml:39
+#: package/contents/ui/Reader.qml:318 package/contents/ui/SetupWizard.qml:39
 msgid "Built into CPU"
 msgstr "Im Prozessor"
 
-#: package/contents/ui/Reader.qml:274 package/contents/ui/SetupWizard.qml:40
+#: package/contents/ui/Reader.qml:319 package/contents/ui/SetupWizard.qml:40
 msgctxt "graphics without PCIe link, built into the mainboard"
 msgid "Built in"
 msgstr "Intern"
 
-#: package/contents/ui/Reader.qml:274
+#: package/contents/ui/Reader.qml:319
 msgid "No link"
 msgstr "Keine Verbindung"
 
-#: package/contents/ui/Reader.qml:275
+#: package/contents/ui/Reader.qml:320
 msgid "Gen %1 · max %2 ×%3"
 msgstr "Gen %1 · max %2 ×%3"
 
-#: package/contents/ui/Reader.qml:278
+#: package/contents/ui/Reader.qml:323
 msgid "Graphics built into the processor – uses the main memory, no PCIe slot"
 msgstr "Grafik im Prozessor – nutzt den Arbeitsspeicher, kein PCIe-Steckplatz"
 
-#: package/contents/ui/Reader.qml:279
-msgid ""
-"Graphics built into the mainboard – uses the main memory, not connected via "
-"PCIe"
-msgstr ""
-"Grafik auf dem Mainboard – nutzt den Arbeitsspeicher, nicht über PCIe "
-"angebunden"
+#: package/contents/ui/Reader.qml:324
+msgid "Graphics built into the mainboard – uses the main memory, not connected via PCIe"
+msgstr "Grafik auf dem Mainboard – nutzt den Arbeitsspeicher, nicht über PCIe angebunden"
 
-#: package/contents/ui/Reader.qml:283
+#: package/contents/ui/Reader.qml:328
 msgid "Only ×%1 of ×%2 possible lanes – check contact/slot"
 msgstr "Nur ×%1 von ×%2 möglichen Leitungen – Kontakt/Slot prüfen"
 
-#: package/contents/ui/Reader.qml:285
+#: package/contents/ui/Reader.qml:330
 msgid "Max. %1 · currently power saving"
 msgstr "Max. %1 · gerade Energiesparmodus"
 
-#: package/contents/ui/Reader.qml:287
+#: package/contents/ui/Reader.qml:332
 msgid "Maximum for this slot"
 msgstr "Maximum für diesen Slot"
 
-#: package/contents/ui/Reader.qml:288
+#: package/contents/ui/Reader.qml:333
 msgid "Card %1 · slot %2"
 msgstr "Karte %1 · Slot %2"
 
@@ -3628,34 +3131,20 @@ msgid "Restore default"
 msgstr "Standardwert wiederherstellen"
 
 #: package/contents/ui/ScreenTest.qml:66
-msgid ""
-"Bright areas, fine patterns and motion – if you are sensitive to light, end "
-"the test with Esc at any time."
-msgstr ""
-"Helle Flächen, feine Muster und Bewegung – wer lichtempfindlich ist, kann "
-"den Test jederzeit mit Esc beenden."
+msgid "Bright areas, fine patterns and motion – if you are sensitive to light, end the test with Esc at any time."
+msgstr "Helle Flächen, feine Muster und Bewegung – wer lichtempfindlich ist, kann den Test jederzeit mit Esc beenden."
 
 #: package/contents/ui/ScreenTest.qml:67
-msgid ""
-"The test shows bright full-screen colours, fine striped patterns and a "
-"moving bar. In people with photosensitive epilepsy, high-contrast stripes in"
-" particular can trigger seizures. Esc ends the test at any time."
-msgstr ""
-"Der Test zeigt helle Vollbildfarben, feine Streifenmuster und einen bewegten"
-" Balken. Bei Menschen mit lichtempfindlicher Epilepsie können vor allem "
-"kontrastreiche Streifen Anfälle auslösen. Esc beendet den Test jederzeit."
+msgid "The test shows bright full-screen colours, fine striped patterns and a moving bar. In people with photosensitive epilepsy, high-contrast stripes in particular can trigger seizures. Esc ends the test at any time."
+msgstr "Der Test zeigt helle Vollbildfarben, feine Streifenmuster und einen bewegten Balken. Bei Menschen mit lichtempfindlicher Epilepsie können vor allem kontrastreiche Streifen Anfälle auslösen. Esc beendet den Test jederzeit."
 
 #: package/contents/ui/ScreenTest.qml:70
 msgid "Black"
 msgstr "Schwarz"
 
 #: package/contents/ui/ScreenTest.qml:71
-msgid ""
-"Pixels that stay lit show here, and light seeping in at the edges (backlight"
-" bleeding). Best in a dark room."
-msgstr ""
-"Hier zeigen sich Pixel, die dauerhaft leuchten, und Licht, das an den "
-"Rändern durchscheint (Backlight Bleeding). Am besten in einem dunklen Raum."
+msgid "Pixels that stay lit show here, and light seeping in at the edges (backlight bleeding). Best in a dark room."
+msgstr "Hier zeigen sich Pixel, die dauerhaft leuchten, und Licht, das an den Rändern durchscheint (Backlight Bleeding). Am besten in einem dunklen Raum."
 
 #: package/contents/ui/ScreenTest.qml:72
 msgid "White"
@@ -3663,8 +3152,7 @@ msgstr "Weiß"
 
 #: package/contents/ui/ScreenTest.qml:73
 msgid "Pixels that stay dark show here, and uneven brightness."
-msgstr ""
-"Hier zeigen sich Pixel, die dunkel bleiben, und ungleichmäßige Helligkeit."
+msgstr "Hier zeigen sich Pixel, die dunkel bleiben, und ungleichmäßige Helligkeit."
 
 #: package/contents/ui/ScreenTest.qml:74
 msgid "Red"
@@ -3696,156 +3184,96 @@ msgid "Gradients"
 msgstr "Verläufe"
 
 #: package/contents/ui/ScreenTest.qml:83
-msgid ""
-"The transitions should be smooth. Visible steps (banding) are normal with 6 "
-"bits per colour, rare with 8 or 10."
-msgstr ""
-"Die Übergänge sollten gleichmäßig sein. Sichtbare Stufen (Banding) sind bei "
-"6 Bit pro Farbe normal, bei 8 oder 10 selten."
+msgid "The transitions should be smooth. Visible steps (banding) are normal with 6 bits per colour, rare with 8 or 10."
+msgstr "Die Übergänge sollten gleichmäßig sein. Sichtbare Stufen (Banding) sind bei 6 Bit pro Farbe normal, bei 8 oder 10 selten."
 
 #: package/contents/ui/ScreenTest.qml:84
 msgid "Black level"
 msgstr "Schwarzwert"
 
 #: package/contents/ui/ScreenTest.qml:85
-msgid ""
-"As many fields as possible should stand out from the black. If the first "
-"ones vanish, brightness or black level is set too low."
-msgstr ""
-"Möglichst viele Felder sollten sich vom Schwarz abheben. Verschwinden die "
-"ersten, sind Helligkeit oder Schwarzwert zu niedrig eingestellt."
+msgid "As many fields as possible should stand out from the black. If the first ones vanish, brightness or black level is set too low."
+msgstr "Möglichst viele Felder sollten sich vom Schwarz abheben. Verschwinden die ersten, sind Helligkeit oder Schwarzwert zu niedrig eingestellt."
 
 #: package/contents/ui/ScreenTest.qml:86
 msgid "White level"
 msgstr "Weißwert"
 
 #: package/contents/ui/ScreenTest.qml:87
-msgid ""
-"As many fields as possible should stand out from the white. If the first "
-"ones vanish, contrast is set too high."
-msgstr ""
-"Möglichst viele Felder sollten sich vom Weiß abheben. Verschwinden die "
-"ersten, ist der Kontrast zu hoch eingestellt."
+msgid "As many fields as possible should stand out from the white. If the first ones vanish, contrast is set too high."
+msgstr "Möglichst viele Felder sollten sich vom Weiß abheben. Verschwinden die ersten, ist der Kontrast zu hoch eingestellt."
 
 #: package/contents/ui/ScreenTest.qml:88
 msgid "Test card"
 msgstr "Testbild"
 
 #: package/contents/ui/ScreenTest.qml:89
-msgid ""
-"The circle should be round and the squares equal, the frame at the edge "
-"fully visible. Colour bars and grey steps show colour and gradation."
-msgstr ""
-"Der Kreis sollte rund sein, die Quadrate gleich groß und der Rahmen am Rand "
-"vollständig sichtbar. Farbbalken und Graustufen zeigen Farbe und Abstufung."
+msgid "The circle should be round and the squares equal, the frame at the edge fully visible. Colour bars and grey steps show colour and gradation."
+msgstr "Der Kreis sollte rund sein, die Quadrate gleich groß und der Rahmen am Rand vollständig sichtbar. Farbbalken und Graustufen zeigen Farbe und Abstufung."
 
 #: package/contents/ui/ScreenTest.qml:90
-msgid ""
-"The circle should be round and the squares equal, the frame at the edge "
-"fully visible. Colour bars, grey steps and fine lines show colour, gradation"
-" and sharpness."
-msgstr ""
-"Der Kreis sollte rund sein, die Quadrate gleich groß und der Rahmen am Rand "
-"vollständig sichtbar. Farbbalken, Graustufen und feine Linien zeigen Farbe, "
-"Abstufung und Schärfe."
+msgid "The circle should be round and the squares equal, the frame at the edge fully visible. Colour bars, grey steps and fine lines show colour, gradation and sharpness."
+msgstr "Der Kreis sollte rund sein, die Quadrate gleich groß und der Rahmen am Rand vollständig sichtbar. Farbbalken, Graustufen und feine Linien zeigen Farbe, Abstufung und Schärfe."
 
 #: package/contents/ui/ScreenTest.qml:91
 msgid "Text"
 msgstr "Text"
 
 #: package/contents/ui/ScreenTest.qml:92
-msgid ""
-"Small text should be sharp and even across the whole screen, in the corners "
-"too. Coloured fringes come from font smoothing, blur from scaling."
-msgstr ""
-"Kleine Schrift sollte auf dem ganzen Bildschirm scharf und gleichmäßig sein,"
-" auch in den Ecken. Farbsäume kommen von der Schriftglättung, Unschärfe von "
-"Skalierung."
+msgid "Small text should be sharp and even across the whole screen, in the corners too. Coloured fringes come from font smoothing, blur from scaling."
+msgstr "Kleine Schrift sollte auf dem ganzen Bildschirm scharf und gleichmäßig sein, auch in den Ecken. Farbsäume kommen von der Schriftglättung, Unschärfe von Skalierung."
 
 #: package/contents/ui/ScreenTest.qml:93
 msgid "Line patterns"
 msgstr "Linienmuster"
 
 #: package/contents/ui/ScreenTest.qml:94
-msgid ""
-"Lines one and two pixels wide, a checkerboard and hatching: each field "
-"should look even and sharp, without flicker or moiré. Blurred patterns mean "
-"the picture is scaled, e.g. when the native resolution is not set."
-msgstr ""
-"Linien von ein und zwei Pixeln Breite, ein Schachbrett und eine Schraffur: "
-"Jedes Feld sollte gleichmäßig und scharf wirken, ohne Flimmern oder Moiré. "
-"Verwaschene Muster bedeuten, dass das Bild skaliert wird, etwa wenn nicht "
-"die native Auflösung eingestellt ist."
+msgid "Lines one and two pixels wide, a checkerboard and hatching: each field should look even and sharp, without flicker or moiré. Blurred patterns mean the picture is scaled, e.g. when the native resolution is not set."
+msgstr "Linien von ein und zwei Pixeln Breite, ein Schachbrett und eine Schraffur: Jedes Feld sollte gleichmäßig und scharf wirken, ohne Flimmern oder Moiré. Verwaschene Muster bedeuten, dass das Bild skaliert wird, etwa wenn nicht die native Auflösung eingestellt ist."
 
 #: package/contents/ui/ScreenTest.qml:95
 msgid "Motion"
 msgstr "Bewegung"
 
 #: package/contents/ui/ScreenTest.qml:96
-msgid ""
-"The edges of the moving bar should stay sharp – a trail behind it is "
-"ghosting."
-msgstr ""
-"Die Ränder des bewegten Balkens sollten scharf bleiben – eine Schliere "
-"dahinter ist Ghosting."
+msgid "The edges of the moving bar should stay sharp – a trail behind it is ghosting."
+msgstr "Die Ränder des bewegten Balkens sollten scharf bleiben – eine Schliere dahinter ist Ghosting."
 
 #: package/contents/ui/ScreenTest.qml:97
-msgid ""
-"Fewer frames than the refresh rate usually mean that Plasma draws the window"
-" more slowly – not a fault of the monitor."
-msgstr ""
-"Weniger Bilder als die Bildwiederholrate bedeuten meist, dass Plasma das "
-"Fenster langsamer zeichnet – kein Fehler des Monitors."
+msgid "Fewer frames than the refresh rate usually mean that Plasma draws the window more slowly – not a fault of the monitor."
+msgstr "Weniger Bilder als die Bildwiederholrate bedeuten meist, dass Plasma das Fenster langsamer zeichnet – kein Fehler des Monitors."
 
 #: package/contents/ui/ScreenTest.qml:98
-msgid ""
-"R restarts the measuring, e.g. to count the missed frames over a minute."
-msgstr ""
-"R startet die Messung neu, etwa um die ausgelassenen Bilder über eine Minute"
-" zu zählen."
+msgid "R restarts the measuring, e.g. to count the missed frames over a minute."
+msgstr "R startet die Messung neu, etwa um die ausgelassenen Bilder über eine Minute zu zählen."
 
 #: package/contents/ui/ScreenTest.qml:99
 msgid "Speeds"
 msgstr "Geschwindigkeiten"
 
 #: package/contents/ui/ScreenTest.qml:100
-msgid ""
-"Four bars at different speeds: from which speed on does a trail appear "
-"behind the bar?"
-msgstr ""
-"Vier Balken in unterschiedlichem Tempo: Ab welcher Geschwindigkeit zeigt "
-"sich eine Schliere hinter dem Balken?"
+msgid "Four bars at different speeds: from which speed on does a trail appear behind the bar?"
+msgstr "Vier Balken in unterschiedlichem Tempo: Ab welcher Geschwindigkeit zeigt sich eine Schliere hinter dem Balken?"
 
 #: package/contents/ui/ScreenTest.qml:101
 msgid "Overdrive"
 msgstr "Overdrive"
 
 #: package/contents/ui/ScreenTest.qml:102
-msgid ""
-"The bar on different greys: a bright or dark fringe behind it (inverse "
-"ghosting) means the monitor's overdrive is set too strong – a lower setting "
-"in its menu helps."
-msgstr ""
-"Der Balken auf verschiedenen Grautönen: Ein heller oder dunkler Saum "
-"dahinter (Inverse Ghosting) bedeutet, dass der Overdrive des Monitors zu "
-"stark eingestellt ist – eine niedrigere Stufe in seinem Menü hilft."
+msgid "The bar on different greys: a bright or dark fringe behind it (inverse ghosting) means the monitor's overdrive is set too strong – a lower setting in its menu helps."
+msgstr "Der Balken auf verschiedenen Grautönen: Ein heller oder dunkler Saum dahinter (Inverse Ghosting) bedeutet, dass der Overdrive des Monitors zu stark eingestellt ist – eine niedrigere Stufe in seinem Menü hilft."
 
 #: package/contents/ui/ScreenTest.qml:103
 msgid "Moving text"
 msgstr "Laufschrift"
 
 #: package/contents/ui/ScreenTest.qml:104
-msgid ""
-"Moving text should stay readable. Smeared or doubled letters come from slow "
-"pixels."
-msgstr ""
-"Bewegte Schrift sollte lesbar bleiben. Verschmierte oder doppelte Buchstaben"
-" kommen von langsamen Pixeln."
+msgid "Moving text should stay readable. Smeared or doubled letters come from slow pixels."
+msgstr "Bewegte Schrift sollte lesbar bleiben. Verschmierte oder doppelte Buchstaben kommen von langsamen Pixeln."
 
 #: package/contents/ui/ScreenTest.qml:107
 msgid "The quick brown fox jumps over the lazy dog. 0123456789"
-msgstr ""
-"Franz jagt im komplett verwahrlosten Taxi quer durch Bayern. 0123456789"
+msgstr "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern. 0123456789"
 
 #: package/contents/ui/ScreenTest.qml:110
 msgid "Warning"
@@ -3877,8 +3305,7 @@ msgstr "%1 Pixel pro Sekunde"
 
 #: package/contents/ui/ScreenTest.qml:621
 msgid "Click, Space or → next · right click or ← back · Esc ends"
-msgstr ""
-"Klick, Leertaste oder → weiter · Rechtsklick oder ← zurück · Esc beendet"
+msgstr "Klick, Leertaste oder → weiter · Rechtsklick oder ← zurück · Esc beendet"
 
 #: package/contents/ui/SensorSetup.qml:44
 msgid "Installing “%1” … KDE asks for the password."
@@ -3890,68 +3317,35 @@ msgstr "Sensor-Unterstützung wird eingerichtet … das kann eine Minute dauern.
 
 #: package/contents/ui/SensorSetup.qml:49
 msgid "Done – sensor driver loaded (%1). The fans are now offered."
-msgstr ""
-"Fertig – Sensor-Treiber geladen (%1). Die Lüfter werden jetzt angeboten."
+msgstr "Fertig – Sensor-Treiber geladen (%1). Die Lüfter werden jetzt angeboten."
 
 #: package/contents/ui/SensorSetup.qml:50
-msgid ""
-"Sensor driver loaded (%1), but no fan reports a speed yet. Fans that stand "
-"still appear once they spin."
-msgstr ""
-"Sensor-Treiber geladen (%1), aber noch kein Lüfter meldet eine Drehzahl. "
-"Lüfter, die gerade stehen, erscheinen, sobald sie sich drehen."
+msgid "Sensor driver loaded (%1), but no fan reports a speed yet. Fans that stand still appear once they spin."
+msgstr "Sensor-Treiber geladen (%1), aber noch kein Lüfter meldet eine Drehzahl. Lüfter, die gerade stehen, erscheinen, sobald sie sich drehen."
 
 #: package/contents/ui/SensorSetup.qml:52
-msgid ""
-"No supported sensor chip was found. Some mainboards need an extra driver – "
-"see the instructions."
-msgstr ""
-"Es wurde kein unterstützter Sensorchip gefunden. Manche Mainboards brauchen "
-"einen zusätzlichen Treiber – siehe Anleitung."
+msgid "No supported sensor chip was found. Some mainboards need an extra driver – see the instructions."
+msgstr "Es wurde kein unterstützter Sensorchip gefunden. Manche Mainboards brauchen einen zusätzlichen Treiber – siehe Anleitung."
 
 #: package/contents/ui/SensorSetup.qml:55
-msgid ""
-"The installation did not work. Please install “%1” with your software center"
-" and try again."
-msgstr ""
-"Die Installation hat nicht geklappt. Bitte „%1“ über die Softwareverwaltung "
-"installieren und es erneut versuchen."
+msgid "The installation did not work. Please install “%1” with your software center and try again."
+msgstr "Die Installation hat nicht geklappt. Bitte „%1“ über die Softwareverwaltung installieren und es erneut versuchen."
 
 #: package/contents/ui/SensorSetup.qml:61
-msgid ""
-"The password prompt needs the program “pkexec”, which is not installed. "
-"Hardware Tiles can install the package “%1” for you – KDE asks for the "
-"password."
-msgstr ""
-"Für die Passwortabfrage wird das Programm „pkexec“ benötigt, es ist aber "
-"nicht installiert. Hardware Tiles kann das Paket „%1“ für dich installieren "
-"– KDE fragt dabei nach dem Passwort."
+msgid "The password prompt needs the program “pkexec”, which is not installed. Hardware Tiles can install the package “%1” for you – KDE asks for the password."
+msgstr "Für die Passwortabfrage wird das Programm „pkexec“ benötigt, es ist aber nicht installiert. Hardware Tiles kann das Paket „%1“ für dich installieren – KDE fragt dabei nach dem Passwort."
 
 #: package/contents/ui/SensorSetup.qml:64
-msgid ""
-"The password prompt needs the program “pkexec”, which is not installed. "
-"Install the package “%1” (in a terminal: %2) and try again."
-msgstr ""
-"Für die Passwortabfrage wird das Programm „pkexec“ benötigt, es ist aber "
-"nicht installiert. Bitte das Paket „%1“ installieren (im Terminal: %2) und "
-"es erneut versuchen."
+msgid "The password prompt needs the program “pkexec”, which is not installed. Install the package “%1” (in a terminal: %2) and try again."
+msgstr "Für die Passwortabfrage wird das Programm „pkexec“ benötigt, es ist aber nicht installiert. Bitte das Paket „%1“ installieren (im Terminal: %2) und es erneut versuchen."
 
 #: package/contents/ui/SensorSetup.qml:65
-msgid ""
-"The password prompt needs the program “pkexec”, which is not installed. "
-"Install the package “%1” and try again."
-msgstr ""
-"Für die Passwortabfrage wird das Programm „pkexec“ benötigt, es ist aber "
-"nicht installiert. Bitte das Paket „%1“ installieren und es erneut "
-"versuchen."
+msgid "The password prompt needs the program “pkexec”, which is not installed. Install the package “%1” and try again."
+msgstr "Für die Passwortabfrage wird das Programm „pkexec“ benötigt, es ist aber nicht installiert. Bitte das Paket „%1“ installieren und es erneut versuchen."
 
 #: package/contents/ui/SensorSetup.qml:68
-msgid ""
-"“%1” could not be installed. Please install it with your software center and"
-" try again."
-msgstr ""
-"„%1“ konnte nicht installiert werden. Bitte über die Softwareverwaltung "
-"installieren und es erneut versuchen."
+msgid "“%1” could not be installed. Please install it with your software center and try again."
+msgstr "„%1“ konnte nicht installiert werden. Bitte über die Softwareverwaltung installieren und es erneut versuchen."
 
 #: package/contents/ui/SensorSetup.qml:69
 msgid "Message: %1"
@@ -3989,78 +3383,73 @@ msgstr "Auslagerungsspeicher (Swap): keiner eingerichtet"
 msgid "Command"
 msgstr "Befehl"
 
-#: package/contents/ui/SensorSource.qml:145
+#: package/contents/ui/SensorSource.qml:146
 msgid "Fan not turning"
 msgstr "Lüfter dreht nicht"
 
-#: package/contents/ui/SensorSource.qml:316
+#: package/contents/ui/SensorSource.qml:324
 msgid "%1: fan running slowly"
 msgstr "%1: Lüfter dreht zu langsam"
 
-#: package/contents/ui/SensorSource.qml:317
+#: package/contents/ui/SensorSource.qml:325
 msgid "Its bearing may be stiff, or dust slows it down."
 msgstr "Möglicherweise ist das Lager schwergängig oder Staub bremst ihn."
 
-#: package/contents/ui/SensorSource.qml:322
-#: package/contents/ui/SensorSource.qml:328
+#: package/contents/ui/SensorSource.qml:330
+#: package/contents/ui/SensorSource.qml:336
 msgid "%1: fan not turning"
 msgstr "%1: Lüfter dreht nicht"
 
-#: package/contents/ui/SensorSource.qml:323
-#: package/contents/ui/SensorSource.qml:330
+#: package/contents/ui/SensorSource.qml:331
+#: package/contents/ui/SensorSource.qml:338
 msgid "Check whether something blocks it or a cable came loose."
-msgstr ""
-"Möglicherweise blockiert etwas den Lüfter oder ein Kabel hat sich gelöst."
+msgstr "Möglicherweise blockiert etwas den Lüfter oder ein Kabel hat sich gelöst."
 
-#: package/contents/ui/SensorSource.qml:329
-msgid ""
-"Only %1 – below the critical threshold of %2. The fan has stopped or is "
-"about to."
-msgstr ""
-"Nur %1 – unter der kritischen Schwelle von %2. Der Lüfter steht oder bleibt "
-"gleich stehen."
+#: package/contents/ui/SensorSource.qml:337
+msgid "Only %1 – below the critical threshold of %2. The fan has stopped or is about to."
+msgstr "Nur %1 – unter der kritischen Schwelle von %2. Der Lüfter steht oder bleibt gleich stehen."
 
-#: package/contents/ui/SensorSource.qml:335
+#: package/contents/ui/SensorSource.qml:343
 msgid "%1 critical: %2"
 msgstr "%1 kritisch: %2"
 
-#: package/contents/ui/SensorSource.qml:336
+#: package/contents/ui/SensorSource.qml:344
 msgid "Below the critical threshold of %1."
 msgstr "Kritische Schwelle von %1 unterschritten."
 
-#: package/contents/ui/SensorSource.qml:336
+#: package/contents/ui/SensorSource.qml:344
 msgid "Critical threshold of %1 exceeded."
 msgstr "Kritische Schwelle von %1 überschritten."
 
-#: package/contents/ui/SensorSource.qml:341
+#: package/contents/ui/SensorSource.qml:349
 msgid "%1 low: %2"
 msgstr "%1 niedrig: %2"
 
-#: package/contents/ui/SensorSource.qml:341
+#: package/contents/ui/SensorSource.qml:349
 msgid "%1 high: %2"
 msgstr "%1 hoch: %2"
 
-#: package/contents/ui/SensorSource.qml:342
+#: package/contents/ui/SensorSource.qml:350
 msgid "Below the warning threshold of %1."
 msgstr "Warnschwelle von %1 unterschritten."
 
-#: package/contents/ui/SensorSource.qml:342
+#: package/contents/ui/SensorSource.qml:350
 msgid "Warning threshold of %1 exceeded."
 msgstr "Warnschwelle von %1 überschritten."
 
-#: package/contents/ui/SensorSource.qml:347
+#: package/contents/ui/SensorSource.qml:355
 msgid "%1 back to normal: %2"
 msgstr "%1 wieder normal: %2"
 
-#: package/contents/ui/SensorSource.qml:348
+#: package/contents/ui/SensorSource.qml:356
 msgid "The fans are running normally again."
 msgstr "Die Lüfter laufen wieder normal."
 
-#: package/contents/ui/SensorSource.qml:349
+#: package/contents/ui/SensorSource.qml:357
 msgid "The value is above the threshold again."
 msgstr "Der Wert liegt wieder über der Schwelle."
 
-#: package/contents/ui/SensorSource.qml:349
+#: package/contents/ui/SensorSource.qml:357
 msgid "The value is below the threshold again."
 msgstr "Der Wert liegt wieder unter der Schwelle."
 
@@ -4073,12 +3462,8 @@ msgid "Highest since start: %1"
 msgstr "Höchster Wert seit dem Start: %1"
 
 #: package/contents/ui/SensorTile.qml:186
-msgid ""
-"Fan stop: the card has switched its fans off because it is cool enough. That"
-" is intended."
-msgstr ""
-"Lüfter-Stopp: Die Karte hat ihre Lüfter abgeschaltet, weil sie kühl genug "
-"ist. Das ist so gewollt."
+msgid "Fan stop: the card has switched its fans off because it is cool enough. That is intended."
+msgstr "Lüfter-Stopp: Die Karte hat ihre Lüfter abgeschaltet, weil sie kühl genug ist. Das ist so gewollt."
 
 #: package/contents/ui/SensorTile.qml:191
 msgid "Now: %1"
@@ -4145,11 +3530,8 @@ msgid "Which graphics card should the widget show?"
 msgstr "Welche Grafikkarte soll das Widget zeigen?"
 
 #: package/contents/ui/SetupWizard.qml:160
-msgid ""
-"You can choose several cards – each then gets its own colour-coded section."
-msgstr ""
-"Mehrere Karten sind möglich – jede bekommt dann einen eigenen, farbig "
-"markierten Abschnitt."
+msgid "You can choose several cards – each then gets its own colour-coded section."
+msgstr "Mehrere Karten sind möglich – jede bekommt dann einen eigenen, farbig markierten Abschnitt."
 
 #: package/contents/ui/SetupWizard.qml:161
 msgid "All tile values will then refer to this card."
@@ -4160,26 +3542,16 @@ msgid "Searching for graphics cards …"
 msgstr "Suche Grafikkarten …"
 
 #: package/contents/ui/SetupWizard.qml:177
-msgid ""
-"No supported graphics card found. You can still continue and show CPU, RAM &"
-" co."
-msgstr ""
-"Keine unterstützte Grafikkarte gefunden. Fortfahren ist trotzdem möglich, um"
-" CPU, RAM & Co. anzuzeigen."
+msgid "No supported graphics card found. You can still continue and show CPU, RAM & co."
+msgstr "Keine unterstützte Grafikkarte gefunden. Fortfahren ist trotzdem möglich, um CPU, RAM & Co. anzuzeigen."
 
 #: package/contents/ui/SetupWizard.qml:238
 msgid "PCI %1 · driver %2"
 msgstr "PCI %1 · Treiber %2"
 
 #: package/contents/ui/SetupWizard.qml:270
-msgid ""
-"Note: the VRAM temperature of NVIDIA cards needs the gddr6 service "
-"(instructions: folder “gddr6-service” in the Hardware Tiles directory). "
-"Without it this tile is left out."
-msgstr ""
-"Hinweis: Die VRAM-Temperatur von NVIDIA-Karten braucht den gddr6-Dienst "
-"(Anleitung: Ordner „gddr6-service“ im Hardware-Tiles-Verzeichnis). Ohne ihn "
-"wird diese Kachel weggelassen."
+msgid "Note: the VRAM temperature of NVIDIA cards needs the gddr6 service (instructions: folder “gddr6-service” in the Hardware Tiles directory). Without it this tile is left out."
+msgstr "Hinweis: Die VRAM-Temperatur von NVIDIA-Karten braucht den gddr6-Dienst (Anleitung: Ordner „gddr6-service“ im Hardware-Tiles-Verzeichnis). Ohne ihn wird diese Kachel weggelassen."
 
 #: package/contents/ui/SetupWizard.qml:282
 msgid "What should be shown besides the graphics card?"
@@ -4209,83 +3581,77 @@ msgstr "der Treiber liefert keine Messwerte"
 msgid "Only the selected areas are shown"
 msgstr "Es werden nur die gewählten Bereiche angezeigt"
 
-#: package/contents/ui/SetupWizard.qml:353
+#: package/contents/ui/SetupWizard.qml:354
 msgid "Graphics cards – details (for each card)"
 msgstr "Grafikkarten – Details (für jede Karte)"
 
-#: package/contents/ui/SetupWizard.qml:370
-msgid ""
-"Results in %1 tile – you can change the arrangement and details at any time "
-"later."
-msgid_plural ""
-"Results in %1 tiles – you can change the arrangement and details at any time"
-" later."
-msgstr[0] ""
-"Ergibt %1 Kachel – Anordnung und Details lassen sich später jederzeit "
-"ändern."
-msgstr[1] ""
-"Ergibt %1 Kacheln – Anordnung und Details lassen sich später jederzeit "
-"ändern."
+#: package/contents/ui/SetupWizard.qml:371
+msgid "Results in %1 tile – you can change the arrangement and details at any time later."
+msgid_plural "Results in %1 tiles – you can change the arrangement and details at any time later."
+msgstr[0] "Ergibt %1 Kachel – Anordnung und Details lassen sich später jederzeit ändern."
+msgstr[1] "Ergibt %1 Kacheln – Anordnung und Details lassen sich später jederzeit ändern."
 
-#: package/contents/ui/SetupWizard.qml:404
+#: package/contents/ui/SetupWizard.qml:405
 msgid "Finish"
 msgstr "Fertig"
 
-#: package/contents/ui/SourceEditor.qml:28
+#: package/contents/ui/SourceEditor.qml:29
 msgid "System sensor (ksystemstats)"
 msgstr "Systemsensor (ksystemstats)"
 
-#: package/contents/ui/SourceEditor.qml:29
+#: package/contents/ui/SourceEditor.qml:30
 msgid "NVIDIA graphics card (nvidia-smi)"
 msgstr "NVIDIA-Grafikkarte (nvidia-smi)"
 
-#: package/contents/ui/SourceEditor.qml:30
+#: package/contents/ui/SourceEditor.qml:31
 msgid "PCIe link of the graphics card (kernel)"
 msgstr "PCIe-Verbindung der Grafikkarte (Kernel)"
 
-#: package/contents/ui/SourceEditor.qml:31
+#: package/contents/ui/SourceEditor.qml:32
 msgid "Intel graphics in the processor (kernel)"
 msgstr "Intel-Grafik im Prozessor (Kernel)"
 
-#: package/contents/ui/SourceEditor.qml:32
+#: package/contents/ui/SourceEditor.qml:33
+msgid "Battery of a device (UPower)"
+msgstr "Akku eines Geräts (UPower)"
+
+#: package/contents/ui/SourceEditor.qml:34
 msgid "Shell command"
 msgstr "Shell-Befehl"
 
-#: package/contents/ui/SourceEditor.qml:46
+#: package/contents/ui/SourceEditor.qml:48
 msgid "Sensor:"
 msgstr "Sensor:"
 
-#: package/contents/ui/SourceEditor.qml:65
-#: package/contents/ui/SourceEditor.qml:78
+#: package/contents/ui/SourceEditor.qml:67
+#: package/contents/ui/SourceEditor.qml:80
 msgid "Value:"
 msgstr "Wert:"
 
-#: package/contents/ui/SourceEditor.qml:73
-#: package/contents/ui/SourceEditor.qml:89
+#: package/contents/ui/SourceEditor.qml:75
+#: package/contents/ui/SourceEditor.qml:91
+#: package/contents/ui/SourceEditor.qml:113
 msgid "Please choose …"
 msgstr "Bitte wählen …"
 
-#: package/contents/ui/SourceEditor.qml:94
+#: package/contents/ui/SourceEditor.qml:96
+#: package/contents/ui/SourceEditor.qml:120
 msgid "Device:"
 msgstr "Gerät:"
 
-#: package/contents/ui/SourceEditor.qml:101
+#: package/contents/ui/SourceEditor.qml:127
 msgid "automatic (first graphics card)"
 msgstr "automatisch (erste Grafikkarte)"
 
-#: package/contents/ui/SourceEditor.qml:106
-msgid ""
-"Optionally a PCI address like “02:00.0” (see lspci). Shows the actual link "
-"together with the maximum the card and slot support."
-msgstr ""
-"Optional eine PCI-Adresse wie „02:00.0“ (siehe lspci). Angezeigt wird die "
-"tatsächliche Verbindung samt dem, was Karte und Slot maximal können."
+#: package/contents/ui/SourceEditor.qml:132
+msgid "Optionally a PCI address like “02:00.0” (see lspci). Shows the actual link together with the maximum the card and slot support."
+msgstr "Optional eine PCI-Adresse wie „02:00.0“ (siehe lspci). Angezeigt wird die tatsächliche Verbindung samt dem, was Karte und Slot maximal können."
 
-#: package/contents/ui/SourceEditor.qml:111
+#: package/contents/ui/SourceEditor.qml:137
 msgid "Command:"
 msgstr "Befehl:"
 
-#: package/contents/ui/SourceEditor.qml:124
+#: package/contents/ui/SourceEditor.qml:150
 msgid "Unit"
 msgstr "Einheit"
 

@@ -11,6 +11,7 @@ import org.kde.kquickcontrols as KQC
 import org.kde.plasma.plasmoid
 import "Defaults.js" as Defaults
 import "Hardware.js" as Hardware
+import "Battery.js" as Battery
 import "NvidiaKeys.js" as NK
 
 KCM.SimpleKCM {
@@ -252,12 +253,15 @@ KCM.SimpleKCM {
     // template menu "Mainboard & other sensors"
     readonly property var extraGroups: probe.ready ? Hardware.extraSensors(probe.hw, page.tr) : []
     readonly property var extraTiles: extraGroups.reduce((a, g) => a.concat(g.items.map(e => Defaults.normalize(e.tile))), [])
+    // template menu "Devices with battery": asked again whenever the menu opens
+    BatteryList { id: batteryList }
+    readonly property var batteryTiles: Battery.tiles(batteryList.devices, page.tr)
     function suggestionFor(t) {
         const same = s => s.source === t.source && s.sensorId === t.sensorId && s.key === t.key && s.command === t.command;
         let best = null, score = -1;
         // tiles from the wizard templates first, then the sensor menu
         let pool = suggestions.filter(same);
-        if (!pool.length) pool = extraTiles.filter(same);
+        if (!pool.length) pool = extraTiles.concat(batteryTiles.map(e => Defaults.normalize(e.tile))).filter(same);
         pool.forEach(s => {
             const sc = ((s.gpu || "") === (t.gpu || "") ? 2 : 0) + (!!s.compare === !!t.compare ? 1 : 0);
             if (sc > score) { best = s; score = sc; }
@@ -897,7 +901,7 @@ KCM.SimpleKCM {
             QQC2.Button {
                 icon.name: "list-add"
                 text: i18n("Template …")
-                onClicked: presetMenu.popup()
+                onClicked: { batteryList.refresh(); presetMenu.popup(); }
                 KeyMenu {
                     id: presetMenu
                     // every voltage, temperature and fan the sensor chips report
@@ -924,6 +928,22 @@ KCM.SimpleKCM {
                             }
                             onObjectAdded: (i, o) => extraMenu.insertMenu(i, o)
                             onObjectRemoved: (i, o) => extraMenu.removeMenu(o)
+                        }
+                    }
+                    // controllers, mice, headsets … that are connected right now
+                    KeyMenu {
+                        id: batteryMenu
+                        title: i18n("Devices with battery")
+                        enabled: page.batteryTiles.length > 0
+                        Instantiator {
+                            model: page.batteryTiles
+                            delegate: QQC2.MenuItem {
+                                required property var modelData
+                                text: modelData.text
+                                onTriggered: page.add(JSON.parse(JSON.stringify(modelData.tile)))
+                            }
+                            onObjectAdded: (i, o) => batteryMenu.insertItem(i, o)
+                            onObjectRemoved: (i, o) => batteryMenu.removeItem(o)
                         }
                     }
                     QQC2.MenuSeparator {}

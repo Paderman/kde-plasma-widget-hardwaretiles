@@ -349,6 +349,7 @@ Item {
                             // a single card without further values gets no details row
                             visible: (modelData.key !== "gpuDetails" || (!!wiz.chosenGpu && (wiz.multi || wiz.detailLabels.length > 0)))
                                      && (!modelData.multiOnly || wiz.multi)
+                                     && (!modelData.batteryOnly || (!!wiz.probe && (wiz.probe.hw.batteries || []).length > 0))
                                      && (!modelData.nvidiaOnly || wiz.chosenGpus.some(g => g.vendor === "nvidia" && g.nvIndex >= 0))
                             title: modelData.key === "gpuDetails" && wiz.multi ? i18n("Graphics cards – details (for each card)") : i18n(modelData.label)
                             hint: modelData.key === "gpuDetails" && !wiz.multi && wiz.detailLabels.length

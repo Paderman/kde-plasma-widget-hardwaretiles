@@ -1,5 +1,6 @@
 .pragma library
 .import "Defaults.js" as Defaults
+.import "Battery.js" as Battery
 
 // SPDX-FileCopyrightText: 2026 Paderman
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -55,7 +56,7 @@ var vendorColors = { nvidia: "#76b900", amd: "#ed1c24", intel: "#0071c5", other:
 var supportedDrivers = ["nvidia", "amdgpu", "radeon", "i915", "xe", "nouveau"];
 
 function parse(out) {
-    var hw = { gpus: [], nvmes: [], cpuCores: [], gddr6: false, power: false, lmTool: true, pm: "", pmPackage: "", distro: "", chips: {} };
+    var hw = { gpus: [], nvmes: [], batteries: [], cpuCores: [], gddr6: false, power: false, lmTool: true, pm: "", pmPackage: "", distro: "", chips: {} };
     var parts = String(out || "").split(/\nSENSORS\n?/);
     var nvFans = {}, gpuCaps = {};
     parts[0].split("\n").forEach(function (line) {
@@ -82,6 +83,8 @@ function parse(out) {
         } else if (f[0] === "NVME" && f.length >= 3) {
             hw.nvmes.push({ addr: f[1], model: f[2], chip: "nvme-pci-" + lmPci(f[1]),
                             ident: f[2] + "|" + (f[3] || "") });
+        } else if (f[0] === "BATTERY") {
+            Battery.add(hw.batteries, Battery.device(f.slice(1)));
         } else if (f[0] === "GDDR6") {
             hw.gddr6 = f[1] === "1";
         } else if (f[0] === "POWER") {
@@ -294,6 +297,8 @@ var categories = [
     { key: "pcieRate",   label: tr("PCIe data rate"),       hint: tr("Data received and sent over the link of the graphics card"), icon: "network-connect", def: false, nvidiaOnly: true },
     { key: "network",    label: tr("Network"),             hint: tr("Download and upload"), icon: "applications-internet", def: false },
     { key: "folders",    label: tr("Temporary files & cache"), hint: tr("How full /tmp is, size of ~/.cache"), icon: "folder-temp", def: false },
+    // only offered when such a device is connected
+    { key: "batteries",  label: tr("Devices with battery"), hint: tr("Charge of controllers, mice, keyboards, headsets"), icon: "battery", def: false, batteryOnly: true },
     // only offered with several graphics cards
     { key: "compare",    label: tr("GPU comparison"),        hint: tr("Temperature, load, power and VRAM of all cards in shared tiles"), icon: "view-split-left-right", def: true, multiOnly: true }
 ];
@@ -585,6 +590,9 @@ function buildOne(gpu, opts, hw) {
         bars.push(tmpTile("/tmp"));
         bars.push(cacheTile(tr("Cache")));
     }
+    // ---- controllers, mice, headsets … that are connected right now
+    if (opts.batteries && hw)
+        Battery.tiles(hw.batteries, _tr).forEach(function (e) { bars.push(e.tile); });
     // ---- mainboard
     if (opts.board) {
         var b = boardSensors(hw);
@@ -598,7 +606,6 @@ function buildOne(gpu, opts, hw) {
         net.push({ label: tr("Download"), sensorId: "network/all/download", style: "graph" });
         net.push({ label: tr("Upload"), sensorId: "network/all/upload", style: "graph" });
     }
-
 
     var all = rings.concat(graphs, bars, values, wide, net);
     // leave out graphics card tiles whose value the driver does not report

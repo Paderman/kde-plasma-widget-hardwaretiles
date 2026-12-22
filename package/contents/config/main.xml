@@ -19,6 +19,10 @@
     <!-- graphics cards and SSDs as last seen, to notice moved, new and removed ones (HardwareChange.js):
          JSON {gpus: [{addr, ident, name}], nvmes: [...], ignored: [ident]}; empty = not looked yet -->
     <entry name="knownHardware" type="String"><default></default></entry>
+    <!-- a controller, mouse, headset … with a battery connects for the first time: "ask" | "auto" (add a tile) | "off" -->
+    <entry name="batteryDetect" type="String"><default>ask</default></entry>
+    <!-- devices that were asked about or have (had) a tile: JSON array of ids from code/batteries.sh -->
+    <entry name="batteriesSeen" type="String"><default></default></entry>
     <!-- learned fan curves, kept across restarts: JSON {tileId: {pair: "x|y sources", bins: {°C: [y, n]}}} -->
     <entry name="curveData" type="String"><default></default></entry>
     <!-- "tileId@time": the tile menu's "bearbeiten" – the settings page scrolls to that tile

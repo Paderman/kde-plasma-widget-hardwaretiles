@@ -21,22 +21,70 @@ msgstr ""
 msgid "Sensors"
 msgstr "Sensoren"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1280
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1289
 msgid "Notifications"
 msgstr "Meldingen"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1249
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1258
 msgid "Appearance"
 msgstr "Uiterlijk"
 
 #: package/contents/config/config.qml:24
-#: package/contents/ui/ConfigSensors.qml:79
+#: package/contents/ui/ConfigSensors.qml:80
 msgid "Profiles"
 msgstr "Profielen"
 
 #: package/contents/config/config.qml:29
 msgid "About & updates"
 msgstr "Over en updates"
+
+#: package/contents/ui/Battery.js:49 package/contents/ui/Battery.js:51
+msgid "%1 controller"
+msgstr "%1-controller"
+
+#: package/contents/ui/Battery.js:53
+msgid "Battery"
+msgstr "Accu"
+
+#: package/contents/ui/Battery.js:53
+msgid "Mouse"
+msgstr "Muis"
+
+#: package/contents/ui/Battery.js:53
+msgid "Keyboard"
+msgstr "Toetsenbord"
+
+#: package/contents/ui/Battery.js:54
+msgid "Controller"
+msgstr "Controller"
+
+#: package/contents/ui/Battery.js:54
+msgid "Headphones"
+msgstr "Koptelefoon"
+
+#: package/contents/ui/Battery.js:54
+msgid "Device with battery"
+msgstr "Apparaat met accu"
+
+#: package/contents/ui/Battery.js:97
+msgid "Low"
+msgstr "Laag"
+
+#: package/contents/ui/Battery.js:97
+msgid "Critical"
+msgstr "Kritiek"
+
+#: package/contents/ui/Battery.js:97
+msgid "Normal"
+msgstr "Normaal"
+
+#: package/contents/ui/Battery.js:97 package/contents/ui/NvidiaKeys.js:89
+msgid "High"
+msgstr "Hoog"
+
+#: package/contents/ui/Battery.js:97
+msgid "Full"
+msgstr "Vol"
 
 #: package/contents/ui/ConfigAbout.qml:51
 msgid "Exit code %1"
@@ -47,14 +95,8 @@ msgid "Restart Plasma desktop?"
 msgstr "Plasma-bureaublad opnieuw starten?"
 
 #: package/contents/ui/ConfigAbout.qml:57
-msgid ""
-"Desktop, panels and widgets disappear for a few seconds and then start "
-"again. Open programs keep running. This settings window closes – changes "
-"that have not been applied are lost."
-msgstr ""
-"Bureaublad, panelen en widgets verdwijnen een paar seconden en starten dan "
-"opnieuw. Geopende programma’s blijven draaien. Dit instellingenvenster sluit"
-" – niet toegepaste wijzigingen gaan verloren."
+msgid "Desktop, panels and widgets disappear for a few seconds and then start again. Open programs keep running. This settings window closes – changes that have not been applied are lost."
+msgstr "Bureaublad, panelen en widgets verdwijnen een paar seconden en starten dan opnieuw. Geopende programma’s blijven draaien. Dit instellingenvenster sluit – niet toegepaste wijzigingen gaan verloren."
 
 #: package/contents/ui/ConfigAbout.qml:61
 msgid "Restart"
@@ -64,7 +106,7 @@ msgstr "Opnieuw starten"
 #: package/contents/ui/ConfigProfiles.qml:159
 #: package/contents/ui/HardwareInfo.qml:1107
 #: package/contents/ui/ScreenTest.qml:668
-#: package/contents/ui/SetupWizard.qml:383
+#: package/contents/ui/SetupWizard.qml:384
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -93,11 +135,8 @@ msgid "Hardware not detected"
 msgstr "Hardware niet herkend"
 
 #: package/contents/ui/ConfigAbout.qml:121
-msgid ""
-"“Report a problem” and “Hardware not detected” each open a form on GitHub."
-msgstr ""
-"‘Probleem melden’ en ‘Hardware niet herkend’ openen elk een formulier op "
-"GitHub."
+msgid "“Report a problem” and “Hardware not detected” each open a form on GitHub."
+msgstr "‘Probleem melden’ en ‘Hardware niet herkend’ openen elk een formulier op GitHub."
 
 #: package/contents/ui/ConfigAbout.qml:128
 msgid "Updates:"
@@ -108,12 +147,8 @@ msgid "Look for new versions once a week"
 msgstr "Eens per week naar nieuwe versies zoeken"
 
 #: package/contents/ui/ConfigAbout.qml:136
-msgid ""
-"Once a week the widget asks GitHub for the newest version number and shows a"
-" note in the widget when a new version is out."
-msgstr ""
-"Eén keer per week vraagt het widget bij GitHub het nieuwste versienummer op "
-"en toont een melding in het widget als er een nieuwe versie is."
+msgid "Once a week the widget asks GitHub for the newest version number and shows a note in the widget when a new version is out."
+msgstr "Eén keer per week vraagt het widget bij GitHub het nieuwste versienummer op en toont een melding in het widget als er een nieuwe versie is."
 
 #: package/contents/ui/ConfigAbout.qml:141
 msgid "Check now"
@@ -135,32 +170,17 @@ msgstr "Er is nog geen versie gepubliceerd."
 msgid "GitHub could not be reached (%1)."
 msgstr "GitHub was niet bereikbaar (%1)."
 
-#: package/contents/ui/ConfigAbout.qml:165
-#: package/contents/ui/FullView.qml:588
+#: package/contents/ui/ConfigAbout.qml:165 package/contents/ui/FullView.qml:588
 msgid "Open download page"
 msgstr "Downloadpagina openen"
 
 #: package/contents/ui/ConfigAbout.qml:170
-msgid ""
-"Installed via “Get New Widgets” or Discover? Then Discover installs updates "
-"for you – the check here only informs you."
-msgstr ""
-"Geïnstalleerd via ‘Nieuwe widgets ophalen’ of Discover? Dan installeert "
-"Discover de updates – de controle hier informeert alleen."
+msgid "Installed via “Get New Widgets” or Discover? Then Discover installs updates for you – the check here only informs you."
+msgstr "Geïnstalleerd via ‘Nieuwe widgets ophalen’ of Discover? Dan installeert Discover de updates – de controle hier informeert alleen."
 
 #: package/contents/ui/ConfigAbout.qml:180
-msgid ""
-"Privacy: the check only runs when you allow it or click “Check now”. Your "
-"computer then asks api.github.com for the newest version number. GitHub sees"
-" your IP address, as with any website visit; Hardware Tiles sends no other "
-"data and keeps no statistics. Details: <a href=\"%1\">GitHub privacy "
-"statement</a>."
-msgstr ""
-"Privacy: de controle gebeurt alleen als die is toegestaan of als er op ‘Nu "
-"controleren’ wordt geklikt. De computer vraagt dan bij api.github.com het "
-"nieuwste versienummer op. GitHub ziet daarbij het IP-adres, zoals bij elk "
-"websitebezoek; Hardware Tiles verstuurt geen andere gegevens en houdt geen "
-"statistieken bij. Details: <a href=\"%1\">privacyverklaring van GitHub</a>."
+msgid "Privacy: the check only runs when you allow it or click “Check now”. Your computer then asks api.github.com for the newest version number. GitHub sees your IP address, as with any website visit; Hardware Tiles sends no other data and keeps no statistics. Details: <a href=\"%1\">GitHub privacy statement</a>."
+msgstr "Privacy: de controle gebeurt alleen als die is toegestaan of als er op ‘Nu controleren’ wordt geklikt. De computer vraagt dan bij api.github.com het nieuwste versienummer op. GitHub ziet daarbij het IP-adres, zoals bij elk websitebezoek; Hardware Tiles verstuurt geen andere gegevens en houdt geen statistieken bij. Details: <a href=\"%1\">privacyverklaring van GitHub</a>."
 
 #: package/contents/ui/ConfigAbout.qml:187
 msgid "Troubleshooting:"
@@ -171,213 +191,176 @@ msgid "Restart Plasma desktop …"
 msgstr "Plasma-bureaublad opnieuw starten…"
 
 #: package/contents/ui/ConfigAbout.qml:194
-msgid ""
-"Helps when the widget or the desktop no longer reacts properly, e.g. after "
-"an update. Same as “systemctl --user restart plasma-plasmashell” in a "
-"terminal. If it happens again, please report it with “Report a problem”."
-msgstr ""
-"Helpt wanneer de widget of het bureaublad niet meer goed reageert, bijv. na "
-"een update. Hetzelfde als “systemctl --user restart plasma-plasmashell” in "
-"een terminal. Gebeurt het opnieuw, meld het dan via ‘Probleem melden’."
+msgid "Helps when the widget or the desktop no longer reacts properly, e.g. after an update. Same as “systemctl --user restart plasma-plasmashell” in a terminal. If it happens again, please report it with “Report a problem”."
+msgstr "Helpt wanneer de widget of het bureaublad niet meer goed reageert, bijv. na een update. Hetzelfde als “systemctl --user restart plasma-plasmashell” in een terminal. Gebeurt het opnieuw, meld het dan via ‘Probleem melden’."
 
 #: package/contents/ui/ConfigAbout.qml:202
 msgid "Plasma could not be restarted: %1"
 msgstr "Plasma kon niet opnieuw worden gestart: %1"
 
-#: package/contents/ui/ConfigAlerts.qml:41
+#: package/contents/ui/ConfigAlerts.qml:43
 msgid "Notifications:"
 msgstr "Meldingen:"
 
-#: package/contents/ui/ConfigAlerts.qml:45
+#: package/contents/ui/ConfigAlerts.qml:47
 msgid "Notify on critical values"
 msgstr "Melden bij kritieke waarden"
 
-#: package/contents/ui/ConfigAlerts.qml:48
-msgid ""
-"Critical notifications stay until you close them and also appear in “Do not "
-"disturb” mode."
-msgstr ""
-"Kritieke meldingen blijven staan tot ze worden gesloten en verschijnen ook "
-"in de modus ‘Niet storen’."
+#: package/contents/ui/ConfigAlerts.qml:50
+msgid "Critical notifications stay until you close them and also appear in “Do not disturb” mode."
+msgstr "Kritieke meldingen blijven staan tot ze worden gesloten en verschijnen ook in de modus ‘Niet storen’."
 
-#: package/contents/ui/ConfigAlerts.qml:56
+#: package/contents/ui/ConfigAlerts.qml:58
 msgid "Also when the warning threshold is reached"
 msgstr "Ook bij het bereiken van de waarschuwingsdrempel"
 
-#: package/contents/ui/ConfigAlerts.qml:59
-msgid ""
-"Without this, only critical values (red) notify. With it, the warning "
-"threshold (orange) notifies too."
-msgstr ""
-"Zonder deze optie melden alleen kritieke waarden (rood). Met deze optie "
-"meldt ook de waarschuwingsdrempel (oranje)."
+#: package/contents/ui/ConfigAlerts.qml:61
+msgid "Without this, only critical values (red) notify. With it, the warning threshold (orange) notifies too."
+msgstr "Zonder deze optie melden alleen kritieke waarden (rood). Met deze optie meldt ook de waarschuwingsdrempel (oranje)."
 
-#: package/contents/ui/ConfigAlerts.qml:67
+#: package/contents/ui/ConfigAlerts.qml:69
 msgid "All-clear when the value is back to normal"
 msgstr "Sein veilig wanneer de waarde weer normaal is"
 
-#: package/contents/ui/ConfigAlerts.qml:70
-msgid ""
-"One more notification as soon as the value drops below the threshold again."
+#: package/contents/ui/ConfigAlerts.qml:72
+msgid "One more notification as soon as the value drops below the threshold again."
 msgstr "Nog een melding zodra de waarde weer onder de drempel zakt."
 
-#: package/contents/ui/ConfigAlerts.qml:77
+#: package/contents/ui/ConfigAlerts.qml:79
 msgid "Trigger after:"
 msgstr "Activeren na:"
 
-#: package/contents/ui/ConfigAlerts.qml:83
+#: package/contents/ui/ConfigAlerts.qml:85
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] "%1 seconde"
 msgstr[1] "%1 seconden"
 
-#: package/contents/ui/ConfigAlerts.qml:88
-msgid ""
-"A notification is triggered when a value stays above its threshold for this "
-"long – short spikes are ignored."
-msgstr ""
-"Een melding wordt gegeven wanneer een waarde zo lang boven de drempel blijft"
-" – korte pieken worden genegeerd."
+#: package/contents/ui/ConfigAlerts.qml:90
+msgid "A notification is triggered when a value stays above its threshold for this long – short spikes are ignored."
+msgstr "Een melding wordt gegeven wanneer een waarde zo lang boven de drempel blijft – korte pieken worden genegeerd."
 
-#: package/contents/ui/ConfigAlerts.qml:92
+#: package/contents/ui/ConfigAlerts.qml:94
 msgid "Warn again only:"
 msgstr "Pas opnieuw waarschuwen:"
 
-#: package/contents/ui/ConfigAlerts.qml:98
+#: package/contents/ui/ConfigAlerts.qml:100
 msgid "%1 below the threshold"
 msgstr "%1 onder de drempel"
 
-#: package/contents/ui/ConfigAlerts.qml:103
-msgid ""
-"You are warned again only after the value has dropped below the threshold by"
-" this margin in between – in the sensor's unit, e.g. 3 °C or 3 %."
-msgstr ""
-"Er wordt pas opnieuw gewaarschuwd nadat de waarde tussendoor met deze marge "
-"onder de drempel is gezakt – in de eenheid van de sensor, bijv. 3 °C of 3 %."
+#: package/contents/ui/ConfigAlerts.qml:105
+msgid "You are warned again only after the value has dropped below the threshold by this margin in between – in the sensor's unit, e.g. 3 °C or 3 %."
+msgstr "Er wordt pas opnieuw gewaarschuwd nadat de waarde tussendoor met deze marge onder de drempel is gezakt – in de eenheid van de sensor, bijv. 3 °C of 3 %."
 
-#: package/contents/ui/ConfigAlerts.qml:107
+#: package/contents/ui/ConfigAlerts.qml:109
 msgid "Repeat at the earliest after:"
 msgstr "Op zijn vroegst herhalen na:"
 
-#: package/contents/ui/ConfigAlerts.qml:113
+#: package/contents/ui/ConfigAlerts.qml:115
 msgid "%1 minute"
 msgid_plural "%1 minutes"
 msgstr[0] "%1 minuut"
 msgstr[1] "%1 minuten"
 
-#: package/contents/ui/ConfigAlerts.qml:118
-msgid ""
-"The same sensor notifies at the same level at most once within this time. If"
-" it gets worse – from warning to critical – you are notified at once."
-msgstr ""
-"Dezelfde sensor meldt zich op hetzelfde niveau hooguit één keer binnen deze "
-"tijd. Wordt het erger – van waarschuwing naar kritiek –, dan volgt de "
-"melding meteen."
+#: package/contents/ui/ConfigAlerts.qml:120
+msgid "The same sensor notifies at the same level at most once within this time. If it gets worse – from warning to critical – you are notified at once."
+msgstr "Dezelfde sensor meldt zich op hetzelfde niveau hooguit één keer binnen deze tijd. Wordt het erger – van waarschuwing naar kritiek –, dan volgt de melding meteen."
 
-#: package/contents/ui/ConfigAlerts.qml:126
-msgid ""
-"Thresholds and the “Notify” switch are set per sensor on the “Sensors” page."
-msgstr ""
-"Drempels en de schakelaar ‘Melden’ worden per sensor ingesteld op de pagina "
-"‘Sensoren’."
+#: package/contents/ui/ConfigAlerts.qml:128
+msgid "Thresholds and the “Notify” switch are set per sensor on the “Sensors” page."
+msgstr "Drempels en de schakelaar ‘Melden’ worden per sensor ingesteld op de pagina ‘Sensoren’."
 
-#: package/contents/ui/ConfigAlerts.qml:129
+#: package/contents/ui/ConfigAlerts.qml:131
 msgid "Graphics card fans"
 msgstr "Videokaartventilatoren"
 
-#: package/contents/ui/ConfigAlerts.qml:132
+#: package/contents/ui/ConfigAlerts.qml:134
 msgid "Monitor fans:"
 msgstr "Ventilatoren bewaken:"
 
-#: package/contents/ui/ConfigAlerts.qml:136
+#: package/contents/ui/ConfigAlerts.qml:138
 msgid "Warn when a fan stands still or runs too slowly"
 msgstr "Waarschuwen als een ventilator stilstaat of te langzaam draait"
 
-#: package/contents/ui/ConfigAlerts.qml:139
-msgid ""
-"For NVIDIA cards whose driver reports the measured fan speed. A fan that "
-"stands still for 15 seconds although the card wants it to turn is critical. "
-"A fan that runs clearly slower than the other fans of the card at the same "
-"setting for 30 seconds is a warning – the comparison needs at least two "
-"fans. Fans that the card switches off when idle do not trigger anything."
-msgstr ""
-"Voor NVIDIA-kaarten waarvan het stuurprogramma de gemeten snelheid meldt. "
-"Een ventilator die 15 seconden stilstaat terwijl de kaart hem nodig heeft, "
-"is kritiek. Een ventilator die 30 seconden duidelijk langzamer draait dan de"
-" andere ventilatoren van de kaart bij dezelfde instelling, geeft een "
-"waarschuwing – de vergelijking heeft minstens twee ventilatoren nodig. "
-"Ventilatoren die de kaart bij inactiviteit uitschakelt, activeren niets."
+#: package/contents/ui/ConfigAlerts.qml:141
+msgid "For NVIDIA cards whose driver reports the measured fan speed. A fan that stands still for 15 seconds although the card wants it to turn is critical. A fan that runs clearly slower than the other fans of the card at the same setting for 30 seconds is a warning – the comparison needs at least two fans. Fans that the card switches off when idle do not trigger anything."
+msgstr "Voor NVIDIA-kaarten waarvan het stuurprogramma de gemeten snelheid meldt. Een ventilator die 15 seconden stilstaat terwijl de kaart hem nodig heeft, is kritiek. Een ventilator die 30 seconden duidelijk langzamer draait dan de andere ventilatoren van de kaart bij dezelfde instelling, geeft een waarschuwing – de vergelijking heeft minstens twee ventilatoren nodig. Ventilatoren die de kaart bij inactiviteit uitschakelt, activeren niets."
 
-#: package/contents/ui/ConfigAlerts.qml:143
+#: package/contents/ui/ConfigAlerts.qml:145
 msgid "Too slow below:"
 msgstr "Te langzaam onder:"
 
-#: package/contents/ui/ConfigAlerts.qml:149
+#: package/contents/ui/ConfigAlerts.qml:151
 msgid "Off (standstill only)"
 msgstr "Uit (alleen stilstand)"
 
-#: package/contents/ui/ConfigAlerts.qml:151
+#: package/contents/ui/ConfigAlerts.qml:153
 #, no-javascript-format
 msgid "%1 % of the fastest fan"
 msgstr "%1 % van de snelste ventilator"
 
-#: package/contents/ui/ConfigAlerts.qml:156
-msgid ""
-"A fan counts as too slow when it turns slower than this share of the fastest"
-" fan of the card. “Off”: only a fan that stands still is reported."
-msgstr ""
-"Een ventilator geldt als te langzaam als hij langzamer draait dan dit deel "
-"van de snelste ventilator van de kaart. ‘Uit’: alleen een stilstaande "
-"ventilator wordt gemeld."
+#: package/contents/ui/ConfigAlerts.qml:158
+msgid "A fan counts as too slow when it turns slower than this share of the fastest fan of the card. “Off”: only a fan that stands still is reported."
+msgstr "Een ventilator geldt als te langzaam als hij langzamer draait dan dit deel van de snelste ventilator van de kaart. ‘Uit’: alleen een stilstaande ventilator wordt gemeld."
+
+#: package/contents/ui/ConfigAlerts.qml:162
+#: package/contents/ui/ConfigSensors.qml:936
+#: package/contents/ui/Hardware.js:301
+msgid "Devices with battery"
+msgstr "Apparaten met accu"
 
 #: package/contents/ui/ConfigAlerts.qml:165
+msgid "New devices:"
+msgstr "Nieuwe apparaten:"
+
+#: package/contents/ui/ConfigAlerts.qml:172
+msgid "Ask first"
+msgstr "Eerst vragen"
+
+#: package/contents/ui/ConfigAlerts.qml:173
+msgid "Add a tile automatically"
+msgstr "Automatisch een tegel toevoegen"
+
+#: package/contents/ui/ConfigAlerts.qml:174
+msgid "Do nothing"
+msgstr "Niets doen"
+
+#: package/contents/ui/ConfigAlerts.qml:180
+msgid "What happens when a controller, mouse, keyboard or headset with a battery connects for the first time. Every device is handled only once – a tile you remove does not come back by itself."
+msgstr "Wat er gebeurt als een controller, muis, toetsenbord of headset met accu voor het eerst verbinding maakt. Elk apparaat wordt maar één keer behandeld – een verwijderde tegel komt niet vanzelf terug."
+
+#: package/contents/ui/ConfigAlerts.qml:189
 msgid "Send test notification"
 msgstr "Testmelding versturen"
 
-#: package/contents/ui/ConfigAlerts.qml:169
-msgid ""
-"Sends a sample notification, so you can see what it looks like and whether "
-"it arrives."
-msgstr ""
-"Stuurt een voorbeeldmelding, zodat je ziet hoe die eruitziet en of hij "
-"aankomt."
+#: package/contents/ui/ConfigAlerts.qml:193
+msgid "Sends a sample notification, so you can see what it looks like and whether it arrives."
+msgstr "Stuurt een voorbeeldmelding, zodat je ziet hoe die eruitziet en of hij aankomt."
 
-#: package/contents/ui/ConfigAlerts.qml:179
+#: package/contents/ui/ConfigAlerts.qml:203
 #: package/contents/ui/ConfigAppearance.qml:349
-msgid ""
-"Reset a single setting: right-click it, or click it with the middle mouse "
-"button (scroll wheel)."
-msgstr ""
-"Eén instelling terugzetten: klik er met rechts op, of klik erop met de "
-"middelste muisknop (scrollwiel)."
+msgid "Reset a single setting: right-click it, or click it with the middle mouse button (scroll wheel)."
+msgstr "Eén instelling terugzetten: klik er met rechts op, of klik erop met de middelste muisknop (scrollwiel)."
 
-#: package/contents/ui/ConfigAlerts.qml:184
+#: package/contents/ui/ConfigAlerts.qml:208
 #: package/contents/ui/ConfigAppearance.qml:354
 msgid "Restore defaults"
 msgstr "Standaardwaarden herstellen"
 
-#: package/contents/ui/ConfigAlerts.qml:195
+#: package/contents/ui/ConfigAlerts.qml:219
 #: package/contents/ui/ConfigAppearance.qml:365
-msgid ""
-"Reset. It takes effect only after “Apply” – “Cancel” keeps everything as it "
-"was."
-msgstr ""
-"Teruggezet. Wordt pas toegepast na ‘Toepassen’ – ‘Annuleren’ laat alles "
-"zoals het was."
+msgid "Reset. It takes effect only after “Apply” – “Cancel” keeps everything as it was."
+msgstr "Teruggezet. Wordt pas toegepast na ‘Toepassen’ – ‘Annuleren’ laat alles zoals het was."
 
-#: package/contents/ui/ConfigAlerts.qml:196
-msgid ""
-"Only affects the general settings on this page – your sensor tiles, their "
-"thresholds and the per-sensor “Notify” switch are kept."
-msgstr ""
-"Geldt alleen voor de algemene instellingen op deze pagina – de sensortegels,"
-" hun drempels en de schakelaar ‘Melden’ per sensor blijven behouden."
+#: package/contents/ui/ConfigAlerts.qml:220
+msgid "Only affects the general settings on this page – your sensor tiles, their thresholds and the per-sensor “Notify” switch are kept."
+msgstr "Geldt alleen voor de algemene instellingen op deze pagina – de sensortegels, hun drempels en de schakelaar ‘Melden’ per sensor blijven behouden."
 
-#: package/contents/ui/ConfigAlerts.qml:206
+#: package/contents/ui/ConfigAlerts.qml:230
 msgid "VRAM temperature critical: 102 °C"
 msgstr "VRAM-temperatuur kritiek: 102 °C"
 
-#: package/contents/ui/ConfigAlerts.qml:207
+#: package/contents/ui/ConfigAlerts.qml:231
 msgid ""
 "Critical threshold of 100 °C exceeded.\n"
 "(This is just a test from Hardware Tiles.)"
@@ -390,18 +373,14 @@ msgid "Columns:"
 msgstr "Kolommen:"
 
 #: package/contents/ui/ConfigAppearance.qml:85
-#: package/contents/ui/ConfigSensors.qml:480
-#: package/contents/ui/ConfigSensors.qml:679
+#: package/contents/ui/ConfigSensors.qml:484
+#: package/contents/ui/ConfigSensors.qml:683
 msgid "Automatic"
 msgstr "Automatisch"
 
 #: package/contents/ui/ConfigAppearance.qml:90
-msgid ""
-"“Automatic”: the number of columns at which the tiles get biggest in the "
-"widget's size."
-msgstr ""
-"‘Automatisch’: het aantal kolommen waarbij de tegels in de grootte van het "
-"widget het grootst worden."
+msgid "“Automatic”: the number of columns at which the tiles get biggest in the widget's size."
+msgstr "‘Automatisch’: het aantal kolommen waarbij de tegels in de grootte van het widget het grootst worden."
 
 #: package/contents/ui/ConfigAppearance.qml:94
 msgid "On the desktop:"
@@ -412,46 +391,36 @@ msgid "Shrink tiles so everything fits without scrolling"
 msgstr "Tegels verkleinen zodat alles zonder scrollen past"
 
 #: package/contents/ui/ConfigAppearance.qml:101
-msgid ""
-"All tiles get smaller together until they fit into the widget – no scroll "
-"bar needed. Without it, the tiles keep their size and the view can be "
-"scrolled."
-msgstr ""
-"Alle tegels worden samen kleiner tot ze in het widget passen – zonder "
-"schuifbalk. Zonder deze optie houden de tegels hun grootte en kan de "
-"weergave scrollen."
+msgid "All tiles get smaller together until they fit into the widget – no scroll bar needed. Without it, the tiles keep their size and the view can be scrolled."
+msgstr "Alle tegels worden samen kleiner tot ze in het widget passen – zonder schuifbalk. Zonder deze optie houden de tegels hun grootte en kan de weergave scrollen."
 
 #: package/contents/ui/ConfigAppearance.qml:105
 msgid "Tile style:"
 msgstr "Tegelstijl:"
 
 #: package/contents/ui/ConfigAppearance.qml:112
-#: package/contents/ui/FullView.qml:1145
+#: package/contents/ui/FullView.qml:1154
 msgid "Glass (subtle)"
 msgstr "Glas (subtiel)"
 
 #: package/contents/ui/ConfigAppearance.qml:113
-#: package/contents/ui/FullView.qml:1146
+#: package/contents/ui/FullView.qml:1155
 msgid "Filled"
 msgstr "Gevuld"
 
 #: package/contents/ui/ConfigAppearance.qml:114
-#: package/contents/ui/FullView.qml:1147
+#: package/contents/ui/FullView.qml:1156
 msgid "Outline (accent colour)"
 msgstr "Omtrek (accentkleur)"
 
 #: package/contents/ui/ConfigAppearance.qml:115
-#: package/contents/ui/FullView.qml:1148
+#: package/contents/ui/FullView.qml:1157
 msgid "Transparent (frame only)"
 msgstr "Transparant (alleen rand)"
 
 #: package/contents/ui/ConfigAppearance.qml:121
-msgid ""
-"Glass: subtly see-through · Filled: solid surface · Outline: only a frame in"
-" the accent colour · Transparent: no surface, values with a soft shadow"
-msgstr ""
-"Glas: subtiel doorschijnend · Gevuld: dekkend vlak · Omtrek: alleen een rand"
-" in de accentkleur · Transparant: geen vlak, waarden met een zachte schaduw"
+msgid "Glass: subtly see-through · Filled: solid surface · Outline: only a frame in the accent colour · Transparent: no surface, values with a soft shadow"
+msgstr "Glas: subtiel doorschijnend · Gevuld: dekkend vlak · Omtrek: alleen een rand in de accentkleur · Transparant: geen vlak, waarden met een zachte schaduw"
 
 #: package/contents/ui/ConfigAppearance.qml:125
 msgid "Text:"
@@ -470,12 +439,8 @@ msgid "Always dark"
 msgstr "Altijd donker"
 
 #: package/contents/ui/ConfigAppearance.qml:141
-msgid ""
-"Without a tile surface the wallpaper decides what is readable: light text "
-"for dark wallpapers, dark text for light ones"
-msgstr ""
-"Zonder tegelvlak bepaalt de achtergrond wat leesbaar is: lichte tekst voor "
-"donkere achtergronden, donkere voor lichte"
+msgid "Without a tile surface the wallpaper decides what is readable: light text for dark wallpapers, dark text for light ones"
+msgstr "Zonder tegelvlak bepaalt de achtergrond wat leesbaar is: lichte tekst voor donkere achtergronden, donkere voor lichte"
 
 #: package/contents/ui/ConfigAppearance.qml:145
 msgid "Size:"
@@ -490,15 +455,8 @@ msgid "Background opacity:"
 msgstr "Dekking van de achtergrond:"
 
 #: package/contents/ui/ConfigAppearance.qml:167
-msgid ""
-"Only on the desktop. The less background, the more solid the tiles get, so "
-"values stay readable on any wallpaper – “Tile opacity” sets how solid they "
-"are at 0 %. 100 % background is the normal Plasma background."
-msgstr ""
-"Alleen op het bureaublad. Hoe minder achtergrond, hoe dekkender de tegels "
-"worden, zodat de waarden op elke achtergrondafbeelding leesbaar blijven – "
-"‘Dekking van de tegels’ bepaalt hoe dekkend ze bij 0 % zijn. 100 % "
-"achtergrond is de normale Plasma-achtergrond."
+msgid "Only on the desktop. The less background, the more solid the tiles get, so values stay readable on any wallpaper – “Tile opacity” sets how solid they are at 0 %. 100 % background is the normal Plasma background."
+msgstr "Alleen op het bureaublad. Hoe minder achtergrond, hoe dekkender de tegels worden, zodat de waarden op elke achtergrondafbeelding leesbaar blijven – ‘Dekking van de tegels’ bepaalt hoe dekkend ze bij 0 % zijn. 100 % achtergrond is de normale Plasma-achtergrond."
 
 #: package/contents/ui/ConfigAppearance.qml:171
 msgid "Tile opacity:"
@@ -506,12 +464,8 @@ msgstr "Dekking van de tegels:"
 
 #: package/contents/ui/ConfigAppearance.qml:182
 #, no-javascript-format
-msgid ""
-"How solid the tiles get when the background is faded out completely. Only "
-"available below 100 % background."
-msgstr ""
-"Hoe dekkend de tegels worden als de achtergrond helemaal is uitgefaded. "
-"Alleen beschikbaar onder 100 % achtergrond."
+msgid "How solid the tiles get when the background is faded out completely. Only available below 100 % background."
+msgstr "Hoe dekkend de tegels worden als de achtergrond helemaal is uitgefaded. Alleen beschikbaar onder 100 % achtergrond."
 
 #: package/contents/ui/ConfigAppearance.qml:186
 msgid "Tooltips:"
@@ -522,12 +476,8 @@ msgid "Show details when the mouse pointer rests on a tile"
 msgstr "Details tonen wanneer de muisaanwijzer op een tegel rust"
 
 #: package/contents/ui/ConfigAppearance.qml:193
-msgid ""
-"The tooltip shows the full name, the current values and a short explanation "
-"of the tile."
-msgstr ""
-"De tooltip toont de volledige naam, de huidige waarden en een korte uitleg "
-"van de tegel."
+msgid "The tooltip shows the full name, the current values and a short explanation of the tile."
+msgstr "De tooltip toont de volledige naam, de huidige waarden en een korte uitleg van de tegel."
 
 #: package/contents/ui/ConfigAppearance.qml:197
 msgid "Tooltip delay:"
@@ -548,11 +498,8 @@ msgid "Immediately"
 msgstr "Direct"
 
 #: package/contents/ui/ConfigAppearance.qml:211
-msgid ""
-"How long the mouse pointer has to rest on a tile before its tooltip appears."
-msgstr ""
-"Hoe lang de muisaanwijzer op een tegel moet rusten voordat de tooltip "
-"verschijnt."
+msgid "How long the mouse pointer has to rest on a tile before its tooltip appears."
+msgstr "Hoe lang de muisaanwijzer op een tegel moet rusten voordat de tooltip verschijnt."
 
 #: package/contents/ui/ConfigAppearance.qml:215
 msgid "Tooltip duration:"
@@ -564,11 +511,8 @@ msgid "Unlimited"
 msgstr "Onbeperkt"
 
 #: package/contents/ui/ConfigAppearance.qml:231
-msgid ""
-"“Unlimited”: the tooltip stays as long as the mouse pointer rests on the "
-"tile."
-msgstr ""
-"‘Onbeperkt’: de tooltip blijft zolang de muisaanwijzer op de tegel rust."
+msgid "“Unlimited”: the tooltip stays as long as the mouse pointer rests on the tile."
+msgstr "‘Onbeperkt’: de tooltip blijft zolang de muisaanwijzer op de tegel rust."
 
 #: package/contents/ui/ConfigAppearance.qml:235
 msgid "Highlight moved tile:"
@@ -581,42 +525,33 @@ msgid "Off"
 msgstr "Uit"
 
 #: package/contents/ui/ConfigAppearance.qml:244
-msgid ""
-"In “Edit tiles”: how long a tile flashes at its new place after it was "
-"moved."
-msgstr ""
-"In „Tegels bewerken”: hoe lang een tegel na het verplaatsen op zijn nieuwe "
-"plek oplicht."
+msgid "In “Edit tiles”: how long a tile flashes at its new place after it was moved."
+msgstr "In „Tegels bewerken”: hoe lang een tegel na het verplaatsen op zijn nieuwe plek oplicht."
 
 #: package/contents/ui/ConfigAppearance.qml:248
 msgid "Fade out removed tile:"
 msgstr "Verwijderde tegel laten vervagen:"
 
 #: package/contents/ui/ConfigAppearance.qml:257
-msgid ""
-"In “Edit tiles”: how long a removed tile (× or Delete) turns red and fades "
-"out before the others move up. “Off”: it disappears at once."
-msgstr ""
-"In „Tegels bewerken”: hoe lang een verwijderde tegel (× of Delete) rood "
-"kleurt en vervaagt voordat de andere opschuiven. „Uit”: hij verdwijnt "
-"meteen."
+msgid "In “Edit tiles”: how long a removed tile (× or Delete) turns red and fades out before the others move up. “Off”: it disappears at once."
+msgstr "In „Tegels bewerken”: hoe lang een verwijderde tegel (× of Delete) rood kleurt en vervaagt voordat de andere opschuiven. „Uit”: hij verdwijnt meteen."
 
 #: package/contents/ui/ConfigAppearance.qml:262
 msgid "Sections per graphics card:"
 msgstr "Secties per grafische kaart:"
 
 #: package/contents/ui/ConfigAppearance.qml:269
-#: package/contents/ui/FullView.qml:1157
+#: package/contents/ui/FullView.qml:1166
 msgid "From two graphics cards"
 msgstr "Vanaf twee grafische kaarten"
 
 #: package/contents/ui/ConfigAppearance.qml:270
-#: package/contents/ui/FullView.qml:1158
+#: package/contents/ui/FullView.qml:1167
 msgid "Always (even with one card)"
 msgstr "Altijd (ook bij één kaart)"
 
 #: package/contents/ui/ConfigAppearance.qml:271
-#: package/contents/ui/FullView.qml:1159
+#: package/contents/ui/FullView.qml:1168
 msgid "Never (several cards: coloured edge)"
 msgstr "Nooit (meerdere kaarten: gekleurde rand)"
 
@@ -625,11 +560,8 @@ msgid "Every graphics card gets its own heading, its tiles below it."
 msgstr "Elke grafische kaart krijgt een eigen kop, met de tegels eronder."
 
 #: package/contents/ui/ConfigAppearance.qml:285
-msgid ""
-"Move, remove or add tiles right in the widget: right-click → “Edit tiles”."
-msgstr ""
-"Tegels direct in het widget verplaatsen, verwijderen of toevoegen: "
-"rechtsklik → ‘Tegels bewerken’."
+msgid "Move, remove or add tiles right in the widget: right-click → “Edit tiles”."
+msgstr "Tegels direct in het widget verplaatsen, verwijderen of toevoegen: rechtsklik → ‘Tegels bewerken’."
 
 #: package/contents/ui/ConfigAppearance.qml:291
 msgid "Update:"
@@ -640,12 +572,8 @@ msgid "every %1 s"
 msgstr "elke %1 s"
 
 #: package/contents/ui/ConfigAppearance.qml:301
-msgid ""
-"How often the values are read. Shorter looks smoother but costs a little "
-"more computing time."
-msgstr ""
-"Hoe vaak de waarden worden gelezen. Korter oogt vloeiender, maar kost iets "
-"meer rekentijd."
+msgid "How often the values are read. Shorter looks smoother but costs a little more computing time."
+msgstr "Hoe vaak de waarden worden gelezen. Korter oogt vloeiender, maar kost iets meer rekentijd."
 
 #: package/contents/ui/ConfigAppearance.qml:305
 msgid "History in graphs:"
@@ -672,13 +600,8 @@ msgid "Show mini rings"
 msgstr "Mini-ringen tonen"
 
 #: package/contents/ui/ConfigAppearance.qml:329
-msgid ""
-"Which sensors appear in the panel is set per entry on the “Sensors” page. "
-"The widget's background on the desktop can be switched in edit mode."
-msgstr ""
-"Welke sensoren in het paneel verschijnen, wordt per item ingesteld op de "
-"pagina ‘Sensoren’. De achtergrond van het widget op het bureaublad is in de "
-"bewerkmodus te wijzigen."
+msgid "Which sensors appear in the panel is set per entry on the “Sensors” page. The widget's background on the desktop can be switched in edit mode."
+msgstr "Welke sensoren in het paneel verschijnen, wordt per item ingesteld op de pagina ‘Sensoren’. De achtergrond van het widget op het bureaublad is in de bewerkmodus te wijzigen."
 
 #: package/contents/ui/ConfigAppearance.qml:336
 msgid "Show labels"
@@ -689,30 +612,18 @@ msgid "Shows the name of the sensor next to the value in the panel."
 msgstr "Toont de naam van de sensor naast de waarde in het paneel."
 
 #: package/contents/ui/ConfigAppearance.qml:366
-msgid ""
-"Only affects the settings on this page – your sensor tiles and notifications"
-" are kept."
-msgstr ""
-"Geldt alleen voor de instellingen op deze pagina – de sensortegels en "
-"meldingen blijven behouden."
+msgid "Only affects the settings on this page – your sensor tiles and notifications are kept."
+msgstr "Geldt alleen voor de instellingen op deze pagina – de sensortegels en meldingen blijven behouden."
 
 #: package/contents/ui/ConfigProfiles.qml:43
 msgid "Saved as “%1”."
 msgstr "Opgeslagen als ‘%1’."
 
 #: package/contents/ui/ConfigProfiles.qml:48
-msgid ""
-"“%2” loaded. %1 tile belongs to a graphics card this computer does not have "
-"– it stays empty."
-msgid_plural ""
-"“%2” loaded. %1 tiles belong to a graphics card this computer does not have "
-"– they stay empty."
-msgstr[0] ""
-"‘%2’ geladen. %1 tegel hoort bij een videokaart die deze computer niet heeft"
-" – die blijft leeg."
-msgstr[1] ""
-"‘%2’ geladen. %1 tegels horen bij een videokaart die deze computer niet "
-"heeft – die blijven leeg."
+msgid "“%2” loaded. %1 tile belongs to a graphics card this computer does not have – it stays empty."
+msgid_plural "“%2” loaded. %1 tiles belong to a graphics card this computer does not have – they stay empty."
+msgstr[0] "‘%2’ geladen. %1 tegel hoort bij een videokaart die deze computer niet heeft – die blijft leeg."
+msgstr[1] "‘%2’ geladen. %1 tegels horen bij een videokaart die deze computer niet heeft – die blijven leeg."
 
 #: package/contents/ui/ConfigProfiles.qml:51
 msgid "“%1” loaded."
@@ -764,12 +675,8 @@ msgid "This profile runs commands"
 msgstr "Dit profiel voert opdrachten uit"
 
 #: package/contents/ui/ConfigProfiles.qml:148
-msgid ""
-"Some tiles in it run these shell commands on this computer every few "
-"seconds:"
-msgstr ""
-"Sommige tegels erin voeren elke paar seconden deze shell-opdrachten uit op "
-"deze computer:"
+msgid "Some tiles in it run these shell commands on this computer every few seconds:"
+msgstr "Sommige tegels erin voeren elke paar seconden deze shell-opdrachten uit op deze computer:"
 
 #: package/contents/ui/ConfigProfiles.qml:150
 msgid "Only import profiles from sources you trust."
@@ -785,8 +692,7 @@ msgstr "Profiel verwijderen"
 
 #: package/contents/ui/ConfigProfiles.qml:169
 msgid "Delete the profile “%1”? The current view stays as it is."
-msgstr ""
-"Het profiel ‘%1’ verwijderen? De huidige weergave blijft zoals hij is."
+msgstr "Het profiel ‘%1’ verwijderen? De huidige weergave blijft zoals hij is."
 
 #: package/contents/ui/ConfigProfiles.qml:176
 msgid "Replace profile"
@@ -794,31 +700,22 @@ msgstr "Profiel vervangen"
 
 #: package/contents/ui/ConfigProfiles.qml:177
 msgid "A profile named “%1” already exists. Replace it with the current view?"
-msgstr ""
-"Er bestaat al een profiel met de naam ‘%1’. Vervangen door de huidige "
-"weergave?"
+msgstr "Er bestaat al een profiel met de naam ‘%1’. Vervangen door de huidige weergave?"
 
 #: package/contents/ui/ConfigProfiles.qml:184
 msgid "Rename profile"
 msgstr "Profiel hernoemen"
 
 #: package/contents/ui/ConfigProfiles.qml:200
-msgid ""
-"A profile stores the current view: tiles and their order, appearance and "
-"notification settings. Loading a profile replaces the view at once – the "
-"previous one can be restored."
-msgstr ""
-"Een profiel bewaart de huidige weergave: tegels en hun volgorde, uiterlijk "
-"en meldingen. Een profiel laden vervangt de weergave meteen – de vorige is "
-"te herstellen."
+msgid "A profile stores the current view: tiles and their order, appearance and notification settings. Loading a profile replaces the view at once – the previous one can be restored."
+msgstr "Een profiel bewaart de huidige weergave: tegels en hun volgorde, uiterlijk en meldingen. Een profiel laden vervangt de weergave meteen – de vorige is te herstellen."
 
 #: package/contents/ui/ConfigProfiles.qml:213
 msgid "The view before the last profile was loaded can be restored."
-msgstr ""
-"De weergave van vóór het laatste laden van een profiel is te herstellen."
+msgstr "De weergave van vóór het laatste laden van een profiel is te herstellen."
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1192
+#: package/contents/ui/FullView.qml:1201
 msgid "Undo profile change"
 msgstr "Profielwissel ongedaan maken"
 
@@ -889,965 +786,712 @@ msgid "Export all …"
 msgstr "Alles exporteren …"
 
 #: package/contents/ui/ConfigProfiles.qml:350
-msgid ""
-"Exported files can be imported on another computer. Tiles of a graphics card"
-" that computer does not have are moved to a card of the same maker; learned "
-"fan curves are not part of a profile."
-msgstr ""
-"Geëxporteerde bestanden zijn op een andere computer te importeren. Tegels "
-"van een videokaart die die computer niet heeft, gaan naar een kaart van "
-"dezelfde fabrikant; geleerde ventilatorcurves horen niet bij een profiel."
+msgid "Exported files can be imported on another computer. Tiles of a graphics card that computer does not have are moved to a card of the same maker; learned fan curves are not part of a profile."
+msgstr "Geëxporteerde bestanden zijn op een andere computer te importeren. Tegels van een videokaart die die computer niet heeft, gaan naar een kaart van dezelfde fabrikant; geleerde ventilatorcurves horen niet bij een profiel."
 
-#: package/contents/ui/ConfigSensors.qml:43
-#: package/contents/ui/FullView.qml:1253
+#: package/contents/ui/ConfigSensors.qml:44
+#: package/contents/ui/FullView.qml:1262
 msgid "Ring"
 msgstr "Ring"
 
-#: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1258
+#: package/contents/ui/ConfigSensors.qml:45
+#: package/contents/ui/FullView.qml:1267
 msgid "Bar"
 msgstr "Balk"
 
-#: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1263
+#: package/contents/ui/ConfigSensors.qml:46
+#: package/contents/ui/FullView.qml:1272
 msgid "History graph"
 msgstr "Geschiedenisgrafiek"
 
-#: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1268
+#: package/contents/ui/ConfigSensors.qml:47
+#: package/contents/ui/FullView.qml:1277
 msgid "Value only"
 msgstr "Alleen waarde"
 
-#: package/contents/ui/ConfigSensors.qml:47
+#: package/contents/ui/ConfigSensors.qml:48
 msgid "Fan curve"
 msgstr "Ventilatorcurve"
 
-#: package/contents/ui/ConfigSensors.qml:112
+#: package/contents/ui/ConfigSensors.qml:113
 msgid "New tile"
 msgstr "Nieuwe tegel"
 
-#: package/contents/ui/ConfigSensors.qml:203
+#: package/contents/ui/ConfigSensors.qml:204
 msgid "Main card (%1)"
 msgstr "Hoofdkaart (%1)"
 
-#: package/contents/ui/ConfigSensors.qml:210
+#: package/contents/ui/ConfigSensors.qml:211
 msgid "System overview"
 msgstr "Systeemoverzicht"
 
-#: package/contents/ui/ConfigSensors.qml:211
-msgid ""
-"Default tiles for your hardware: graphics card, processor, memory, SSDs, "
-"fans"
-msgstr ""
-"Standaardtegels voor deze hardware: grafische kaart, processor, geheugen, "
-"SSD's, ventilatoren"
+#: package/contents/ui/ConfigSensors.qml:212
+msgid "Default tiles for your hardware: graphics card, processor, memory, SSDs, fans"
+msgstr "Standaardtegels voor deze hardware: grafische kaart, processor, geheugen, SSD's, ventilatoren"
 
-#: package/contents/ui/ConfigSensors.qml:214
+#: package/contents/ui/ConfigSensors.qml:215
 msgid "All graphics cards"
 msgstr "Alle grafische kaarten"
 
-#: package/contents/ui/ConfigSensors.qml:215
+#: package/contents/ui/ConfigSensors.qml:216
 msgid "One section per graphics card, plus comparison tiles and system"
 msgstr "Eén sectie per grafische kaart, plus vergelijkingstegels en systeem"
 
-#: package/contents/ui/ConfigSensors.qml:218
+#: package/contents/ui/ConfigSensors.qml:219
 msgid "GPU focus"
 msgstr "GPU-focus"
 
-#: package/contents/ui/ConfigSensors.qml:219
+#: package/contents/ui/ConfigSensors.qml:220
 msgid "Only the selected graphics card, with all of its values"
 msgstr "Alleen de gekozen grafische kaart, met al haar waarden"
 
-#: package/contents/ui/ConfigSensors.qml:224
+#: package/contents/ui/ConfigSensors.qml:225
 msgid "Setup wizard"
 msgstr "Installatie-assistent"
 
-#: package/contents/ui/ConfigSensors.qml:273
-#: package/contents/ui/ConfigSensors.qml:763
+#: package/contents/ui/ConfigSensors.qml:277
 #: package/contents/ui/ConfigSensors.qml:767
+#: package/contents/ui/ConfigSensors.qml:771
 msgid "off"
 msgstr "uit"
 
-#: package/contents/ui/ConfigSensors.qml:276
-#: package/contents/ui/ConfigSensors.qml:713
-#: package/contents/ui/ConfigSensors.qml:714
-#: package/contents/ui/ConfigSensors.qml:725
-#: package/contents/ui/ConfigSensors.qml:726
+#: package/contents/ui/ConfigSensors.qml:280
+#: package/contents/ui/ConfigSensors.qml:717
+#: package/contents/ui/ConfigSensors.qml:718
+#: package/contents/ui/ConfigSensors.qml:729
+#: package/contents/ui/ConfigSensors.qml:730
 msgid "auto"
 msgstr "auto"
 
-#: package/contents/ui/ConfigSensors.qml:300
+#: package/contents/ui/ConfigSensors.qml:304
 msgid "Layout:"
 msgstr "Indeling:"
 
-#: package/contents/ui/ConfigSensors.qml:310
+#: package/contents/ui/ConfigSensors.qml:314
 msgid "(modified)"
 msgstr "(gewijzigd)"
 
-#: package/contents/ui/ConfigSensors.qml:323
+#: package/contents/ui/ConfigSensors.qml:327
 msgid "Is loaded and unchanged."
 msgstr "Is geladen en ongewijzigd."
 
-#: package/contents/ui/ConfigSensors.qml:324
+#: package/contents/ui/ConfigSensors.qml:328
 msgid "Clicking restores the template – your changes will be lost."
 msgstr "Klikken herstelt het sjabloon – eigen wijzigingen gaan verloren."
 
-#: package/contents/ui/ConfigSensors.qml:325
+#: package/contents/ui/ConfigSensors.qml:329
 msgid "Clicking replaces all tiles with this template."
 msgstr "Klikken vervangt alle tegels door dit sjabloon."
 
-#: package/contents/ui/ConfigSensors.qml:347
+#: package/contents/ui/ConfigSensors.qml:351
 msgid "Created by the setup wizard – unchanged."
 msgstr "Gemaakt door de installatie-assistent – ongewijzigd."
 
-#: package/contents/ui/ConfigSensors.qml:348
+#: package/contents/ui/ConfigSensors.qml:352
 msgid "Template “%1” is loaded – unchanged."
 msgstr "Sjabloon ‘%1’ is geladen – ongewijzigd."
 
-#: package/contents/ui/ConfigSensors.qml:350
+#: package/contents/ui/ConfigSensors.qml:354
 msgid "Customised: based on “%1”, tiles have been changed."
 msgstr "Aangepast: gebaseerd op ‘%1’, tegels zijn gewijzigd."
 
-#: package/contents/ui/ConfigSensors.qml:351
+#: package/contents/ui/ConfigSensors.qml:355
 msgid "Custom layout."
 msgstr "Eigen indeling."
 
-#: package/contents/ui/ConfigSensors.qml:354
-msgid ""
-"A template replaces all tiles – “System overview” restores the default tiles"
-" for your hardware. The widget shows every change right away as a preview; "
-"it is saved only with “Apply”, “Cancel” keeps everything as it was."
-msgstr ""
-"Een sjabloon vervangt alle tegels – ‘Systeemoverzicht’ herstelt de "
-"standaardtegels voor deze hardware. De widget toont elke wijziging meteen "
-"als voorbeeld; opgeslagen wordt pas na ‘Toepassen’, ‘Annuleren’ laat alles "
-"zoals het was."
+#: package/contents/ui/ConfigSensors.qml:358
+msgid "A template replaces all tiles – “System overview” restores the default tiles for your hardware. The widget shows every change right away as a preview; it is saved only with “Apply”, “Cancel” keeps everything as it was."
+msgstr "Een sjabloon vervangt alle tegels – ‘Systeemoverzicht’ herstelt de standaardtegels voor deze hardware. De widget toont elke wijziging meteen als voorbeeld; opgeslagen wordt pas na ‘Toepassen’, ‘Annuleren’ laat alles zoals het was."
 
-#: package/contents/ui/ConfigSensors.qml:367
+#: package/contents/ui/ConfigSensors.qml:371
 msgid "Main card:"
 msgstr "Hoofdkaart:"
 
-#: package/contents/ui/ConfigSensors.qml:367
-#: package/contents/ui/ConfigSensors.qml:522
+#: package/contents/ui/ConfigSensors.qml:371
+#: package/contents/ui/ConfigSensors.qml:526
 msgid "Graphics card:"
 msgstr "Grafische kaart:"
 
-#: package/contents/ui/ConfigSensors.qml:377
+#: package/contents/ui/ConfigSensors.qml:381
 msgid "Searching …"
 msgstr "Zoeken …"
 
-#: package/contents/ui/ConfigSensors.qml:377
+#: package/contents/ui/ConfigSensors.qml:381
 msgid "No supported graphics card found"
 msgstr "Geen ondersteunde grafische kaart gevonden"
 
-#: package/contents/ui/ConfigSensors.qml:383
+#: package/contents/ui/ConfigSensors.qml:387
 msgid "Search again"
 msgstr "Opnieuw zoeken"
 
-#: package/contents/ui/ConfigSensors.qml:393
-msgid ""
-"GPU tiles without their own assignment show this card. Each tile can be set "
-"to another card below – or the “All graphics cards” layout (above) creates a"
-" separate section for each card."
-msgstr ""
-"GPU-tegels zonder eigen toewijzing tonen deze kaart. Elke tegel kan "
-"hieronder aan een andere kaart worden toegewezen – of de indeling ‘Alle "
-"grafische kaarten’ (boven) maakt voor elke kaart een eigen sectie."
+#: package/contents/ui/ConfigSensors.qml:397
+msgid "GPU tiles without their own assignment show this card. Each tile can be set to another card below – or the “All graphics cards” layout (above) creates a separate section for each card."
+msgstr "GPU-tegels zonder eigen toewijzing tonen deze kaart. Elke tegel kan hieronder aan een andere kaart worden toegewezen – of de indeling ‘Alle grafische kaarten’ (boven) maakt voor elke kaart een eigen sectie."
 
-#: package/contents/ui/ConfigSensors.qml:394
+#: package/contents/ui/ConfigSensors.qml:398
 msgid "All GPU tiles refer to this card."
 msgstr "Alle GPU-tegels hebben betrekking op deze kaart."
 
-#: package/contents/ui/ConfigSensors.qml:400
+#: package/contents/ui/ConfigSensors.qml:404
 msgid "Start setup wizard"
 msgstr "Installatie-assistent starten"
 
-#: package/contents/ui/ConfigSensors.qml:407
+#: package/contents/ui/ConfigSensors.qml:411
 msgid "Appears in the widget after “Apply”."
 msgstr "Verschijnt in het widget na ‘Toepassen’."
 
-#: package/contents/ui/ConfigSensors.qml:420
-msgid ""
-"Tiles can also be edited directly in the widget: right-click → “Edit tiles”."
-msgstr ""
-"Tegels kunnen ook direct in het widget worden bewerkt: rechtsklik → ‘Tegels "
-"bewerken’."
+#: package/contents/ui/ConfigSensors.qml:424
+msgid "Tiles can also be edited directly in the widget: right-click → “Edit tiles”."
+msgstr "Tegels kunnen ook direct in het widget worden bewerkt: rechtsklik → ‘Tegels bewerken’."
 
-#: package/contents/ui/ConfigSensors.qml:423
-msgid ""
-"Sources: system sensors (ksystemstats – CPU, fans, NVMe, RAM …), NVIDIA "
-"values directly from nvidia-smi, or a shell command. On AMD GPUs the VRAM "
-"temperature is listed under “amdgpu … mem”."
-msgstr ""
-"Bronnen: systeemsensoren (ksystemstats – CPU, ventilatoren, NVMe, RAM …), "
-"NVIDIA-waarden rechtstreeks van nvidia-smi of een shell-opdracht. Bij AMD-"
-"GPU's staat de VRAM-temperatuur onder ‘amdgpu … mem’."
+#: package/contents/ui/ConfigSensors.qml:427
+msgid "Sources: system sensors (ksystemstats – CPU, fans, NVMe, RAM …), NVIDIA values directly from nvidia-smi, or a shell command. On AMD GPUs the VRAM temperature is listed under “amdgpu … mem”."
+msgstr "Bronnen: systeemsensoren (ksystemstats – CPU, ventilatoren, NVMe, RAM …), NVIDIA-waarden rechtstreeks van nvidia-smi of een shell-opdracht. Bij AMD-GPU's staat de VRAM-temperatuur onder ‘amdgpu … mem’."
 
-#: package/contents/ui/ConfigSensors.qml:485
+#: package/contents/ui/ConfigSensors.qml:489
 msgid "Label (empty = automatic)"
 msgstr "Label (leeg = automatisch)"
 
-#: package/contents/ui/ConfigSensors.qml:493
-#: package/contents/ui/FullView.qml:957
+#: package/contents/ui/ConfigSensors.qml:497
+#: package/contents/ui/FullView.qml:966
 msgid "Move up"
 msgstr "Omhoog"
 
-#: package/contents/ui/ConfigSensors.qml:499
-#: package/contents/ui/FullView.qml:961
+#: package/contents/ui/ConfigSensors.qml:503
+#: package/contents/ui/FullView.qml:970
 msgid "Move down"
 msgstr "Omlaag"
 
-#: package/contents/ui/ConfigSensors.qml:509
+#: package/contents/ui/ConfigSensors.qml:513
 msgid "Duplicate"
 msgstr "Dupliceren"
 
-#: package/contents/ui/ConfigSensors.qml:514
-#: package/contents/ui/FullView.qml:656
+#: package/contents/ui/ConfigSensors.qml:518
+#: package/contents/ui/FullView.qml:659
 msgid "Remove"
 msgstr "Verwijderen"
 
-#: package/contents/ui/ConfigSensors.qml:535
+#: package/contents/ui/ConfigSensors.qml:539
 msgid "Not found (PCI %1)"
 msgstr "Niet gevonden (PCI %1)"
 
-#: package/contents/ui/ConfigSensors.qml:539
-msgid ""
-"Which graphics card this tile shows. Not available while “Compare all cards”"
-" is on."
-msgstr ""
-"Welke grafische kaart deze tegel toont. Niet beschikbaar zolang ‘Alle "
-"kaarten vergelijken’ aan staat."
+#: package/contents/ui/ConfigSensors.qml:543
+msgid "Which graphics card this tile shows. Not available while “Compare all cards” is on."
+msgstr "Welke grafische kaart deze tegel toont. Niet beschikbaar zolang ‘Alle kaarten vergelijken’ aan staat."
 
-#: package/contents/ui/ConfigSensors.qml:542
+#: package/contents/ui/ConfigSensors.qml:546
 msgid "Compare all cards"
 msgstr "Alle kaarten vergelijken"
 
-#: package/contents/ui/ConfigSensors.qml:548
-msgid ""
-"Shows the value of every graphics card in this tile – ring: one arc per "
-"card, graph: one line per card, bar/value: one row per card."
-msgstr ""
-"Toont de waarde van elke grafische kaart in deze tegel – ring: één boog per "
-"kaart, grafiek: één lijn per kaart, balk/waarde: één rij per kaart."
+#: package/contents/ui/ConfigSensors.qml:552
+msgid "Shows the value of every graphics card in this tile – ring: one arc per card, graph: one line per card, bar/value: one row per card."
+msgstr "Toont de waarde van elke grafische kaart in deze tegel – ring: één boog per kaart, grafiek: één lijn per kaart, balk/waarde: één rij per kaart."
 
-#: package/contents/ui/ConfigSensors.qml:555
+#: package/contents/ui/ConfigSensors.qml:559
 msgid "Temperature (X):"
 msgstr "Temperatuur (X):"
 
-#: package/contents/ui/ConfigSensors.qml:555
-#: package/contents/ui/SourceEditor.qml:19
+#: package/contents/ui/ConfigSensors.qml:559
+#: package/contents/ui/SourceEditor.qml:20
 msgid "Source:"
 msgstr "Bron:"
 
-#: package/contents/ui/ConfigSensors.qml:570
+#: package/contents/ui/ConfigSensors.qml:574
 msgid "Fan (Y):"
 msgstr "Ventilator (Y):"
 
-#: package/contents/ui/ConfigSensors.qml:591
+#: package/contents/ui/ConfigSensors.qml:595
 msgid "Total value:"
 msgstr "Totale waarde:"
 
-#: package/contents/ui/ConfigSensors.qml:595
-#: package/contents/ui/ConfigSensors.qml:864
+#: package/contents/ui/ConfigSensors.qml:599
+#: package/contents/ui/ConfigSensors.qml:868
 msgid "none"
 msgstr "geen"
 
-#: package/contents/ui/ConfigSensors.qml:620
-msgid ""
-"Optional, e.g. “Total VRAM” → shows “1.0 / 10 GiB” and sets the maximum for "
-"bar/ring. NVIDIA values bring their total automatically."
-msgstr ""
-"Optioneel, bijv. ‘Totaal VRAM’ → toont ‘1,0 / 10 GiB’ en stelt het maximum "
-"voor balk/ring in. NVIDIA-waarden brengen hun totaal automatisch mee."
+#: package/contents/ui/ConfigSensors.qml:624
+msgid "Optional, e.g. “Total VRAM” → shows “1.0 / 10 GiB” and sets the maximum for bar/ring. NVIDIA values bring their total automatically."
+msgstr "Optioneel, bijv. ‘Totaal VRAM’ → toont ‘1,0 / 10 GiB’ en stelt het maximum voor balk/ring in. NVIDIA-waarden brengen hun totaal automatisch mee."
 
-#: package/contents/ui/ConfigSensors.qml:626
+#: package/contents/ui/ConfigSensors.qml:630
 msgid "Style:"
 msgstr "Stijl:"
 
-#: package/contents/ui/ConfigSensors.qml:647
-#: package/contents/ui/FullView.qml:1273
+#: package/contents/ui/ConfigSensors.qml:651
+#: package/contents/ui/FullView.qml:1282
 msgid "Double width"
 msgstr "Dubbele breedte"
 
-#: package/contents/ui/ConfigSensors.qml:653
+#: package/contents/ui/ConfigSensors.qml:657
 msgid "The tile takes two columns – good for graphs."
 msgstr "De tegel neemt twee kolommen in – handig voor grafieken."
 
-#: package/contents/ui/ConfigSensors.qml:656
+#: package/contents/ui/ConfigSensors.qml:660
 msgid "In panel"
 msgstr "In paneel"
 
-#: package/contents/ui/ConfigSensors.qml:662
+#: package/contents/ui/ConfigSensors.qml:666
 msgid "Also shows this value when the widget sits in a panel."
 msgstr "Toont deze waarde ook wanneer het widget in een paneel staat."
 
-#: package/contents/ui/ConfigSensors.qml:665
+#: package/contents/ui/ConfigSensors.qml:669
 msgid "Notify"
 msgstr "Melden"
 
-#: package/contents/ui/ConfigSensors.qml:673
+#: package/contents/ui/ConfigSensors.qml:677
 msgid "Desktop notification when a threshold is exceeded"
 msgstr "Bureaubladmelding wanneer een drempel wordt overschreden"
 
-#: package/contents/ui/ConfigSensors.qml:680
+#: package/contents/ui/ConfigSensors.qml:684
 msgid "Accent colour"
 msgstr "Accentkleur"
 
-#: package/contents/ui/ConfigSensors.qml:686
+#: package/contents/ui/ConfigSensors.qml:690
 msgid "Automatic colour"
 msgstr "Automatische kleur"
 
-#: package/contents/ui/ConfigSensors.qml:691
+#: package/contents/ui/ConfigSensors.qml:695
 msgid "Temperature axis:"
 msgstr "Temperatuuras:"
 
-#: package/contents/ui/ConfigSensors.qml:691
+#: package/contents/ui/ConfigSensors.qml:695
 msgid "Range:"
 msgstr "Bereik:"
 
-#: package/contents/ui/ConfigSensors.qml:694
+#: package/contents/ui/ConfigSensors.qml:698
 msgid "min %1, max %2"
 msgstr "min %1, max %2"
 
-#: package/contents/ui/ConfigSensors.qml:699
+#: package/contents/ui/ConfigSensors.qml:703
 msgid "Min"
 msgstr "Min"
 
-#: package/contents/ui/ConfigSensors.qml:708
+#: package/contents/ui/ConfigSensors.qml:712
 msgid "Max"
 msgstr "Max"
 
-#: package/contents/ui/ConfigSensors.qml:719
+#: package/contents/ui/ConfigSensors.qml:723
 msgid "Fan max"
 msgstr "Ventilator max"
 
-#: package/contents/ui/ConfigSensors.qml:733
-msgid ""
-"Range of ring and bar. Max “auto”: the total value or the maximum the source"
-" reports, otherwise 100."
-msgstr ""
-"Bereik van ring en balk. Max ‘auto’: de totale waarde of het maximum dat de "
-"bron meldt, anders 100."
-
 #: package/contents/ui/ConfigSensors.qml:737
-msgid ""
-"Top of the fan axis in the fan curve. “auto”: the maximum the source "
-"reports, otherwise 100."
-msgstr ""
-"Bovenkant van de ventilatoras in de ventilatorcurve. ‘auto’: het maximum dat"
-" de bron meldt, anders 100."
+msgid "Range of ring and bar. Max “auto”: the total value or the maximum the source reports, otherwise 100."
+msgstr "Bereik van ring en balk. Max ‘auto’: de totale waarde of het maximum dat de bron meldt, anders 100."
 
-#: package/contents/ui/ConfigSensors.qml:742
+#: package/contents/ui/ConfigSensors.qml:741
+msgid "Top of the fan axis in the fan curve. “auto”: the maximum the source reports, otherwise 100."
+msgstr "Bovenkant van de ventilatoras in de ventilatorcurve. ‘auto’: het maximum dat de bron meldt, anders 100."
+
+#: package/contents/ui/ConfigSensors.qml:746
 msgid "Warn above:"
 msgstr "Waarschuwen boven:"
 
-#: package/contents/ui/ConfigSensors.qml:746
-#: package/contents/ui/ConfigSensors.qml:821
+#: package/contents/ui/ConfigSensors.qml:750
+#: package/contents/ui/ConfigSensors.qml:825
 msgid "warning %1, critical %2"
 msgstr "waarschuwing %1, kritiek %2"
 
-#: package/contents/ui/ConfigSensors.qml:800
+#: package/contents/ui/ConfigSensors.qml:804
 msgid "First field: warning (orange), second field: critical (red). 0 = off."
-msgstr ""
-"Eerste veld: waarschuwing (oranje), tweede veld: kritiek (rood). 0 = uit."
+msgstr "Eerste veld: waarschuwing (oranje), tweede veld: kritiek (rood). 0 = uit."
 
-#: package/contents/ui/ConfigSensors.qml:805
+#: package/contents/ui/ConfigSensors.qml:809
 #, no-javascript-format
 msgid "in % of the total value"
 msgstr "in % van de totale waarde"
 
-#: package/contents/ui/ConfigSensors.qml:812
+#: package/contents/ui/ConfigSensors.qml:816
 #, no-javascript-format
-msgid ""
-"The thresholds count as a share of the total value – e.g. 85 % of the "
-"installed memory. They then fit every computer, whatever its size."
-msgstr ""
-"De drempels gelden als aandeel van de totale waarde – bijv. 85 % van het "
-"geïnstalleerde geheugen. Zo passen ze bij elke computer, hoe groot ook."
+msgid "The thresholds count as a share of the total value – e.g. 85 % of the installed memory. They then fit every computer, whatever its size."
+msgstr "De drempels gelden als aandeel van de totale waarde – bijv. 85 % van het geïnstalleerde geheugen. Zo passen ze bij elke computer, hoe groot ook."
 
-#: package/contents/ui/ConfigSensors.qml:817
+#: package/contents/ui/ConfigSensors.qml:821
 msgid "Warn below:"
 msgstr "Waarschuwen onder:"
 
-#: package/contents/ui/ConfigSensors.qml:857
+#: package/contents/ui/ConfigSensors.qml:861
 msgid "For values that must not drop, e.g. battery or supply voltages."
-msgstr ""
-"Voor waarden die niet mogen dalen, bijv. batterij- of voedingsspanningen."
+msgstr "Voor waarden die niet mogen dalen, bijv. batterij- of voedingsspanningen."
 
-#: package/contents/ui/ConfigSensors.qml:862
+#: package/contents/ui/ConfigSensors.qml:866
 msgid "Reference curve:"
 msgstr "Referentiecurve:"
 
-#: package/contents/ui/ConfigSensors.qml:880
-msgid ""
-"Optional: points “temperature:fan”, drawn dashed – e.g. your curve from "
-"GreenWithEnvy or CoolerControl. The solid line is learned by the widget from"
-" the measurements."
-msgstr ""
-"Optioneel: punten ‘temperatuur:ventilator’, gestippeld getekend – bijv. een "
-"curve uit GreenWithEnvy of CoolerControl. De doorgetrokken lijn leert het "
-"widget zelf uit de metingen."
+#: package/contents/ui/ConfigSensors.qml:884
+msgid "Optional: points “temperature:fan”, drawn dashed – e.g. your curve from GreenWithEnvy or CoolerControl. The solid line is learned by the widget from the measurements."
+msgstr "Optioneel: punten ‘temperatuur:ventilator’, gestippeld getekend – bijv. een curve uit GreenWithEnvy of CoolerControl. De doorgetrokken lijn leert het widget zelf uit de metingen."
 
-#: package/contents/ui/ConfigSensors.qml:894
+#: package/contents/ui/ConfigSensors.qml:898
 msgid "Add sensor"
 msgstr "Sensor toevoegen"
 
-#: package/contents/ui/ConfigSensors.qml:899
+#: package/contents/ui/ConfigSensors.qml:903
 msgid "Template …"
 msgstr "Sjabloon …"
 
-#: package/contents/ui/ConfigSensors.qml:906
-#: package/contents/ui/FullView.qml:1410
+#: package/contents/ui/ConfigSensors.qml:910
+#: package/contents/ui/FullView.qml:1419
 msgid "Mainboard & other sensors"
 msgstr "Moederbord en andere sensoren"
 
-#: package/contents/ui/ConfigSensors.qml:931
+#: package/contents/ui/ConfigSensors.qml:951
 msgid "GPU comparison: temperature (ring)"
 msgstr "GPU-vergelijking: temperatuur (ring)"
 
-#: package/contents/ui/ConfigSensors.qml:933
-#: package/contents/ui/Hardware.js:330 package/contents/ui/Hardware.js:335
-#: package/contents/ui/Hardware.js:489 package/contents/ui/Hardware.js:496
-#: package/contents/ui/Hardware.js:512 package/contents/ui/NvidiaKeys.js:22
+#: package/contents/ui/ConfigSensors.qml:953
+#: package/contents/ui/Hardware.js:334 package/contents/ui/Hardware.js:339
+#: package/contents/ui/Hardware.js:493 package/contents/ui/Hardware.js:500
+#: package/contents/ui/Hardware.js:516 package/contents/ui/NvidiaKeys.js:22
 msgid "GPU temperature"
 msgstr "GPU-temperatuur"
 
-#: package/contents/ui/ConfigSensors.qml:936
+#: package/contents/ui/ConfigSensors.qml:956
 msgid "GPU comparison: load (graph)"
 msgstr "GPU-vergelijking: belasting (grafiek)"
 
-#: package/contents/ui/ConfigSensors.qml:938
-#: package/contents/ui/Hardware.js:331 package/contents/ui/Hardware.js:336
-#: package/contents/ui/Hardware.js:492 package/contents/ui/Hardware.js:499
-#: package/contents/ui/Hardware.js:505 package/contents/ui/Hardware.js:513
-#: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:83
+#: package/contents/ui/ConfigSensors.qml:958
+#: package/contents/ui/Hardware.js:335 package/contents/ui/Hardware.js:340
+#: package/contents/ui/Hardware.js:496 package/contents/ui/Hardware.js:503
+#: package/contents/ui/Hardware.js:509 package/contents/ui/Hardware.js:517
+#: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:141
+#: package/contents/ui/SourceEditor.qml:85
 msgid "GPU load"
 msgstr "GPU-belasting"
 
-#: package/contents/ui/ConfigSensors.qml:941
+#: package/contents/ui/ConfigSensors.qml:961
 msgid "GPU comparison: power (bar)"
 msgstr "GPU-vergelijking: verbruik (balk)"
 
-#: package/contents/ui/ConfigSensors.qml:943
-#: package/contents/ui/Hardware.js:332 package/contents/ui/Hardware.js:337
-#: package/contents/ui/Hardware.js:493 package/contents/ui/Hardware.js:500
-#: package/contents/ui/Hardware.js:507
+#: package/contents/ui/ConfigSensors.qml:963
+#: package/contents/ui/Hardware.js:336 package/contents/ui/Hardware.js:341
+#: package/contents/ui/Hardware.js:497 package/contents/ui/Hardware.js:504
+#: package/contents/ui/Hardware.js:511
 msgid "GPU power"
 msgstr "GPU-verbruik"
 
-#: package/contents/ui/ConfigSensors.qml:945
-#: package/contents/ui/Hardware.js:527 package/contents/ui/Hardware.js:537
+#: package/contents/ui/ConfigSensors.qml:965
+#: package/contents/ui/Hardware.js:531 package/contents/ui/Hardware.js:541
 msgid "GPU fan curve"
 msgstr "GPU-ventilatorcurve"
 
-#: package/contents/ui/ConfigSensors.qml:946
+#: package/contents/ui/ConfigSensors.qml:966
 msgid "VRAM temperature (gddr6, NVIDIA)"
 msgstr "VRAM-temperatuur (gddr6, NVIDIA)"
 
-#: package/contents/ui/ConfigSensors.qml:946
-#: package/contents/ui/Hardware.js:491 package/contents/ui/Hardware.js:498
+#: package/contents/ui/ConfigSensors.qml:966
+#: package/contents/ui/Hardware.js:495 package/contents/ui/Hardware.js:502
 msgid "VRAM temperature"
 msgstr "VRAM-temperatuur"
 
-#: package/contents/ui/ConfigSensors.qml:947
+#: package/contents/ui/ConfigSensors.qml:967
 msgid "VRAM used / total (NVIDIA)"
 msgstr "VRAM gebruikt / totaal (NVIDIA)"
 
-#: package/contents/ui/ConfigSensors.qml:947
-#: package/contents/ui/Hardware.js:333 package/contents/ui/Hardware.js:338
-#: package/contents/ui/Hardware.js:494 package/contents/ui/Hardware.js:501
-#: package/contents/ui/Hardware.js:514 package/contents/ui/NvidiaKeys.js:38
+#: package/contents/ui/ConfigSensors.qml:967
+#: package/contents/ui/Hardware.js:337 package/contents/ui/Hardware.js:342
+#: package/contents/ui/Hardware.js:498 package/contents/ui/Hardware.js:505
+#: package/contents/ui/Hardware.js:518 package/contents/ui/NvidiaKeys.js:38
 msgid "VRAM used"
 msgstr "VRAM gebruikt"
 
-#: package/contents/ui/ConfigSensors.qml:948
+#: package/contents/ui/ConfigSensors.qml:968
 msgid "GPU throttling (NVIDIA)"
 msgstr "GPU-throttling (NVIDIA)"
 
-#: package/contents/ui/ConfigSensors.qml:948
-#: package/contents/ui/Hardware.js:533 package/contents/ui/Hardware.js:547
-#: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:136
+#: package/contents/ui/ConfigSensors.qml:968
+#: package/contents/ui/Hardware.js:537 package/contents/ui/Hardware.js:551
+#: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:141
 msgid "Throttling"
 msgstr "Throttling"
 
-#: package/contents/ui/ConfigSensors.qml:949
+#: package/contents/ui/ConfigSensors.qml:969
 msgid "CPU temperature (max.)"
 msgstr "CPU-temperatuur (max.)"
 
-#: package/contents/ui/ConfigSensors.qml:949
-#: package/contents/ui/Hardware.js:568
+#: package/contents/ui/ConfigSensors.qml:969
+#: package/contents/ui/Hardware.js:572
 msgid "CPU temperature"
 msgstr "CPU-temperatuur"
 
-#: package/contents/ui/ConfigSensors.qml:950
+#: package/contents/ui/ConfigSensors.qml:970
 msgid "CPU power (power service)"
 msgstr "CPU-verbruik (verbruiksdienst)"
 
-#: package/contents/ui/ConfigSensors.qml:950
-#: package/contents/ui/Hardware.js:570
+#: package/contents/ui/ConfigSensors.qml:970
+#: package/contents/ui/Hardware.js:574
 msgid "CPU power"
 msgstr "CPU-verbruik"
 
-#: package/contents/ui/ConfigSensors.qml:951
+#: package/contents/ui/ConfigSensors.qml:971
 msgid "CPU usage (graph)"
 msgstr "CPU-gebruik (grafiek)"
 
-#: package/contents/ui/ConfigSensors.qml:951
-#: package/contents/ui/Hardware.js:571
+#: package/contents/ui/ConfigSensors.qml:971
+#: package/contents/ui/Hardware.js:575
 msgid "CPU load"
 msgstr "CPU-belasting"
 
-#: package/contents/ui/ConfigSensors.qml:952
-#: package/contents/ui/Hardware.js:290 package/contents/ui/Hardware.js:575
+#: package/contents/ui/ConfigSensors.qml:972
+#: package/contents/ui/Hardware.js:293 package/contents/ui/Hardware.js:579
 msgid "Memory"
 msgstr "Geheugen"
 
-#: package/contents/ui/ConfigSensors.qml:954
+#: package/contents/ui/ConfigSensors.qml:974
 msgid "Temporary files (/tmp, used)"
 msgstr "Tijdelijke bestanden (/tmp, bezet)"
 
-#: package/contents/ui/ConfigSensors.qml:955
+#: package/contents/ui/ConfigSensors.qml:975
 msgid "Folder size (~/.cache)"
 msgstr "Mapgrootte (~/.cache)"
 
-#: package/contents/ui/ConfigSensors.qml:955
-#: package/contents/ui/Hardware.js:587
+#: package/contents/ui/ConfigSensors.qml:975
+#: package/contents/ui/Hardware.js:591
 msgid "Cache"
 msgstr "Cache"
 
-#: package/contents/ui/ConfigSensors.qml:956
+#: package/contents/ui/ConfigSensors.qml:976
 msgid "Network download"
 msgstr "Netwerkdownload"
 
-#: package/contents/ui/ConfigSensors.qml:956
-#: package/contents/ui/Hardware.js:599 package/contents/ui/HwInfo.js:332
+#: package/contents/ui/ConfigSensors.qml:976
+#: package/contents/ui/Hardware.js:606 package/contents/ui/HwInfo.js:332
 msgid "Download"
 msgstr "Download"
 
-#: package/contents/ui/Defaults.js:152
+#: package/contents/ui/Defaults.js:157
 msgid "NVMe · Temperature"
 msgstr "NVMe · Temperatuur"
 
-#: package/contents/ui/Defaults.js:152
+#: package/contents/ui/Defaults.js:157
 msgid "%1-SSD · Temperature"
 msgstr "%1-SSD · Temperatuur"
 
 #: package/contents/ui/Explain.js:31
-msgid ""
-"Shows how fast the graphics card fans spin at which temperature. The widget "
-"learns the line from the measurements; the dot is the current state."
-msgstr ""
-"Toont hoe snel de ventilatoren van de grafische kaart bij welke temperatuur "
-"draaien. Het widget leert de lijn uit de metingen; de stip is de huidige "
-"toestand."
+msgid "Shows how fast the graphics card fans spin at which temperature. The widget learns the line from the measurements; the dot is the current state."
+msgstr "Toont hoe snel de ventilatoren van de grafische kaart bij welke temperatuur draaien. Het widget leert de lijn uit de metingen; de stip is de huidige toestand."
 
 #: package/contents/ui/Explain.js:33
-msgid ""
-"Current power draw of the graphics built into the processor. Near 0 W when "
-"idle, a few to about 15 W under load."
-msgstr ""
-"Huidig stroomverbruik van de graphics in de processor. Bijna 0 W in rust, "
-"enkele tot ongeveer 15 W onder belasting."
+msgid "Current power draw of the graphics built into the processor. Near 0 W when idle, a few to about 15 W under load."
+msgstr "Huidig stroomverbruik van de graphics in de processor. Bijna 0 W in rust, enkele tot ongeveer 15 W onder belasting."
 
 #: package/contents/ui/Explain.js:35
-msgid ""
-"Current power draw of the processor, averaged over one second. Low when "
-"idle, much higher under full load – the maximum depends on the processor."
-msgstr ""
-"Huidig stroomverbruik van de processor, gemiddeld over één seconde. Laag in "
-"rust, veel hoger bij volle belasting – het maximum hangt af van de "
-"processor."
+msgid "Current power draw of the processor, averaged over one second. Low when idle, much higher under full load – the maximum depends on the processor."
+msgstr "Huidig stroomverbruik van de processor, gemiddeld over één seconde. Laag in rust, veel hoger bij volle belasting – het maximum hangt af van de processor."
 
 #: package/contents/ui/Explain.js:37
-msgid ""
-"How busy the 3D and compute unit of the graphics built into the processor is"
-" – games, desktop effects, browsers. Only programs of your user are counted."
-msgstr ""
-"Hoe druk de 3D- en rekeneenheid van de graphics in de processor is – games, "
-"bureaubladeffecten, browsers. Alleen programma’s van de huidige gebruiker "
-"worden geteld."
+msgid "How busy the 3D and compute unit of the graphics built into the processor is – games, desktop effects, browsers. Only programs of your user are counted."
+msgstr "Hoe druk de 3D- en rekeneenheid van de graphics in de processor is – games, bureaubladeffecten, browsers. Alleen programma’s van de huidige gebruiker worden geteld."
 
 #: package/contents/ui/Explain.js:39
-msgid ""
-"How busy the video unit of the graphics built into the processor is – "
-"playing, recording or converting videos. Only programs of your user are "
-"counted."
-msgstr ""
-"Hoe druk de video-eenheid van de graphics in de processor is – video’s "
-"afspelen, opnemen of omzetten. Alleen programma’s van de huidige gebruiker "
-"worden geteld."
+msgid "How busy the video unit of the graphics built into the processor is – playing, recording or converting videos. Only programs of your user are counted."
+msgstr "Hoe druk de video-eenheid van de graphics in de processor is – video’s afspelen, opnemen of omzetten. Alleen programma’s van de huidige gebruiker worden geteld."
 
 #: package/contents/ui/Explain.js:41
-msgid ""
-"Graphics built into the processor have no memory of their own – they use "
-"part of the main memory. This shows how much the programs using them occupy "
-"right now."
-msgstr ""
-"De graphics in de processor hebben geen eigen geheugen – ze gebruiken een "
-"deel van het werkgeheugen. Toont hoeveel de programma’s die ze gebruiken nu "
-"bezetten."
+msgid "Graphics built into the processor have no memory of their own – they use part of the main memory. This shows how much the programs using them occupy right now."
+msgstr "De graphics in de processor hebben geen eigen geheugen – ze gebruiken een deel van het werkgeheugen. Toont hoeveel de programma’s die ze gebruiken nu bezetten."
 
 #: package/contents/ui/Explain.js:43
-msgid ""
-"Shows whether and why the graphics built into the processor is currently "
-"running below its possible clock."
-msgstr ""
-"Toont of en waarom de in de processor ingebouwde grafische chip nu onder "
-"zijn mogelijke kloksnelheid draait."
+msgid "Shows whether and why the graphics built into the processor is currently running below its possible clock."
+msgstr "Toont of en waarom de in de processor ingebouwde grafische chip nu onder zijn mogelijke kloksnelheid draait."
 
 #: package/contents/ui/Explain.js:45
-msgid ""
-"Current clock of the graphics built into the processor. 0 MHz means it is "
-"asleep – normal when it has nothing to do."
-msgstr ""
-"Huidige kloksnelheid van de graphics in de processor. 0 MHz betekent dat ze "
-"slapen – normaal als er niets te doen is."
+msgid "Current clock of the graphics built into the processor. 0 MHz means it is asleep – normal when it has nothing to do."
+msgstr "Huidige kloksnelheid van de graphics in de processor. 0 MHz betekent dat ze slapen – normaal als er niets te doen is."
 
 #: package/contents/ui/Explain.js:47
-msgid ""
-"How busy the graphics built into the processor is. Measured as the share of "
-"time it is not asleep to save power – a good estimate, not an exact value."
-msgstr ""
-"Hoe druk de graphics in de processor bezig zijn. Gemeten als het deel van de"
-" tijd dat ze niet in de energiebesparende slaapstand staan – een goede "
-"schatting, geen exacte waarde."
+msgid "How busy the graphics built into the processor is. Measured as the share of time it is not asleep to save power – a good estimate, not an exact value."
+msgstr "Hoe druk de graphics in de processor bezig zijn. Gemeten als het deel van de tijd dat ze niet in de energiebesparende slaapstand staan – een goede schatting, geen exacte waarde."
 
 #: package/contents/ui/Explain.js:49
-msgid ""
-"Link between graphics card and mainboard: generation (Gen) and number of "
-"data lanes (×). When idle the card often drops to a lower generation to save"
-" power – that is normal."
-msgstr ""
-"Verbinding tussen grafische kaart en moederbord: generatie (Gen) en aantal "
-"datalanes (×). In rust schakelt de kaart vaak terug naar een lagere "
-"generatie om stroom te besparen – dat is normaal."
+msgid "Battery charge of this device, as it reports it itself. Many controllers only know coarse steps, so the value jumps. While the device is switched off, the tile stays dimmed."
+msgstr "Acculading van dit apparaat, zoals het die zelf meldt. Veel controllers kennen alleen grove stappen, daarom verspringt de waarde. Zolang het apparaat uit staat, blijft de tegel gedimd."
 
-#: package/contents/ui/Explain.js:53
-msgid ""
-"Temperature of the graphics memory (VRAM). It usually runs hotter than the "
-"graphics chip – 80–95 °C under load is common."
-msgstr ""
-"Temperatuur van het grafische geheugen (VRAM). Dit wordt meestal warmer dan "
-"de grafische chip – onder belasting is 80–95 °C gebruikelijk."
+#: package/contents/ui/Explain.js:51
+msgid "Link between graphics card and mainboard: generation (Gen) and number of data lanes (×). When idle the card often drops to a lower generation to save power – that is normal."
+msgstr "Verbinding tussen grafische kaart en moederbord: generatie (Gen) en aantal datalanes (×). In rust schakelt de kaart vaak terug naar een lagere generatie om stroom te besparen – dat is normaal."
 
 #: package/contents/ui/Explain.js:55
-msgid ""
-"Hottest spot on the graphics chip. Usually 10–20 °C above the GPU "
-"temperature."
-msgstr ""
-"Heetste punt op de grafische chip. Meestal 10–20 °C boven de GPU-"
-"temperatuur."
+msgid "Temperature of the graphics memory (VRAM). It usually runs hotter than the graphics chip – 80–95 °C under load is common."
+msgstr "Temperatuur van het grafische geheugen (VRAM). Dit wordt meestal warmer dan de grafische chip – onder belasting is 80–95 °C gebruikelijk."
 
 #: package/contents/ui/Explain.js:57
-msgid "Temperature of the graphics chip. 60–80 °C under load is normal."
-msgstr ""
-"Temperatuur van de grafische chip. Onder belasting is 60–80 °C normaal."
+msgid "Hottest spot on the graphics chip. Usually 10–20 °C above the GPU temperature."
+msgstr "Heetste punt op de grafische chip. Meestal 10–20 °C boven de GPU-temperatuur."
 
 #: package/contents/ui/Explain.js:59
-msgid ""
-"Measured speed of the graphics card fans in revolutions per minute. 0 when "
-"idle is normal for cards that switch their fans off – if the card wants them"
-" to turn and they do not, the tile turns red."
-msgstr ""
-"Gemeten snelheid van de videokaartventilatoren in toeren per minuut. 0 bij "
-"inactiviteit is normaal voor kaarten die hun ventilatoren uitschakelen – als"
-" de kaart wil dat ze draaien en ze doen dat niet, wordt de tegel rood."
+msgid "Temperature of the graphics chip. 60–80 °C under load is normal."
+msgstr "Temperatuur van de grafische chip. Onder belasting is 60–80 °C normaal."
 
 #: package/contents/ui/Explain.js:61
-msgid ""
-"Speed of the graphics card fans. 0 when idle is normal – many cards switch "
-"the fans off completely then."
-msgstr ""
-"Toerental van de ventilatoren van de grafische kaart. 0 in rust is normaal –"
-" veel kaarten zetten de ventilatoren dan helemaal uit."
+msgid "Measured speed of the graphics card fans in revolutions per minute. 0 when idle is normal for cards that switch their fans off – if the card wants them to turn and they do not, the tile turns red."
+msgstr "Gemeten snelheid van de videokaartventilatoren in toeren per minuut. 0 bij inactiviteit is normaal voor kaarten die hun ventilatoren uitschakelen – als de kaart wil dat ze draaien en ze doen dat niet, wordt de tegel rood."
 
 #: package/contents/ui/Explain.js:63
-msgid ""
-"How busy the graphics chip is right now. 95–100 % while gaming is normal and"
-" desired."
-msgstr ""
-"Hoe druk de grafische chip op dit moment is. Tijdens het gamen is 95–100 % "
-"normaal en gewenst."
+msgid "Speed of the graphics card fans. 0 when idle is normal – many cards switch the fans off completely then."
+msgstr "Toerental van de ventilatoren van de grafische kaart. 0 in rust is normaal – veel kaarten zetten de ventilatoren dan helemaal uit."
 
 #: package/contents/ui/Explain.js:65
-msgid ""
-"Current power draw of the graphics card. The second value is its power limit"
-" – when it reaches it, it lowers its clock (see Throttling)."
-msgstr ""
-"Huidig stroomverbruik van de grafische kaart. De tweede waarde is de "
-"vermogenslimiet – bereikt de kaart die, dan verlaagt ze haar kloksnelheid "
-"(zie Throttling)."
+msgid "How busy the graphics chip is right now. 95–100 % while gaming is normal and desired."
+msgstr "Hoe druk de grafische chip op dit moment is. Tijdens het gamen is 95–100 % normaal en gewenst."
 
 #: package/contents/ui/Explain.js:67
-msgid ""
-"Maximum allowed power draw of the graphics card. Above it, the card lowers "
-"its clock."
-msgstr ""
-"Maximaal toegestaan stroomverbruik van de grafische kaart. Daarboven "
-"verlaagt de kaart haar kloksnelheid."
+msgid "Current power draw of the graphics card. The second value is its power limit – when it reaches it, it lowers its clock (see Throttling)."
+msgstr "Huidig stroomverbruik van de grafische kaart. De tweede waarde is de vermogenslimiet – bereikt de kaart die, dan verlaagt ze haar kloksnelheid (zie Throttling)."
 
 #: package/contents/ui/Explain.js:69
-msgid ""
-"Graphics memory (VRAM) for textures, images and compute data. When it is "
-"full, games have to fall back to slower system memory – that can cause "
-"stutter."
-msgstr ""
-"Grafisch geheugen (VRAM) voor texturen, afbeeldingen en rekendata. Als het "
-"vol is, moeten games uitwijken naar het tragere systeemgeheugen – dat kan "
-"haperingen geven."
+msgid "Maximum allowed power draw of the graphics card. Above it, the card lowers its clock."
+msgstr "Maximaal toegestaan stroomverbruik van de grafische kaart. Daarboven verlaagt de kaart haar kloksnelheid."
 
 #: package/contents/ui/Explain.js:71
-msgid "Share of time in which the graphics memory is being read or written."
-msgstr ""
-"Aandeel van de tijd waarin het grafische geheugen wordt gelezen of "
-"beschreven."
+msgid "Graphics memory (VRAM) for textures, images and compute data. When it is full, games have to fall back to slower system memory – that can cause stutter."
+msgstr "Grafisch geheugen (VRAM) voor texturen, afbeeldingen en rekendata. Als het vol is, moeten games uitwijken naar het tragere systeemgeheugen – dat kan haperingen geven."
 
 #: package/contents/ui/Explain.js:73
-msgid ""
-"Current clock of the graphics chip. It changes constantly: high under load, "
-"low when idle. The second value is the maximum clock."
-msgstr ""
-"Huidige kloksnelheid van de grafische chip. Die wisselt voortdurend: hoog "
-"onder belasting, laag in rust. De tweede waarde is de maximale kloksnelheid."
+msgid "Share of time in which the graphics memory is being read or written."
+msgstr "Aandeel van de tijd waarin het grafische geheugen wordt gelezen of beschreven."
 
 #: package/contents/ui/Explain.js:75
-msgid ""
-"Clock of the graphics memory. When idle the card lowers it a lot to save "
-"power."
-msgstr ""
-"Kloksnelheid van het grafische geheugen. In rust verlaagt de kaart die sterk"
-" om stroom te besparen."
+msgid "Current clock of the graphics chip. It changes constantly: high under load, low when idle. The second value is the maximum clock."
+msgstr "Huidige kloksnelheid van de grafische chip. Die wisselt voortdurend: hoog onder belasting, laag in rust. De tweede waarde is de maximale kloksnelheid."
 
 #: package/contents/ui/Explain.js:77
+msgid "Clock of the graphics memory. When idle the card lowers it a lot to save power."
+msgstr "Kloksnelheid van het grafische geheugen. In rust verlaagt de kaart die sterk om stroom te besparen."
+
+#: package/contents/ui/Explain.js:79
 msgid "Clock of the video units that encode and decode videos."
 msgstr "Kloksnelheid van de video-eenheden die video's coderen en decoderen."
 
-#: package/contents/ui/Explain.js:79
-msgid ""
-"Load of the video encoder (NVENC). Active when recording the screen, "
-"streaming or exporting video, e.g. with OBS."
-msgstr ""
-"Belasting van de video-encoder (NVENC). Actief bij schermopname, streaming "
-"of video-export, bijv. met OBS."
-
 #: package/contents/ui/Explain.js:81
-msgid ""
-"Load of the video decoder (NVDEC). Active when playing videos, e.g. on "
-"YouTube or in a video player."
-msgstr ""
-"Belasting van de video-decoder (NVDEC). Actief bij het afspelen van video's,"
-" bijv. op YouTube of in een videospeler."
+msgid "Load of the video encoder (NVENC). Active when recording the screen, streaming or exporting video, e.g. with OBS."
+msgstr "Belasting van de video-encoder (NVENC). Actief bij schermopname, streaming of video-export, bijv. met OBS."
 
 #: package/contents/ui/Explain.js:83
-msgid ""
-"Power state of the graphics card: P0 is full performance, P8 and above is "
-"idle power saving."
-msgstr ""
-"Energietoestand van de grafische kaart: P0 is volledige prestaties, vanaf P8"
-" energiebesparing in rust."
+msgid "Load of the video decoder (NVDEC). Active when playing videos, e.g. on YouTube or in a video player."
+msgstr "Belasting van de video-decoder (NVDEC). Actief bij het afspelen van video's, bijv. op YouTube of in een videospeler."
 
 #: package/contents/ui/Explain.js:85
-msgid ""
-"Data over the PCIe link between processor and graphics card, measured by the"
-" driver over a short moment – it jumps a lot. The maximum is what card and "
-"slot together allow. Games rarely use more than a few GB/s; staying near the"
-" maximum for long means the link slows the card down."
-msgstr ""
-"Gegevens over de PCIe-verbinding tussen processor en videokaart, door het "
-"stuurprogramma telkens over een kort moment gemeten – de waarde springt "
-"sterk. Het maximum is wat kaart en slot samen toestaan. Games gebruiken "
-"zelden meer dan een paar GB/s; blijft de waarde lang dicht bij het maximum, "
-"dan remt de verbinding de kaart af."
+msgid "Power state of the graphics card: P0 is full performance, P8 and above is idle power saving."
+msgstr "Energietoestand van de grafische kaart: P0 is volledige prestaties, vanaf P8 energiebesparing in rust."
 
 #: package/contents/ui/Explain.js:87
-msgid ""
-"Shows whether and why the graphics card is currently running below its "
-"possible clock."
-msgstr ""
-"Toont of en waarom de grafische kaart nu onder haar mogelijke kloksnelheid "
-"draait."
+msgid "Data over the PCIe link between processor and graphics card, measured by the driver over a short moment – it jumps a lot. The maximum is what card and slot together allow. Games rarely use more than a few GB/s; staying near the maximum for long means the link slows the card down."
+msgstr "Gegevens over de PCIe-verbinding tussen processor en videokaart, door het stuurprogramma telkens over een kort moment gemeten – de waarde springt sterk. Het maximum is wat kaart en slot samen toestaan. Games gebruiken zelden meer dan een paar GB/s; blijft de waarde lang dicht bij het maximum, dan remt de verbinding de kaart af."
 
-#: package/contents/ui/Explain.js:91
-msgid ""
-"Temperature of the hottest processor core. 60–85 °C under load is normal."
-msgstr ""
-"Temperatuur van de heetste processorkern. Onder belasting is 60–85 °C "
-"normaal."
+#: package/contents/ui/Explain.js:89
+msgid "Shows whether and why the graphics card is currently running below its possible clock."
+msgstr "Toont of en waarom de grafische kaart nu onder haar mogelijke kloksnelheid draait."
 
 #: package/contents/ui/Explain.js:93
+msgid "Temperature of the hottest processor core. 60–85 °C under load is normal."
+msgstr "Temperatuur van de heetste processorkern. Onder belasting is 60–85 °C normaal."
+
+#: package/contents/ui/Explain.js:95
 msgid "Combined usage of all processor cores."
 msgstr "Gezamenlijk gebruik van alle processorkernen."
 
-#: package/contents/ui/Explain.js:95
-msgid ""
-"Used system memory (RAM). When it runs low, the system swaps to disk and "
-"becomes noticeably slower."
-msgstr ""
-"Gebruikt systeemgeheugen (RAM). Wordt het krap, dan wijkt het systeem uit "
-"naar de schijf en wordt het merkbaar trager."
-
 #: package/contents/ui/Explain.js:97
-msgid ""
-"Used disk space. Above 90 % it is time to clean up – very full SSDs get "
-"slower."
-msgstr ""
-"Gebruikte schijfruimte. Boven 90 % is het tijd om op te ruimen – zeer volle "
-"SSD's worden trager."
+msgid "Used system memory (RAM). When it runs low, the system swaps to disk and becomes noticeably slower."
+msgstr "Gebruikt systeemgeheugen (RAM). Wordt het krap, dan wijkt het systeem uit naar de schijf en wordt het merkbaar trager."
 
 #: package/contents/ui/Explain.js:99
-msgid ""
-"Temperature of the SSD. Up to about 70 °C is fine; above that it slows down "
-"to protect itself."
-msgstr ""
-"Temperatuur van de SSD. Tot ongeveer 70 °C is geen probleem; daarboven "
-"vertraagt hij om zichzelf te beschermen."
+msgid "Used disk space. Above 90 % it is time to clean up – very full SSDs get slower."
+msgstr "Gebruikte schijfruimte. Boven 90 % is het tijd om op te ruimen – zeer volle SSD's worden trager."
 
 #: package/contents/ui/Explain.js:101
-msgid ""
-"Speed of this fan in revolutions per minute. 0 means it is standing still – "
-"intended for some fans when idle."
-msgstr ""
-"Toerental van deze ventilator in omwentelingen per minuut. 0 betekent dat "
-"hij stilstaat – bij sommige ventilatoren in rust zo bedoeld."
+msgid "Temperature of the SSD. Up to about 70 °C is fine; above that it slows down to protect itself."
+msgstr "Temperatuur van de SSD. Tot ongeveer 70 °C is geen probleem; daarboven vertraagt hij om zichzelf te beschermen."
 
 #: package/contents/ui/Explain.js:103
-msgid ""
-"Voltage of the button cell on the mainboard (usually a CR2032). It keeps the"
-" BIOS settings and the clock while the computer is unplugged. New about "
-"3.0–3.3 V; below about 2.9 V it should be replaced soon, below 2.7 V "
-"settings and time may get lost."
-msgstr ""
-"Spanning van de knoopcel op het moederbord (meestal een CR2032). Die bewaart"
-" de BIOS-instellingen en de klok terwijl de computer zonder stroom is. Nieuw"
-" ongeveer 3,0–3,3 V; onder ongeveer 2,9 V moet hij binnenkort vervangen "
-"worden, onder 2,7 V kunnen instellingen en tijd verloren gaan."
+msgid "Speed of this fan in revolutions per minute. 0 means it is standing still – intended for some fans when idle."
+msgstr "Toerental van deze ventilator in omwentelingen per minuut. 0 betekent dat hij stilstaat – bij sommige ventilatoren in rust zo bedoeld."
 
-#: package/contents/ui/Explain.js:106
-#, no-javascript-format
-msgid ""
-"Voltage of a supply line of the power supply, measured by the mainboard. It "
-"should stay within about ±5 % of its nominal value. Mainboard measurements "
-"are often off by a few percent – a steady small deviation is harmless, "
-"sudden drops under load point to a weak power supply."
-msgstr ""
-"Spanning van een lijn van de voeding, gemeten door het moederbord. Die hoort"
-" binnen ongeveer ±5 % van de nominale waarde te blijven. Moederborden meten "
-"vaak een paar procent ernaast – een constante kleine afwijking is "
-"onschuldig, plotselinge dalingen onder belasting wijzen op een zwakke "
-"voeding."
+#: package/contents/ui/Explain.js:105
+msgid "Voltage of the button cell on the mainboard (usually a CR2032). It keeps the BIOS settings and the clock while the computer is unplugged. New about 3.0–3.3 V; below about 2.9 V it should be replaced soon, below 2.7 V settings and time may get lost."
+msgstr "Spanning van de knoopcel op het moederbord (meestal een CR2032). Die bewaart de BIOS-instellingen en de klok terwijl de computer zonder stroom is. Nieuw ongeveer 3,0–3,3 V; onder ongeveer 2,9 V moet hij binnenkort vervangen worden, onder 2,7 V kunnen instellingen en tijd verloren gaan."
 
 #: package/contents/ui/Explain.js:108
-msgid ""
-"Voltage measured by the mainboard. Processor and memory voltages change with"
-" load and BIOS settings."
-msgstr ""
-"Door het moederbord gemeten spanning. Processor- en geheugenspanningen "
-"veranderen met de belasting en de BIOS-instellingen."
+#, no-javascript-format
+msgid "Voltage of a supply line of the power supply, measured by the mainboard. It should stay within about ±5 % of its nominal value. Mainboard measurements are often off by a few percent – a steady small deviation is harmless, sudden drops under load point to a weak power supply."
+msgstr "Spanning van een lijn van de voeding, gemeten door het moederbord. Die hoort binnen ongeveer ±5 % van de nominale waarde te blijven. Moederborden meten vaak een paar procent ernaast – een constante kleine afwijking is onschuldig, plotselinge dalingen onder belasting wijzen op een zwakke voeding."
 
 #: package/contents/ui/Explain.js:110
-msgid ""
-"Temperature of the processor or one of its cores. 30–50 °C when idle and up "
-"to 80–90 °C under full load is normal."
-msgstr ""
-"Temperatuur van de processor of een van zijn kernen. 30–50 °C in rust en tot"
-" 80–90 °C bij volle belasting is normaal."
+msgid "Voltage measured by the mainboard. Processor and memory voltages change with load and BIOS settings."
+msgstr "Door het moederbord gemeten spanning. Processor- en geheugenspanningen veranderen met de belasting en de BIOS-instellingen."
 
 #: package/contents/ui/Explain.js:112
-msgid ""
-"Temperature on the mainboard – a good indicator of the heat inside the case."
-" 30–45 °C is common."
-msgstr ""
-"Temperatuur op het moederbord – een goede indicatie van de warmte in de "
-"behuizing. 30–45 °C is gebruikelijk."
+msgid "Temperature of the processor or one of its cores. 30–50 °C when idle and up to 80–90 °C under full load is normal."
+msgstr "Temperatuur van de processor of een van zijn kernen. 30–50 °C in rust en tot 80–90 °C bij volle belasting is normaal."
 
 #: package/contents/ui/Explain.js:114
+msgid "Temperature on the mainboard – a good indicator of the heat inside the case. 30–45 °C is common."
+msgstr "Temperatuur op het moederbord – een goede indicatie van de warmte in de behuizing. 30–45 °C is gebruikelijk."
+
+#: package/contents/ui/Explain.js:116
 msgid "Temperature reported by this sensor chip."
 msgstr "Temperatuur gemeld door deze sensorchip."
 
-#: package/contents/ui/Explain.js:116
-msgid "Amount of data currently being received over all network connections."
-msgstr ""
-"Hoeveelheid data die op dit moment via alle netwerkverbindingen wordt "
-"ontvangen."
-
 #: package/contents/ui/Explain.js:118
+msgid "Amount of data currently being received over all network connections."
+msgstr "Hoeveelheid data die op dit moment via alle netwerkverbindingen wordt ontvangen."
+
+#: package/contents/ui/Explain.js:120
 msgid "Amount of data currently being sent over all network connections."
-msgstr ""
-"Hoeveelheid data die op dit moment via alle netwerkverbindingen wordt "
-"verzonden."
-
-#: package/contents/ui/Explain.js:125
-msgid "The card has reached its power limit – normal under load."
-msgstr ""
-"De kaart heeft haar vermogenslimiet bereikt – normaal onder belasting."
-
-#: package/contents/ui/Explain.js:126
-msgid ""
-"The card holds its target temperature and clocks a little lower to do so. "
-"More airflow in the case helps."
-msgstr ""
-"De kaart houdt haar doeltemperatuur aan en klokt daarvoor iets lager. Meer "
-"luchtstroom in de behuizing helpt."
+msgstr "Hoeveelheid data die op dit moment via alle netwerkverbindingen wordt verzonden."
 
 #: package/contents/ui/Explain.js:127
-msgid ""
-"The card is too hot and slows down heavily. Check the cooling: dust, fans, "
-"case ventilation."
-msgstr ""
-"De kaart is te heet en remt sterk af. Koeling controleren: stof, "
-"ventilatoren, ventilatie van de behuizing."
+msgid "The card has reached its power limit – normal under load."
+msgstr "De kaart heeft haar vermogenslimiet bereikt – normaal onder belasting."
 
 #: package/contents/ui/Explain.js:128
-msgid ""
-"The hardware is slowing down – usually due to overheating or a power supply "
-"problem."
-msgstr ""
-"De hardware remt af – meestal door oververhitting of een probleem met de "
-"stroomvoorziening."
+msgid "The card holds its target temperature and clocks a little lower to do so. More airflow in the case helps."
+msgstr "De kaart houdt haar doeltemperatuur aan en klokt daarvoor iets lager. Meer luchtstroom in de behuizing helpt."
 
 #: package/contents/ui/Explain.js:129
-msgid "The power supply reports a problem – check the PSU and power cables."
-msgstr ""
-"De stroomvoorziening meldt een probleem – voeding en stroomkabels "
-"controleren."
+msgid "The card is too hot and slows down heavily. Check the cooling: dust, fans, case ventilation."
+msgstr "De kaart is te heet en remt sterk af. Koeling controleren: stof, ventilatoren, ventilatie van de behuizing."
 
 #: package/contents/ui/Explain.js:130
+msgid "The hardware is slowing down – usually due to overheating or a power supply problem."
+msgstr "De hardware remt af – meestal door oververhitting of een probleem met de stroomvoorziening."
+
+#: package/contents/ui/Explain.js:131
+msgid "The power supply reports a problem – check the PSU and power cables."
+msgstr "De stroomvoorziening meldt een probleem – voeding en stroomkabels controleren."
+
+#: package/contents/ui/Explain.js:132
 msgid "The clock has been limited by a program or a setting."
 msgstr "De kloksnelheid is door een programma of instelling beperkt."
 
-#: package/contents/ui/Explain.js:131
-msgid ""
-"The clock is synced to other graphics cards (only common in data centres)."
-msgstr ""
-"De kloksnelheid wordt gelijkgetrokken met andere grafische kaarten (alleen "
-"gebruikelijk in datacenters)."
+#: package/contents/ui/Explain.js:133
+msgid "The clock is synced to other graphics cards (only common in data centres)."
+msgstr "De kloksnelheid wordt gelijkgetrokken met andere grafische kaarten (alleen gebruikelijk in datacenters)."
 
-#: package/contents/ui/Explain.js:132
+#: package/contents/ui/Explain.js:134
 msgid "Limited by the display output clock."
 msgstr "Beperkt door de kloksnelheid van de beeldschermuitgang."
 
-#: package/contents/ui/Explain.js:133
+#: package/contents/ui/Explain.js:135
 msgid "Nothing to do – the card clocks down to save power."
 msgstr "Niets te doen – de kaart klokt terug om stroom te besparen."
 
-#: package/contents/ui/Explain.js:134
+#: package/contents/ui/Explain.js:136
 msgid "The card runs freely, without throttling."
 msgstr "De kaart draait vrij, zonder throttling."
 
-#: package/contents/ui/Explain.js:149
+#: package/contents/ui/Explain.js:151
 msgid "Full performance."
 msgstr "Volledige prestaties."
 
-#: package/contents/ui/Explain.js:150
+#: package/contents/ui/Explain.js:152
 msgid "High performance – typical under load or for compute tasks."
 msgstr "Hoge prestaties – typisch onder belasting of bij rekentaken."
 
-#: package/contents/ui/Explain.js:151
+#: package/contents/ui/Explain.js:153
 msgid "Medium level."
 msgstr "Middelste stand."
 
-#: package/contents/ui/Explain.js:152
+#: package/contents/ui/Explain.js:154
 msgid "Power saving – the card has little to do right now."
 msgstr "Energiebesparing – de kaart heeft nu weinig te doen."
 
@@ -1861,9 +1505,7 @@ msgstr "Tot nu toe alleen %1–%2 °C gemeten."
 
 #: package/contents/ui/FanCurve.qml:204
 msgid "The curve grows as the graphics card gets warmer, e.g. while gaming."
-msgstr ""
-"De curve groeit naarmate de grafische kaart warmer wordt, bijv. tijdens het "
-"gamen."
+msgstr "De curve groeit naarmate de grafische kaart warmer wordt, bijv. tijdens het gamen."
 
 #: package/contents/ui/FanCurve.qml:215
 msgid "No data from the sensors"
@@ -1877,20 +1519,13 @@ msgstr "Meetpunten verzamelen …"
 msgid "Comparison"
 msgstr "Vergelijking"
 
-#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1109
+#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1118
 msgid "System"
 msgstr "Systeem"
 
 #: package/contents/ui/FullView.qml:571
-msgid ""
-"Should Hardware Tiles look for new versions once a week? It then connects to"
-" github.com – GitHub sees your IP address, as with any website visit; "
-"nothing else is sent. You can change this any time in the settings."
-msgstr ""
-"Moet Hardware Tiles eens per week naar nieuwe versies zoeken? Daarvoor wordt"
-" verbinding gemaakt met github.com – GitHub ziet het IP-adres, zoals bij elk"
-" websitebezoek; verder wordt niets verstuurd. Dit is altijd te wijzigen in "
-"de instellingen."
+msgid "Should Hardware Tiles look for new versions once a week? It then connects to github.com – GitHub sees your IP address, as with any website visit; nothing else is sent. You can change this any time in the settings."
+msgstr "Moet Hardware Tiles eens per week naar nieuwe versies zoeken? Daarvoor wordt verbinding gemaakt met github.com – GitHub ziet het IP-adres, zoals bij elk websitebezoek; verder wordt niets verstuurd. Dit is altijd te wijzigen in de instellingen."
 
 #: package/contents/ui/FullView.qml:572
 msgid "Hardware Tiles %1 is available (installed: %2)."
@@ -1904,220 +1539,200 @@ msgstr "Ja, wekelijks controleren"
 msgid "No, thanks"
 msgstr "Nee, bedankt"
 
-#: package/contents/ui/FullView.qml:614
+#: package/contents/ui/FullView.qml:615
 msgid "Hardware moved – the tiles now follow it: %1"
 msgstr "Hardware verplaatst – de tegels volgen hem nu: %1"
 
-#: package/contents/ui/FullView.qml:615
-msgid ""
-"Identical devices cannot be told apart – please check that each section "
-"shows the right one."
-msgstr ""
-"Identieke apparaten zijn niet te onderscheiden – controleer of elke sectie "
-"het juiste toont."
+#: package/contents/ui/FullView.qml:616
+msgid "Identical devices cannot be told apart – please check that each section shows the right one."
+msgstr "Identieke apparaten zijn niet te onderscheiden – controleer of elke sectie het juiste toont."
 
-#: package/contents/ui/FullView.qml:620
-msgid ""
-"Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. "
-"Move the tiles to the new card?"
-msgstr ""
-"Grafische kaart vervangen? %1 (PCI %2) wordt niet meer gevonden, %3 (PCI %4)"
-" is nieuw. De tegels naar de nieuwe kaart overzetten?"
+#: package/contents/ui/FullView.qml:621
+msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. Move the tiles to the new card?"
+msgstr "Grafische kaart vervangen? %1 (PCI %2) wordt niet meer gevonden, %3 (PCI %4) is nieuw. De tegels naar de nieuwe kaart overzetten?"
 
-#: package/contents/ui/FullView.qml:622
-msgid ""
-"Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. "
-"It reports other values – make new tiles for it?"
-msgstr ""
-"Grafische kaart vervangen? %1 (PCI %2) wordt niet meer gevonden, %3 (PCI %4)"
-" is nieuw. Die levert andere waarden – nieuwe tegels ervoor maken?"
+#: package/contents/ui/FullView.qml:623
+msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. It reports other values – make new tiles for it?"
+msgstr "Grafische kaart vervangen? %1 (PCI %2) wordt niet meer gevonden, %3 (PCI %4) is nieuw. Die levert andere waarden – nieuwe tegels ervoor maken?"
 
-#: package/contents/ui/FullView.qml:625
+#: package/contents/ui/FullView.qml:626
 msgid "New graphics card found: %1 (PCI %2). Add tiles for it?"
-msgstr ""
-"Nieuwe grafische kaart gevonden: %1 (PCI %2). Tegels ervoor toevoegen?"
+msgstr "Nieuwe grafische kaart gevonden: %1 (PCI %2). Tegels ervoor toevoegen?"
 
-#: package/contents/ui/FullView.qml:627
+#: package/contents/ui/FullView.qml:628
 msgid "New SSD found: %1. Add a temperature tile for it?"
 msgstr "Nieuwe SSD gevonden: %1. Een temperatuurtegel ervoor toevoegen?"
 
-#: package/contents/ui/FullView.qml:629
-msgid "Graphics card no longer found: %2 (PCI %3). Remove its tile?"
-msgid_plural ""
-"Graphics card no longer found: %2 (PCI %3). Remove its %1 tiles?"
-msgstr[0] ""
-"Grafische kaart niet meer gevonden: %2 (PCI %3). De tegel ervan verwijderen?"
-msgstr[1] ""
-"Grafische kaart niet meer gevonden: %2 (PCI %3). De %1 tegels ervan "
-"verwijderen?"
+#: package/contents/ui/FullView.qml:630
+msgid "New device with battery: %1. Add a tile for it?"
+msgstr "Nieuw apparaat met accu: %1. Er een tegel voor toevoegen?"
 
 #: package/contents/ui/FullView.qml:632
+msgid "Graphics card no longer found: %2 (PCI %3). Remove its tile?"
+msgid_plural "Graphics card no longer found: %2 (PCI %3). Remove its %1 tiles?"
+msgstr[0] "Grafische kaart niet meer gevonden: %2 (PCI %3). De tegel ervan verwijderen?"
+msgstr[1] "Grafische kaart niet meer gevonden: %2 (PCI %3). De %1 tegels ervan verwijderen?"
+
+#: package/contents/ui/FullView.qml:635
 msgid "SSD no longer found: %2. Remove its tile?"
 msgid_plural "SSD no longer found: %2. Remove its %1 tiles?"
 msgstr[0] "SSD niet meer gevonden: %2. De tegel ervan verwijderen?"
 msgstr[1] "SSD niet meer gevonden: %2. De %1 tegels ervan verwijderen?"
 
-#: package/contents/ui/FullView.qml:640
+#: package/contents/ui/FullView.qml:643
 msgid "Undo"
 msgstr "Ongedaan maken"
 
-#: package/contents/ui/FullView.qml:646
+#: package/contents/ui/FullView.qml:649
 msgid "OK"
 msgstr "OK"
 
-#: package/contents/ui/FullView.qml:653
+#: package/contents/ui/FullView.qml:656
 msgid "Move tiles"
 msgstr "Tegels overzetten"
 
-#: package/contents/ui/FullView.qml:653
+#: package/contents/ui/FullView.qml:656
 msgid "Make new tiles"
 msgstr "Nieuwe tegels maken"
 
-#: package/contents/ui/FullView.qml:654
+#: package/contents/ui/FullView.qml:657
 msgid "Add tiles"
 msgstr "Tegels toevoegen"
 
-#: package/contents/ui/FullView.qml:655 package/contents/ui/FullView.qml:781
-#: package/contents/ui/FullView.qml:818
+#: package/contents/ui/FullView.qml:658 package/contents/ui/FullView.qml:790
+#: package/contents/ui/FullView.qml:827
 msgid "Add tile"
 msgstr "Tegel toevoegen"
 
-#: package/contents/ui/FullView.qml:663 package/contents/ui/HwInfo.js:280
+#: package/contents/ui/FullView.qml:665
+msgid "Always add"
+msgstr "Altijd toevoegen"
+
+#: package/contents/ui/FullView.qml:672 package/contents/ui/HwInfo.js:280
 msgid "No"
 msgstr "Nee"
 
-#: package/contents/ui/FullView.qml:664
+#: package/contents/ui/FullView.qml:673
 msgid "Ignore"
 msgstr "Negeren"
 
-#: package/contents/ui/FullView.qml:665
+#: package/contents/ui/FullView.qml:674
 msgid "Keep"
 msgstr "Behouden"
 
-#: package/contents/ui/FullView.qml:682
-msgid ""
-"Drag a tile or use its arrows to move it within its section. Keyboard: the "
-"arrow keys choose a tile, Space picks it up and puts it down again – on “+” "
-"it opens the list. × or Delete removes a tile, + adds one. Changes are saved"
-" at once; Esc ends editing."
-msgstr ""
-"Sleep een tegel of gebruik zijn pijlen om hem binnen zijn sectie te "
-"verplaatsen. Toetsenbord: de pijltjestoetsen kiezen een tegel, Spatie pakt "
-"hem op en zet hem weer neer – op „+” opent hij de lijst. × of Delete "
-"verwijdert een tegel, + voegt er een toe. Wijzigingen worden direct "
-"opgeslagen; Esc beëindigt het bewerken."
+#: package/contents/ui/FullView.qml:691
+msgid "Drag a tile or use its arrows to move it within its section. Keyboard: the arrow keys choose a tile, Space picks it up and puts it down again – on “+” it opens the list. × or Delete removes a tile, + adds one. Changes are saved at once; Esc ends editing."
+msgstr "Sleep een tegel of gebruik zijn pijlen om hem binnen zijn sectie te verplaatsen. Toetsenbord: de pijltjestoetsen kiezen een tegel, Spatie pakt hem op en zet hem weer neer – op „+” opent hij de lijst. × of Delete verwijdert een tegel, + voegt er een toe. Wijzigingen worden direct opgeslagen; Esc beëindigt het bewerken."
 
-#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1071
-#: package/contents/ui/main.qml:620
+#: package/contents/ui/FullView.qml:695 package/contents/ui/FullView.qml:1080
+#: package/contents/ui/main.qml:688
 msgid "Restore “%1”"
 msgstr "‘%1’ herstellen"
 
-#: package/contents/ui/FullView.qml:697
+#: package/contents/ui/FullView.qml:706
 msgid "Done"
 msgstr "Klaar"
 
-#: package/contents/ui/FullView.qml:965
+#: package/contents/ui/FullView.qml:974
 msgid "Move left"
 msgstr "Naar links"
 
-#: package/contents/ui/FullView.qml:969
+#: package/contents/ui/FullView.qml:978
 msgid "Move right"
 msgstr "Naar rechts"
 
-#: package/contents/ui/FullView.qml:983 package/contents/ui/FullView.qml:1003
+#: package/contents/ui/FullView.qml:992 package/contents/ui/FullView.qml:1012
 msgid "Remove tile"
 msgstr "Tegel verwijderen"
 
-#: package/contents/ui/FullView.qml:1065 package/contents/ui/main.qml:614
+#: package/contents/ui/FullView.qml:1074 package/contents/ui/main.qml:682
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 is beschikbaar – downloadpagina openen"
 
-#: package/contents/ui/FullView.qml:1077
+#: package/contents/ui/FullView.qml:1086
 msgid "Finish editing"
 msgstr "Bewerken beëindigen"
 
-#: package/contents/ui/FullView.qml:1077
+#: package/contents/ui/FullView.qml:1086
 msgid "Edit tiles"
 msgstr "Tegels bewerken"
 
-#: package/contents/ui/FullView.qml:1089 package/contents/ui/main.qml:632
+#: package/contents/ui/FullView.qml:1098 package/contents/ui/main.qml:700
 msgid "Restore original arrangement"
 msgstr "Oorspronkelijke indeling herstellen"
 
-#: package/contents/ui/FullView.qml:1095 package/contents/ui/main.qml:638
+#: package/contents/ui/FullView.qml:1104 package/contents/ui/main.qml:706
 msgid "Straighten widget (rotated by %1°)"
 msgstr "Widget recht zetten (%1° gedraaid)"
 
-#: package/contents/ui/FullView.qml:1101
+#: package/contents/ui/FullView.qml:1110
 msgid "Hardware information …"
 msgstr "Hardware-informatie …"
 
-#: package/contents/ui/FullView.qml:1109
+#: package/contents/ui/FullView.qml:1118
 msgid "Monitors"
 msgstr "Monitoren"
 
-#: package/contents/ui/FullView.qml:1115
+#: package/contents/ui/FullView.qml:1124
 msgid "Configure Hardware Tiles …"
 msgstr "Hardware Tiles instellen …"
 
-#: package/contents/ui/FullView.qml:1142
+#: package/contents/ui/FullView.qml:1151
 msgid "Tile style"
 msgstr "Tegelstijl"
 
-#: package/contents/ui/FullView.qml:1154
+#: package/contents/ui/FullView.qml:1163
 msgid "Sections per graphics card"
 msgstr "Secties per grafische kaart"
 
-#: package/contents/ui/FullView.qml:1169
+#: package/contents/ui/FullView.qml:1178
 msgid "Profile"
 msgstr "Profiel"
 
-#: package/contents/ui/FullView.qml:1172
+#: package/contents/ui/FullView.qml:1181
 msgid "No profiles saved yet"
 msgstr "Nog geen profielen opgeslagen"
 
-#: package/contents/ui/FullView.qml:1182
+#: package/contents/ui/FullView.qml:1191
 msgid "changed"
 msgstr "gewijzigd"
 
-#: package/contents/ui/FullView.qml:1198
+#: package/contents/ui/FullView.qml:1207
 msgid "Manage profiles …"
 msgstr "Profielen beheren …"
 
-#: package/contents/ui/FullView.qml:1209
+#: package/contents/ui/FullView.qml:1218
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
-msgstr ""
-"Tip: een lege plek ingedrukt houden – widget verplaatsen, "
-"vergroten/verkleinen, verwijderen"
+msgstr "Tip: een lege plek ingedrukt houden – widget verplaatsen, vergroten/verkleinen, verwijderen"
 
-#: package/contents/ui/FullView.qml:1240
+#: package/contents/ui/FullView.qml:1249
 msgid "Edit in settings …"
 msgstr "Bewerken in de instellingen …"
 
-#: package/contents/ui/FullView.qml:1289 package/contents/ui/FullView.qml:1430
+#: package/contents/ui/FullView.qml:1298 package/contents/ui/FullView.qml:1439
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:347 package/contents/ui/HwInfo.js:550
-#: package/contents/ui/main.qml:662 package/contents/ui/ScreenTest.qml:36
+#: package/contents/ui/main.qml:730 package/contents/ui/ScreenTest.qml:36
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1387
+#: package/contents/ui/FullView.qml:1396
 msgid "Suggestions for your hardware"
 msgstr "Suggesties voor deze hardware"
 
-#: package/contents/ui/FullView.qml:1387
+#: package/contents/ui/FullView.qml:1396
 msgid "No further suggestions"
 msgstr "Geen verdere suggesties"
 
-#: package/contents/ui/FullView.qml:1416
+#: package/contents/ui/FullView.qml:1425
 msgid "Own tile …"
 msgstr "Eigen tegel …"
 
-#: package/contents/ui/FullView.qml:1603
+#: package/contents/ui/FullView.qml:1612
 msgid "No sensors configured"
 msgstr "Geen sensoren ingesteld"
 
-#: package/contents/ui/FullView.qml:1609
+#: package/contents/ui/FullView.qml:1618
 msgid "Configure …"
 msgstr "Instellen …"
 
@@ -2157,37 +1772,23 @@ msgid "Tests"
 msgstr "Tests"
 
 #: package/contents/ui/HardwareInfo.qml:127
-msgid ""
-"Testing the main memory – about 15 seconds. The computer may react slowly "
-"meanwhile."
-msgstr ""
-"Werkgeheugen wordt getest – ongeveer 15 seconden. De computer kan intussen "
-"trager reageren."
+msgid "Testing the main memory – about 15 seconds. The computer may react slowly meanwhile."
+msgstr "Werkgeheugen wordt getest – ongeveer 15 seconden. De computer kan intussen trager reageren."
 
 #: package/contents/ui/HardwareInfo.qml:128
-msgid ""
-"Testing the processor – about 15 seconds. The computer may react slowly "
-"meanwhile."
-msgstr ""
-"Processor wordt getest – ongeveer 15 seconden. De computer kan intussen "
-"trager reageren."
+msgid "Testing the processor – about 15 seconds. The computer may react slowly meanwhile."
+msgstr "Processor wordt getest – ongeveer 15 seconden. De computer kan intussen trager reageren."
 
 #: package/contents/ui/HardwareInfo.qml:129
-msgid ""
-"Testing the internet connection via speed.cloudflare.com – about 15 seconds."
-msgstr ""
-"Internetverbinding wordt getest via speed.cloudflare.com – ongeveer 15 "
-"seconden."
+msgid "Testing the internet connection via speed.cloudflare.com – about 15 seconds."
+msgstr "Internetverbinding wordt getest via speed.cloudflare.com – ongeveer 15 seconden."
 
 #: package/contents/ui/HardwareInfo.qml:130
 msgid "Testing %1 – about 15 seconds. The PCIe tiles show the data meanwhile."
-msgstr ""
-"%1 wordt getest – ongeveer 15 seconden. De PCIe-tegels tonen intussen de "
-"gegevens."
+msgstr "%1 wordt getest – ongeveer 15 seconden. De PCIe-tegels tonen intussen de gegevens."
 
-#: package/contents/ui/HardwareInfo.qml:299
-#: package/contents/ui/Hardware.js:289 package/contents/ui/Hardware.js:365
-#: package/contents/ui/HwInfo.js:519
+#: package/contents/ui/HardwareInfo.qml:299 package/contents/ui/Hardware.js:292
+#: package/contents/ui/Hardware.js:369 package/contents/ui/HwInfo.js:519
 msgid "Processor"
 msgstr "Processor"
 
@@ -2195,8 +1796,7 @@ msgstr "Processor"
 msgid "Main memory"
 msgstr "Werkgeheugen"
 
-#: package/contents/ui/HardwareInfo.qml:303
-#: package/contents/ui/Hardware.js:295
+#: package/contents/ui/HardwareInfo.qml:303 package/contents/ui/Hardware.js:298
 msgid "Network"
 msgstr "Netwerk"
 
@@ -2254,62 +1854,28 @@ msgid "Start test"
 msgstr "Test starten"
 
 #: package/contents/ui/HardwareInfo.qml:450
-msgid ""
-"Screen test in full screen on this monitor: plain colours for pixel faults "
-"and uneven backlight, gradients for banding, a moving bar for ghosting and "
-"skipped frames."
-msgstr ""
-"Schermtest op volledig scherm op deze monitor: effen kleuren voor "
-"pixelfouten en ongelijke verlichting, verlopen voor banding, een bewegende "
-"balk voor ghosting en overgeslagen beelden."
+msgid "Screen test in full screen on this monitor: plain colours for pixel faults and uneven backlight, gradients for banding, a moving bar for ghosting and skipped frames."
+msgstr "Schermtest op volledig scherm op deze monitor: effen kleuren voor pixelfouten en ongelijke verlichting, verlopen voor banding, een bewegende balk voor ghosting en overgeslagen beelden."
 
 #: package/contents/ui/HardwareInfo.qml:451
-msgid ""
-"Contains bright full-screen colours and a moving bar – if you are sensitive "
-"to light, take care."
-msgstr ""
-"Bevat felle schermvullende kleuren en een bewegende balk – wees voorzichtig "
-"als je gevoelig bent voor licht."
+msgid "Contains bright full-screen colours and a moving bar – if you are sensitive to light, take care."
+msgstr "Bevat felle schermvullende kleuren en een bewegende balk – wees voorzichtig als je gevoelig bent voor licht."
 
 #: package/contents/ui/HardwareInfo.qml:453
-msgid ""
-"Start test: reads, writes and copies large blocks of the main memory for "
-"about 15 seconds and measures how fast that goes. The computer may react "
-"slowly meanwhile."
-msgstr ""
-"Test starten: leest, schrijft en kopieert ongeveer 15 seconden lang grote "
-"blokken werkgeheugen en meet hoe snel dat gaat. De computer kan intussen "
-"trager reageren."
+msgid "Start test: reads, writes and copies large blocks of the main memory for about 15 seconds and measures how fast that goes. The computer may react slowly meanwhile."
+msgstr "Test starten: leest, schrijft en kopieert ongeveer 15 seconden lang grote blokken werkgeheugen en meet hoe snel dat gaat. De computer kan intussen trager reageren."
 
 #: package/contents/ui/HardwareInfo.qml:455
-msgid ""
-"Start test: compresses text on one core, then on all cores, for about 15 "
-"seconds and watches the clock and the temperature meanwhile. The computer "
-"may react slowly meanwhile."
-msgstr ""
-"Test starten: comprimeert ongeveer 15 seconden lang tekst, eerst op één kern"
-" en dan op alle, en volgt daarbij kloksnelheid en temperatuur. De computer "
-"kan intussen trager reageren."
+msgid "Start test: compresses text on one core, then on all cores, for about 15 seconds and watches the clock and the temperature meanwhile. The computer may react slowly meanwhile."
+msgstr "Test starten: comprimeert ongeveer 15 seconden lang tekst, eerst op één kern en dan op alle, en volgt daarbij kloksnelheid en temperatuur. De computer kan intussen trager reageren."
 
 #: package/contents/ui/HardwareInfo.qml:457
-msgid ""
-"Start test: measures the latency, download and upload to the internet for "
-"about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP "
-"address like any website – and depending on the line some hundred MB of "
-"data."
-msgstr ""
-"Test starten: meet ongeveer 15 seconden lang latentie, download en upload "
-"naar internet. Gebruikt de server speed.cloudflare.com, die net als elke "
-"website je IP-adres ziet – en afhankelijk van de lijn enkele honderden MB "
-"aan gegevens."
+msgid "Start test: measures the latency, download and upload to the internet for about 15 seconds. Uses the server speed.cloudflare.com, which sees your IP address like any website – and depending on the line some hundred MB of data."
+msgstr "Test starten: meet ongeveer 15 seconden lang latentie, download en upload naar internet. Gebruikt de server speed.cloudflare.com, die net als elke website je IP-adres ziet – en afhankelijk van de lijn enkele honderden MB aan gegevens."
 
 #: package/contents/ui/HardwareInfo.qml:458
-msgid ""
-"Start test: copies data between main memory and the card and within its "
-"video memory for about 15 seconds and measures how fast that goes."
-msgstr ""
-"Test starten: kopieert ongeveer 15 seconden lang gegevens tussen "
-"werkgeheugen en kaart en binnen het videogeheugen en meet hoe snel dat gaat."
+msgid "Start test: copies data between main memory and the card and within its video memory for about 15 seconds and measures how fast that goes."
+msgstr "Test starten: kopieert ongeveer 15 seconden lang gegevens tussen werkgeheugen en kaart en binnen het videogeheugen en meet hoe snel dat gaat."
 
 #: package/contents/ui/HardwareInfo.qml:631
 #: package/contents/ui/HardwareInfo.qml:1138
@@ -2376,12 +1942,12 @@ msgid "Without patterns and motion"
 msgstr "Zonder patronen en beweging"
 
 #: package/contents/ui/HardwareInfo.qml:1094
-#: package/contents/ui/SetupWizard.qml:389
+#: package/contents/ui/SetupWizard.qml:390
 msgid "Back"
 msgstr "Terug"
 
 #: package/contents/ui/HardwareInfo.qml:1101
-#: package/contents/ui/SetupWizard.qml:397
+#: package/contents/ui/SetupWizard.qml:398
 msgid "Next"
 msgstr "Volgende"
 
@@ -2390,20 +1956,12 @@ msgid "End"
 msgstr "Beëindigen"
 
 #: package/contents/ui/HardwareInfo.qml:1120
-msgid ""
-"Each test takes about 15 seconds and starts with the speedometer next to its"
-" name. The network facts are read when the tab opens; the internet test "
-"talks to speed.cloudflare.com only on request."
-msgstr ""
-"Elke test duurt ongeveer 15 seconden en start met de snelheidsmeter naast de"
-" naam. De netwerkgegevens worden gelezen bij het openen van het tabblad; de "
-"internettest neemt alleen op verzoek contact op met speed.cloudflare.com."
+msgid "Each test takes about 15 seconds and starts with the speedometer next to its name. The network facts are read when the tab opens; the internet test talks to speed.cloudflare.com only on request."
+msgstr "Elke test duurt ongeveer 15 seconden en start met de snelheidsmeter naast de naam. De netwerkgegevens worden gelezen bij het openen van het tabblad; de internettest neemt alleen op verzoek contact op met speed.cloudflare.com."
 
 #: package/contents/ui/HardwareInfo.qml:1121
 msgid "Read from the system when the window opens – without serial numbers."
-msgstr ""
-"Bij het openen van het venster uit het systeem gelezen – zonder "
-"serienummers."
+msgstr "Bij het openen van het venster uit het systeem gelezen – zonder serienummers."
 
 #: package/contents/ui/HardwareInfo.qml:1122
 msgid "Kept up to date while the window is open – without serial numbers."
@@ -2425,242 +1983,221 @@ msgstr "Alles kopiëren"
 msgid "Close"
 msgstr "Sluiten"
 
-#: package/contents/ui/Hardware.js:240 package/contents/ui/Hardware.js:429
-#: package/contents/ui/Hardware.js:430
+#: package/contents/ui/Hardware.js:243 package/contents/ui/Hardware.js:433
+#: package/contents/ui/Hardware.js:434
 msgid "Fan %1"
 msgstr "Ventilator %1"
 
-#: package/contents/ui/Hardware.js:273
-msgid ""
-"No fan sensors were found. Hardware Tiles can set up the sensor support for "
-"you: it installs the package “%1” and detects the sensor chip of your "
-"mainboard. You will be asked for your password."
-msgstr ""
-"Er zijn geen ventilatorsensoren gevonden. Hardware Tiles kan de "
-"sensorondersteuning instellen: het installeert het pakket ‘%1’ en herkent de"
-" sensorchip van het moederbord. Daarvoor wordt om het wachtwoord gevraagd."
-
-#: package/contents/ui/Hardware.js:275
-msgid ""
-"No fan sensors were found. Hardware Tiles can detect the sensor chip of your"
-" mainboard and load its driver. You will be asked for your password."
-msgstr ""
-"Er zijn geen ventilatorsensoren gevonden. Hardware Tiles kan de sensorchip "
-"van het moederbord herkennen en het stuurprogramma laden. Daarvoor wordt om "
-"het wachtwoord gevraagd."
+#: package/contents/ui/Hardware.js:276
+msgid "No fan sensors were found. Hardware Tiles can set up the sensor support for you: it installs the package “%1” and detects the sensor chip of your mainboard. You will be asked for your password."
+msgstr "Er zijn geen ventilatorsensoren gevonden. Hardware Tiles kan de sensorondersteuning instellen: het installeert het pakket ‘%1’ en herkent de sensorchip van het moederbord. Daarvoor wordt om het wachtwoord gevraagd."
 
 #: package/contents/ui/Hardware.js:278
-msgid ""
-"No fan sensors were found. On this system, programs are installed "
-"differently (image-based system): add “lm-sensors”, run “sudo sensors-"
-"detect” once and restart – more in the README under “Mainboard sensors”."
-msgstr ""
-"Er zijn geen ventilatorsensoren gevonden. Op dit systeem worden programma’s "
-"anders geïnstalleerd (image-gebaseerd systeem): ‘lm-sensors’ toevoegen, "
-"eenmalig ‘sudo sensors-detect’ uitvoeren en opnieuw opstarten – meer in de "
-"README onder ‘Mainboard sensors’."
+msgid "No fan sensors were found. Hardware Tiles can detect the sensor chip of your mainboard and load its driver. You will be asked for your password."
+msgstr "Er zijn geen ventilatorsensoren gevonden. Hardware Tiles kan de sensorchip van het moederbord herkennen en het stuurprogramma laden. Daarvoor wordt om het wachtwoord gevraagd."
 
-#: package/contents/ui/Hardware.js:279
-msgid ""
-"No fan sensors were found. Install “lm-sensors” with your software center, "
-"run “sudo sensors-detect” once and restart – more in the README under "
-"“Mainboard sensors”."
-msgstr ""
-"Er zijn geen ventilatorsensoren gevonden. Oplossing: ‘lm-sensors’ via het "
-"softwarecentrum installeren, eenmalig ‘sudo sensors-detect’ uitvoeren en "
-"opnieuw opstarten – meer in de README onder ‘Mainboard sensors’."
+#: package/contents/ui/Hardware.js:281
+msgid "No fan sensors were found. On this system, programs are installed differently (image-based system): add “lm-sensors”, run “sudo sensors-detect” once and restart – more in the README under “Mainboard sensors”."
+msgstr "Er zijn geen ventilatorsensoren gevonden. Op dit systeem worden programma’s anders geïnstalleerd (image-gebaseerd systeem): ‘lm-sensors’ toevoegen, eenmalig ‘sudo sensors-detect’ uitvoeren en opnieuw opstarten – meer in de README onder ‘Mainboard sensors’."
 
-#: package/contents/ui/Hardware.js:288
+#: package/contents/ui/Hardware.js:282
+msgid "No fan sensors were found. Install “lm-sensors” with your software center, run “sudo sensors-detect” once and restart – more in the README under “Mainboard sensors”."
+msgstr "Er zijn geen ventilatorsensoren gevonden. Oplossing: ‘lm-sensors’ via het softwarecentrum installeren, eenmalig ‘sudo sensors-detect’ uitvoeren en opnieuw opstarten – meer in de README onder ‘Mainboard sensors’."
+
+#: package/contents/ui/Hardware.js:291
 msgid "Graphics card – details"
 msgstr "Grafische kaart – details"
 
-#: package/contents/ui/Hardware.js:288
+#: package/contents/ui/Hardware.js:291
 msgid "Fans & fan curve, clocks, throttling, video encoding …"
 msgstr "Ventilatoren en curve, kloksnelheden, throttling, videocodering …"
 
-#: package/contents/ui/Hardware.js:289
+#: package/contents/ui/Hardware.js:292
 msgid "Temperature and usage"
 msgstr "Temperatuur en gebruik"
 
-#: package/contents/ui/Hardware.js:290
+#: package/contents/ui/Hardware.js:293
 msgid "Used and total, swap space"
 msgstr "Gebruikt en totaal, wisselgeheugen"
 
-#: package/contents/ui/Hardware.js:291
+#: package/contents/ui/Hardware.js:294
 msgid "SSDs & drives"
 msgstr "SSD's en schijven"
 
-#: package/contents/ui/Hardware.js:291
+#: package/contents/ui/Hardware.js:294
 msgid "NVMe temperatures, disk space"
 msgstr "NVMe-temperaturen, schijfruimte"
 
-#: package/contents/ui/Hardware.js:292
+#: package/contents/ui/Hardware.js:295
 msgid "Mainboard & fans"
 msgstr "Moederbord en ventilatoren"
 
-#: package/contents/ui/Hardware.js:292
+#: package/contents/ui/Hardware.js:295
 msgid "Case temperature, fan speeds, mainboard battery"
 msgstr "Kasttemperatuur, ventilatortoerentallen, moederbordbatterij"
 
-#: package/contents/ui/Hardware.js:294
+#: package/contents/ui/Hardware.js:297
 msgid "PCIe data rate"
 msgstr "PCIe-datasnelheid"
 
-#: package/contents/ui/Hardware.js:294
+#: package/contents/ui/Hardware.js:297
 msgid "Data received and sent over the link of the graphics card"
 msgstr "Ontvangen en verzonden gegevens over de verbinding van de videokaart"
 
-#: package/contents/ui/Hardware.js:295
+#: package/contents/ui/Hardware.js:298
 msgid "Download and upload"
 msgstr "Download en upload"
 
-#: package/contents/ui/Hardware.js:296
+#: package/contents/ui/Hardware.js:299
 msgid "Temporary files & cache"
 msgstr "Tijdelijke bestanden & cache"
 
-#: package/contents/ui/Hardware.js:296
+#: package/contents/ui/Hardware.js:299
 msgid "How full /tmp is, size of ~/.cache"
 msgstr "Hoe vol /tmp is, grootte van ~/.cache"
 
-#: package/contents/ui/Hardware.js:298
+#: package/contents/ui/Hardware.js:301
+msgid "Charge of controllers, mice, keyboards, headsets"
+msgstr "Lading van controllers, muizen, toetsenborden en headsets"
+
+#: package/contents/ui/Hardware.js:303
 msgid "GPU comparison"
 msgstr "GPU-vergelijking"
 
-#: package/contents/ui/Hardware.js:298
+#: package/contents/ui/Hardware.js:303
 msgid "Temperature, load, power and VRAM of all cards in shared tiles"
-msgstr ""
-"Temperatuur, belasting, verbruik en VRAM van alle kaarten in gedeelde tegels"
+msgstr "Temperatuur, belasting, verbruik en VRAM van alle kaarten in gedeelde tegels"
 
-#: package/contents/ui/Hardware.js:346
+#: package/contents/ui/Hardware.js:350
 msgid "Mainboard battery"
 msgstr "Moederbordbatterij"
 
-#: package/contents/ui/Hardware.js:364 package/contents/ui/HwInfo.js:527
+#: package/contents/ui/Hardware.js:368 package/contents/ui/HwInfo.js:527
 msgid "Mainboard"
 msgstr "Moederbord"
 
-#: package/contents/ui/Hardware.js:366 package/contents/ui/HwInfo.js:543
+#: package/contents/ui/Hardware.js:370 package/contents/ui/HwInfo.js:543
 msgid "SSD"
 msgstr "SSD"
 
-#: package/contents/ui/Hardware.js:367
+#: package/contents/ui/Hardware.js:371
 msgid "Chipset / ACPI"
 msgstr "Chipset / ACPI"
 
-#: package/contents/ui/Hardware.js:368
+#: package/contents/ui/Hardware.js:372
 msgid "Memory module"
 msgstr "Geheugenmodule"
 
-#: package/contents/ui/Hardware.js:369
+#: package/contents/ui/Hardware.js:373
 msgid "Hard disk"
 msgstr "Harde schijf"
 
-#: package/contents/ui/Hardware.js:370 package/contents/ui/HwInfo.js:301
+#: package/contents/ui/Hardware.js:374 package/contents/ui/HwInfo.js:301
 msgid "Wi-Fi"
 msgstr "wifi"
 
-#: package/contents/ui/Hardware.js:371
+#: package/contents/ui/Hardware.js:375
 msgid "Power supply"
 msgstr "Voeding"
 
-#: package/contents/ui/Hardware.js:408
+#: package/contents/ui/Hardware.js:412
 msgid "Voltage %1"
 msgstr "Spanning %1"
 
-#: package/contents/ui/Hardware.js:429 package/contents/ui/NvidiaKeys.js:72
-#: package/contents/ui/Reader.qml:80
+#: package/contents/ui/Hardware.js:433 package/contents/ui/NvidiaKeys.js:72
+#: package/contents/ui/Reader.qml:83
 msgid "RPM"
 msgstr "tpm"
 
-#: package/contents/ui/Hardware.js:436
+#: package/contents/ui/Hardware.js:440
 msgid "Voltages"
 msgstr "Spanningen"
 
-#: package/contents/ui/Hardware.js:437
+#: package/contents/ui/Hardware.js:441
 msgid "Temperatures"
 msgstr "Temperaturen"
 
-#: package/contents/ui/Hardware.js:438
+#: package/contents/ui/Hardware.js:442
 msgid "Fans"
 msgstr "Ventilatoren"
 
-#: package/contents/ui/Hardware.js:497
+#: package/contents/ui/Hardware.js:501
 msgid "GPU hotspot"
 msgstr "GPU-hotspot"
 
-#: package/contents/ui/Hardware.js:519 package/contents/ui/Hardware.js:536
-#: package/contents/ui/Hardware.js:553
+#: package/contents/ui/Hardware.js:523 package/contents/ui/Hardware.js:540
+#: package/contents/ui/Hardware.js:557
 msgid "GPU fan"
 msgstr "GPU-ventilator"
 
-#: package/contents/ui/Hardware.js:523
+#: package/contents/ui/Hardware.js:527
 msgid "GPU fan speed"
 msgstr "GPU-ventilatorsnelheid"
 
-#: package/contents/ui/Hardware.js:526
+#: package/contents/ui/Hardware.js:530
 msgid "GPU fan %1"
 msgstr "GPU-ventilator %1"
 
-#: package/contents/ui/Hardware.js:529 package/contents/ui/Hardware.js:539
-#: package/contents/ui/Hardware.js:542 package/contents/ui/Hardware.js:554
-#: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:83
+#: package/contents/ui/Hardware.js:533 package/contents/ui/Hardware.js:543
+#: package/contents/ui/Hardware.js:546 package/contents/ui/Hardware.js:558
+#: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:141
+#: package/contents/ui/SourceEditor.qml:85
 msgid "GPU clock"
 msgstr "GPU-kloksnelheid"
 
-#: package/contents/ui/Hardware.js:530 package/contents/ui/Hardware.js:540
+#: package/contents/ui/Hardware.js:534 package/contents/ui/Hardware.js:544
 #: package/contents/ui/NvidiaKeys.js:36
 msgid "Memory clock"
 msgstr "Geheugenkloksnelheid"
 
-#: package/contents/ui/Hardware.js:531
+#: package/contents/ui/Hardware.js:535
 msgid "Video encoding"
 msgstr "Videocodering"
 
-#: package/contents/ui/Hardware.js:532
+#: package/contents/ui/Hardware.js:536
 msgid "Video decoding"
 msgstr "Videodecodering"
 
-#: package/contents/ui/Hardware.js:534
+#: package/contents/ui/Hardware.js:538
 msgid "Performance level"
 msgstr "Prestatieniveau"
 
-#: package/contents/ui/Hardware.js:543 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:84
+#: package/contents/ui/Hardware.js:547 package/contents/ui/Reader.qml:141
+#: package/contents/ui/SourceEditor.qml:86
 msgid "3D load"
 msgstr "3D-belasting"
 
-#: package/contents/ui/Hardware.js:544 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:84
+#: package/contents/ui/Hardware.js:548 package/contents/ui/Reader.qml:141
+#: package/contents/ui/SourceEditor.qml:86
 msgid "Video load"
 msgstr "Videobelasting"
 
-#: package/contents/ui/Hardware.js:545 package/contents/ui/Reader.qml:136
-#: package/contents/ui/SourceEditor.qml:85
+#: package/contents/ui/Hardware.js:549 package/contents/ui/Reader.qml:141
+#: package/contents/ui/SourceEditor.qml:87
 msgid "Graphics memory"
 msgstr "Grafisch geheugen"
 
-#: package/contents/ui/Hardware.js:560
+#: package/contents/ui/Hardware.js:564
 msgid "PCIe received"
 msgstr "PCIe ontvangen"
 
-#: package/contents/ui/Hardware.js:561
+#: package/contents/ui/Hardware.js:565
 msgid "PCIe sent"
 msgstr "PCIe verzonden"
 
-#: package/contents/ui/Hardware.js:563
+#: package/contents/ui/Hardware.js:567
 msgid "Graphics card · PCIe"
 msgstr "Grafische kaart · PCIe"
 
-#: package/contents/ui/Hardware.js:581
+#: package/contents/ui/Hardware.js:585
 msgid "Disk used"
 msgstr "Schijf gebruikt"
 
-#: package/contents/ui/Hardware.js:592
+#: package/contents/ui/Hardware.js:599
 msgid "Case temperature"
 msgstr "Behuizingstemperatuur"
 
-#: package/contents/ui/Hardware.js:600 package/contents/ui/HwInfo.js:333
+#: package/contents/ui/Hardware.js:607 package/contents/ui/HwInfo.js:333
 msgid "Upload"
 msgstr "Upload"
 
@@ -2745,7 +2282,7 @@ msgid "can be raised to %1"
 msgstr "te verhogen tot %1"
 
 #: package/contents/ui/HwInfo.js:101 package/contents/ui/NvidiaKeys.js:34
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:371
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:416
 msgid "Power limit"
 msgstr "Vermogenslimiet"
 
@@ -2757,7 +2294,7 @@ msgstr "kaart kan %1"
 msgid "slot can do %1"
 msgstr "slot kan %1"
 
-#: package/contents/ui/HwInfo.js:109 package/contents/ui/Reader.qml:112
+#: package/contents/ui/HwInfo.js:109 package/contents/ui/Reader.qml:116
 msgid "PCIe link"
 msgstr "PCIe-verbinding"
 
@@ -2782,7 +2319,7 @@ msgid "PCIe errors since the start"
 msgstr "PCIe-fouten sinds de start"
 
 #: package/contents/ui/HwInfo.js:119 package/contents/ui/NvidiaKeys.js:114
-#: package/contents/ui/Reader.qml:375
+#: package/contents/ui/Reader.qml:420
 msgid "None"
 msgstr "Geen"
 
@@ -2791,14 +2328,8 @@ msgid "PCIe hint"
 msgstr "PCIe-tip"
 
 #: package/contents/ui/HwInfo.js:122
-msgid ""
-"A few are harmless. If the numbers keep growing, check that the card sits "
-"firmly in the slot and any riser cable – or set the PCIe generation of the "
-"slot one step lower in the mainboard BIOS."
-msgstr ""
-"Een paar zijn onschuldig. Blijven de aantallen stijgen, controleer dan of de"
-" kaart stevig in het slot zit en een eventuele riserkabel – of zet de PCIe-"
-"generatie van het slot in het moederbord-BIOS een stap lager."
+msgid "A few are harmless. If the numbers keep growing, check that the card sits firmly in the slot and any riser cable – or set the PCIe generation of the slot one step lower in the mainboard BIOS."
+msgstr "Een paar zijn onschuldig. Blijven de aantallen stijgen, controleer dan of de kaart stevig in het slot zit en een eventuele riserkabel – of zet de PCIe-generatie van het slot in het moederbord-BIOS een stap lager."
 
 #: package/contents/ui/HwInfo.js:129
 msgid "Resizable BAR"
@@ -2845,11 +2376,8 @@ msgid "Not measured yet"
 msgstr "Nog niet gemeten"
 
 #: package/contents/ui/HwInfo.js:163
-msgid ""
-"Not possible: the CUDA library of the NVIDIA driver (libcuda) is missing"
-msgstr ""
-"Niet mogelijk: de CUDA-bibliotheek van het NVIDIA-stuurprogramma (libcuda) "
-"ontbreekt"
+msgid "Not possible: the CUDA library of the NVIDIA driver (libcuda) is missing"
+msgstr "Niet mogelijk: de CUDA-bibliotheek van het NVIDIA-stuurprogramma (libcuda) ontbreekt"
 
 #: package/contents/ui/HwInfo.js:164 package/contents/ui/HwInfo.js:220
 msgid "Not possible: not enough free memory"
@@ -2947,12 +2475,8 @@ msgid "Memory errors"
 msgstr "Geheugenfouten"
 
 #: package/contents/ui/HwInfo.js:244
-msgid ""
-"This test only measures the speed. Errors are found only by a test that has "
-"the memory for itself, e.g. memtest86+ from the boot menu."
-msgstr ""
-"Deze test meet alleen de snelheid. Fouten vindt alleen een test die het "
-"geheugen voor zichzelf heeft, bijv. memtest86+ uit het opstartmenu."
+msgid "This test only measures the speed. Errors are found only by a test that has the memory for itself, e.g. memtest86+ from the boot menu."
+msgstr "Deze test meet alleen de snelheid. Fouten vindt alleen een test die het geheugen voor zichzelf heeft, bijv. memtest86+ uit het opstartmenu."
 
 #: package/contents/ui/HwInfo.js:263
 msgid "One core"
@@ -3068,61 +2592,32 @@ msgid "Latency to the internet"
 msgstr "Latentie naar internet"
 
 #: package/contents/ui/HwInfo.js:340
-msgid ""
-"The card itself does not offer a larger window – a newer graphics BIOS from "
-"the card maker may add Resizable BAR."
-msgstr ""
-"De kaart zelf biedt geen groter venster – een nieuwer grafisch BIOS van de "
-"kaartfabrikant kan Resizable BAR toevoegen."
+msgid "The card itself does not offer a larger window – a newer graphics BIOS from the card maker may add Resizable BAR."
+msgstr "De kaart zelf biedt geen groter venster – een nieuwer grafisch BIOS van de kaartfabrikant kan Resizable BAR toevoegen."
 
 #: package/contents/ui/HwInfo.js:341
 msgid "The card can use up to %1."
 msgstr "De kaart kan tot %1 gebruiken."
 
 #: package/contents/ui/HwInfo.js:344
-msgid ""
-"Many mainboards have these options twice: a switch in the simple view and "
-"the single options in a submenu (often Advanced → PCI Subsystem Settings). "
-"Both must allow it – “Auto” counts as on."
-msgstr ""
-"Veel moederborden hebben deze opties dubbel: een schakelaar in de eenvoudige"
-" weergave en de afzonderlijke opties in een submenu (vaak Advanced → PCI "
-"Subsystem Settings). Beide moeten het toestaan – ‘Auto’ geldt als aan."
+msgid "Many mainboards have these options twice: a switch in the simple view and the single options in a submenu (often Advanced → PCI Subsystem Settings). Both must allow it – “Auto” counts as on."
+msgstr "Veel moederborden hebben deze opties dubbel: een schakelaar in de eenvoudige weergave en de afzonderlijke opties in een submenu (vaak Advanced → PCI Subsystem Settings). Beide moeten het toestaan – ‘Auto’ geldt als aan."
 
 #: package/contents/ui/HwInfo.js:346
-msgid ""
-"The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: "
-"switch off CSM in the mainboard BIOS and start the system in UEFI mode."
-msgstr ""
-"Het systeem start in de oude BIOS-modus (CSM). Resizable BAR heeft UEFI "
-"nodig: schakel CSM uit in het BIOS van het moederbord en start het systeem "
-"in UEFI-modus."
+msgid "The system starts in the old BIOS mode (CSM). Resizable BAR needs UEFI: switch off CSM in the mainboard BIOS and start the system in UEFI mode."
+msgstr "Het systeem start in de oude BIOS-modus (CSM). Resizable BAR heeft UEFI nodig: schakel CSM uit in het BIOS van het moederbord en start het systeem in UEFI-modus."
 
 #: package/contents/ui/HwInfo.js:348
-msgid ""
-"“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together "
-"with “Re-Size BAR Support”, and switch off CSM."
-msgstr ""
-"„Above 4G Decoding” staat uit. Schakel het in het BIOS van het moederbord "
-"in, samen met „Re-Size BAR Support”, en schakel CSM uit."
+msgid "“Above 4G Decoding” is off. Switch it on in the mainboard BIOS, together with “Re-Size BAR Support”, and switch off CSM."
+msgstr "„Above 4G Decoding” staat uit. Schakel het in het BIOS van het moederbord in, samen met „Re-Size BAR Support”, en schakel CSM uit."
 
 #: package/contents/ui/HwInfo.js:350
-msgid ""
-"To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM "
-"off in the mainboard BIOS."
-msgstr ""
-"Om het in te schakelen: in het BIOS van het moederbord „Above 4G Decoding” "
-"en „Re-Size BAR Support” aan en CSM uit."
+msgid "To switch it on: “Above 4G Decoding” and “Re-Size BAR Support” on and CSM off in the mainboard BIOS."
+msgstr "Om het in te schakelen: in het BIOS van het moederbord „Above 4G Decoding” en „Re-Size BAR Support” aan en CSM uit."
 
 #: package/contents/ui/HwInfo.js:351
-msgid ""
-"“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is "
-"probably still enabled – Resizable BAR only works with CSM switched off (in "
-"the mainboard BIOS, often under Boot)."
-msgstr ""
-"„Above 4G Decoding” staat aan. Staat „Re-Size BAR Support” ook aan, dan is "
-"CSM waarschijnlijk nog actief – Resizable BAR werkt alleen met CSM uit (in "
-"het BIOS van het moederbord, vaak onder „Boot”)."
+msgid "“Above 4G Decoding” is on. If “Re-Size BAR Support” is on as well, CSM is probably still enabled – Resizable BAR only works with CSM switched off (in the mainboard BIOS, often under Boot)."
+msgstr "„Above 4G Decoding” staat aan. Staat „Re-Size BAR Support” ook aan, dan is CSM waarschijnlijk nog actief – Resizable BAR werkt alleen met CSM uit (in het BIOS van het moederbord, vaak onder „Boot”)."
 
 #: package/contents/ui/HwInfo.js:431
 msgid "%1 × %2 at %3 Hz"
@@ -3336,25 +2831,25 @@ msgstr "Linux-kernel"
 msgid "Plasma"
 msgstr "Plasma"
 
-#: package/contents/ui/main.qml:81
+#: package/contents/ui/main.qml:82
 msgid "Graphics card"
 msgstr "Grafische kaart"
 
-#: package/contents/ui/main.qml:82
+#: package/contents/ui/main.qml:83
 msgid "Graphics card %1 (not found)"
 msgstr "Grafische kaart %1 (niet gevonden)"
 
-#: package/contents/ui/main.qml:83
+#: package/contents/ui/main.qml:84
 msgid "Graphics card %1"
 msgstr "Grafische kaart %1"
 
-#: package/contents/ui/main.qml:521
+#: package/contents/ui/main.qml:589
 msgid "Undo last move (%1 step)"
 msgid_plural "Undo last move (%1 steps)"
 msgstr[0] "Laatste verplaatsing ongedaan maken (%1 stap)"
 msgstr[1] "Laatste verplaatsing ongedaan maken (%1 stappen)"
 
-#: package/contents/ui/main.qml:521
+#: package/contents/ui/main.qml:589
 msgid "Undo last move"
 msgstr "Laatste verplaatsing ongedaan maken"
 
@@ -3422,19 +2917,19 @@ msgstr "PCIe verzonden (naar de processor)"
 msgid "MB/s"
 msgstr "MB/s"
 
-#: package/contents/ui/NvidiaKeys.js:72 package/contents/ui/Reader.qml:165
+#: package/contents/ui/NvidiaKeys.js:72 package/contents/ui/Reader.qml:171
 msgid "GB/s"
 msgstr "GB/s"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:374
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:419
 msgid "Hardware slowdown"
 msgstr "Hardware-afremming"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:373
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:418
 msgid "Temperature target"
 msgstr "Doeltemperatuur"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:372
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:417
 msgid "Overheating!"
 msgstr "Oververhitting!"
 
@@ -3458,10 +2953,6 @@ msgstr "Beeldschermklok"
 msgid "Maximum"
 msgstr "Maximaal"
 
-#: package/contents/ui/NvidiaKeys.js:89
-msgid "High"
-msgstr "Hoog"
-
 #: package/contents/ui/NvidiaKeys.js:90
 msgid "Medium"
 msgstr "Gemiddeld"
@@ -3474,160 +2965,162 @@ msgstr "Energiebesparing"
 msgid "Idle"
 msgstr "Inactief"
 
-#: package/contents/ui/Reader.qml:50
+#: package/contents/ui/Reader.qml:53
 msgid "In use by: %1"
 msgstr "In gebruik door: %1"
 
-#: package/contents/ui/Reader.qml:51
+#: package/contents/ui/Reader.qml:54
 msgid "Opened, but idle: %1"
 msgstr "Geopend, maar inactief: %1"
 
-#: package/contents/ui/Reader.qml:74
+#: package/contents/ui/Reader.qml:77
 #, no-javascript-format
 msgid "The fan is not turning, although the card wants %1 %."
 msgstr "De ventilator draait niet, hoewel de kaart %1 % wil."
 
-#: package/contents/ui/Reader.qml:76
+#: package/contents/ui/Reader.qml:79
 #, no-javascript-format
 msgid "Fan %1 is not turning, although the card wants %2 %."
 msgstr "Ventilator %1 draait niet, hoewel de kaart %2 % wil."
 
-#: package/contents/ui/Reader.qml:77
+#: package/contents/ui/Reader.qml:80
 msgid "Fans %1 are not turning, although the card wants them to."
 msgstr "Ventilatoren %1 draaien niet, hoewel de kaart dat wil."
 
-#: package/contents/ui/Reader.qml:82
+#: package/contents/ui/Reader.qml:85
 msgid "Fan %1 runs much slower than fan %2 (%3 instead of %4)."
-msgstr ""
-"Ventilator %1 draait veel langzamer dan ventilator %2 (%3 in plaats van %4)."
+msgstr "Ventilator %1 draait veel langzamer dan ventilator %2 (%3 in plaats van %4)."
 
-#: package/contents/ui/Reader.qml:96
+#: package/contents/ui/Reader.qml:99
 msgid "Fan %1: %2"
 msgstr "Ventilator %1: %2"
 
-#: package/contents/ui/Reader.qml:111
+#: package/contents/ui/Reader.qml:115
 msgid "PCIe device %1 on slot port %2"
 msgstr "PCIe-apparaat %1 op slotpoort %2"
 
-#: package/contents/ui/Reader.qml:113
-msgid ""
-"Throttling of the graphics built into the processor (from the kernel driver)"
-msgstr ""
-"Afremming van de in de processor ingebouwde grafische chip (van het "
-"kernelstuurprogramma)"
+#: package/contents/ui/Reader.qml:117
+msgid "Throttling of the graphics built into the processor (from the kernel driver)"
+msgstr "Afremming van de in de processor ingebouwde grafische chip (van het kernelstuurprogramma)"
 
-#: package/contents/ui/Reader.qml:114
-msgid ""
-"Current clock of the graphics built into the processor (from the kernel "
-"driver)"
+#: package/contents/ui/Reader.qml:118
+msgid "Current clock of the graphics built into the processor (from the kernel driver)"
 msgstr "Huidige kloksnelheid van de graphics in de processor (kerneldriver)"
 
-#: package/contents/ui/Reader.qml:115
+#: package/contents/ui/Reader.qml:119
 msgid "Main memory used by programs on the graphics built into the processor"
 msgstr "Werkgeheugen dat programma’s op de graphics in de processor bezetten"
 
-#: package/contents/ui/Reader.qml:116
+#: package/contents/ui/Reader.qml:120
 msgid "3D and compute unit of the graphics built into the processor"
 msgstr "3D- en rekeneenheid van de graphics in de processor"
 
-#: package/contents/ui/Reader.qml:117
-msgid ""
-"Video unit (encoding/decoding) of the graphics built into the processor"
+#: package/contents/ui/Reader.qml:121
+msgid "Video unit (encoding/decoding) of the graphics built into the processor"
 msgstr "Video-eenheid (coderen/decoderen) van de graphics in de processor"
 
-#: package/contents/ui/Reader.qml:118
+#: package/contents/ui/Reader.qml:122
 msgid "Unit “%1” of the graphics built into the processor"
 msgstr "Eenheid ‘%1’ van de graphics in de processor"
 
-#: package/contents/ui/Reader.qml:119
+#: package/contents/ui/Reader.qml:123
 msgid "Load of the graphics built into the processor (from the kernel driver)"
 msgstr "Belasting van de graphics in de processor (kerneldriver)"
 
-#: package/contents/ui/Reader.qml:126
+#: package/contents/ui/Reader.qml:124 package/contents/ui/Reader.qml:141
+msgid "Battery charge"
+msgstr "Acculading"
+
+#: package/contents/ui/Reader.qml:131
 msgid "Memory temperature (VRAM), measured by the gddr6 service"
 msgstr "Geheugentemperatuur (VRAM), gemeten door de gddr6-dienst"
 
-#: package/contents/ui/Reader.qml:127
+#: package/contents/ui/Reader.qml:132
 msgid "Graphics card PCI %1"
 msgstr "Grafische kaart PCI %1"
 
-#: package/contents/ui/Reader.qml:129
+#: package/contents/ui/Reader.qml:134
 msgid "Power draw of the graphics built into the processor"
 msgstr "Stroomverbruik van de graphics in de processor"
 
-#: package/contents/ui/Reader.qml:130
+#: package/contents/ui/Reader.qml:135
 msgid "Power draw of the processor cores"
 msgstr "Stroomverbruik van de processorkernen"
 
-#: package/contents/ui/Reader.qml:131
+#: package/contents/ui/Reader.qml:136
 msgid "Power draw of the memory"
 msgstr "Stroomverbruik van het geheugen"
 
-#: package/contents/ui/Reader.qml:132
+#: package/contents/ui/Reader.qml:137
 msgid "Power draw of the whole processor"
 msgstr "Stroomverbruik van de hele processor"
 
-#: package/contents/ui/Reader.qml:133
-msgid ""
-"measured by the processor, published by the Hardware Tiles power service"
-msgstr ""
-"gemeten door de processor, gepubliceerd door de verbruiksdienst van Hardware"
-" Tiles"
+#: package/contents/ui/Reader.qml:138
+msgid "measured by the processor, published by the Hardware Tiles power service"
+msgstr "gemeten door de processor, gepubliceerd door de verbruiksdienst van Hardware Tiles"
 
-#: package/contents/ui/Reader.qml:134
+#: package/contents/ui/Reader.qml:139
 msgid "Shell command: %1"
 msgstr "Shell-opdracht: %1"
 
-#: package/contents/ui/Reader.qml:136
+#: package/contents/ui/Reader.qml:141
 msgid "PCIe"
 msgstr "PCIe"
 
-#: package/contents/ui/Reader.qml:257
+#: package/contents/ui/Reader.qml:209
+msgid "UPower does not answer"
+msgstr "UPower antwoordt niet"
+
+#: package/contents/ui/Reader.qml:210 package/contents/ui/SourceEditor.qml:107
+msgid "Not connected"
+msgstr "Niet verbonden"
+
+#: package/contents/ui/Reader.qml:210
+msgid "Charging"
+msgstr "Wordt opgeladen"
+
+#: package/contents/ui/Reader.qml:302
 msgid "Gen %1 ×%2"
 msgstr "Gen %1 ×%2"
 
-#: package/contents/ui/Reader.qml:273 package/contents/ui/SetupWizard.qml:39
+#: package/contents/ui/Reader.qml:318 package/contents/ui/SetupWizard.qml:39
 msgid "Built into CPU"
 msgstr "In de processor"
 
-#: package/contents/ui/Reader.qml:274 package/contents/ui/SetupWizard.qml:40
+#: package/contents/ui/Reader.qml:319 package/contents/ui/SetupWizard.qml:40
 msgctxt "graphics without PCIe link, built into the mainboard"
 msgid "Built in"
 msgstr "Ingebouwd"
 
-#: package/contents/ui/Reader.qml:274
+#: package/contents/ui/Reader.qml:319
 msgid "No link"
 msgstr "Geen verbinding"
 
-#: package/contents/ui/Reader.qml:275
+#: package/contents/ui/Reader.qml:320
 msgid "Gen %1 · max %2 ×%3"
 msgstr "Gen %1 · max %2 ×%3"
 
-#: package/contents/ui/Reader.qml:278
+#: package/contents/ui/Reader.qml:323
 msgid "Graphics built into the processor – uses the main memory, no PCIe slot"
 msgstr "Graphics in de processor – gebruikt het werkgeheugen, geen PCIe-slot"
 
-#: package/contents/ui/Reader.qml:279
-msgid ""
-"Graphics built into the mainboard – uses the main memory, not connected via "
-"PCIe"
-msgstr ""
-"Grafische chip op het moederbord – gebruikt het werkgeheugen, niet via PCIe "
-"aangesloten"
+#: package/contents/ui/Reader.qml:324
+msgid "Graphics built into the mainboard – uses the main memory, not connected via PCIe"
+msgstr "Grafische chip op het moederbord – gebruikt het werkgeheugen, niet via PCIe aangesloten"
 
-#: package/contents/ui/Reader.qml:283
+#: package/contents/ui/Reader.qml:328
 msgid "Only ×%1 of ×%2 possible lanes – check contact/slot"
 msgstr "Slechts ×%1 van ×%2 mogelijke lanes – contact/slot controleren"
 
-#: package/contents/ui/Reader.qml:285
+#: package/contents/ui/Reader.qml:330
 msgid "Max. %1 · currently power saving"
 msgstr "Max. %1 · nu in energiebesparing"
 
-#: package/contents/ui/Reader.qml:287
+#: package/contents/ui/Reader.qml:332
 msgid "Maximum for this slot"
 msgstr "Maximum voor dit slot"
 
-#: package/contents/ui/Reader.qml:288
+#: package/contents/ui/Reader.qml:333
 msgid "Card %1 · slot %2"
 msgstr "Kaart %1 · slot %2"
 
@@ -3640,34 +3133,20 @@ msgid "Restore default"
 msgstr "Standaardwaarde herstellen"
 
 #: package/contents/ui/ScreenTest.qml:66
-msgid ""
-"Bright areas, fine patterns and motion – if you are sensitive to light, end "
-"the test with Esc at any time."
-msgstr ""
-"Felle vlakken, fijne patronen en beweging – ben je gevoelig voor licht, stop"
-" de test dan op elk moment met Esc."
+msgid "Bright areas, fine patterns and motion – if you are sensitive to light, end the test with Esc at any time."
+msgstr "Felle vlakken, fijne patronen en beweging – ben je gevoelig voor licht, stop de test dan op elk moment met Esc."
 
 #: package/contents/ui/ScreenTest.qml:67
-msgid ""
-"The test shows bright full-screen colours, fine striped patterns and a "
-"moving bar. In people with photosensitive epilepsy, high-contrast stripes in"
-" particular can trigger seizures. Esc ends the test at any time."
-msgstr ""
-"De test toont felle schermvullende kleuren, fijne streeppatronen en een "
-"bewegende balk. Bij mensen met fotosensitieve epilepsie kunnen vooral "
-"contrastrijke strepen aanvallen uitlokken. Esc stopt de test op elk moment."
+msgid "The test shows bright full-screen colours, fine striped patterns and a moving bar. In people with photosensitive epilepsy, high-contrast stripes in particular can trigger seizures. Esc ends the test at any time."
+msgstr "De test toont felle schermvullende kleuren, fijne streeppatronen en een bewegende balk. Bij mensen met fotosensitieve epilepsie kunnen vooral contrastrijke strepen aanvallen uitlokken. Esc stopt de test op elk moment."
 
 #: package/contents/ui/ScreenTest.qml:70
 msgid "Black"
 msgstr "Zwart"
 
 #: package/contents/ui/ScreenTest.qml:71
-msgid ""
-"Pixels that stay lit show here, and light seeping in at the edges (backlight"
-" bleeding). Best in a dark room."
-msgstr ""
-"Hier zie je pixels die blijven branden en licht dat aan de randen "
-"doorschijnt (backlight bleeding). Het best in een donkere ruimte."
+msgid "Pixels that stay lit show here, and light seeping in at the edges (backlight bleeding). Best in a dark room."
+msgstr "Hier zie je pixels die blijven branden en licht dat aan de randen doorschijnt (backlight bleeding). Het best in een donkere ruimte."
 
 #: package/contents/ui/ScreenTest.qml:72
 msgid "White"
@@ -3684,8 +3163,7 @@ msgstr "Rood"
 #: package/contents/ui/ScreenTest.qml:75 package/contents/ui/ScreenTest.qml:77
 #: package/contents/ui/ScreenTest.qml:79
 msgid "Each colour shows pixels whose red, green or blue part is stuck."
-msgstr ""
-"Elke kleur toont pixels waarvan het rode, groene of blauwe deel vastzit."
+msgstr "Elke kleur toont pixels waarvan het rode, groene of blauwe deel vastzit."
 
 #: package/contents/ui/ScreenTest.qml:76
 msgid "Green"
@@ -3708,151 +3186,92 @@ msgid "Gradients"
 msgstr "Verlopen"
 
 #: package/contents/ui/ScreenTest.qml:83
-msgid ""
-"The transitions should be smooth. Visible steps (banding) are normal with 6 "
-"bits per colour, rare with 8 or 10."
-msgstr ""
-"De overgangen horen vloeiend te zijn. Zichtbare stappen (banding) zijn "
-"normaal bij 6 bits per kleur, zeldzaam bij 8 of 10."
+msgid "The transitions should be smooth. Visible steps (banding) are normal with 6 bits per colour, rare with 8 or 10."
+msgstr "De overgangen horen vloeiend te zijn. Zichtbare stappen (banding) zijn normaal bij 6 bits per kleur, zeldzaam bij 8 of 10."
 
 #: package/contents/ui/ScreenTest.qml:84
 msgid "Black level"
 msgstr "Zwartniveau"
 
 #: package/contents/ui/ScreenTest.qml:85
-msgid ""
-"As many fields as possible should stand out from the black. If the first "
-"ones vanish, brightness or black level is set too low."
-msgstr ""
-"Zoveel mogelijk vakken horen zich van het zwart af te tekenen. Verdwijnen de"
-" eerste, dan staan helderheid of zwartniveau te laag."
+msgid "As many fields as possible should stand out from the black. If the first ones vanish, brightness or black level is set too low."
+msgstr "Zoveel mogelijk vakken horen zich van het zwart af te tekenen. Verdwijnen de eerste, dan staan helderheid of zwartniveau te laag."
 
 #: package/contents/ui/ScreenTest.qml:86
 msgid "White level"
 msgstr "Witniveau"
 
 #: package/contents/ui/ScreenTest.qml:87
-msgid ""
-"As many fields as possible should stand out from the white. If the first "
-"ones vanish, contrast is set too high."
-msgstr ""
-"Zoveel mogelijk vakken horen zich van het wit af te tekenen. Verdwijnen de "
-"eerste, dan staat het contrast te hoog."
+msgid "As many fields as possible should stand out from the white. If the first ones vanish, contrast is set too high."
+msgstr "Zoveel mogelijk vakken horen zich van het wit af te tekenen. Verdwijnen de eerste, dan staat het contrast te hoog."
 
 #: package/contents/ui/ScreenTest.qml:88
 msgid "Test card"
 msgstr "Testbeeld"
 
 #: package/contents/ui/ScreenTest.qml:89
-msgid ""
-"The circle should be round and the squares equal, the frame at the edge "
-"fully visible. Colour bars and grey steps show colour and gradation."
-msgstr ""
-"De cirkel hoort rond te zijn, de vierkanten gelijk en het kader aan de rand "
-"volledig zichtbaar. Kleurbalken en grijstrappen tonen kleur en gradatie."
+msgid "The circle should be round and the squares equal, the frame at the edge fully visible. Colour bars and grey steps show colour and gradation."
+msgstr "De cirkel hoort rond te zijn, de vierkanten gelijk en het kader aan de rand volledig zichtbaar. Kleurbalken en grijstrappen tonen kleur en gradatie."
 
 #: package/contents/ui/ScreenTest.qml:90
-msgid ""
-"The circle should be round and the squares equal, the frame at the edge "
-"fully visible. Colour bars, grey steps and fine lines show colour, gradation"
-" and sharpness."
-msgstr ""
-"De cirkel hoort rond te zijn, de vierkanten gelijk en het kader aan de rand "
-"volledig zichtbaar. Kleurbalken, grijstrappen en fijne lijnen tonen kleur, "
-"gradatie en scherpte."
+msgid "The circle should be round and the squares equal, the frame at the edge fully visible. Colour bars, grey steps and fine lines show colour, gradation and sharpness."
+msgstr "De cirkel hoort rond te zijn, de vierkanten gelijk en het kader aan de rand volledig zichtbaar. Kleurbalken, grijstrappen en fijne lijnen tonen kleur, gradatie en scherpte."
 
 #: package/contents/ui/ScreenTest.qml:91
 msgid "Text"
 msgstr "Tekst"
 
 #: package/contents/ui/ScreenTest.qml:92
-msgid ""
-"Small text should be sharp and even across the whole screen, in the corners "
-"too. Coloured fringes come from font smoothing, blur from scaling."
-msgstr ""
-"Kleine tekst hoort over het hele scherm scherp en gelijkmatig te zijn, ook "
-"in de hoeken. Kleurranden komen van lettertype-gladmaking, onscherpte van "
-"schalen."
+msgid "Small text should be sharp and even across the whole screen, in the corners too. Coloured fringes come from font smoothing, blur from scaling."
+msgstr "Kleine tekst hoort over het hele scherm scherp en gelijkmatig te zijn, ook in de hoeken. Kleurranden komen van lettertype-gladmaking, onscherpte van schalen."
 
 #: package/contents/ui/ScreenTest.qml:93
 msgid "Line patterns"
 msgstr "Lijnpatronen"
 
 #: package/contents/ui/ScreenTest.qml:94
-msgid ""
-"Lines one and two pixels wide, a checkerboard and hatching: each field "
-"should look even and sharp, without flicker or moiré. Blurred patterns mean "
-"the picture is scaled, e.g. when the native resolution is not set."
-msgstr ""
-"Lijnen van een en twee pixels breed, een schaakbord en arcering: elk vak "
-"hoort egaal en scherp te zijn, zonder flikkering of moiré. Wazige patronen "
-"betekenen dat het beeld geschaald wordt, bijv. als niet de eigen resolutie "
-"is ingesteld."
+msgid "Lines one and two pixels wide, a checkerboard and hatching: each field should look even and sharp, without flicker or moiré. Blurred patterns mean the picture is scaled, e.g. when the native resolution is not set."
+msgstr "Lijnen van een en twee pixels breed, een schaakbord en arcering: elk vak hoort egaal en scherp te zijn, zonder flikkering of moiré. Wazige patronen betekenen dat het beeld geschaald wordt, bijv. als niet de eigen resolutie is ingesteld."
 
 #: package/contents/ui/ScreenTest.qml:95
 msgid "Motion"
 msgstr "Beweging"
 
 #: package/contents/ui/ScreenTest.qml:96
-msgid ""
-"The edges of the moving bar should stay sharp – a trail behind it is "
-"ghosting."
-msgstr ""
-"De randen van de bewegende balk horen scherp te blijven – een spoor erachter"
-" is ghosting."
+msgid "The edges of the moving bar should stay sharp – a trail behind it is ghosting."
+msgstr "De randen van de bewegende balk horen scherp te blijven – een spoor erachter is ghosting."
 
 #: package/contents/ui/ScreenTest.qml:97
-msgid ""
-"Fewer frames than the refresh rate usually mean that Plasma draws the window"
-" more slowly – not a fault of the monitor."
-msgstr ""
-"Minder beelden dan de verversingssnelheid betekent meestal dat Plasma het "
-"venster langzamer tekent – geen fout van de monitor."
+msgid "Fewer frames than the refresh rate usually mean that Plasma draws the window more slowly – not a fault of the monitor."
+msgstr "Minder beelden dan de verversingssnelheid betekent meestal dat Plasma het venster langzamer tekent – geen fout van de monitor."
 
 #: package/contents/ui/ScreenTest.qml:98
-msgid ""
-"R restarts the measuring, e.g. to count the missed frames over a minute."
-msgstr ""
-"R start de meting opnieuw, bijv. om de gemiste beelden over een minuut te "
-"tellen."
+msgid "R restarts the measuring, e.g. to count the missed frames over a minute."
+msgstr "R start de meting opnieuw, bijv. om de gemiste beelden over een minuut te tellen."
 
 #: package/contents/ui/ScreenTest.qml:99
 msgid "Speeds"
 msgstr "Snelheden"
 
 #: package/contents/ui/ScreenTest.qml:100
-msgid ""
-"Four bars at different speeds: from which speed on does a trail appear "
-"behind the bar?"
-msgstr ""
-"Vier balken met verschillende snelheden: vanaf welke snelheid verschijnt er "
-"een spoor achter de balk?"
+msgid "Four bars at different speeds: from which speed on does a trail appear behind the bar?"
+msgstr "Vier balken met verschillende snelheden: vanaf welke snelheid verschijnt er een spoor achter de balk?"
 
 #: package/contents/ui/ScreenTest.qml:101
 msgid "Overdrive"
 msgstr "Overdrive"
 
 #: package/contents/ui/ScreenTest.qml:102
-msgid ""
-"The bar on different greys: a bright or dark fringe behind it (inverse "
-"ghosting) means the monitor's overdrive is set too strong – a lower setting "
-"in its menu helps."
-msgstr ""
-"De balk op verschillende grijstinten: een lichte of donkere rand erachter "
-"(inverse ghosting) betekent dat de overdrive van de monitor te sterk staat –"
-" een lagere stand in het menu helpt."
+msgid "The bar on different greys: a bright or dark fringe behind it (inverse ghosting) means the monitor's overdrive is set too strong – a lower setting in its menu helps."
+msgstr "De balk op verschillende grijstinten: een lichte of donkere rand erachter (inverse ghosting) betekent dat de overdrive van de monitor te sterk staat – een lagere stand in het menu helpt."
 
 #: package/contents/ui/ScreenTest.qml:103
 msgid "Moving text"
 msgstr "Bewegende tekst"
 
 #: package/contents/ui/ScreenTest.qml:104
-msgid ""
-"Moving text should stay readable. Smeared or doubled letters come from slow "
-"pixels."
-msgstr ""
-"Bewegende tekst hoort leesbaar te blijven. Uitgesmeerde of dubbele letters "
-"komen van trage pixels."
+msgid "Moving text should stay readable. Smeared or doubled letters come from slow pixels."
+msgstr "Bewegende tekst hoort leesbaar te blijven. Uitgesmeerde of dubbele letters komen van trage pixels."
 
 #: package/contents/ui/ScreenTest.qml:107
 msgid "The quick brown fox jumps over the lazy dog. 0123456789"
@@ -3900,67 +3319,35 @@ msgstr "Sensorondersteuning wordt ingesteld … dit kan een minuut duren."
 
 #: package/contents/ui/SensorSetup.qml:49
 msgid "Done – sensor driver loaded (%1). The fans are now offered."
-msgstr ""
-"Klaar – sensordriver geladen (%1). De ventilatoren worden nu aangeboden."
+msgstr "Klaar – sensordriver geladen (%1). De ventilatoren worden nu aangeboden."
 
 #: package/contents/ui/SensorSetup.qml:50
-msgid ""
-"Sensor driver loaded (%1), but no fan reports a speed yet. Fans that stand "
-"still appear once they spin."
-msgstr ""
-"Sensordriver geladen (%1), maar nog geen enkele ventilator meldt een "
-"toerental. Ventilatoren die stilstaan verschijnen zodra ze draaien."
+msgid "Sensor driver loaded (%1), but no fan reports a speed yet. Fans that stand still appear once they spin."
+msgstr "Sensordriver geladen (%1), maar nog geen enkele ventilator meldt een toerental. Ventilatoren die stilstaan verschijnen zodra ze draaien."
 
 #: package/contents/ui/SensorSetup.qml:52
-msgid ""
-"No supported sensor chip was found. Some mainboards need an extra driver – "
-"see the instructions."
-msgstr ""
-"Er is geen ondersteunde sensorchip gevonden. Sommige moederborden hebben een"
-" extra driver nodig – zie de instructies."
+msgid "No supported sensor chip was found. Some mainboards need an extra driver – see the instructions."
+msgstr "Er is geen ondersteunde sensorchip gevonden. Sommige moederborden hebben een extra driver nodig – zie de instructies."
 
 #: package/contents/ui/SensorSetup.qml:55
-msgid ""
-"The installation did not work. Please install “%1” with your software center"
-" and try again."
-msgstr ""
-"De installatie is niet gelukt. ‘%1’ via het softwarecentrum installeren en "
-"het opnieuw proberen."
+msgid "The installation did not work. Please install “%1” with your software center and try again."
+msgstr "De installatie is niet gelukt. ‘%1’ via het softwarecentrum installeren en het opnieuw proberen."
 
 #: package/contents/ui/SensorSetup.qml:61
-msgid ""
-"The password prompt needs the program “pkexec”, which is not installed. "
-"Hardware Tiles can install the package “%1” for you – KDE asks for the "
-"password."
-msgstr ""
-"Voor de wachtwoordvraag is het programma „pkexec” nodig, maar het is niet "
-"geïnstalleerd. Hardware Tiles kan het pakket „%1” voor je installeren – KDE "
-"vraagt daarbij om het wachtwoord."
+msgid "The password prompt needs the program “pkexec”, which is not installed. Hardware Tiles can install the package “%1” for you – KDE asks for the password."
+msgstr "Voor de wachtwoordvraag is het programma „pkexec” nodig, maar het is niet geïnstalleerd. Hardware Tiles kan het pakket „%1” voor je installeren – KDE vraagt daarbij om het wachtwoord."
 
 #: package/contents/ui/SensorSetup.qml:64
-msgid ""
-"The password prompt needs the program “pkexec”, which is not installed. "
-"Install the package “%1” (in a terminal: %2) and try again."
-msgstr ""
-"Voor de wachtwoordvraag is het programma „pkexec” nodig, maar het is niet "
-"geïnstalleerd. Installeer het pakket „%1” (in een terminal: %2) en probeer "
-"het opnieuw."
+msgid "The password prompt needs the program “pkexec”, which is not installed. Install the package “%1” (in a terminal: %2) and try again."
+msgstr "Voor de wachtwoordvraag is het programma „pkexec” nodig, maar het is niet geïnstalleerd. Installeer het pakket „%1” (in een terminal: %2) en probeer het opnieuw."
 
 #: package/contents/ui/SensorSetup.qml:65
-msgid ""
-"The password prompt needs the program “pkexec”, which is not installed. "
-"Install the package “%1” and try again."
-msgstr ""
-"Voor de wachtwoordvraag is het programma „pkexec” nodig, maar het is niet "
-"geïnstalleerd. Installeer het pakket „%1” en probeer het opnieuw."
+msgid "The password prompt needs the program “pkexec”, which is not installed. Install the package “%1” and try again."
+msgstr "Voor de wachtwoordvraag is het programma „pkexec” nodig, maar het is niet geïnstalleerd. Installeer het pakket „%1” en probeer het opnieuw."
 
 #: package/contents/ui/SensorSetup.qml:68
-msgid ""
-"“%1” could not be installed. Please install it with your software center and"
-" try again."
-msgstr ""
-"„%1” kon niet worden geïnstalleerd. Installeer het via je softwarecentrum en"
-" probeer het opnieuw."
+msgid "“%1” could not be installed. Please install it with your software center and try again."
+msgstr "„%1” kon niet worden geïnstalleerd. Installeer het via je softwarecentrum en probeer het opnieuw."
 
 #: package/contents/ui/SensorSetup.qml:69
 msgid "Message: %1"
@@ -3998,77 +3385,73 @@ msgstr "Wisselgeheugen (swap): niet ingesteld"
 msgid "Command"
 msgstr "Opdracht"
 
-#: package/contents/ui/SensorSource.qml:145
+#: package/contents/ui/SensorSource.qml:146
 msgid "Fan not turning"
 msgstr "Ventilator draait niet"
 
-#: package/contents/ui/SensorSource.qml:316
+#: package/contents/ui/SensorSource.qml:324
 msgid "%1: fan running slowly"
 msgstr "%1: ventilator draait te langzaam"
 
-#: package/contents/ui/SensorSource.qml:317
+#: package/contents/ui/SensorSource.qml:325
 msgid "Its bearing may be stiff, or dust slows it down."
 msgstr "Mogelijk loopt het lager stroef of remt stof hem af."
 
-#: package/contents/ui/SensorSource.qml:322
-#: package/contents/ui/SensorSource.qml:328
+#: package/contents/ui/SensorSource.qml:330
+#: package/contents/ui/SensorSource.qml:336
 msgid "%1: fan not turning"
 msgstr "%1: ventilator draait niet"
 
-#: package/contents/ui/SensorSource.qml:323
-#: package/contents/ui/SensorSource.qml:330
+#: package/contents/ui/SensorSource.qml:331
+#: package/contents/ui/SensorSource.qml:338
 msgid "Check whether something blocks it or a cable came loose."
 msgstr "Mogelijk blokkeert iets hem of zit er een kabel los."
 
-#: package/contents/ui/SensorSource.qml:329
-msgid ""
-"Only %1 – below the critical threshold of %2. The fan has stopped or is "
-"about to."
-msgstr ""
-"Slechts %1 – onder de kritieke drempel van %2. De ventilator staat stil of "
-"staat op het punt te stoppen."
+#: package/contents/ui/SensorSource.qml:337
+msgid "Only %1 – below the critical threshold of %2. The fan has stopped or is about to."
+msgstr "Slechts %1 – onder de kritieke drempel van %2. De ventilator staat stil of staat op het punt te stoppen."
 
-#: package/contents/ui/SensorSource.qml:335
+#: package/contents/ui/SensorSource.qml:343
 msgid "%1 critical: %2"
 msgstr "%1 kritiek: %2"
 
-#: package/contents/ui/SensorSource.qml:336
+#: package/contents/ui/SensorSource.qml:344
 msgid "Below the critical threshold of %1."
 msgstr "Onder de kritieke drempel van %1."
 
-#: package/contents/ui/SensorSource.qml:336
+#: package/contents/ui/SensorSource.qml:344
 msgid "Critical threshold of %1 exceeded."
 msgstr "Kritieke drempel van %1 overschreden."
 
-#: package/contents/ui/SensorSource.qml:341
+#: package/contents/ui/SensorSource.qml:349
 msgid "%1 low: %2"
 msgstr "%1 laag: %2"
 
-#: package/contents/ui/SensorSource.qml:341
+#: package/contents/ui/SensorSource.qml:349
 msgid "%1 high: %2"
 msgstr "%1 hoog: %2"
 
-#: package/contents/ui/SensorSource.qml:342
+#: package/contents/ui/SensorSource.qml:350
 msgid "Below the warning threshold of %1."
 msgstr "Onder de waarschuwingsdrempel van %1."
 
-#: package/contents/ui/SensorSource.qml:342
+#: package/contents/ui/SensorSource.qml:350
 msgid "Warning threshold of %1 exceeded."
 msgstr "Waarschuwingsdrempel van %1 overschreden."
 
-#: package/contents/ui/SensorSource.qml:347
+#: package/contents/ui/SensorSource.qml:355
 msgid "%1 back to normal: %2"
 msgstr "%1 weer normaal: %2"
 
-#: package/contents/ui/SensorSource.qml:348
+#: package/contents/ui/SensorSource.qml:356
 msgid "The fans are running normally again."
 msgstr "De ventilatoren draaien weer normaal."
 
-#: package/contents/ui/SensorSource.qml:349
+#: package/contents/ui/SensorSource.qml:357
 msgid "The value is above the threshold again."
 msgstr "De waarde ligt weer boven de drempel."
 
-#: package/contents/ui/SensorSource.qml:349
+#: package/contents/ui/SensorSource.qml:357
 msgid "The value is below the threshold again."
 msgstr "De waarde ligt weer onder de drempel."
 
@@ -4081,12 +3464,8 @@ msgid "Highest since start: %1"
 msgstr "Hoogste waarde sinds de start: %1"
 
 #: package/contents/ui/SensorTile.qml:186
-msgid ""
-"Fan stop: the card has switched its fans off because it is cool enough. That"
-" is intended."
-msgstr ""
-"Ventilatorstop: de kaart heeft de ventilatoren uitgezet omdat hij koel "
-"genoeg is. Dat is zo bedoeld."
+msgid "Fan stop: the card has switched its fans off because it is cool enough. That is intended."
+msgstr "Ventilatorstop: de kaart heeft de ventilatoren uitgezet omdat hij koel genoeg is. Dat is zo bedoeld."
 
 #: package/contents/ui/SensorTile.qml:191
 msgid "Now: %1"
@@ -4153,11 +3532,8 @@ msgid "Which graphics card should the widget show?"
 msgstr "Welke grafische kaart moet het widget tonen?"
 
 #: package/contents/ui/SetupWizard.qml:160
-msgid ""
-"You can choose several cards – each then gets its own colour-coded section."
-msgstr ""
-"Meerdere kaarten zijn mogelijk – elke kaart krijgt dan een eigen sectie met "
-"een kleurmarkering."
+msgid "You can choose several cards – each then gets its own colour-coded section."
+msgstr "Meerdere kaarten zijn mogelijk – elke kaart krijgt dan een eigen sectie met een kleurmarkering."
 
 #: package/contents/ui/SetupWizard.qml:161
 msgid "All tile values will then refer to this card."
@@ -4168,26 +3544,16 @@ msgid "Searching for graphics cards …"
 msgstr "Grafische kaarten zoeken …"
 
 #: package/contents/ui/SetupWizard.qml:177
-msgid ""
-"No supported graphics card found. You can still continue and show CPU, RAM &"
-" co."
-msgstr ""
-"Geen ondersteunde grafische kaart gevonden. Doorgaan om CPU, RAM enz. te "
-"tonen is toch mogelijk."
+msgid "No supported graphics card found. You can still continue and show CPU, RAM & co."
+msgstr "Geen ondersteunde grafische kaart gevonden. Doorgaan om CPU, RAM enz. te tonen is toch mogelijk."
 
 #: package/contents/ui/SetupWizard.qml:238
 msgid "PCI %1 · driver %2"
 msgstr "PCI %1 · stuurprogramma %2"
 
 #: package/contents/ui/SetupWizard.qml:270
-msgid ""
-"Note: the VRAM temperature of NVIDIA cards needs the gddr6 service "
-"(instructions: folder “gddr6-service” in the Hardware Tiles directory). "
-"Without it this tile is left out."
-msgstr ""
-"Let op: de VRAM-temperatuur van NVIDIA-kaarten vereist de gddr6-dienst "
-"(instructies: map ‘gddr6-service’ in de map van Hardware Tiles). Zonder deze"
-" dienst wordt deze tegel weggelaten."
+msgid "Note: the VRAM temperature of NVIDIA cards needs the gddr6 service (instructions: folder “gddr6-service” in the Hardware Tiles directory). Without it this tile is left out."
+msgstr "Let op: de VRAM-temperatuur van NVIDIA-kaarten vereist de gddr6-dienst (instructies: map ‘gddr6-service’ in de map van Hardware Tiles). Zonder deze dienst wordt deze tegel weggelaten."
 
 #: package/contents/ui/SetupWizard.qml:282
 msgid "What should be shown besides the graphics card?"
@@ -4207,8 +3573,7 @@ msgstr "Geen grafische kaart"
 
 #: package/contents/ui/SetupWizard.qml:335
 msgid "one section per card with temperatures, load, power, VRAM, PCIe"
-msgstr ""
-"één sectie per kaart met temperaturen, belasting, verbruik, VRAM, PCIe"
+msgstr "één sectie per kaart met temperaturen, belasting, verbruik, VRAM, PCIe"
 
 #: package/contents/ui/SetupWizard.qml:339
 msgid "the driver reports no measured values"
@@ -4218,81 +3583,77 @@ msgstr "het stuurprogramma levert geen meetwaarden"
 msgid "Only the selected areas are shown"
 msgstr "Alleen de gekozen onderdelen worden getoond"
 
-#: package/contents/ui/SetupWizard.qml:353
+#: package/contents/ui/SetupWizard.qml:354
 msgid "Graphics cards – details (for each card)"
 msgstr "Grafische kaarten – details (voor elke kaart)"
 
-#: package/contents/ui/SetupWizard.qml:370
-msgid ""
-"Results in %1 tile – you can change the arrangement and details at any time "
-"later."
-msgid_plural ""
-"Results in %1 tiles – you can change the arrangement and details at any time"
-" later."
-msgstr[0] ""
-"Levert %1 tegel op – indeling en details zijn later altijd nog te wijzigen."
-msgstr[1] ""
-"Levert %1 tegels op – indeling en details zijn later altijd nog te wijzigen."
+#: package/contents/ui/SetupWizard.qml:371
+msgid "Results in %1 tile – you can change the arrangement and details at any time later."
+msgid_plural "Results in %1 tiles – you can change the arrangement and details at any time later."
+msgstr[0] "Levert %1 tegel op – indeling en details zijn later altijd nog te wijzigen."
+msgstr[1] "Levert %1 tegels op – indeling en details zijn later altijd nog te wijzigen."
 
-#: package/contents/ui/SetupWizard.qml:404
+#: package/contents/ui/SetupWizard.qml:405
 msgid "Finish"
 msgstr "Voltooien"
 
-#: package/contents/ui/SourceEditor.qml:28
+#: package/contents/ui/SourceEditor.qml:29
 msgid "System sensor (ksystemstats)"
 msgstr "Systeemsensor (ksystemstats)"
 
-#: package/contents/ui/SourceEditor.qml:29
+#: package/contents/ui/SourceEditor.qml:30
 msgid "NVIDIA graphics card (nvidia-smi)"
 msgstr "NVIDIA grafische kaart (nvidia-smi)"
 
-#: package/contents/ui/SourceEditor.qml:30
+#: package/contents/ui/SourceEditor.qml:31
 msgid "PCIe link of the graphics card (kernel)"
 msgstr "PCIe-verbinding van de grafische kaart (kernel)"
 
-#: package/contents/ui/SourceEditor.qml:31
+#: package/contents/ui/SourceEditor.qml:32
 msgid "Intel graphics in the processor (kernel)"
 msgstr "Intel-graphics in de processor (kernel)"
 
-#: package/contents/ui/SourceEditor.qml:32
+#: package/contents/ui/SourceEditor.qml:33
+msgid "Battery of a device (UPower)"
+msgstr "Accu van een apparaat (UPower)"
+
+#: package/contents/ui/SourceEditor.qml:34
 msgid "Shell command"
 msgstr "Shell-opdracht"
 
-#: package/contents/ui/SourceEditor.qml:46
+#: package/contents/ui/SourceEditor.qml:48
 msgid "Sensor:"
 msgstr "Sensor:"
 
-#: package/contents/ui/SourceEditor.qml:65
-#: package/contents/ui/SourceEditor.qml:78
+#: package/contents/ui/SourceEditor.qml:67
+#: package/contents/ui/SourceEditor.qml:80
 msgid "Value:"
 msgstr "Waarde:"
 
-#: package/contents/ui/SourceEditor.qml:73
-#: package/contents/ui/SourceEditor.qml:89
+#: package/contents/ui/SourceEditor.qml:75
+#: package/contents/ui/SourceEditor.qml:91
+#: package/contents/ui/SourceEditor.qml:113
 msgid "Please choose …"
 msgstr "Selecteren …"
 
-#: package/contents/ui/SourceEditor.qml:94
+#: package/contents/ui/SourceEditor.qml:96
+#: package/contents/ui/SourceEditor.qml:120
 msgid "Device:"
 msgstr "Apparaat:"
 
-#: package/contents/ui/SourceEditor.qml:101
+#: package/contents/ui/SourceEditor.qml:127
 msgid "automatic (first graphics card)"
 msgstr "automatisch (eerste grafische kaart)"
 
-#: package/contents/ui/SourceEditor.qml:106
-msgid ""
-"Optionally a PCI address like “02:00.0” (see lspci). Shows the actual link "
-"together with the maximum the card and slot support."
-msgstr ""
-"Optioneel een PCI-adres zoals ‘02:00.0’ (zie lspci). Toont de werkelijke "
-"verbinding samen met het maximum dat kaart en slot ondersteunen."
+#: package/contents/ui/SourceEditor.qml:132
+msgid "Optionally a PCI address like “02:00.0” (see lspci). Shows the actual link together with the maximum the card and slot support."
+msgstr "Optioneel een PCI-adres zoals ‘02:00.0’ (zie lspci). Toont de werkelijke verbinding samen met het maximum dat kaart en slot ondersteunen."
 
-#: package/contents/ui/SourceEditor.qml:111
+#: package/contents/ui/SourceEditor.qml:137
 msgid "Command:"
 msgstr "Opdracht:"
 
-#: package/contents/ui/SourceEditor.qml:124
+#: package/contents/ui/SourceEditor.qml:150
 msgid "Unit"
 msgstr "Eenheid"
 

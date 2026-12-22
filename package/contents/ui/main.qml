@@ -13,6 +13,7 @@ import "UpdateCheck.js" as UpdateCheck
 import "NvidiaKeys.js" as NK
 import "Profiles.js" as Profiles
 import "HardwareChange.js" as HardwareChange
+import "Battery.js" as Battery
 
 PlasmoidItem {
     id: root
@@ -133,6 +134,8 @@ PlasmoidItem {
         Plasmoid.configuration.layoutHash = Defaults.signature(Plasmoid.configuration.items);
         undoStack = [];
         Plasmoid.configuration.setupDone = true;
+        // the wizard offered these: not asked about again
+        rememberBatteries((probe.hw.batteries || []).map(d => d.key));
         rememberHardware();
     }
 
@@ -141,7 +144,8 @@ PlasmoidItem {
     // added or removed: questions, one at a time
     property var hwMoved: null          // { text, uncertain, undo: {setting: old value} }
     property var hwQuestions: []
-    readonly property var hwQuestion: hwQuestions.length ? hwQuestions[0] : null
+    readonly property var hwQuestion: hwQuestions.length ? hwQuestions[0]
+                                    : batteryNew.length ? { type: "addBattery", entry: batteryNew[0] } : null
     // settings that hold PCI addresses of the tiles' devices
     readonly property var hwSettings: ["items", "gpuAddress", "curveData", "baseOrder", "profiles", "profileBackup"]
 
@@ -190,6 +194,7 @@ PlasmoidItem {
     function answerHardware(yes) {
         const q = hwQuestion;
         if (!q) return;
+        if (q.type === "addBattery") { answerBattery(yes); return; }
         hwQuestions = hwQuestions.slice(1);
         const known = HardwareChange.parseKnown(Plasmoid.configuration.knownHardware) || { gpus: [], nvmes: [], ignored: [] };
         const kind = (q.type === "addNvme" || q.type === "removeNvme") ? "nvmes" : "gpus";
@@ -241,6 +246,69 @@ PlasmoidItem {
         if (arr) storeItems(JSON.stringify(arr));
         Plasmoid.configuration.knownHardware = JSON.stringify(known);
     }
+    // ---- a controller, mouse, headset … with a battery connects for the first time ----
+    // Every device is handled once: afterwards it is remembered, so a tile the
+    // user removes does not come back
+    property var batteryNew: []         // entries of Battery.tiles() waiting for an answer
+    readonly property string batteryDetect: Plasmoid.configuration.batteryDetect
+    onBatteryDetectChanged: if (batteryDetect === "off") batteryNew = []
+    function rememberBatteries(keys) {
+        const seen = Battery.parseSeen(Plasmoid.configuration.batteriesSeen);
+        const more = keys.filter((k, i) => seen.indexOf(k) < 0 && keys.indexOf(k) === i);
+        if (more.length) Plasmoid.configuration.batteriesSeen = JSON.stringify(seen.concat(more));
+    }
+    // false = not stored (the settings show a preview)
+    function addBatteries(entries) {
+        const arr = rawItems.slice();
+        entries.forEach(e => {
+            const t = Object.assign({}, e.tile);
+            t.id = Defaults.newId();
+            t.label = Battery.uniqueLabel(t.label, arr);
+            arr.push(Defaults.normalize(t, arr.length));
+        });
+        return storeItems(JSON.stringify(arr));
+    }
+    function checkBatteries(data) {
+        if (needsSetup || previewing || batteryDetect === "off") return;
+        batteryWatch.failed = data["exit code"] !== 0;
+        if (batteryWatch.failed) return;
+        rememberBatteries(Battery.keysOfTiles(rawItems));
+        const list = Battery.fresh(Battery.parse(data["stdout"]), rawItems,
+                                   Battery.parseSeen(Plasmoid.configuration.batteriesSeen), tr);
+        if (batteryDetect === "auto") {
+            if (list.length && addBatteries(list)) rememberBatteries(list.map(e => e.tile.key));
+            batteryNew = [];
+        } else if (JSON.stringify(list.map(e => e.tile)) !== JSON.stringify(batteryNew.map(e => e.tile))) {
+            // a device that was switched off again takes its question with it
+            batteryNew = list;
+        }
+    }
+    function answerBattery(yes) {
+        const e = batteryNew[0];
+        if (!e || (yes && !addBatteries([e]))) return;
+        rememberBatteries([e.tile.key]);
+        batteryNew = batteryNew.slice(1);
+    }
+    // "Always add": this one, the others waiting and all later ones
+    function alwaysAddBatteries() {
+        const list = batteryNew;
+        if (!list.length || !addBatteries(list)) return;
+        rememberBatteries(list.map(e => e.tile.key));
+        batteryNew = [];
+        Plasmoid.configuration.batteryDetect = "auto";
+    }
+    Timer {
+        id: batteryWatch
+        property bool failed: false     // no UPower: look rarely
+        running: !root.needsSetup && !root.previewing && root.batteryDetect !== "off"
+        interval: failed ? 300000 : 10000
+        repeat: true
+        triggeredOnStart: true
+        // the same command as the battery tiles (Reader.qml): runs once for all
+        onTriggered: shellCache.run("sh '" + Qt.resolvedUrl("../code/batteries.sh").toString().replace(/^file:\/\//, "") + "'",
+                                    4500, d => root.checkBatteries(d))
+    }
+
     Connections {
         target: probe
         function onHwChanged() { Qt.callLater(root.checkHardware); }

@@ -8,6 +8,7 @@
 // source:      "sensor" (ksystemstats) | "command" (shell command) | "nvidia" (nvidia-smi field)
 //              | "pcie" (PCIe link of the graphics card from sysfs; key = PCI address, "" = auto)
 //              | "igpu" (Intel graphics in the processor; key = "load" | "clock" | "render" | "video" | "memory")
+//              | "battery" (device with a battery from UPower; key = its id from code/batteries.sh)
 // sensorId:    ksystemstats id, e.g. "gpu/gpu5/temperature"
 // command:     shell command, e.g. "cat /run/gddr6/vram"; {code} = folder of the helper scripts
 // key:         nvidia-smi field, e.g. "fan.speed"
@@ -191,7 +192,7 @@ var settings = {
     alerts: {
         alertsEnabled: true, alertOnWarn: false, alertRecovery: true,
         alertDelay: 5, alertHysteresis: 3, alertCooldown: 10,
-        fanWatch: true, fanSlowPercent: 50
+        fanWatch: true, fanSlowPercent: 50, batteryDetect: "ask"
     }
 };
 

@@ -5,6 +5,7 @@ import QtQuick
 import org.kde.ksysguard.sensors as Sensors
 import org.kde.plasma.plasma5support as P5Support
 import "NvidiaKeys.js" as NK
+import "Battery.js" as Battery
 
 // Reads ONE value from any supported source:
 //   "sensor"  – ksystemstats sensor id
@@ -14,6 +15,7 @@ import "NvidiaKeys.js" as NK
 //   "igpu"    – Intel graphics in the processor from sysfs (card = gpuAddr; key = "load" | "clock")
 //               or from the per-program statistics in /proc (key = "render" | "video" | "copy" |
 //               "enhance" | "memory")
+//   "battery" – charge of a device known to UPower (key = its id from code/batteries.sh)
 Item {
     id: reader
     visible: false
@@ -36,7 +38,8 @@ Item {
     property int gpuIndex: 0          // nvidia-smi index of the card (-1 = card not found)
     property string gpuAddr: ""       // PCI address of the card (source "igpu")
 
-    readonly property bool isSensor: source !== "command" && source !== "nvidia" && source !== "pcie" && source !== "igpu"
+    readonly property bool isSensor: source !== "command" && source !== "nvidia" && source !== "pcie" && source !== "igpu" && source !== "battery"
+    readonly property bool isBattery: source === "battery"
     readonly property bool isIgpu: source === "igpu"
     readonly property bool igpuClock: isIgpu && key === "clock"
     readonly property bool igpuMemory: isIgpu && key === "memory"
@@ -99,6 +102,7 @@ Item {
     readonly property real value: !enabled_ ? NaN
         : isPcie ? (pcie.ok ? pcie.curWidth : NaN)
         : isIgpu ? (igpuFromClients ? igc.value : igpu.value)
+        : isBattery ? (battery.dev && Battery.known(battery.dev) ? battery.dev.percent : NaN)
         : isCommand ? (cmdOk ? cmdValue : NaN)
         : isNvidia ? nvDecoded.value
         : (sensor.status === Sensors.Sensor.Ready && !noGpuTemp ? Number(sensor.value) : NaN)
@@ -117,6 +121,7 @@ Item {
                   : key === "video" ? i18n("Video unit (encoding/decoding) of the graphics built into the processor")
                   : igpuFromClients ? i18n("Unit “%1” of the graphics built into the processor", key)
                   : i18n("Load of the graphics built into the processor (from the kernel driver)"))
+        : isBattery ? (battery.dev && battery.dev.model ? battery.dev.model : i18n("Battery charge"))
         : isCommand ? commandName
         : isNvidia ? i18n(nvMeta.label)
         : (sensor.name || sensorId)
@@ -133,17 +138,18 @@ Item {
                       + "\n" + i18n("measured by the processor, published by the Hardware Tiles power service");
         return i18n("Shell command: %1", command.length > 60 ? command.slice(0, 57) + "…" : command);
     }
-    readonly property string shortName: isPcie ? i18n("PCIe") : isIgpu ? (igpuThrottle ? i18n("Throttling") : igpuClock ? i18n("GPU clock") : igpuMemory ? i18n("Graphics memory") : key === "render" ? i18n("3D load") : key === "video" ? i18n("Video load") : i18n("GPU load")) : isCommand ? "" : isNvidia ? i18n(nvMeta.label) : (sensor.shortName || sensor.name || "")
+    readonly property string shortName: isPcie ? i18n("PCIe") : isIgpu ? (igpuThrottle ? i18n("Throttling") : igpuClock ? i18n("GPU clock") : igpuMemory ? i18n("Graphics memory") : key === "render" ? i18n("3D load") : key === "video" ? i18n("Video load") : i18n("GPU load")) : isBattery ? (battery.dev ? Battery.name(battery.dev, (...a) => i18n(...a)) : i18n("Battery charge")) : isCommand ? "" : isNvidia ? i18n(nvMeta.label) : (sensor.shortName || sensor.name || "")
 
     // maximum reported by the source itself (0 = unknown)
     readonly property real sourceMax: isPcie ? pcie.possibleWidth
         : isIgpu ? (igpuClock ? igpu.max : igpuMemory ? 0 : igpuThrottle ? 1 : 100)
+        : isBattery ? 100
         : isSensor && sensor.maximum > 0 ? sensor.maximum
         : isNvidia && nvMeta.max ? nvMeta.max : 0
     // key of an nvidia field that is the natural maximum (e.g. memory.total)
     readonly property string nvMaxKey: isNvidia && nvMeta.maxKey ? nvMeta.maxKey : ""
 
-    readonly property string effUnit: isCommand ? unit : isNvidia ? (nvMeta.nvml ? i18n(nvMeta.unit) : (nvMeta.unit || "")) : isIgpu ? (igpuClock ? "MHz" : igpuMemory ? "MiB" : igpuThrottle ? "" : "%") : ""
+    readonly property string effUnit: isBattery ? "%" : isCommand ? unit : isNvidia ? (nvMeta.nvml ? i18n(nvMeta.unit) : (nvMeta.unit || "")) : isIgpu ? (igpuClock ? "MHz" : igpuMemory ? "MiB" : igpuThrottle ? "" : "%") : ""
 
     // unit text of a ksystemstats value, taken from its formatted string ("52 °C" -> "°C")
     readonly property string sensorUnit: {
@@ -174,12 +180,13 @@ Item {
         if (isPcie) return pcie.text;
         if (isNvidia && nvDecoded.text) return nvDecoded.text;
         if (igpuThrottle) return igpu.text;
+        if (batteryWord) return batteryWord;
         return format(value);
     }
     // texts like "P2" or "Power-Limit" are shown as-is
-    readonly property bool isText: isPcie || (isNvidia && nvDecoded.text !== "") || igpuThrottle
+    readonly property bool isText: isPcie || (isNvidia && nvDecoded.text !== "") || igpuThrottle || batteryWord !== ""
     // extra line under the value (e.g. PCIe: what card and slot can do)
-    readonly property string detail: isPcie ? pcie.detail : fanText
+    readonly property string detail: isPcie ? pcie.detail : isBattery ? battery.detail : fanText
     readonly property bool integrated: isPcie && pcie.integrated
     // device name shown above the value (PCIe: graphics card)
     readonly property string subtitle: isPcie ? pcie.gpuName : ""
@@ -187,6 +194,44 @@ Item {
     // -1 = none; otherwise forces at least this level (PCIe: missing lanes -> 1)
     readonly property int forcedLevel: isPcie && pcie.ok && pcie.curWidth > 0 && pcie.curWidth < pcie.possibleWidth ? 1
                                      : stuckFans.length ? 2 : slowFans.length ? 1 : -1
+
+    // ------------------------------------------------------ battery (UPower)
+    // some devices only know steps like "low" or "full"
+    readonly property string batteryWord: isBattery && battery.dev && valid ? (w => w ? i18n(w) : "")(Battery.levelWord(battery.dev)) : ""
+    readonly property bool charging: isBattery && !!battery.dev && Battery.charging(battery.dev)
+    // switched off or out of reach: the tile stays, but dimmed
+    readonly property bool absent: isBattery && battery.asked && !battery.dev
+    QtObject {
+        id: battery
+        property var dev: null
+        property bool asked: false      // the first answer is there
+        property bool failed: false     // UPower does not answer
+        readonly property string detail: !asked ? "" : failed ? i18n("UPower does not answer")
+            : !dev ? i18n("Not connected") : reader.charging ? i18n("Charging") : ""
+    }
+    P5Support.DataSource {
+        id: batteryExec
+        engine: "executable"
+        connectedSources: []
+        onNewData: (source, data) => { disconnectSource(source); reader.onBattery(data); }
+    }
+    function onBattery(data) {
+        battery.failed = data["exit code"] !== 0;
+        battery.dev = Battery.parse(data["stdout"]).find(d => d.key === reader.key) || null;
+        battery.asked = true;
+    }
+    onKeyChanged: if (isBattery) { battery.asked = false; battery.dev = null; }
+    Timer {
+        running: reader.enabled_ && reader.isBattery
+        // the charge changes slowly; this is about noticing a device that was switched on
+        interval: Math.max(reader.interval, 5000)
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: {
+            const script = Qt.resolvedUrl("../code/batteries.sh").toString().replace(/^file:\/\//, "");
+            reader.runShell(batteryExec, "sh '" + script + "'", interval - 500, d => reader.onBattery(d));
+        }
+    }
 
     // ---------------------------------------------------------- ksystemstats
     // A fresh Sensor object for every sensor id: a reused one keeps the old

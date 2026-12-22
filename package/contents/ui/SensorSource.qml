@@ -123,7 +123,8 @@ Item {
     readonly property real lowCrit: fromPercent(Number(cfg.lowCrit) || 0)
     readonly property bool hasLow: lowWarn > 0 || lowCrit > 0
     readonly property int highLevel: (crit > 0 && value >= crit) ? 2 : (warn > 0 && value >= warn) ? 1 : 0
-    readonly property int lowLevel: (lowCrit > 0 && value <= lowCrit) ? 2 : (lowWarn > 0 && value <= lowWarn) ? 1 : 0
+    // a device that is being charged needs no warning
+    readonly property int lowLevel: main.charging ? 0 : (lowCrit > 0 && value <= lowCrit) ? 2 : (lowWarn > 0 && value <= lowWarn) ? 1 : 0
     // the value is too low (not too high) right now
     readonly property bool low: lowLevel > highLevel
 
@@ -245,6 +246,13 @@ Item {
 
     function evaluateAlert() {
         if (!notifyAllowed) {
+            confirmTimer.stop();
+            if (alertLevel !== 0) { alertLevel = 0; closeActive(); }
+            return;
+        }
+        // a battery that is being charged, or a device that was switched off: the
+        // notification is settled, without a "back to normal"
+        if (main.isBattery && (main.charging || main.absent)) {
             confirmTimer.stop();
             if (alertLevel !== 0) { alertLevel = 0; closeActive(); }
             return;
@@ -379,6 +387,8 @@ Item {
 
     // deferred, so dependent bindings (formatted, level …) are up to date
     onAlertTargetChanged: Qt.callLater(evaluateAlert)
+    readonly property bool batteryQuiet: main.isBattery && (main.charging || main.absent)
+    onBatteryQuietChanged: Qt.callLater(evaluateAlert)
     onValueChanged: {
         Qt.callLater(evaluateAlert);
         if (valid && !isText && !(value <= peak)) peak = value;

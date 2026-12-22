@@ -19,6 +19,7 @@ KCM.SimpleKCM {
     property int cfg_alertHysteresis
     property alias cfg_fanWatch: fanBox.checked
     property int cfg_fanSlowPercent
+    property string cfg_batteryDetect
 
     // only this page's values (thresholds per sensor stay); saved with "Anwenden"
     function resetToDefaults() {
@@ -33,7 +34,8 @@ KCM.SimpleKCM {
         keys.forEach(k => page["cfg_" + k] = defaults[k]);
         syncControls();
     }
-    function syncControls() {}   // every control is bound to its cfg_ value
+    // controls that are not bound to their cfg_ value
+    function syncControls() { detectBox.currentIndex = Math.max(0, detectBox.indexOfValue(cfg_batteryDetect)); }
 
 
     Kirigami.FormLayout {
@@ -154,6 +156,28 @@ KCM.SimpleKCM {
             }
             Kirigami.ContextualHelpButton {
                 toolTipText: i18n("A fan counts as too slow when it turns slower than this share of the fastest fan of the card. “Off”: only a fan that stands still is reported.")
+            }
+        }
+
+        Item { Kirigami.FormData.isSection: true; Kirigami.FormData.label: i18n("Devices with battery") }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("New devices:")
+            QQC2.ComboBox {
+                id: detectBox
+                wheelEnabled: false
+                ResetHandler { page: page; keys: ["batteryDetect"] }
+                textRole: "text"; valueRole: "value"
+                model: [
+                    { text: i18n("Ask first"), value: "ask" },
+                    { text: i18n("Add a tile automatically"), value: "auto" },
+                    { text: i18n("Do nothing"), value: "off" }
+                ]
+                Component.onCompleted: currentIndex = Math.max(0, indexOfValue(page.cfg_batteryDetect))
+                onActivated: page.cfg_batteryDetect = currentValue
+            }
+            Kirigami.ContextualHelpButton {
+                toolTipText: i18n("What happens when a controller, mouse, keyboard or headset with a battery connects for the first time. Every device is handled only once – a tile you remove does not come back by itself.")
             }
         }
 

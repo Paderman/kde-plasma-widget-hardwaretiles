@@ -594,7 +594,8 @@ Item {
             Plasmoid.configuration.updateDismissed = Plasmoid.configuration.updateLatest
     }
 
-    // graphics card or SSD moved, added or removed (main.qml, checkHardware):
+    // graphics card or SSD moved, added or removed (main.qml, checkHardware), new
+    // device with a battery (checkBatteries):
     // first what was adjusted already, then the questions one at a time
     Kirigami.InlineMessage {
         id: hwBanner
@@ -608,7 +609,7 @@ Item {
         // not while the settings show a preview: an answer would change the tiles behind their back
         visible: !root.needsSetup && !root.previewing && (root.hwMoved !== null || root.hwQuestion !== null)
         type: q ? Kirigami.MessageType.Information : Kirigami.MessageType.Positive
-        icon.source: "hwinfo"
+        icon.source: q && q.type === "addBattery" ? "battery" : "hwinfo"
         text: {
             if (root.hwMoved)
                 return i18n("Hardware moved – the tiles now follow it: %1", root.hwMoved.text)
@@ -625,6 +626,8 @@ Item {
                 return i18n("New graphics card found: %1 (PCI %2). Add tiles for it?", q.dev.name, pci(q.dev.addr));
             case "addNvme":
                 return i18n("New SSD found: %1. Add a temperature tile for it?", q.dev.name);
+            case "addBattery":
+                return i18n("New device with battery: %1. Add a tile for it?", q.entry.tile.label);
             case "removeGpu":
                 return i18np("Graphics card no longer found: %2 (PCI %3). Remove its tile?",
                              "Graphics card no longer found: %2 (PCI %3). Remove its %1 tiles?", q.count, q.dev.name, pci(q.dev.addr));
@@ -652,10 +655,16 @@ Item {
                 text: !hwBanner.q ? ""
                     : hwBanner.q.type === "swap" ? (hwBanner.sameMaker ? i18n("Move tiles") : i18n("Make new tiles"))
                     : hwBanner.q.type === "addGpu" ? i18n("Add tiles")
-                    : hwBanner.q.type === "addNvme" ? i18n("Add tile")
+                    : hwBanner.q.type === "addNvme" || hwBanner.q.type === "addBattery" ? i18n("Add tile")
                     : i18n("Remove")
                 icon.name: hwBanner.q && /^remove/.test(hwBanner.q.type) ? "edit-delete" : "dialog-ok"
                 onTriggered: root.answerHardware(true)
+            },
+            Kirigami.Action {
+                visible: hwBanner.q !== null && hwBanner.q.type === "addBattery"
+                text: i18n("Always add")
+                icon.name: "list-add"
+                onTriggered: root.alwaysAddBatteries()
             },
             Kirigami.Action {
                 visible: hwBanner.q !== null

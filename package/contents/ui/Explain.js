@@ -45,6 +45,8 @@ function about(cfg, translate) {
         return tr("Current clock of the graphics built into the processor. 0 MHz means it is asleep – normal when it has nothing to do.");
     if (cfg.source === "igpu")
         return tr("How busy the graphics built into the processor is. Measured as the share of time it is not asleep to save power – a good estimate, not an exact value.");
+    if (cfg.source === "battery")
+        return tr("Battery charge of this device, as it reports it itself. Many controllers only know coarse steps, so the value jumps. While the device is switched off, the tile stays dimmed.");
     if (cfg.source === "pcie")
         return tr("Link between graphics card and mainboard: generation (Gen) and number of data lanes (×). When idle the card often drops to a lower generation to save power – that is normal.");
 

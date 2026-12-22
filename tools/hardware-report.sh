@@ -54,8 +54,9 @@ endsection() { printf '```\n</details>\n'; }
     done
     endsection
 
+    # without the battery devices: their names are often personal ("Anna's headphones")
     section "Hardware Tiles hardware detection (hw-discover.sh)"
-    if [ -r "$DISCOVER" ]; then sh "$DISCOVER" 2>&1; else echo "hw-discover.sh not found"; fi
+    if [ -r "$DISCOVER" ]; then sh "$DISCOVER" 2>&1 | grep -v "^BATTERY"; else echo "hw-discover.sh not found"; fi
     endsection
 
     section "Plasma sensors (kstatsviewer --list, filtered)"

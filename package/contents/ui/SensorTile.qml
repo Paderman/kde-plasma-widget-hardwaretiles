@@ -176,7 +176,7 @@ Rectangle {
                 lines.push(card.src.formatted + (card.src.totalText ? " / " + card.src.totalText
                                                                    + "  (" + card.src.percentOf(card.src.value) + " %)" : ""));
                 if (card.src.swapText) lines.push(card.src.swapText);
-                if (!card.src.isText && !isNaN(card.src.peak))
+                if (!card.src.isText && !card.src.reader.isBattery && !isNaN(card.src.peak))
                     lines.push(i18n("Highest since start: %1", card.src.reader.format(card.src.peak)));
             }
             if (card.src.detailText) lines.push(card.src.detailText);
@@ -258,6 +258,9 @@ Rectangle {
         Loader {
             id: loader
             anchors.fill: parent
+            // device switched off: the tile keeps its place, dimmed
+            opacity: card.ready && !card.comparing && card.src.reader.absent ? 0.45 : 1
+            Behavior on opacity { NumberAnimation { duration: 400 } }
             layer.enabled: card.clear
             layer.effect: Halo { }
             sourceComponent: card.comparing ? compareStyle
@@ -333,7 +336,24 @@ Rectangle {
                     maxWidth: barCol.width
                     slack: card.pad * 0.5
                 }
-                Item { Layout.fillWidth: true }
+                Item { Layout.fillWidth: true; visible: !barNote.visible }
+                // batteries: "Charging", "Not connected"
+                QQC2.Label {
+                    id: barNote
+                    visible: card.ready && card.src.reader.isBattery && text !== ""
+                    text: card.ready ? card.src.detailText : ""
+                    color: card.fg
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    Layout.preferredWidth: 0
+                    Layout.alignment: Qt.AlignBottom
+                    horizontalAlignment: Text.AlignRight
+                    wrapMode: Text.WordWrap
+                    maximumLineCount: 2
+                    elide: Text.ElideRight
+                    font.pixelSize: Math.round(card.u * 0.6)
+                    opacity: card.lightTheme ? 0.75 : 0.65
+                }
                 QQC2.Label {
                     color: card.fg
                     Layout.alignment: Qt.AlignBottom

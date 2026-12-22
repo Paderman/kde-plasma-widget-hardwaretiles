@@ -7,6 +7,7 @@
 #   GPUCAP <pci addr> <comma list of what the kernel driver reports: temp1 temp2
 #          temp3 fan1 power busy vram sclk mclk>   (not for NVIDIA – nvidia-smi)
 #   NVME  <pci addr> <model> <checksum of the serial number>
+#   BATTERY <line of batteries.sh>   (one per connected device with a battery)
 #   GDDR6 <1 if /run/gddr6/vram exists, else 0>
 #   POWER <1 if the power service publishes /run/hardwaretiles-power/cpu, else 0>
 #   NVFANS <nvidia-smi index> <number of fans whose speed the driver reports>
@@ -87,6 +88,8 @@ for n in /sys/class/nvme/nvme*; do
     [ -n "$serial" ] && sid=$(printf '%s' "$serial" | cksum | cut -d' ' -f1)
     echo "NVME$T$addr$T$model$T$sid"
 done
+
+sh "$(dirname "$0")/batteries.sh" | sed "s/^/BATTERY$T/"
 
 if [ -e /run/gddr6/vram ]; then echo "GDDR6${T}1"; else echo "GDDR6${T}0"; fi
 if [ -e /run/hardwaretiles-power/cpu ]; then echo "POWER${T}1"; else echo "POWER${T}0"; fi

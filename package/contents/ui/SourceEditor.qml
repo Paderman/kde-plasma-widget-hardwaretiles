@@ -7,6 +7,7 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import org.kde.ksysguard.faces as Faces
 import "NvidiaKeys.js" as NK
+import "Battery.js" as Battery
 
 // Picks a value source: ksystemstats sensor, NVIDIA field or shell command.
 // Emits edited(field, value) with field in source|sensorId|key|command|unit.
@@ -29,6 +30,7 @@ GridLayout {
         { value: "nvidia",  text: i18n("NVIDIA graphics card (nvidia-smi)") },
         { value: "pcie",    text: i18n("PCIe link of the graphics card (kernel)") },
         { value: "igpu",    text: i18n("Intel graphics in the processor (kernel)") },
+        { value: "battery", text: i18n("Battery of a device (UPower)") },
         { value: "command", text: i18n("Shell command") }
     ]
 
@@ -88,6 +90,30 @@ GridLayout {
         currentIndex: ed.source === "igpu" ? keys.findIndex(k => k.key === ed.key) : -1
         displayText: currentIndex < 0 ? i18n("Please choose …") : currentText
         onActivated: (i) => ed.edited("key", keys[i].key)
+    }
+
+    // battery: the connected devices, and the chosen one also while it is off
+    QQC2.Label { text: i18n("Device:"); visible: ed.source === "battery" }
+    Loader {
+        Layout.fillWidth: true
+        active: ed.source === "battery"
+        visible: active
+        sourceComponent: QQC2.ComboBox {
+            id: batteryBox
+            wheelEnabled: false   // scrolling the page must not change the value
+            property BatteryList list: BatteryList {}
+            readonly property var entries: {
+                const l = Battery.tiles(list.devices, (...a) => i18n(...a)).map(e => ({ key: e.tile.key, label: e.text }));
+                if (/^\d+$/.test(ed.key) && !l.some(e => e.key === ed.key)) l.push({ key: ed.key, label: i18n("Not connected") });
+                return l;
+            }
+            model: entries
+            textRole: "label"
+            currentIndex: entries.findIndex(e => e.key === ed.key)
+            displayText: currentIndex < 0 ? i18n("Please choose …") : entries[currentIndex].label
+            onPressedChanged: if (pressed) list.refresh()
+            onActivated: (i) => ed.edited("key", entries[i].key)
+        }
     }
 
     // pcie
