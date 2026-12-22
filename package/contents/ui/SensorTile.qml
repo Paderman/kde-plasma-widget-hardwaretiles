@@ -180,6 +180,7 @@ Rectangle {
                     lines.push(i18n("Highest since start: %1", card.src.reader.format(card.src.peak)));
             }
             if (card.src.detailText) lines.push(card.src.detailText);
+            if (card.src.reader.player > 0) lines.push(i18n("Player %1", card.src.reader.player));
             if (card.src.reader.clientsText) lines.push(card.src.reader.clientsText);
             if (card.src.reader.fansText) lines.push(card.src.reader.fansText);
             if (card.src.reader.fanStopped)
@@ -315,6 +316,14 @@ Rectangle {
                     big: Math.round(Math.max(card.u * 0.8, gauge.height * 0.25))
                     maxWidth: gauge.width * 0.62
                 }
+                // in the gap at the bottom of the ring
+                PlayerLights {
+                    tile: card
+                    anchors.horizontalCenter: gauge.horizontalCenter
+                    anchors.bottom: gauge.bottom
+                    anchors.bottomMargin: gauge.height * 0.1
+                    maxWidth: gauge.width * 0.45
+                }
             }
         }
     }
@@ -337,22 +346,37 @@ Rectangle {
                     slack: card.pad * 0.5
                 }
                 Item { Layout.fillWidth: true; visible: !barNote.visible }
-                // batteries: "Charging", "Not connected"
-                QQC2.Label {
+                // batteries: lights of the controller, "Charging", "Not connected"
+                Item {
                     id: barNote
-                    visible: card.ready && card.src.reader.isBattery && text !== ""
-                    text: card.ready ? card.src.detailText : ""
-                    color: card.fg
+                    visible: card.ready && card.src.reader.isBattery
                     Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    Layout.preferredWidth: 0
                     Layout.alignment: Qt.AlignBottom
-                    horizontalAlignment: Text.AlignRight
-                    wrapMode: Text.WordWrap
-                    maximumLineCount: 2
-                    elide: Text.ElideRight
-                    font.pixelSize: Math.round(card.u * 0.6)
-                    opacity: card.lightTheme ? 0.75 : 0.65
+                    implicitHeight: noteCol.height
+                    Column {
+                        id: noteCol
+                        anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                        spacing: Math.round(card.u * 0.15)
+                        PlayerLights {
+                            tile: card
+                            anchors.right: parent.right
+                            maxWidth: noteCol.width
+                            bottomPadding: noteText.visible ? 0 : Math.round(card.u * 0.2)
+                        }
+                        QQC2.Label {
+                            id: noteText
+                            visible: text !== ""
+                            text: card.ready ? card.src.detailText : ""
+                            color: card.fg
+                            width: parent.width
+                            horizontalAlignment: Text.AlignRight
+                            wrapMode: Text.WordWrap
+                            maximumLineCount: 2
+                            elide: Text.ElideRight
+                            font.pixelSize: Math.round(card.u * 0.6)
+                            opacity: card.lightTheme ? 0.75 : 0.65
+                        }
+                    }
                 }
                 QQC2.Label {
                     color: card.fg
@@ -525,6 +549,7 @@ Rectangle {
                 color: card.ready && card.src.level > 0 ? card.accent : card.fg
                 opacity: card.ready && card.src.level > 0 ? 0.95 : 0.55
             }
+            PlayerLights { tile: card; maxWidth: valueCol.width; Layout.topMargin: Math.round(card.u * 0.2) }
             Item { Layout.fillHeight: true }
         }
     }

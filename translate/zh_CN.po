@@ -38,51 +38,51 @@ msgstr "配置档案"
 msgid "About & updates"
 msgstr "关于与更新"
 
-#: package/contents/ui/Battery.js:49 package/contents/ui/Battery.js:51
+#: package/contents/ui/Battery.js:74 package/contents/ui/Battery.js:76
 msgid "%1 controller"
 msgstr "%1 手柄"
 
-#: package/contents/ui/Battery.js:53
+#: package/contents/ui/Battery.js:78
 msgid "Battery"
 msgstr "电池"
 
-#: package/contents/ui/Battery.js:53
+#: package/contents/ui/Battery.js:78
 msgid "Mouse"
 msgstr "鼠标"
 
-#: package/contents/ui/Battery.js:53
+#: package/contents/ui/Battery.js:78
 msgid "Keyboard"
 msgstr "键盘"
 
-#: package/contents/ui/Battery.js:54
+#: package/contents/ui/Battery.js:79
 msgid "Controller"
 msgstr "手柄"
 
-#: package/contents/ui/Battery.js:54
+#: package/contents/ui/Battery.js:79
 msgid "Headphones"
 msgstr "耳机"
 
-#: package/contents/ui/Battery.js:54
+#: package/contents/ui/Battery.js:79
 msgid "Device with battery"
 msgstr "带电池的设备"
 
-#: package/contents/ui/Battery.js:97
+#: package/contents/ui/Battery.js:122
 msgid "Low"
 msgstr "低"
 
-#: package/contents/ui/Battery.js:97
+#: package/contents/ui/Battery.js:122
 msgid "Critical"
 msgstr "严重不足"
 
-#: package/contents/ui/Battery.js:97
+#: package/contents/ui/Battery.js:122
 msgid "Normal"
 msgstr "正常"
 
-#: package/contents/ui/Battery.js:97 package/contents/ui/NvidiaKeys.js:89
+#: package/contents/ui/Battery.js:122 package/contents/ui/NvidiaKeys.js:89
 msgid "High"
 msgstr "高"
 
-#: package/contents/ui/Battery.js:97
+#: package/contents/ui/Battery.js:122
 msgid "Full"
 msgstr "已满"
 
@@ -2274,7 +2274,7 @@ msgid "can be raised to %1"
 msgstr "可提高到 %1"
 
 #: package/contents/ui/HwInfo.js:101 package/contents/ui/NvidiaKeys.js:34
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:416
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:419
 msgid "Power limit"
 msgstr "功耗上限"
 
@@ -2311,7 +2311,7 @@ msgid "PCIe errors since the start"
 msgstr "启动以来的 PCIe 错误"
 
 #: package/contents/ui/HwInfo.js:119 package/contents/ui/NvidiaKeys.js:114
-#: package/contents/ui/Reader.qml:420
+#: package/contents/ui/Reader.qml:423
 msgid "None"
 msgstr "无"
 
@@ -2912,15 +2912,15 @@ msgstr "MB/s"
 msgid "GB/s"
 msgstr "GB/s"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:419
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:422
 msgid "Hardware slowdown"
 msgstr "硬件降速"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:418
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:421
 msgid "Temperature target"
 msgstr "目标温度"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:417
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:420
 msgid "Overheating!"
 msgstr "过热!"
 
@@ -3058,60 +3058,60 @@ msgstr "Shell 命令:%1"
 msgid "PCIe"
 msgstr "PCIe"
 
-#: package/contents/ui/Reader.qml:209
+#: package/contents/ui/Reader.qml:212
 msgid "UPower does not answer"
 msgstr "UPower 没有响应"
 
-#: package/contents/ui/Reader.qml:210 package/contents/ui/SourceEditor.qml:107
+#: package/contents/ui/Reader.qml:213 package/contents/ui/SourceEditor.qml:107
 msgid "Not connected"
 msgstr "未连接"
 
-#: package/contents/ui/Reader.qml:210
+#: package/contents/ui/Reader.qml:213
 msgid "Charging"
 msgstr "正在充电"
 
-#: package/contents/ui/Reader.qml:302
+#: package/contents/ui/Reader.qml:305
 msgid "Gen %1 ×%2"
 msgstr "Gen %1 ×%2"
 
-#: package/contents/ui/Reader.qml:318 package/contents/ui/SetupWizard.qml:39
+#: package/contents/ui/Reader.qml:321 package/contents/ui/SetupWizard.qml:39
 msgid "Built into CPU"
 msgstr "CPU 集成"
 
-#: package/contents/ui/Reader.qml:319 package/contents/ui/SetupWizard.qml:40
+#: package/contents/ui/Reader.qml:322 package/contents/ui/SetupWizard.qml:40
 msgctxt "graphics without PCIe link, built into the mainboard"
 msgid "Built in"
 msgstr "集成"
 
-#: package/contents/ui/Reader.qml:319
+#: package/contents/ui/Reader.qml:322
 msgid "No link"
 msgstr "无连接"
 
-#: package/contents/ui/Reader.qml:320
+#: package/contents/ui/Reader.qml:323
 msgid "Gen %1 · max %2 ×%3"
 msgstr "Gen %1 · 最高 %2 ×%3"
 
-#: package/contents/ui/Reader.qml:323
+#: package/contents/ui/Reader.qml:326
 msgid "Graphics built into the processor – uses the main memory, no PCIe slot"
 msgstr "处理器集成显卡 – 使用系统内存，不占用 PCIe 插槽"
 
-#: package/contents/ui/Reader.qml:324
+#: package/contents/ui/Reader.qml:327
 msgid "Graphics built into the mainboard – uses the main memory, not connected via PCIe"
 msgstr "主板集成显卡 – 使用系统内存，不通过 PCIe 连接"
 
-#: package/contents/ui/Reader.qml:328
+#: package/contents/ui/Reader.qml:331
 msgid "Only ×%1 of ×%2 possible lanes – check contact/slot"
 msgstr "仅 ×%1(可达 ×%2)通道 – 请检查接触/插槽"
 
-#: package/contents/ui/Reader.qml:330
+#: package/contents/ui/Reader.qml:333
 msgid "Max. %1 · currently power saving"
 msgstr "最高 %1 · 当前节能中"
 
-#: package/contents/ui/Reader.qml:332
+#: package/contents/ui/Reader.qml:335
 msgid "Maximum for this slot"
 msgstr "此插槽的最大值"
 
-#: package/contents/ui/Reader.qml:333
+#: package/contents/ui/Reader.qml:336
 msgid "Card %1 · slot %2"
 msgstr "显卡 %1 · 插槽 %2"
 
@@ -3454,55 +3454,59 @@ msgstr "风扇 %1,温度 %2"
 msgid "Highest since start: %1"
 msgstr "自启动以来的最高值：%1"
 
-#: package/contents/ui/SensorTile.qml:186
+#: package/contents/ui/SensorTile.qml:183
+msgid "Player %1"
+msgstr "玩家 %1"
+
+#: package/contents/ui/SensorTile.qml:187
 msgid "Fan stop: the card has switched its fans off because it is cool enough. That is intended."
 msgstr "风扇停转：显卡温度足够低，已关闭风扇。这是正常设计。"
 
-#: package/contents/ui/SensorTile.qml:191
+#: package/contents/ui/SensorTile.qml:192
 msgid "Now: %1"
 msgstr "当前:%1"
 
-#: package/contents/ui/SensorTile.qml:208
+#: package/contents/ui/SensorTile.qml:209
 msgid "Critical – below the threshold of %1."
 msgstr "严重 – 低于阈值 %1。"
 
-#: package/contents/ui/SensorTile.qml:209
+#: package/contents/ui/SensorTile.qml:210
 msgid "Low – below the warning threshold of %1."
 msgstr "偏低 – 低于警告阈值 %1。"
 
-#: package/contents/ui/SensorTile.qml:211
+#: package/contents/ui/SensorTile.qml:212
 msgid "In the normal range between %1 and %2."
 msgstr "处于 %1 至 %2 的正常范围内。"
 
-#: package/contents/ui/SensorTile.qml:213
+#: package/contents/ui/SensorTile.qml:214
 msgid "In the normal range · warning below %1, critical below %2."
 msgstr "正常范围 · 低于 %1 时警告，低于 %2 时严重。"
 
-#: package/contents/ui/SensorTile.qml:214
+#: package/contents/ui/SensorTile.qml:215
 msgid "In the normal range · warning below %1."
 msgstr "正常范围 · 低于 %1 时警告。"
 
-#: package/contents/ui/SensorTile.qml:214
+#: package/contents/ui/SensorTile.qml:215
 msgid "In the normal range · critical below %1."
 msgstr "正常范围 · 低于 %1 时严重。"
 
-#: package/contents/ui/SensorTile.qml:216
+#: package/contents/ui/SensorTile.qml:217
 msgid "Critical – above the threshold of %1."
 msgstr "严重 – 高于阈值 %1。"
 
-#: package/contents/ui/SensorTile.qml:217
+#: package/contents/ui/SensorTile.qml:218
 msgid "Elevated – above the warning threshold of %1."
 msgstr "偏高 – 高于警告阈值 %1。"
 
-#: package/contents/ui/SensorTile.qml:218
+#: package/contents/ui/SensorTile.qml:219
 msgid "In the normal range · warning from %1, critical from %2."
 msgstr "正常 · 警告自 %1 起,严重自 %2 起。"
 
-#: package/contents/ui/SensorTile.qml:219
+#: package/contents/ui/SensorTile.qml:220
 msgid "In the normal range · warning from %1."
 msgstr "正常 · 警告自 %1 起。"
 
-#: package/contents/ui/SensorTile.qml:219
+#: package/contents/ui/SensorTile.qml:220
 msgid "In the normal range · critical from %1."
 msgstr "正常 · 严重自 %1 起。"
 

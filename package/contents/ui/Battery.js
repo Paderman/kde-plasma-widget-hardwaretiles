@@ -17,11 +17,11 @@ var LOW_WARN = 20, LOW_CRIT = 10;
 
 // one line of batteries.sh, split at the tabs -> device, null = not readable
 function device(f) {
-    if (f.length < 7 || !/^\d+$/.test(f[0])) return null;
+    if (f.length < 8 || !/^\d+$/.test(f[0])) return null;
     var model = "";
-    try { model = String(JSON.parse(f.slice(6).join("\t")) || "").trim(); } catch (e) { }
+    try { model = String(JSON.parse(f.slice(7).join("\t")) || "").trim(); } catch (e) { }
     return { key: f[0], type: Number(f[1]), percent: Number(f[2]), state: Number(f[3]),
-             level: Number(f[4]), driver: f[5], model: model };
+             level: Number(f[4]), driver: f[5], lights: f[6] === "-" ? "" : f[6], model: model };
 }
 
 // a device can be listed twice (kernel driver and Bluetooth): the first one counts
@@ -42,6 +42,31 @@ function charging(d) { return d.state === 1 || d.state === 5; }
 function levelWord(d) {
     return ({ 3: "Low", 4: "Critical", 6: "Normal", 7: "High", 8: "Full" })[d.level] || "";
 }
+
+// ---- player lights and light bar ("0100", "#000040", "00100;#000080")
+function dots(lights) {
+    var m = String(lights || "").match(/^[01]+/);
+    return m ? m[0].split("").map(function (c) { return c === "1"; }) : [];
+}
+// colour of the light bar for the screen, "" = none. The controller is driven
+// with low values: brought to full brightness, and a little lighter, so that
+// the pure blue of player 1 can be seen on a dark tile
+function barColor(lights) {
+    var m = String(lights || "").match(/#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+    if (!m) return "";
+    var c = [1, 2, 3].map(function (i) { return parseInt(m[i], 16); });
+    var max = Math.max.apply(null, c);
+    if (!max) return "";
+    return "#" + c.map(function (v) {
+        return ("0" + Math.round(v / max * 255 * 0.7 + 255 * 0.3).toString(16)).slice(-2);
+    }).join("");
+}
+// player number, 0 = unknown: only the patterns and colours the kernel drivers set
+// themselves (hid-sony, hid-nintendo, hid-playstation) – games may show others
+var PLAYERS = { "1000": 1, "0100": 2, "0010": 3, "0001": 4, "1100": 2, "1110": 3, "1111": 4,
+                "00100": 1, "01010": 2, "10101": 3, "11011": 4, "11111": 5,
+                "#000040": 1, "#400000": 2, "#004000": 3, "#200020": 4 };
+function player(lights) { return PLAYERS[String(lights || "").split(";")[0].toLowerCase()] || 0; }
 
 // PlayStation controllers call themselves just "Wireless Controller"
 function name(d, translate) {

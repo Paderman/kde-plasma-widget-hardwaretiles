@@ -3,17 +3,43 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Batteries known to UPower: controllers, mice, keyboards, headsets, laptops.
 # One tab separated line per device:
-#   <id> <type> <percent> <state> <level> <driver> <model as JSON string>
+#   <id> <type> <percent> <state> <level> <driver> <lights> <model as JSON string>
 #   id     checksum of the serial number (for Bluetooth devices their address) –
 #          the same after every reconnect; the number itself is not handed on
 #   type   UPower device type (2 laptop battery, 5 mouse, 6 keyboard, 12 controller …)
 #   state  1 charging, 2 discharging, 4 full, 5 waiting to be charged, 0 unknown
 #   level  1 = the percentage is exact; otherwise the device only knows steps:
 #          3 low, 4 critical, 6 normal, 7 high, 8 full
+#   lights what a controller shows, from the kernel: "0100" = second of four player
+#          lights is on, "#000040" = colour of the light bar, both joined with ";",
+#          - = none
 # Exit code 1: UPower does not answer.
 
 UP=org.freedesktop.UPower
 list=$(busctl --system --timeout=3 call $UP /org/freedesktop/UPower $UP EnumerateDevices 2>/dev/null) || exit 1
+
+# lights <kernel name of the battery>
+lights() {
+    pl="" r="" g="" b="" on=1
+    for l in "/sys/class/power_supply/$1/device/leds"/*; do
+        [ -r "$l/brightness" ] || continue
+        read -r v < "$l/brightness" || continue
+        case ${l##*/} in
+            # PS3; PS5 and Nintendo; Wii
+            *::sony[1-4]|*:player-[1-9]|*:p[0-3]) [ "$v" -gt 0 ] && pl=${pl}1 || pl=${pl}0 ;;
+            # PS4: one entry per colour and a main switch
+            *:red) r=$v ;; *:green) g=$v ;; *:blue) b=$v ;; *:global) on=$v ;;
+            # PS5: all colours in one entry
+            *:rgb:indicator)
+                on=$v
+                [ "$(cat "$l/multi_index" 2>/dev/null)" = "red green blue" ] && read -r r g b < "$l/multi_intensity" ;;
+        esac
+    done
+    bar=""
+    [ -n "$r" ] && [ -n "$g" ] && [ -n "$b" ] && [ "$on" -gt 0 ] && [ $((r + g + b)) -gt 0 ] && bar=$(printf '#%02x%02x%02x' "$r" "$g" "$b")
+    out=$pl${pl:+${bar:+;}}$bar
+    printf %s "${out:--}"
+}
 
 for p in $(printf '%s\n' "$list" | grep -o '/org/freedesktop/UPower/devices/[A-Za-z0-9_]*'); do
     # one line {"type":…,"data":…} per property, in this order
@@ -32,6 +58,7 @@ EOT
         *ps-controller-battery*) driver=playstation ;;
         *) driver=- ;;
     esac
-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$type" "$percent" "$state" "$level" "$driver" "$model"
+    name=${native#\"}; name=${name%\"}
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$type" "$percent" "$state" "$level" "$driver" "$(lights "${name##*/}")" "$model"
 done
 exit 0

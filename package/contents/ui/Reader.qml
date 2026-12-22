@@ -199,6 +199,9 @@ Item {
     // some devices only know steps like "low" or "full"
     readonly property string batteryWord: isBattery && battery.dev && valid ? (w => w ? i18n(w) : "")(Battery.levelWord(battery.dev)) : ""
     readonly property bool charging: isBattery && !!battery.dev && Battery.charging(battery.dev)
+    // player lights / light bar of a controller, see Battery.dots()
+    readonly property string lights: isBattery && battery.dev ? battery.dev.lights : ""
+    readonly property int player: Battery.player(lights)
     // switched off or out of reach: the tile stays, but dimmed
     readonly property bool absent: isBattery && battery.asked && !battery.dev
     QtObject {

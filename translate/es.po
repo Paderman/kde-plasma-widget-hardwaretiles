@@ -38,51 +38,51 @@ msgstr "Perfiles"
 msgid "About & updates"
 msgstr "Acerca de y actualizaciones"
 
-#: package/contents/ui/Battery.js:49 package/contents/ui/Battery.js:51
+#: package/contents/ui/Battery.js:74 package/contents/ui/Battery.js:76
 msgid "%1 controller"
 msgstr "Mando de %1"
 
-#: package/contents/ui/Battery.js:53
+#: package/contents/ui/Battery.js:78
 msgid "Battery"
 msgstr "Batería"
 
-#: package/contents/ui/Battery.js:53
+#: package/contents/ui/Battery.js:78
 msgid "Mouse"
 msgstr "Ratón"
 
-#: package/contents/ui/Battery.js:53
+#: package/contents/ui/Battery.js:78
 msgid "Keyboard"
 msgstr "Teclado"
 
-#: package/contents/ui/Battery.js:54
+#: package/contents/ui/Battery.js:79
 msgid "Controller"
 msgstr "Mando"
 
-#: package/contents/ui/Battery.js:54
+#: package/contents/ui/Battery.js:79
 msgid "Headphones"
 msgstr "Auriculares"
 
-#: package/contents/ui/Battery.js:54
+#: package/contents/ui/Battery.js:79
 msgid "Device with battery"
 msgstr "Dispositivo con batería"
 
-#: package/contents/ui/Battery.js:97
+#: package/contents/ui/Battery.js:122
 msgid "Low"
 msgstr "Baja"
 
-#: package/contents/ui/Battery.js:97
+#: package/contents/ui/Battery.js:122
 msgid "Critical"
 msgstr "Crítica"
 
-#: package/contents/ui/Battery.js:97
+#: package/contents/ui/Battery.js:122
 msgid "Normal"
 msgstr "Normal"
 
-#: package/contents/ui/Battery.js:97 package/contents/ui/NvidiaKeys.js:89
+#: package/contents/ui/Battery.js:122 package/contents/ui/NvidiaKeys.js:89
 msgid "High"
 msgstr "Alto"
 
-#: package/contents/ui/Battery.js:97
+#: package/contents/ui/Battery.js:122
 msgid "Full"
 msgstr "Llena"
 
@@ -2282,7 +2282,7 @@ msgid "can be raised to %1"
 msgstr "ampliable a %1"
 
 #: package/contents/ui/HwInfo.js:101 package/contents/ui/NvidiaKeys.js:34
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:416
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:419
 msgid "Power limit"
 msgstr "Límite de potencia"
 
@@ -2319,7 +2319,7 @@ msgid "PCIe errors since the start"
 msgstr "Errores PCIe desde el inicio"
 
 #: package/contents/ui/HwInfo.js:119 package/contents/ui/NvidiaKeys.js:114
-#: package/contents/ui/Reader.qml:420
+#: package/contents/ui/Reader.qml:423
 msgid "None"
 msgstr "Ninguna"
 
@@ -2921,15 +2921,15 @@ msgstr "MB/s"
 msgid "GB/s"
 msgstr "GB/s"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:419
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:422
 msgid "Hardware slowdown"
 msgstr "Limitación por hardware"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:418
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:421
 msgid "Temperature target"
 msgstr "Temperatura objetivo"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:417
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:420
 msgid "Overheating!"
 msgstr "¡Sobrecalentamiento!"
 
@@ -3067,60 +3067,60 @@ msgstr "Orden de shell: %1"
 msgid "PCIe"
 msgstr "PCIe"
 
-#: package/contents/ui/Reader.qml:209
+#: package/contents/ui/Reader.qml:212
 msgid "UPower does not answer"
 msgstr "UPower no responde"
 
-#: package/contents/ui/Reader.qml:210 package/contents/ui/SourceEditor.qml:107
+#: package/contents/ui/Reader.qml:213 package/contents/ui/SourceEditor.qml:107
 msgid "Not connected"
 msgstr "No conectado"
 
-#: package/contents/ui/Reader.qml:210
+#: package/contents/ui/Reader.qml:213
 msgid "Charging"
 msgstr "Cargando"
 
-#: package/contents/ui/Reader.qml:302
+#: package/contents/ui/Reader.qml:305
 msgid "Gen %1 ×%2"
 msgstr "Gen %1 ×%2"
 
-#: package/contents/ui/Reader.qml:318 package/contents/ui/SetupWizard.qml:39
+#: package/contents/ui/Reader.qml:321 package/contents/ui/SetupWizard.qml:39
 msgid "Built into CPU"
 msgstr "Integrada en la CPU"
 
-#: package/contents/ui/Reader.qml:319 package/contents/ui/SetupWizard.qml:40
+#: package/contents/ui/Reader.qml:322 package/contents/ui/SetupWizard.qml:40
 msgctxt "graphics without PCIe link, built into the mainboard"
 msgid "Built in"
 msgstr "Integrada"
 
-#: package/contents/ui/Reader.qml:319
+#: package/contents/ui/Reader.qml:322
 msgid "No link"
 msgstr "Sin conexión"
 
-#: package/contents/ui/Reader.qml:320
+#: package/contents/ui/Reader.qml:323
 msgid "Gen %1 · max %2 ×%3"
 msgstr "Gen %1 · máx %2 ×%3"
 
-#: package/contents/ui/Reader.qml:323
+#: package/contents/ui/Reader.qml:326
 msgid "Graphics built into the processor – uses the main memory, no PCIe slot"
 msgstr "Gráficos integrados en el procesador: usa la memoria RAM, sin ranura PCIe"
 
-#: package/contents/ui/Reader.qml:324
+#: package/contents/ui/Reader.qml:327
 msgid "Graphics built into the mainboard – uses the main memory, not connected via PCIe"
 msgstr "Gráficos integrados en la placa base: usan la memoria principal, sin conexión PCIe"
 
-#: package/contents/ui/Reader.qml:328
+#: package/contents/ui/Reader.qml:331
 msgid "Only ×%1 of ×%2 possible lanes – check contact/slot"
 msgstr "Solo ×%1 de ×%2 líneas posibles: conviene revisar el contacto/la ranura"
 
-#: package/contents/ui/Reader.qml:330
+#: package/contents/ui/Reader.qml:333
 msgid "Max. %1 · currently power saving"
 msgstr "Máx. %1 · ahora en ahorro de energía"
 
-#: package/contents/ui/Reader.qml:332
+#: package/contents/ui/Reader.qml:335
 msgid "Maximum for this slot"
 msgstr "Máximo para esta ranura"
 
-#: package/contents/ui/Reader.qml:333
+#: package/contents/ui/Reader.qml:336
 msgid "Card %1 · slot %2"
 msgstr "Tarjeta %1 · ranura %2"
 
@@ -3463,55 +3463,59 @@ msgstr "Ventilador %1 a %2"
 msgid "Highest since start: %1"
 msgstr "Valor más alto desde el inicio: %1"
 
-#: package/contents/ui/SensorTile.qml:186
+#: package/contents/ui/SensorTile.qml:183
+msgid "Player %1"
+msgstr "Jugador %1"
+
+#: package/contents/ui/SensorTile.qml:187
 msgid "Fan stop: the card has switched its fans off because it is cool enough. That is intended."
 msgstr "Ventilador parado: la tarjeta ha apagado sus ventiladores porque está lo bastante fría. Es intencionado."
 
-#: package/contents/ui/SensorTile.qml:191
+#: package/contents/ui/SensorTile.qml:192
 msgid "Now: %1"
 msgstr "Ahora: %1"
 
-#: package/contents/ui/SensorTile.qml:208
+#: package/contents/ui/SensorTile.qml:209
 msgid "Critical – below the threshold of %1."
 msgstr "Crítico: por debajo del umbral de %1."
 
-#: package/contents/ui/SensorTile.qml:209
+#: package/contents/ui/SensorTile.qml:210
 msgid "Low – below the warning threshold of %1."
 msgstr "Bajo: por debajo del umbral de aviso de %1."
 
-#: package/contents/ui/SensorTile.qml:211
+#: package/contents/ui/SensorTile.qml:212
 msgid "In the normal range between %1 and %2."
 msgstr "En el rango normal entre %1 y %2."
 
-#: package/contents/ui/SensorTile.qml:213
+#: package/contents/ui/SensorTile.qml:214
 msgid "In the normal range · warning below %1, critical below %2."
 msgstr "En el rango normal · aviso por debajo de %1, crítico por debajo de %2."
 
-#: package/contents/ui/SensorTile.qml:214
+#: package/contents/ui/SensorTile.qml:215
 msgid "In the normal range · warning below %1."
 msgstr "En el rango normal · aviso por debajo de %1."
 
-#: package/contents/ui/SensorTile.qml:214
+#: package/contents/ui/SensorTile.qml:215
 msgid "In the normal range · critical below %1."
 msgstr "En el rango normal · crítico por debajo de %1."
 
-#: package/contents/ui/SensorTile.qml:216
+#: package/contents/ui/SensorTile.qml:217
 msgid "Critical – above the threshold of %1."
 msgstr "Crítico: por encima del umbral de %1."
 
-#: package/contents/ui/SensorTile.qml:217
+#: package/contents/ui/SensorTile.qml:218
 msgid "Elevated – above the warning threshold of %1."
 msgstr "Elevado: por encima del umbral de advertencia de %1."
 
-#: package/contents/ui/SensorTile.qml:218
+#: package/contents/ui/SensorTile.qml:219
 msgid "In the normal range · warning from %1, critical from %2."
 msgstr "En el rango normal · advertencia desde %1, crítico desde %2."
 
-#: package/contents/ui/SensorTile.qml:219
+#: package/contents/ui/SensorTile.qml:220
 msgid "In the normal range · warning from %1."
 msgstr "En el rango normal · advertencia desde %1."
 
-#: package/contents/ui/SensorTile.qml:219
+#: package/contents/ui/SensorTile.qml:220
 msgid "In the normal range · critical from %1."
 msgstr "En el rango normal · crítico desde %1."
 

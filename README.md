@@ -48,7 +48,7 @@ PCIe link and a self-learning fan curve – plus CPU, memory, SSDs and fans, as 
 - **Mainboard battery and supply voltages**: the button cell (CMOS) warns before BIOS settings get lost;
   +12 V, +5 V, +3.3 V with thresholds after the ATX standard (±5 %) – thresholds work upwards and downwards
 - **Battery of controllers, mice, keyboards and headsets** (via UPower): warns when it runs low, shows when it is
-  charging; a device that is switched off keeps its tile, dimmed. A new device is noticed
+  charging; a device that is switched off keeps its tile, dimmed. Player lights and light bar of game controllers are shown in the tile. A new device is noticed
   when it first connects – the widget asks, adds its tile by itself or does nothing, as you like
 - **Every sensor of your hardware**: all voltages, temperatures and fans the sensor chips report can be added
   from a menu, each shown with its current value – processor cores included (as ksystemstats reports them)
