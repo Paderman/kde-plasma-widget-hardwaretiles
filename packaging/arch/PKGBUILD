@@ -12,6 +12,7 @@ license=('GPL-2.0-or-later')
 depends=('plasma-workspace')
 makedepends=('gettext')
 optdepends=('lm_sensors: mainboard fans and fan names, sensor chip detection'
+            'upower: battery tiles (controllers, mice, keyboards, headsets)'
             'pciutils: graphics card names'
             'nvidia-utils: detailed values of NVIDIA cards'
             'python: measured fan speeds of NVIDIA cards'

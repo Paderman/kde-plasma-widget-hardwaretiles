@@ -21,6 +21,8 @@ als Ringe, Balken und Verlaufsgraphen.
   </tr>
 </table>
 
+![Akku-Kacheln: Ladestand, Ladezustand und Spieler-LEDs von Controllern, einer Tastatur und einer Maus](docs/screenshots/de/batteries-de-dark.png)
+
 <sub>Die Bilder zeigen simulierte Werte, erzeugt mit <code>tools/screenshots/make-screenshots.sh</code>.</sub>
 
 ## Funktionen

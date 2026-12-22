@@ -24,6 +24,7 @@ function hwDiscover() {
     if (multi)
         out.push(["GPU", "0000:05:00.0", "0x10de", "nvidia", "2", "1", "NVIDIA Corporation", "GA104 [GeForce RTX 3060 Ti]", ""].join(T));
     out.push(["NVME", "0000:03:00.0", "Samsung SSD 990 PRO 2TB"].join(T));
+    batteries().forEach(function (l) { out.push("BATTERY" + T + l); });
     out.push("GDDR6" + T + "1");
     out.push(["NVFANS", "0", "2"].join(T));
     if (multi) out.push(["NVFANS", "1", "2"].join(T));
@@ -106,6 +107,24 @@ function pcieInfo(addr) {
     return (second ? "0000:05:00.0 16.0 4 16.0 16 0000:00:1c.4 8.0 4"
                    : "0000:01:00.0 16.0 16 16.0 16 0000:00:01.0 16.0 16")
         + "\nVendor:\tNVIDIA Corporation\nDevice:\t" + (second ? "GA104 [GeForce RTX 3060 Ti]" : "AD104 [GeForce RTX 4070 SUPER]") + "\n";
+}
+
+// lines of code/batteries.sh: a full PS5 controller on the cable, PS4 and PS3
+// controllers, a keyboard and a mouse that is running low
+function batteries() {
+    var T = "\t";
+    return [["1001", 12, 100, 4, 1, "playstation", "00100;#000080", "FB", "-", '"DualSense Wireless Controller"'],
+            ["1002", 12, 65, 1, 1, "playstation", "#400000", "CB", "-", '"Wireless Controller"'],
+            ["1003", 12, 75, 2, 1, "sony", "0010", "DB", "-", '"PLAYSTATION(R)3 Controller"'],
+            ["1004", 6, 42, 2, 1, "-", "-", "-B", "-", '"Bluetooth Keyboard"'],
+            ["1005", 5, 15, 2, 1, "-", "-", "-B", "-", '"Wireless Mouse"']].map(function (l) { return l.join(T); });
+}
+
+// stdout of a helper script; nothing else is run in the rig
+function shell(cmd) {
+    if (/pcie-info\.sh/.test(cmd)) return pcieInfo(cmd);
+    if (/batteries\.sh/.test(cmd)) return batteries().join("\n") + "\n";
+    return "";
 }
 
 // ---------------------------------------------------------------- ksystemstats / commands

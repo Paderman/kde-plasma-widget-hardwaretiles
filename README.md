@@ -20,6 +20,8 @@ PCIe link and a self-learning fan curve – plus CPU, memory, SSDs and fans, as 
   </tr>
 </table>
 
+![Battery tiles: charge, charging state and player lights of controllers, a keyboard and a mouse](docs/screenshots/en/batteries-en-dark.png)
+
 <sub>Screenshots show simulated values, rendered with <code>tools/screenshots/make-screenshots.sh</code>.</sub>
 
 ## Features

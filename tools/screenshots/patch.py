@@ -8,6 +8,8 @@ import json, re, shutil, sys, glob, os
 pkg, demo, layout_file, mode, out, W, H = sys.argv[1:8]
 ID = "io.github.paderman.hardwaretiles.screenshot"
 ui = pkg + "/contents/ui/"
+if os.path.islink(pkg) or os.path.exists(os.path.join(pkg, "..", ".git")):
+    sys.exit("patch.py: works on a copy of the package only")
 
 def edit(f, pairs):
     s = open(ui + f).read()
@@ -44,8 +46,12 @@ edit("Reader.qml", [
     (": (sensor.status === Sensors.Sensor.Ready && !noGpuTemp ? Number(sensor.value) : NaN)", ": demo.value"),
     ("isSensor && sensor.maximum > 0 ? sensor.maximum", "isSensor && demo.max > 0 ? demo.max"),
     ("running: reader.enabled_ && reader.isCommand && reader.command !== \"\"", "running: false"),
-    ("pcieExec.connectSource(\"sh '\" + script + \"' \" + addr);",
-     "pcieExec.newData(\"demo\", { \"exit code\": 0, \"stdout\": Demo.pcieInfo(addr) });"),
+    ("else ds.connectSource(cmd);", "else cb({ \"exit code\": 0, \"stdout\": Demo.shell(cmd) }, Date.now());"),
+])
+# all helper scripts (PCIe link, batteries …) run through the shared runner
+edit("ShellCache.qml", [
+    ("import org.kde.plasma.plasma5support as P5Support", 'import org.kde.plasma.plasma5support as P5Support\nimport "Demo.js" as Demo'),
+    ("        const r = results[cmd];\n", "        cb({ \"exit code\": 0, \"stdout\": Demo.shell(cmd) }, Date.now());\n        return;\n        const r = results[cmd];\n"),
 ])
 s = open(ui + "Reader.qml").read()
 s = re.sub(r"readonly property string sensorUnit: \{.*?\n    \}", "readonly property string sensorUnit: demo.unit", s, count=1, flags=re.S)
@@ -55,7 +61,7 @@ edit("NvidiaProvider.qml", [
     ('import "NvidiaKeys.js" as NK', 'import "NvidiaKeys.js" as NK\nimport "Demo.js" as Demo'),
     ("onTriggered: provider._exec.connectSource(provider.cmd)",
      "onTriggered: provider._exec.newData(\"demo\", { \"exit code\": 0, \"stdout\": Demo.nvidiaStdout(provider.queryKeys) })"),
-    ("onTriggered: provider._fanExec.connectSource(\"python3 -I '\" + provider.fanScript + \"'\")",
+    ("onTriggered: provider._fanExec.connectSource(\"python3 -I '\" + provider.fanScript + \"'\" + (provider.pcieActive ? \" --pcie\" : \"\"))",
      "onTriggered: provider._fanExec.newData(\"demo\", { \"exit code\": 0, \"stdout\": Demo.nvmlFans() })"),
 ])
 edit("HardwareProbe.qml", [
@@ -67,8 +73,8 @@ edit("main.qml", [("Math.max(250, Plasmoid.configuration.updateInterval)", "Math
 
 # fixed size, a background like the Plasma dialog, and the screenshot timer
 edit("FullView.qml", [
-    ("    Layout.preferredWidth: root.needsSetup ? Kirigami.Units.gridUnit * 30 : grid.implicitWidth + gap * 2\n"
-     "    Layout.preferredHeight: root.needsSetup ? Kirigami.Units.gridUnit * 30 : grid.implicitHeight + gap * 2",
+    ("    Layout.preferredWidth: root.needsSetup ? Kirigami.Units.gridUnit * 30 : fit ? fitSize.width : grid.implicitWidth + gap * 2\n"
+     "    Layout.preferredHeight: root.needsSetup ? Kirigami.Units.gridUnit * 30 : fit ? fitSize.height : grid.implicitHeight + gap * 2",
      f"    Layout.preferredWidth: {W}\n    Layout.preferredHeight: {H}\n"
      f"    Layout.minimumWidth: {W}\n    Layout.minimumHeight: {H}\n"
      "    Rectangle {\n        z: -100\n        anchors.fill: parent\n        radius: Kirigami.Units.cornerRadius * 2\n"
@@ -83,12 +89,12 @@ open(ui + "FullView.qml", "w").write(s)
 
 # edit: "Edit tiles" with one tile picked up with the keyboard (Space).
 # Switched on late: in this rig (Xvfb, simulated values) the graphs drop to the
-# minimum about 17 s after the edit mode starts – the real widget does not
+# minimum some seconds after the edit mode starts – the real widget does not
 if mode == "edit":
     edit("FullView.qml", [("    Timer {\n        interval: 24000; running: true\n",
-         "    Timer {\n        interval: 14000; running: true\n"
+         "    Timer {\n        interval: 20500; running: true\n"
          "        onTriggered: full.editing = true\n    }\n"
-         "    Timer {\n        interval: 16000; running: true\n"
+         "    Timer {\n        interval: 21500; running: true\n"
          "        onTriggered: { const l = full.navEntries(); full.select(l[2]); full.grabbed = full.armed; }\n    }\n"
          "    Timer {\n        interval: 24000; running: true\n")])
 
@@ -111,6 +117,6 @@ wizard = mode in ("wizard", "cards")
 for k, v in {"items": "" if wizard else lay["items"], "curveData": lay["curveData"],
              "setupDone": "false" if wizard else "true", "layoutPreset": lay["preset"],
              "layoutHash": lay["hash"], "updateInterval": "400", "historyLength": "20",
-             "updateAsked": "true"}.items():
+             "updateAsked": "true", "batteryDetect": "off"}.items():
     x = setdef(x, k, v)
 open(p, "w").write(x)

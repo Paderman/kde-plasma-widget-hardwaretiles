@@ -17,6 +17,7 @@ BuildRequires:  gettext
 Requires:       (plasma-workspace >= 6.0 or plasma6-workspace)
 Recommends:     (lm_sensors or sensors)
 Recommends:     pciutils
+Recommends:     upower
 Suggests:       python3
 Suggests:       egl-utils
 Suggests:       vulkan-tools

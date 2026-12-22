@@ -9,7 +9,8 @@
 #
 #   tools/screenshots/make-screenshots.sh [shot …]
 #   shot = <mode>-<lang>-<scheme>, e.g. overview-en-dark (default: all below)
-#   modes: overview, multi, wizard, cards, edit ("Edit tiles", one tile picked up)
+#   modes: overview, multi, wizard, cards, edit ("Edit tiles", one tile picked up),
+#          batteries (controllers, keyboard, mouse)
 # Output: docs/screenshots/<lang>/<shot>.png ("cards" -> wizard-cards-<lang>-<scheme>.png)
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -21,13 +22,14 @@ mkdir -p "$OUTDIR" "$WORKROOT"
 SHOTS=("$@")
 [ ${#SHOTS[@]} -gt 0 ] || SHOTS=(overview-en-dark overview-de-dark multi-en-dark multi-de-dark
                                  cards-en-dark cards-de-dark wizard-en-dark wizard-de-dark edit-en-dark edit-de-dark
-                                 overview-en-light overview-de-light)
+                                 overview-en-light overview-de-light batteries-en-dark batteries-de-dark)
 
 "$SRC/translate/build.sh" >/dev/null
 
 for shot in "${SHOTS[@]}"; do
     IFS=- read -r mode lang scheme <<<"$shot"
-    case $mode in overview) W=1180; H=580 ;; edit) W=1180; H=820 ;; multi) W=1180; H=760 ;; wizard) W=620; H=720 ;; cards) W=620; H=460 ;;
+    case $mode in overview) W=1180; H=580 ;; edit) W=1180; H=820 ;; multi) W=1180; H=760 ;; wizard) W=620; H=890 ;; cards) W=620; H=460 ;;
+                  batteries) W=900; H=132 ;;
                   *) echo "unknown mode $mode"; exit 1 ;; esac
     name=$shot; [ "$mode" = cards ] && name="wizard-$shot"
     OUT="$OUTDIR/$lang/$name.png"; mkdir -p "$OUTDIR/$lang"
@@ -52,14 +54,17 @@ PY
     python3 "$HERE/patch.py" "$W_/pkg" "$HERE/Demo.js" "$W_/layout.json" "$mode" "$OUT" "$W" "$H"
 
     # colours: Breeze Dark / Breeze Light
+    icons=breeze; [ "$scheme" = dark ] && icons=breeze-dark
     scheme_file=/usr/share/color-schemes/Breeze${scheme^}.colors
-    { cat "$scheme_file"; printf '\n[General]\nColorScheme=Breeze%s\n' "${scheme^}"; } > "$W_/config/kdeglobals"
+    { cat "$scheme_file"; printf '\n[General]\nColorScheme=Breeze%s\n\n[Icons]\nTheme=%s\n' "${scheme^}" "$icons"; } > "$W_/config/kdeglobals"
     # Plasma theme too (distributions ship their own default, e.g. Kubuntu's dark theme)
     printf '[Theme]\nname=breeze-%s\n' "$scheme" > "$W_/config/plasmarc"
 
     loc=en_US.UTF-8; [ "$lang" = de ] && loc=de_DE.UTF-8
     export_env=(env XDG_CONFIG_HOME="$W_/config" XDG_DATA_HOME="$W_/data" XDG_CACHE_HOME="$W_/cache"
-                LANG="$loc" LC_ALL="$loc" LANGUAGE="$lang" QT_SCALE_FACTOR=1)
+                LANG="$loc" LC_ALL="$loc" LANGUAGE="$lang" QT_SCALE_FACTOR=1
+                # as in a Plasma session: without it there are no icons
+                XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORMTHEME=kde)
     "${export_env[@]}" kpackagetool6 -t Plasma/Applet -i "$W_/pkg" >/dev/null
     rm -f "$OUT"
     # invisible X server (Xvfb) with OpenGL – the graphs need it, "offscreen" draws no charts
