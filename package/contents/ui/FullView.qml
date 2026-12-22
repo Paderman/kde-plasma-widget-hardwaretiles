@@ -855,6 +855,7 @@ Item {
                         src: srcs.length === 1 ? srcs[0].src : root.source(itemIndex)
                         style: (root.items[itemIndex] || {}).style || "ring"
                         tileStyle: root.setting("tileStyle")
+                        textMode: root.setting("clearText")
                         fillFactor: full.bgFactor
                         backing: root.tileBacking
                         scale_: full.scale_
@@ -1143,7 +1144,8 @@ Item {
         options: [
             { text: i18n("Glass (subtle)"), value: "glass" },
             { text: i18n("Filled"), value: "solid" },
-            { text: i18n("Outline (accent colour)"), value: "outline" }
+            { text: i18n("Outline (accent colour)"), value: "outline" },
+            { text: i18n("Transparent (frame only)"), value: "clear" }
         ]
         current: Plasmoid.configuration.tileStyle || "glass"
         onChosen: value => Plasmoid.configuration.tileStyle = value

@@ -21,11 +21,11 @@ msgstr ""
 msgid "Sensors"
 msgstr "Sensores"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1278
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1280
 msgid "Notifications"
 msgstr "Notificaciones"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1247
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1249
 msgid "Appearance"
 msgstr "Apariencia"
 
@@ -342,7 +342,7 @@ msgid ""
 msgstr "Envía una notificación de ejemplo para ver cómo se ve y si llega."
 
 #: package/contents/ui/ConfigAlerts.qml:179
-#: package/contents/ui/ConfigAppearance.qml:326
+#: package/contents/ui/ConfigAppearance.qml:349
 msgid ""
 "Reset a single setting: right-click it, or click it with the middle mouse "
 "button (scroll wheel)."
@@ -351,12 +351,12 @@ msgstr ""
 "central (rueda)."
 
 #: package/contents/ui/ConfigAlerts.qml:184
-#: package/contents/ui/ConfigAppearance.qml:331
+#: package/contents/ui/ConfigAppearance.qml:354
 msgid "Restore defaults"
 msgstr "Restaurar valores predeterminados"
 
 #: package/contents/ui/ConfigAlerts.qml:195
-#: package/contents/ui/ConfigAppearance.qml:342
+#: package/contents/ui/ConfigAppearance.qml:365
 msgid ""
 "Reset. It takes effect only after “Apply” – “Cancel” keeps everything as it "
 "was."
@@ -385,17 +385,17 @@ msgstr ""
 "Umbral crítico de 100 °C superado.\n"
 "(Esto es solo una prueba de Hardware Tiles.)"
 
-#: package/contents/ui/ConfigAppearance.qml:78
+#: package/contents/ui/ConfigAppearance.qml:80
 msgid "Columns:"
 msgstr "Columnas:"
 
-#: package/contents/ui/ConfigAppearance.qml:83
+#: package/contents/ui/ConfigAppearance.qml:85
 #: package/contents/ui/ConfigSensors.qml:480
 #: package/contents/ui/ConfigSensors.qml:679
 msgid "Automatic"
 msgstr "Automático"
 
-#: package/contents/ui/ConfigAppearance.qml:88
+#: package/contents/ui/ConfigAppearance.qml:90
 msgid ""
 "“Automatic”: the number of columns at which the tiles get biggest in the "
 "widget's size."
@@ -403,15 +403,15 @@ msgstr ""
 "«Automático»: el número de columnas con el que los mosaicos quedan más "
 "grandes en el tamaño del widget."
 
-#: package/contents/ui/ConfigAppearance.qml:92
+#: package/contents/ui/ConfigAppearance.qml:94
 msgid "On the desktop:"
 msgstr "En el escritorio:"
 
-#: package/contents/ui/ConfigAppearance.qml:96
+#: package/contents/ui/ConfigAppearance.qml:98
 msgid "Shrink tiles so everything fits without scrolling"
 msgstr "Reducir los mosaicos para que todo quepa sin desplazarse"
 
-#: package/contents/ui/ConfigAppearance.qml:99
+#: package/contents/ui/ConfigAppearance.qml:101
 msgid ""
 "All tiles get smaller together until they fit into the widget – no scroll "
 "bar needed. Without it, the tiles keep their size and the view can be "
@@ -421,46 +421,76 @@ msgstr ""
 "desplazamiento. Sin esta opción conservan su tamaño y la vista se puede "
 "desplazar."
 
-#: package/contents/ui/ConfigAppearance.qml:103
+#: package/contents/ui/ConfigAppearance.qml:105
 msgid "Tile style:"
 msgstr "Estilo de mosaico:"
 
-#: package/contents/ui/ConfigAppearance.qml:110
-#: package/contents/ui/FullView.qml:1144
+#: package/contents/ui/ConfigAppearance.qml:112
+#: package/contents/ui/FullView.qml:1145
 msgid "Glass (subtle)"
 msgstr "Cristal (discreto)"
 
-#: package/contents/ui/ConfigAppearance.qml:111
-#: package/contents/ui/FullView.qml:1145
+#: package/contents/ui/ConfigAppearance.qml:113
+#: package/contents/ui/FullView.qml:1146
 msgid "Filled"
 msgstr "Relleno"
 
-#: package/contents/ui/ConfigAppearance.qml:112
-#: package/contents/ui/FullView.qml:1146
+#: package/contents/ui/ConfigAppearance.qml:114
+#: package/contents/ui/FullView.qml:1147
 msgid "Outline (accent colour)"
 msgstr "Contorno (color de acento)"
 
-#: package/contents/ui/ConfigAppearance.qml:118
+#: package/contents/ui/ConfigAppearance.qml:115
+#: package/contents/ui/FullView.qml:1148
+msgid "Transparent (frame only)"
+msgstr "Transparente (solo marco)"
+
+#: package/contents/ui/ConfigAppearance.qml:121
 msgid ""
 "Glass: subtly see-through · Filled: solid surface · Outline: only a frame in"
-" the accent colour"
+" the accent colour · Transparent: no surface, values with a soft shadow"
 msgstr ""
-"Cristal: ligeramente transparente · Relleno: superficie opaca · Contorno: "
-"solo un marco en el color de acento"
+"Cristal: ligeramente translúcido · Relleno: superficie opaca · Contorno: "
+"solo un marco en el color de acento · Transparente: sin superficie, valores "
+"con una sombra suave"
 
-#: package/contents/ui/ConfigAppearance.qml:122
+#: package/contents/ui/ConfigAppearance.qml:125
+msgid "Text:"
+msgstr "Texto:"
+
+#: package/contents/ui/ConfigAppearance.qml:133
+msgid "Like the colour scheme"
+msgstr "Como el esquema de colores"
+
+#: package/contents/ui/ConfigAppearance.qml:134
+msgid "Always light"
+msgstr "Siempre claro"
+
+#: package/contents/ui/ConfigAppearance.qml:135
+msgid "Always dark"
+msgstr "Siempre oscuro"
+
+#: package/contents/ui/ConfigAppearance.qml:141
+msgid ""
+"Without a tile surface the wallpaper decides what is readable: light text "
+"for dark wallpapers, dark text for light ones"
+msgstr ""
+"Sin superficie en los mosaicos, el fondo de pantalla decide qué se lee bien:"
+" texto claro para fondos oscuros, oscuro para fondos claros"
+
+#: package/contents/ui/ConfigAppearance.qml:145
 msgid "Size:"
 msgstr "Tamaño:"
 
-#: package/contents/ui/ConfigAppearance.qml:131
+#: package/contents/ui/ConfigAppearance.qml:154
 msgid "Scales text, rings and spacing of all tiles."
 msgstr "Escala el texto, los anillos y los espacios de todos los mosaicos."
 
-#: package/contents/ui/ConfigAppearance.qml:135
+#: package/contents/ui/ConfigAppearance.qml:158
 msgid "Background opacity:"
 msgstr "Opacidad del fondo:"
 
-#: package/contents/ui/ConfigAppearance.qml:144
+#: package/contents/ui/ConfigAppearance.qml:167
 msgid ""
 "Only on the desktop. The less background, the more solid the tiles get, so "
 "values stay readable on any wallpaper – “Tile opacity” sets how solid they "
@@ -471,11 +501,11 @@ msgstr ""
 "de pantalla; «Opacidad de los mosaicos» fija su opacidad al 0 %. 100 % de "
 "fondo es el fondo normal de Plasma."
 
-#: package/contents/ui/ConfigAppearance.qml:148
+#: package/contents/ui/ConfigAppearance.qml:171
 msgid "Tile opacity:"
 msgstr "Opacidad de los mosaicos:"
 
-#: package/contents/ui/ConfigAppearance.qml:159
+#: package/contents/ui/ConfigAppearance.qml:182
 #, no-javascript-format
 msgid ""
 "How solid the tiles get when the background is faded out completely. Only "
@@ -484,15 +514,15 @@ msgstr ""
 "Qué tan opacos quedan los mosaicos cuando el fondo está completamente "
 "atenuado. Solo disponible por debajo del 100 % de fondo."
 
-#: package/contents/ui/ConfigAppearance.qml:163
+#: package/contents/ui/ConfigAppearance.qml:186
 msgid "Tooltips:"
 msgstr "Información emergente:"
 
-#: package/contents/ui/ConfigAppearance.qml:167
+#: package/contents/ui/ConfigAppearance.qml:190
 msgid "Show details when the mouse pointer rests on a tile"
 msgstr "Mostrar detalles cuando el puntero se detiene sobre un mosaico"
 
-#: package/contents/ui/ConfigAppearance.qml:170
+#: package/contents/ui/ConfigAppearance.qml:193
 msgid ""
 "The tooltip shows the full name, the current values and a short explanation "
 "of the tile."
@@ -500,41 +530,41 @@ msgstr ""
 "La descripción emergente muestra el nombre completo, los valores actuales y "
 "una breve explicación del mosaico."
 
-#: package/contents/ui/ConfigAppearance.qml:174
+#: package/contents/ui/ConfigAppearance.qml:197
 msgid "Tooltip delay:"
 msgstr "Retardo de la información emergente:"
 
-#: package/contents/ui/ConfigAppearance.qml:178
-#: package/contents/ui/ConfigAppearance.qml:185
-#: package/contents/ui/ConfigAppearance.qml:196
-#: package/contents/ui/ConfigAppearance.qml:205
-#: package/contents/ui/ConfigAppearance.qml:216
-#: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/ConfigAppearance.qml:287
+#: package/contents/ui/ConfigAppearance.qml:201
+#: package/contents/ui/ConfigAppearance.qml:208
+#: package/contents/ui/ConfigAppearance.qml:219
+#: package/contents/ui/ConfigAppearance.qml:228
+#: package/contents/ui/ConfigAppearance.qml:239
+#: package/contents/ui/ConfigAppearance.qml:252
+#: package/contents/ui/ConfigAppearance.qml:310
 msgid "%1 s"
 msgstr "%1 s"
 
-#: package/contents/ui/ConfigAppearance.qml:184
+#: package/contents/ui/ConfigAppearance.qml:207
 msgid "Immediately"
 msgstr "Inmediatamente"
 
-#: package/contents/ui/ConfigAppearance.qml:188
+#: package/contents/ui/ConfigAppearance.qml:211
 msgid ""
 "How long the mouse pointer has to rest on a tile before its tooltip appears."
 msgstr ""
 "Cuánto tiempo debe permanecer el puntero sobre un mosaico antes de que "
 "aparezca su descripción emergente."
 
-#: package/contents/ui/ConfigAppearance.qml:192
+#: package/contents/ui/ConfigAppearance.qml:215
 msgid "Tooltip duration:"
 msgstr "Duración de la información emergente:"
 
-#: package/contents/ui/ConfigAppearance.qml:196
-#: package/contents/ui/ConfigAppearance.qml:205
+#: package/contents/ui/ConfigAppearance.qml:219
+#: package/contents/ui/ConfigAppearance.qml:228
 msgid "Unlimited"
 msgstr "Ilimitada"
 
-#: package/contents/ui/ConfigAppearance.qml:208
+#: package/contents/ui/ConfigAppearance.qml:231
 msgid ""
 "“Unlimited”: the tooltip stays as long as the mouse pointer rests on the "
 "tile."
@@ -542,17 +572,17 @@ msgstr ""
 "«Ilimitada»: la información permanece mientras el puntero se detenga sobre "
 "el mosaico."
 
-#: package/contents/ui/ConfigAppearance.qml:212
+#: package/contents/ui/ConfigAppearance.qml:235
 msgid "Highlight moved tile:"
 msgstr "Resaltar mosaico movido:"
 
-#: package/contents/ui/ConfigAppearance.qml:216
-#: package/contents/ui/ConfigAppearance.qml:229
+#: package/contents/ui/ConfigAppearance.qml:239
+#: package/contents/ui/ConfigAppearance.qml:252
 #: package/contents/ui/HwInfo.js:492 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "Desactivado"
 
-#: package/contents/ui/ConfigAppearance.qml:221
+#: package/contents/ui/ConfigAppearance.qml:244
 msgid ""
 "In “Edit tiles”: how long a tile flashes at its new place after it was "
 "moved."
@@ -560,11 +590,11 @@ msgstr ""
 "En «Editar mosaicos»: cuánto tiempo destella un mosaico en su nuevo lugar "
 "tras moverlo."
 
-#: package/contents/ui/ConfigAppearance.qml:225
+#: package/contents/ui/ConfigAppearance.qml:248
 msgid "Fade out removed tile:"
 msgstr "Desvanecer mosaico eliminado:"
 
-#: package/contents/ui/ConfigAppearance.qml:234
+#: package/contents/ui/ConfigAppearance.qml:257
 msgid ""
 "In “Edit tiles”: how long a removed tile (× or Delete) turns red and fades "
 "out before the others move up. “Off”: it disappears at once."
@@ -573,46 +603,46 @@ msgstr ""
 "vuelve rojo y se desvanece antes de que los demás avancen. «Desactivado»: "
 "desaparece al instante."
 
-#: package/contents/ui/ConfigAppearance.qml:239
+#: package/contents/ui/ConfigAppearance.qml:262
 msgid "Sections per graphics card:"
 msgstr "Secciones por tarjeta gráfica:"
 
-#: package/contents/ui/ConfigAppearance.qml:246
-#: package/contents/ui/FullView.qml:1155
+#: package/contents/ui/ConfigAppearance.qml:269
+#: package/contents/ui/FullView.qml:1157
 msgid "From two graphics cards"
 msgstr "A partir de dos tarjetas gráficas"
 
-#: package/contents/ui/ConfigAppearance.qml:247
-#: package/contents/ui/FullView.qml:1156
+#: package/contents/ui/ConfigAppearance.qml:270
+#: package/contents/ui/FullView.qml:1158
 msgid "Always (even with one card)"
 msgstr "Siempre (incluso con una tarjeta)"
 
-#: package/contents/ui/ConfigAppearance.qml:248
-#: package/contents/ui/FullView.qml:1157
+#: package/contents/ui/ConfigAppearance.qml:271
+#: package/contents/ui/FullView.qml:1159
 msgid "Never (several cards: coloured edge)"
 msgstr "Nunca (varias tarjetas: borde de color)"
 
-#: package/contents/ui/ConfigAppearance.qml:254
+#: package/contents/ui/ConfigAppearance.qml:277
 msgid "Every graphics card gets its own heading, its tiles below it."
 msgstr ""
 "Cada tarjeta gráfica recibe su propio encabezado, con sus mosaicos debajo."
 
-#: package/contents/ui/ConfigAppearance.qml:262
+#: package/contents/ui/ConfigAppearance.qml:285
 msgid ""
 "Move, remove or add tiles right in the widget: right-click → “Edit tiles”."
 msgstr ""
 "Los mosaicos se pueden mover, quitar o añadir directamente en el widget: "
 "clic derecho → «Editar mosaicos»."
 
-#: package/contents/ui/ConfigAppearance.qml:268
+#: package/contents/ui/ConfigAppearance.qml:291
 msgid "Update:"
 msgstr "Actualización:"
 
-#: package/contents/ui/ConfigAppearance.qml:273
+#: package/contents/ui/ConfigAppearance.qml:296
 msgid "every %1 s"
 msgstr "cada %1 s"
 
-#: package/contents/ui/ConfigAppearance.qml:278
+#: package/contents/ui/ConfigAppearance.qml:301
 msgid ""
 "How often the values are read. Shorter looks smoother but costs a little "
 "more computing time."
@@ -620,31 +650,31 @@ msgstr ""
 "Con qué frecuencia se leen los valores. Más corto se ve más fluido, pero "
 "cuesta algo más de tiempo de cálculo."
 
-#: package/contents/ui/ConfigAppearance.qml:282
+#: package/contents/ui/ConfigAppearance.qml:305
 msgid "History in graphs:"
 msgstr "Historial en gráficos:"
 
-#: package/contents/ui/ConfigAppearance.qml:287
+#: package/contents/ui/ConfigAppearance.qml:310
 msgid "%1 min"
 msgstr "%1 min"
 
-#: package/contents/ui/ConfigAppearance.qml:292
+#: package/contents/ui/ConfigAppearance.qml:315
 msgid "Which period of time a history graph shows."
 msgstr "Qué periodo de tiempo muestra un gráfico de historial."
 
-#: package/contents/ui/ConfigAppearance.qml:296
+#: package/contents/ui/ConfigAppearance.qml:319
 msgid "Panel"
 msgstr "Panel"
 
-#: package/contents/ui/ConfigAppearance.qml:299
+#: package/contents/ui/ConfigAppearance.qml:322
 msgid "In the panel:"
 msgstr "En el panel:"
 
-#: package/contents/ui/ConfigAppearance.qml:303
+#: package/contents/ui/ConfigAppearance.qml:326
 msgid "Show mini rings"
 msgstr "Mostrar mini anillos"
 
-#: package/contents/ui/ConfigAppearance.qml:306
+#: package/contents/ui/ConfigAppearance.qml:329
 msgid ""
 "Which sensors appear in the panel is set per entry on the “Sensors” page. "
 "The widget's background on the desktop can be switched in edit mode."
@@ -653,15 +683,15 @@ msgstr ""
 "«Sensores». El fondo del widget en el escritorio se puede cambiar en el modo"
 " de edición."
 
-#: package/contents/ui/ConfigAppearance.qml:313
+#: package/contents/ui/ConfigAppearance.qml:336
 msgid "Show labels"
 msgstr "Mostrar etiquetas"
 
-#: package/contents/ui/ConfigAppearance.qml:316
+#: package/contents/ui/ConfigAppearance.qml:339
 msgid "Shows the name of the sensor next to the value in the panel."
 msgstr "Muestra el nombre del sensor junto al valor en el panel."
 
-#: package/contents/ui/ConfigAppearance.qml:343
+#: package/contents/ui/ConfigAppearance.qml:366
 msgid ""
 "Only affects the settings on this page – your sensor tiles and notifications"
 " are kept."
@@ -787,7 +817,7 @@ msgid "The view before the last profile was loaded can be restored."
 msgstr "La vista anterior a la última carga de un perfil se puede restaurar."
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1190
+#: package/contents/ui/FullView.qml:1192
 msgid "Undo profile change"
 msgstr "Deshacer cambio de perfil"
 
@@ -868,22 +898,22 @@ msgstr ""
 "fabricante; las curvas de ventilador aprendidas no forman parte del perfil."
 
 #: package/contents/ui/ConfigSensors.qml:43
-#: package/contents/ui/FullView.qml:1251
+#: package/contents/ui/FullView.qml:1253
 msgid "Ring"
 msgstr "Anillo"
 
 #: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1256
+#: package/contents/ui/FullView.qml:1258
 msgid "Bar"
 msgstr "Barra"
 
 #: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1261
+#: package/contents/ui/FullView.qml:1263
 msgid "History graph"
 msgstr "Gráfico de historial"
 
 #: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1266
+#: package/contents/ui/FullView.qml:1268
 msgid "Value only"
 msgstr "Solo valor"
 
@@ -1059,12 +1089,12 @@ msgid "Label (empty = automatic)"
 msgstr "Etiqueta (vacía = automática)"
 
 #: package/contents/ui/ConfigSensors.qml:493
-#: package/contents/ui/FullView.qml:956
+#: package/contents/ui/FullView.qml:957
 msgid "Move up"
 msgstr "Subir"
 
 #: package/contents/ui/ConfigSensors.qml:499
-#: package/contents/ui/FullView.qml:960
+#: package/contents/ui/FullView.qml:961
 msgid "Move down"
 msgstr "Bajar"
 
@@ -1137,7 +1167,7 @@ msgid "Style:"
 msgstr "Estilo:"
 
 #: package/contents/ui/ConfigSensors.qml:647
-#: package/contents/ui/FullView.qml:1271
+#: package/contents/ui/FullView.qml:1273
 msgid "Double width"
 msgstr "Doble ancho"
 
@@ -1271,7 +1301,7 @@ msgid "Template …"
 msgstr "Plantilla …"
 
 #: package/contents/ui/ConfigSensors.qml:906
-#: package/contents/ui/FullView.qml:1408
+#: package/contents/ui/FullView.qml:1410
 msgid "Mainboard & other sensors"
 msgstr "Placa base y otros sensores"
 
@@ -1386,7 +1416,7 @@ msgid "Folder size (~/.cache)"
 msgstr "Tamaño de carpeta (~/.cache)"
 
 #: package/contents/ui/ConfigSensors.qml:955
-#: package/contents/ui/Hardware.js:600
+#: package/contents/ui/Hardware.js:587
 msgid "Cache"
 msgstr "Caché"
 
@@ -1395,7 +1425,7 @@ msgid "Network download"
 msgstr "Descarga de red"
 
 #: package/contents/ui/ConfigSensors.qml:956
-#: package/contents/ui/Hardware.js:593 package/contents/ui/HwInfo.js:332
+#: package/contents/ui/Hardware.js:599 package/contents/ui/HwInfo.js:332
 msgid "Download"
 msgstr "Descarga"
 
@@ -1822,24 +1852,24 @@ msgstr "Nivel medio."
 msgid "Power saving – the card has little to do right now."
 msgstr "Ahorro de energía: la tarjeta tiene poco que hacer ahora."
 
-#: package/contents/ui/FanCurve.qml:200
+#: package/contents/ui/FanCurve.qml:202
 msgid "So far only measured at %1 °C."
 msgstr "Hasta ahora solo medida a %1 °C."
 
-#: package/contents/ui/FanCurve.qml:201
+#: package/contents/ui/FanCurve.qml:203
 msgid "So far only %1–%2 °C measured."
 msgstr "Hasta ahora solo se han medido %1–%2 °C."
 
-#: package/contents/ui/FanCurve.qml:202
+#: package/contents/ui/FanCurve.qml:204
 msgid "The curve grows as the graphics card gets warmer, e.g. while gaming."
 msgstr ""
 "La curva crece a medida que la tarjeta gráfica se calienta, p. ej. al jugar."
 
-#: package/contents/ui/FanCurve.qml:212
+#: package/contents/ui/FanCurve.qml:215
 msgid "No data from the sensors"
 msgstr "Sin datos de los sensores"
 
-#: package/contents/ui/FanCurve.qml:212
+#: package/contents/ui/FanCurve.qml:215
 msgid "Collecting data points …"
 msgstr "Recopilando puntos de medición …"
 
@@ -1847,7 +1877,7 @@ msgstr "Recopilando puntos de medición …"
 msgid "Comparison"
 msgstr "Comparación"
 
-#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1108
+#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1109
 msgid "System"
 msgstr "Sistema"
 
@@ -1974,7 +2004,7 @@ msgstr ""
 " a soltar; sobre «+» abre la lista. × o Supr elimina un mosaico, + añade "
 "uno. Los cambios se guardan al instante; Esc termina la edición."
 
-#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1070
+#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1071
 #: package/contents/ui/main.qml:620
 msgid "Restore “%1”"
 msgstr "Restaurar «%1»"
@@ -1983,108 +2013,108 @@ msgstr "Restaurar «%1»"
 msgid "Done"
 msgstr "Listo"
 
-#: package/contents/ui/FullView.qml:964
+#: package/contents/ui/FullView.qml:965
 msgid "Move left"
 msgstr "Mover a la izquierda"
 
-#: package/contents/ui/FullView.qml:968
+#: package/contents/ui/FullView.qml:969
 msgid "Move right"
 msgstr "Mover a la derecha"
 
-#: package/contents/ui/FullView.qml:982 package/contents/ui/FullView.qml:1002
+#: package/contents/ui/FullView.qml:983 package/contents/ui/FullView.qml:1003
 msgid "Remove tile"
 msgstr "Eliminar mosaico"
 
-#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:614
+#: package/contents/ui/FullView.qml:1065 package/contents/ui/main.qml:614
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 está disponible – abrir la página de descarga"
 
-#: package/contents/ui/FullView.qml:1076
+#: package/contents/ui/FullView.qml:1077
 msgid "Finish editing"
 msgstr "Terminar edición"
 
-#: package/contents/ui/FullView.qml:1076
+#: package/contents/ui/FullView.qml:1077
 msgid "Edit tiles"
 msgstr "Editar mosaicos"
 
-#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:632
+#: package/contents/ui/FullView.qml:1089 package/contents/ui/main.qml:632
 msgid "Restore original arrangement"
 msgstr "Restaurar disposición original"
 
-#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:638
+#: package/contents/ui/FullView.qml:1095 package/contents/ui/main.qml:638
 msgid "Straighten widget (rotated by %1°)"
 msgstr "Enderezar el widget (girado %1°)"
 
-#: package/contents/ui/FullView.qml:1100
+#: package/contents/ui/FullView.qml:1101
 msgid "Hardware information …"
 msgstr "Información del hardware …"
 
-#: package/contents/ui/FullView.qml:1108
+#: package/contents/ui/FullView.qml:1109
 msgid "Monitors"
 msgstr "Monitores"
 
-#: package/contents/ui/FullView.qml:1114
+#: package/contents/ui/FullView.qml:1115
 msgid "Configure Hardware Tiles …"
 msgstr "Configurar Hardware Tiles …"
 
-#: package/contents/ui/FullView.qml:1141
+#: package/contents/ui/FullView.qml:1142
 msgid "Tile style"
 msgstr "Estilo de mosaico"
 
-#: package/contents/ui/FullView.qml:1152
+#: package/contents/ui/FullView.qml:1154
 msgid "Sections per graphics card"
 msgstr "Secciones por tarjeta gráfica"
 
-#: package/contents/ui/FullView.qml:1167
+#: package/contents/ui/FullView.qml:1169
 msgid "Profile"
 msgstr "Perfil"
 
-#: package/contents/ui/FullView.qml:1170
+#: package/contents/ui/FullView.qml:1172
 msgid "No profiles saved yet"
 msgstr "Aún no hay perfiles guardados"
 
-#: package/contents/ui/FullView.qml:1180
+#: package/contents/ui/FullView.qml:1182
 msgid "changed"
 msgstr "modificado"
 
-#: package/contents/ui/FullView.qml:1196
+#: package/contents/ui/FullView.qml:1198
 msgid "Manage profiles …"
 msgstr "Gestionar perfiles …"
 
-#: package/contents/ui/FullView.qml:1207
+#: package/contents/ui/FullView.qml:1209
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
 msgstr ""
 "Consejo: mantén pulsado un espacio vacío – mover, redimensionar, quitar el "
 "widget"
 
-#: package/contents/ui/FullView.qml:1238
+#: package/contents/ui/FullView.qml:1240
 msgid "Edit in settings …"
 msgstr "Editar en la configuración …"
 
-#: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
+#: package/contents/ui/FullView.qml:1289 package/contents/ui/FullView.qml:1430
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:347 package/contents/ui/HwInfo.js:550
 #: package/contents/ui/main.qml:662 package/contents/ui/ScreenTest.qml:36
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1385
+#: package/contents/ui/FullView.qml:1387
 msgid "Suggestions for your hardware"
 msgstr "Sugerencias para este hardware"
 
-#: package/contents/ui/FullView.qml:1385
+#: package/contents/ui/FullView.qml:1387
 msgid "No further suggestions"
 msgstr "No hay más sugerencias"
 
-#: package/contents/ui/FullView.qml:1414
+#: package/contents/ui/FullView.qml:1416
 msgid "Own tile …"
 msgstr "Mosaico propio …"
 
-#: package/contents/ui/FullView.qml:1601
+#: package/contents/ui/FullView.qml:1603
 msgid "No sensors configured"
 msgstr "No hay sensores configurados"
 
-#: package/contents/ui/FullView.qml:1607
+#: package/contents/ui/FullView.qml:1609
 msgid "Configure …"
 msgstr "Configurar …"
 
@@ -2627,11 +2657,11 @@ msgstr "Tarjeta gráfica · PCIe"
 msgid "Disk used"
 msgstr "Disco usado"
 
-#: package/contents/ui/Hardware.js:586
+#: package/contents/ui/Hardware.js:592
 msgid "Case temperature"
 msgstr "Temperatura de la caja"
 
-#: package/contents/ui/Hardware.js:594 package/contents/ui/HwInfo.js:333
+#: package/contents/ui/Hardware.js:600 package/contents/ui/HwInfo.js:333
 msgid "Upload"
 msgstr "Subida"
 
@@ -4058,15 +4088,15 @@ msgstr "El valor vuelve a estar por encima del umbral."
 msgid "The value is below the threshold again."
 msgstr "El valor vuelve a estar por debajo del umbral."
 
-#: package/contents/ui/SensorTile.qml:157
+#: package/contents/ui/SensorTile.qml:174
 msgid "Fan %1 at %2"
 msgstr "Ventilador %1 a %2"
 
-#: package/contents/ui/SensorTile.qml:163
+#: package/contents/ui/SensorTile.qml:180
 msgid "Highest since start: %1"
 msgstr "Valor más alto desde el inicio: %1"
 
-#: package/contents/ui/SensorTile.qml:169
+#: package/contents/ui/SensorTile.qml:186
 msgid ""
 "Fan stop: the card has switched its fans off because it is cool enough. That"
 " is intended."
@@ -4074,52 +4104,52 @@ msgstr ""
 "Ventilador parado: la tarjeta ha apagado sus ventiladores porque está lo "
 "bastante fría. Es intencionado."
 
-#: package/contents/ui/SensorTile.qml:174
+#: package/contents/ui/SensorTile.qml:191
 msgid "Now: %1"
 msgstr "Ahora: %1"
 
-#: package/contents/ui/SensorTile.qml:191
+#: package/contents/ui/SensorTile.qml:208
 msgid "Critical – below the threshold of %1."
 msgstr "Crítico: por debajo del umbral de %1."
 
-#: package/contents/ui/SensorTile.qml:192
+#: package/contents/ui/SensorTile.qml:209
 msgid "Low – below the warning threshold of %1."
 msgstr "Bajo: por debajo del umbral de aviso de %1."
 
-#: package/contents/ui/SensorTile.qml:194
+#: package/contents/ui/SensorTile.qml:211
 msgid "In the normal range between %1 and %2."
 msgstr "En el rango normal entre %1 y %2."
 
-#: package/contents/ui/SensorTile.qml:196
+#: package/contents/ui/SensorTile.qml:213
 msgid "In the normal range · warning below %1, critical below %2."
 msgstr ""
 "En el rango normal · aviso por debajo de %1, crítico por debajo de %2."
 
-#: package/contents/ui/SensorTile.qml:197
+#: package/contents/ui/SensorTile.qml:214
 msgid "In the normal range · warning below %1."
 msgstr "En el rango normal · aviso por debajo de %1."
 
-#: package/contents/ui/SensorTile.qml:197
+#: package/contents/ui/SensorTile.qml:214
 msgid "In the normal range · critical below %1."
 msgstr "En el rango normal · crítico por debajo de %1."
 
-#: package/contents/ui/SensorTile.qml:199
+#: package/contents/ui/SensorTile.qml:216
 msgid "Critical – above the threshold of %1."
 msgstr "Crítico: por encima del umbral de %1."
 
-#: package/contents/ui/SensorTile.qml:200
+#: package/contents/ui/SensorTile.qml:217
 msgid "Elevated – above the warning threshold of %1."
 msgstr "Elevado: por encima del umbral de advertencia de %1."
 
-#: package/contents/ui/SensorTile.qml:201
+#: package/contents/ui/SensorTile.qml:218
 msgid "In the normal range · warning from %1, critical from %2."
 msgstr "En el rango normal · advertencia desde %1, crítico desde %2."
 
-#: package/contents/ui/SensorTile.qml:202
+#: package/contents/ui/SensorTile.qml:219
 msgid "In the normal range · warning from %1."
 msgstr "En el rango normal · advertencia desde %1."
 
-#: package/contents/ui/SensorTile.qml:202
+#: package/contents/ui/SensorTile.qml:219
 msgid "In the normal range · critical from %1."
 msgstr "En el rango normal · crítico desde %1."
 

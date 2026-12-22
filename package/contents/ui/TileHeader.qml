@@ -65,6 +65,7 @@ RowLayout {
     }
     QQC2.Label {
         id: label
+        color: header.tile.fg
         // long names ("Gehäuselüfter vorne") wrap at word boundaries in full size;
         // only a single word that is too wide makes this header a little smaller
         readonly property real lineH: lineCount > 0 ? contentHeight / lineCount : font.pixelSize * 1.2

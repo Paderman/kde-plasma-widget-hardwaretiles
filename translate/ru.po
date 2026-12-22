@@ -21,11 +21,11 @@ msgstr ""
 msgid "Sensors"
 msgstr "Датчики"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1278
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1280
 msgid "Notifications"
 msgstr "Уведомления"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1247
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1249
 msgid "Appearance"
 msgstr "Внешний вид"
 
@@ -348,7 +348,7 @@ msgstr ""
 " оно."
 
 #: package/contents/ui/ConfigAlerts.qml:179
-#: package/contents/ui/ConfigAppearance.qml:326
+#: package/contents/ui/ConfigAppearance.qml:349
 msgid ""
 "Reset a single setting: right-click it, or click it with the middle mouse "
 "button (scroll wheel)."
@@ -357,12 +357,12 @@ msgstr ""
 " (колесом) по ней."
 
 #: package/contents/ui/ConfigAlerts.qml:184
-#: package/contents/ui/ConfigAppearance.qml:331
+#: package/contents/ui/ConfigAppearance.qml:354
 msgid "Restore defaults"
 msgstr "Восстановить значения по умолчанию"
 
 #: package/contents/ui/ConfigAlerts.qml:195
-#: package/contents/ui/ConfigAppearance.qml:342
+#: package/contents/ui/ConfigAppearance.qml:365
 msgid ""
 "Reset. It takes effect only after “Apply” – “Cancel” keeps everything as it "
 "was."
@@ -390,17 +390,17 @@ msgstr ""
 "Превышен критический порог 100 °C.\n"
 "(Это всего лишь тест Hardware Tiles.)"
 
-#: package/contents/ui/ConfigAppearance.qml:78
+#: package/contents/ui/ConfigAppearance.qml:80
 msgid "Columns:"
 msgstr "Столбцы:"
 
-#: package/contents/ui/ConfigAppearance.qml:83
+#: package/contents/ui/ConfigAppearance.qml:85
 #: package/contents/ui/ConfigSensors.qml:480
 #: package/contents/ui/ConfigSensors.qml:679
 msgid "Automatic"
 msgstr "Автоматически"
 
-#: package/contents/ui/ConfigAppearance.qml:88
+#: package/contents/ui/ConfigAppearance.qml:90
 msgid ""
 "“Automatic”: the number of columns at which the tiles get biggest in the "
 "widget's size."
@@ -408,15 +408,15 @@ msgstr ""
 "«Автоматически»: число столбцов, при котором плитки получаются крупнее всего"
 " при размере виджета."
 
-#: package/contents/ui/ConfigAppearance.qml:92
+#: package/contents/ui/ConfigAppearance.qml:94
 msgid "On the desktop:"
 msgstr "На рабочем столе:"
 
-#: package/contents/ui/ConfigAppearance.qml:96
+#: package/contents/ui/ConfigAppearance.qml:98
 msgid "Shrink tiles so everything fits without scrolling"
 msgstr "Уменьшать плитки, чтобы всё помещалось без прокрутки"
 
-#: package/contents/ui/ConfigAppearance.qml:99
+#: package/contents/ui/ConfigAppearance.qml:101
 msgid ""
 "All tiles get smaller together until they fit into the widget – no scroll "
 "bar needed. Without it, the tiles keep their size and the view can be "
@@ -426,46 +426,76 @@ msgstr ""
 "прокрутки. Без этого параметра плитки сохраняют размер, а вид можно "
 "прокручивать."
 
-#: package/contents/ui/ConfigAppearance.qml:103
+#: package/contents/ui/ConfigAppearance.qml:105
 msgid "Tile style:"
 msgstr "Стиль плиток:"
 
-#: package/contents/ui/ConfigAppearance.qml:110
-#: package/contents/ui/FullView.qml:1144
+#: package/contents/ui/ConfigAppearance.qml:112
+#: package/contents/ui/FullView.qml:1145
 msgid "Glass (subtle)"
 msgstr "Стекло (неброский)"
 
-#: package/contents/ui/ConfigAppearance.qml:111
-#: package/contents/ui/FullView.qml:1145
+#: package/contents/ui/ConfigAppearance.qml:113
+#: package/contents/ui/FullView.qml:1146
 msgid "Filled"
 msgstr "Заливка"
 
-#: package/contents/ui/ConfigAppearance.qml:112
-#: package/contents/ui/FullView.qml:1146
+#: package/contents/ui/ConfigAppearance.qml:114
+#: package/contents/ui/FullView.qml:1147
 msgid "Outline (accent colour)"
 msgstr "Контур (цвет акцента)"
 
-#: package/contents/ui/ConfigAppearance.qml:118
+#: package/contents/ui/ConfigAppearance.qml:115
+#: package/contents/ui/FullView.qml:1148
+msgid "Transparent (frame only)"
+msgstr "Прозрачный (только рамка)"
+
+#: package/contents/ui/ConfigAppearance.qml:121
 msgid ""
 "Glass: subtly see-through · Filled: solid surface · Outline: only a frame in"
-" the accent colour"
+" the accent colour · Transparent: no surface, values with a soft shadow"
 msgstr ""
-"Стекло: слегка прозрачные · Заливка: непрозрачная поверхность · Контур: "
-"только рамка акцентного цвета"
+"Стекло: слегка прозрачное · Заливка: непрозрачная поверхность · Контур: "
+"только рамка цвета акцента · Прозрачный: без поверхности, значения с мягкой "
+"тенью"
 
-#: package/contents/ui/ConfigAppearance.qml:122
+#: package/contents/ui/ConfigAppearance.qml:125
+msgid "Text:"
+msgstr "Текст:"
+
+#: package/contents/ui/ConfigAppearance.qml:133
+msgid "Like the colour scheme"
+msgstr "Как в цветовой схеме"
+
+#: package/contents/ui/ConfigAppearance.qml:134
+msgid "Always light"
+msgstr "Всегда светлый"
+
+#: package/contents/ui/ConfigAppearance.qml:135
+msgid "Always dark"
+msgstr "Всегда тёмный"
+
+#: package/contents/ui/ConfigAppearance.qml:141
+msgid ""
+"Without a tile surface the wallpaper decides what is readable: light text "
+"for dark wallpapers, dark text for light ones"
+msgstr ""
+"Без поверхности плиток читаемость зависит от обоев: светлый текст для тёмных"
+" обоев, тёмный — для светлых"
+
+#: package/contents/ui/ConfigAppearance.qml:145
 msgid "Size:"
 msgstr "Размер:"
 
-#: package/contents/ui/ConfigAppearance.qml:131
+#: package/contents/ui/ConfigAppearance.qml:154
 msgid "Scales text, rings and spacing of all tiles."
 msgstr "Масштабирует текст, кольца и отступы всех плиток."
 
-#: package/contents/ui/ConfigAppearance.qml:135
+#: package/contents/ui/ConfigAppearance.qml:158
 msgid "Background opacity:"
 msgstr "Непрозрачность фона:"
 
-#: package/contents/ui/ConfigAppearance.qml:144
+#: package/contents/ui/ConfigAppearance.qml:167
 msgid ""
 "Only on the desktop. The less background, the more solid the tiles get, so "
 "values stay readable on any wallpaper – “Tile opacity” sets how solid they "
@@ -475,11 +505,11 @@ msgstr ""
 "чтобы значения оставались читаемыми на любых обоях; «Непрозрачность плиток» "
 "задаёт их плотность при 0 %. 100 % фона — обычный фон Plasma."
 
-#: package/contents/ui/ConfigAppearance.qml:148
+#: package/contents/ui/ConfigAppearance.qml:171
 msgid "Tile opacity:"
 msgstr "Непрозрачность плиток:"
 
-#: package/contents/ui/ConfigAppearance.qml:159
+#: package/contents/ui/ConfigAppearance.qml:182
 #, no-javascript-format
 msgid ""
 "How solid the tiles get when the background is faded out completely. Only "
@@ -488,15 +518,15 @@ msgstr ""
 "Насколько непрозрачными становятся плитки, когда фон полностью скрыт. "
 "Доступно только при фоне ниже 100 %."
 
-#: package/contents/ui/ConfigAppearance.qml:163
+#: package/contents/ui/ConfigAppearance.qml:186
 msgid "Tooltips:"
 msgstr "Всплывающие подсказки:"
 
-#: package/contents/ui/ConfigAppearance.qml:167
+#: package/contents/ui/ConfigAppearance.qml:190
 msgid "Show details when the mouse pointer rests on a tile"
 msgstr "Показывать подробности, когда указатель мыши задерживается на плитке"
 
-#: package/contents/ui/ConfigAppearance.qml:170
+#: package/contents/ui/ConfigAppearance.qml:193
 msgid ""
 "The tooltip shows the full name, the current values and a short explanation "
 "of the tile."
@@ -504,41 +534,41 @@ msgstr ""
 "Подсказка показывает полное название, текущие значения и краткое пояснение "
 "плитки."
 
-#: package/contents/ui/ConfigAppearance.qml:174
+#: package/contents/ui/ConfigAppearance.qml:197
 msgid "Tooltip delay:"
 msgstr "Задержка подсказок:"
 
-#: package/contents/ui/ConfigAppearance.qml:178
-#: package/contents/ui/ConfigAppearance.qml:185
-#: package/contents/ui/ConfigAppearance.qml:196
-#: package/contents/ui/ConfigAppearance.qml:205
-#: package/contents/ui/ConfigAppearance.qml:216
-#: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/ConfigAppearance.qml:287
+#: package/contents/ui/ConfigAppearance.qml:201
+#: package/contents/ui/ConfigAppearance.qml:208
+#: package/contents/ui/ConfigAppearance.qml:219
+#: package/contents/ui/ConfigAppearance.qml:228
+#: package/contents/ui/ConfigAppearance.qml:239
+#: package/contents/ui/ConfigAppearance.qml:252
+#: package/contents/ui/ConfigAppearance.qml:310
 msgid "%1 s"
 msgstr "%1 с"
 
-#: package/contents/ui/ConfigAppearance.qml:184
+#: package/contents/ui/ConfigAppearance.qml:207
 msgid "Immediately"
 msgstr "Сразу"
 
-#: package/contents/ui/ConfigAppearance.qml:188
+#: package/contents/ui/ConfigAppearance.qml:211
 msgid ""
 "How long the mouse pointer has to rest on a tile before its tooltip appears."
 msgstr ""
 "Как долго указатель мыши должен находиться над плиткой, прежде чем появится "
 "её подсказка."
 
-#: package/contents/ui/ConfigAppearance.qml:192
+#: package/contents/ui/ConfigAppearance.qml:215
 msgid "Tooltip duration:"
 msgstr "Длительность показа подсказок:"
 
-#: package/contents/ui/ConfigAppearance.qml:196
-#: package/contents/ui/ConfigAppearance.qml:205
+#: package/contents/ui/ConfigAppearance.qml:219
+#: package/contents/ui/ConfigAppearance.qml:228
 msgid "Unlimited"
 msgstr "Без ограничения"
 
-#: package/contents/ui/ConfigAppearance.qml:208
+#: package/contents/ui/ConfigAppearance.qml:231
 msgid ""
 "“Unlimited”: the tooltip stays as long as the mouse pointer rests on the "
 "tile."
@@ -546,17 +576,17 @@ msgstr ""
 "«Без ограничения»: подсказка остаётся, пока указатель мыши находится на "
 "плитке."
 
-#: package/contents/ui/ConfigAppearance.qml:212
+#: package/contents/ui/ConfigAppearance.qml:235
 msgid "Highlight moved tile:"
 msgstr "Подсветка перемещённой плитки:"
 
-#: package/contents/ui/ConfigAppearance.qml:216
-#: package/contents/ui/ConfigAppearance.qml:229
+#: package/contents/ui/ConfigAppearance.qml:239
+#: package/contents/ui/ConfigAppearance.qml:252
 #: package/contents/ui/HwInfo.js:492 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "Выкл."
 
-#: package/contents/ui/ConfigAppearance.qml:221
+#: package/contents/ui/ConfigAppearance.qml:244
 msgid ""
 "In “Edit tiles”: how long a tile flashes at its new place after it was "
 "moved."
@@ -564,11 +594,11 @@ msgstr ""
 "В режиме «Редактировать плитки»: как долго плитка мигает на новом месте "
 "после перемещения."
 
-#: package/contents/ui/ConfigAppearance.qml:225
+#: package/contents/ui/ConfigAppearance.qml:248
 msgid "Fade out removed tile:"
 msgstr "Затухание удалённой плитки:"
 
-#: package/contents/ui/ConfigAppearance.qml:234
+#: package/contents/ui/ConfigAppearance.qml:257
 msgid ""
 "In “Edit tiles”: how long a removed tile (× or Delete) turns red and fades "
 "out before the others move up. “Off”: it disappears at once."
@@ -576,46 +606,46 @@ msgstr ""
 "В «Редактировать плитки»: как долго удалённая плитка (× или Delete) краснеет"
 " и исчезает, прежде чем остальные сдвинутся. «Выкл.»: исчезает сразу."
 
-#: package/contents/ui/ConfigAppearance.qml:239
+#: package/contents/ui/ConfigAppearance.qml:262
 msgid "Sections per graphics card:"
 msgstr "Разделы для каждой видеокарты:"
 
-#: package/contents/ui/ConfigAppearance.qml:246
-#: package/contents/ui/FullView.qml:1155
+#: package/contents/ui/ConfigAppearance.qml:269
+#: package/contents/ui/FullView.qml:1157
 msgid "From two graphics cards"
 msgstr "От двух видеокарт"
 
-#: package/contents/ui/ConfigAppearance.qml:247
-#: package/contents/ui/FullView.qml:1156
+#: package/contents/ui/ConfigAppearance.qml:270
+#: package/contents/ui/FullView.qml:1158
 msgid "Always (even with one card)"
 msgstr "Всегда (даже с одной картой)"
 
-#: package/contents/ui/ConfigAppearance.qml:248
-#: package/contents/ui/FullView.qml:1157
+#: package/contents/ui/ConfigAppearance.qml:271
+#: package/contents/ui/FullView.qml:1159
 msgid "Never (several cards: coloured edge)"
 msgstr "Никогда (несколько карт: цветная кромка)"
 
-#: package/contents/ui/ConfigAppearance.qml:254
+#: package/contents/ui/ConfigAppearance.qml:277
 msgid "Every graphics card gets its own heading, its tiles below it."
 msgstr ""
 "Каждая видеокарта получает собственный заголовок, под ним — её плитки."
 
-#: package/contents/ui/ConfigAppearance.qml:262
+#: package/contents/ui/ConfigAppearance.qml:285
 msgid ""
 "Move, remove or add tiles right in the widget: right-click → “Edit tiles”."
 msgstr ""
 "Перемещайте, удаляйте или добавляйте плитки прямо в виджете: правый щелчок →"
 " «Редактировать плитки»."
 
-#: package/contents/ui/ConfigAppearance.qml:268
+#: package/contents/ui/ConfigAppearance.qml:291
 msgid "Update:"
 msgstr "Обновление:"
 
-#: package/contents/ui/ConfigAppearance.qml:273
+#: package/contents/ui/ConfigAppearance.qml:296
 msgid "every %1 s"
 msgstr "каждые %1 с"
 
-#: package/contents/ui/ConfigAppearance.qml:278
+#: package/contents/ui/ConfigAppearance.qml:301
 msgid ""
 "How often the values are read. Shorter looks smoother but costs a little "
 "more computing time."
@@ -623,31 +653,31 @@ msgstr ""
 "Как часто считываются значения. Чаще — плавнее, но требует чуть больше "
 "вычислительного времени."
 
-#: package/contents/ui/ConfigAppearance.qml:282
+#: package/contents/ui/ConfigAppearance.qml:305
 msgid "History in graphs:"
 msgstr "История на графиках:"
 
-#: package/contents/ui/ConfigAppearance.qml:287
+#: package/contents/ui/ConfigAppearance.qml:310
 msgid "%1 min"
 msgstr "%1 мин"
 
-#: package/contents/ui/ConfigAppearance.qml:292
+#: package/contents/ui/ConfigAppearance.qml:315
 msgid "Which period of time a history graph shows."
 msgstr "Какой период времени показывает график истории."
 
-#: package/contents/ui/ConfigAppearance.qml:296
+#: package/contents/ui/ConfigAppearance.qml:319
 msgid "Panel"
 msgstr "Панель"
 
-#: package/contents/ui/ConfigAppearance.qml:299
+#: package/contents/ui/ConfigAppearance.qml:322
 msgid "In the panel:"
 msgstr "На панели:"
 
-#: package/contents/ui/ConfigAppearance.qml:303
+#: package/contents/ui/ConfigAppearance.qml:326
 msgid "Show mini rings"
 msgstr "Показывать мини-кольца"
 
-#: package/contents/ui/ConfigAppearance.qml:306
+#: package/contents/ui/ConfigAppearance.qml:329
 msgid ""
 "Which sensors appear in the panel is set per entry on the “Sensors” page. "
 "The widget's background on the desktop can be switched in edit mode."
@@ -656,15 +686,15 @@ msgstr ""
 "«Датчики». Фон виджета на рабочем столе можно переключить в режиме "
 "редактирования."
 
-#: package/contents/ui/ConfigAppearance.qml:313
+#: package/contents/ui/ConfigAppearance.qml:336
 msgid "Show labels"
 msgstr "Показывать подписи"
 
-#: package/contents/ui/ConfigAppearance.qml:316
+#: package/contents/ui/ConfigAppearance.qml:339
 msgid "Shows the name of the sensor next to the value in the panel."
 msgstr "Показывает название датчика рядом со значением на панели."
 
-#: package/contents/ui/ConfigAppearance.qml:343
+#: package/contents/ui/ConfigAppearance.qml:366
 msgid ""
 "Only affects the settings on this page – your sensor tiles and notifications"
 " are kept."
@@ -795,7 +825,7 @@ msgid "The view before the last profile was loaded can be restored."
 msgstr "Вид до последней загрузки профиля можно восстановить."
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1190
+#: package/contents/ui/FullView.qml:1192
 msgid "Undo profile change"
 msgstr "Отменить смену профиля"
 
@@ -877,22 +907,22 @@ msgstr ""
 "выученные кривые вентиляторов в профиль не входят."
 
 #: package/contents/ui/ConfigSensors.qml:43
-#: package/contents/ui/FullView.qml:1251
+#: package/contents/ui/FullView.qml:1253
 msgid "Ring"
 msgstr "Кольцо"
 
 #: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1256
+#: package/contents/ui/FullView.qml:1258
 msgid "Bar"
 msgstr "Полоса"
 
 #: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1261
+#: package/contents/ui/FullView.qml:1263
 msgid "History graph"
 msgstr "График истории"
 
 #: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1266
+#: package/contents/ui/FullView.qml:1268
 msgid "Value only"
 msgstr "Только значение"
 
@@ -1067,12 +1097,12 @@ msgid "Label (empty = automatic)"
 msgstr "Подпись (пусто = автоматически)"
 
 #: package/contents/ui/ConfigSensors.qml:493
-#: package/contents/ui/FullView.qml:956
+#: package/contents/ui/FullView.qml:957
 msgid "Move up"
 msgstr "Вверх"
 
 #: package/contents/ui/ConfigSensors.qml:499
-#: package/contents/ui/FullView.qml:960
+#: package/contents/ui/FullView.qml:961
 msgid "Move down"
 msgstr "Вниз"
 
@@ -1145,7 +1175,7 @@ msgid "Style:"
 msgstr "Стиль:"
 
 #: package/contents/ui/ConfigSensors.qml:647
-#: package/contents/ui/FullView.qml:1271
+#: package/contents/ui/FullView.qml:1273
 msgid "Double width"
 msgstr "Двойная ширина"
 
@@ -1279,7 +1309,7 @@ msgid "Template …"
 msgstr "Шаблон …"
 
 #: package/contents/ui/ConfigSensors.qml:906
-#: package/contents/ui/FullView.qml:1408
+#: package/contents/ui/FullView.qml:1410
 msgid "Mainboard & other sensors"
 msgstr "Материнская плата и другие датчики"
 
@@ -1394,7 +1424,7 @@ msgid "Folder size (~/.cache)"
 msgstr "Размер папки (~/.cache)"
 
 #: package/contents/ui/ConfigSensors.qml:955
-#: package/contents/ui/Hardware.js:600
+#: package/contents/ui/Hardware.js:587
 msgid "Cache"
 msgstr "Кэш"
 
@@ -1403,7 +1433,7 @@ msgid "Network download"
 msgstr "Загрузка из сети"
 
 #: package/contents/ui/ConfigSensors.qml:956
-#: package/contents/ui/Hardware.js:593 package/contents/ui/HwInfo.js:332
+#: package/contents/ui/Hardware.js:599 package/contents/ui/HwInfo.js:332
 msgid "Download"
 msgstr "Загрузка"
 
@@ -1817,23 +1847,23 @@ msgstr "Средний уровень."
 msgid "Power saving – the card has little to do right now."
 msgstr "Энергосбережение – у карты сейчас мало работы."
 
-#: package/contents/ui/FanCurve.qml:200
+#: package/contents/ui/FanCurve.qml:202
 msgid "So far only measured at %1 °C."
 msgstr "Пока измерено только при %1 °C."
 
-#: package/contents/ui/FanCurve.qml:201
+#: package/contents/ui/FanCurve.qml:203
 msgid "So far only %1–%2 °C measured."
 msgstr "Пока измерено только %1–%2 °C."
 
-#: package/contents/ui/FanCurve.qml:202
+#: package/contents/ui/FanCurve.qml:204
 msgid "The curve grows as the graphics card gets warmer, e.g. while gaming."
 msgstr "Кривая растёт по мере нагрева видеокарты, например в играх."
 
-#: package/contents/ui/FanCurve.qml:212
+#: package/contents/ui/FanCurve.qml:215
 msgid "No data from the sensors"
 msgstr "Нет данных от датчиков"
 
-#: package/contents/ui/FanCurve.qml:212
+#: package/contents/ui/FanCurve.qml:215
 msgid "Collecting data points …"
 msgstr "Сбор точек измерения …"
 
@@ -1841,7 +1871,7 @@ msgstr "Сбор точек измерения …"
 msgid "Comparison"
 msgstr "Сравнение"
 
-#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1108
+#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1109
 msgid "System"
 msgstr "Система"
 
@@ -1969,7 +1999,7 @@ msgstr ""
 "плитку, + добавляет новую. Изменения сохраняются сразу; Esc завершает "
 "редактирование."
 
-#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1070
+#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1071
 #: package/contents/ui/main.qml:620
 msgid "Restore “%1”"
 msgstr "Восстановить «%1»"
@@ -1978,108 +2008,108 @@ msgstr "Восстановить «%1»"
 msgid "Done"
 msgstr "Готово"
 
-#: package/contents/ui/FullView.qml:964
+#: package/contents/ui/FullView.qml:965
 msgid "Move left"
 msgstr "Влево"
 
-#: package/contents/ui/FullView.qml:968
+#: package/contents/ui/FullView.qml:969
 msgid "Move right"
 msgstr "Вправо"
 
-#: package/contents/ui/FullView.qml:982 package/contents/ui/FullView.qml:1002
+#: package/contents/ui/FullView.qml:983 package/contents/ui/FullView.qml:1003
 msgid "Remove tile"
 msgstr "Удалить плитку"
 
-#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:614
+#: package/contents/ui/FullView.qml:1065 package/contents/ui/main.qml:614
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Доступен Hardware Tiles %1 – открыть страницу загрузки"
 
-#: package/contents/ui/FullView.qml:1076
+#: package/contents/ui/FullView.qml:1077
 msgid "Finish editing"
 msgstr "Завершить редактирование"
 
-#: package/contents/ui/FullView.qml:1076
+#: package/contents/ui/FullView.qml:1077
 msgid "Edit tiles"
 msgstr "Редактировать плитки"
 
-#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:632
+#: package/contents/ui/FullView.qml:1089 package/contents/ui/main.qml:632
 msgid "Restore original arrangement"
 msgstr "Восстановить исходное расположение"
 
-#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:638
+#: package/contents/ui/FullView.qml:1095 package/contents/ui/main.qml:638
 msgid "Straighten widget (rotated by %1°)"
 msgstr "Выровнять виджет (повёрнут на %1°)"
 
-#: package/contents/ui/FullView.qml:1100
+#: package/contents/ui/FullView.qml:1101
 msgid "Hardware information …"
 msgstr "Сведения об оборудовании …"
 
-#: package/contents/ui/FullView.qml:1108
+#: package/contents/ui/FullView.qml:1109
 msgid "Monitors"
 msgstr "Мониторы"
 
-#: package/contents/ui/FullView.qml:1114
+#: package/contents/ui/FullView.qml:1115
 msgid "Configure Hardware Tiles …"
 msgstr "Настроить Hardware Tiles …"
 
-#: package/contents/ui/FullView.qml:1141
+#: package/contents/ui/FullView.qml:1142
 msgid "Tile style"
 msgstr "Стиль плиток"
 
-#: package/contents/ui/FullView.qml:1152
+#: package/contents/ui/FullView.qml:1154
 msgid "Sections per graphics card"
 msgstr "Разделы для каждой видеокарты"
 
-#: package/contents/ui/FullView.qml:1167
+#: package/contents/ui/FullView.qml:1169
 msgid "Profile"
 msgstr "Профиль"
 
-#: package/contents/ui/FullView.qml:1170
+#: package/contents/ui/FullView.qml:1172
 msgid "No profiles saved yet"
 msgstr "Профилей пока нет"
 
-#: package/contents/ui/FullView.qml:1180
+#: package/contents/ui/FullView.qml:1182
 msgid "changed"
 msgstr "изменён"
 
-#: package/contents/ui/FullView.qml:1196
+#: package/contents/ui/FullView.qml:1198
 msgid "Manage profiles …"
 msgstr "Управление профилями…"
 
-#: package/contents/ui/FullView.qml:1207
+#: package/contents/ui/FullView.qml:1209
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
 msgstr ""
 "Совет: долгое нажатие на пустом месте – переместить, изменить размер, "
 "удалить виджет"
 
-#: package/contents/ui/FullView.qml:1238
+#: package/contents/ui/FullView.qml:1240
 msgid "Edit in settings …"
 msgstr "Изменить в настройках …"
 
-#: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
+#: package/contents/ui/FullView.qml:1289 package/contents/ui/FullView.qml:1430
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:347 package/contents/ui/HwInfo.js:550
 #: package/contents/ui/main.qml:662 package/contents/ui/ScreenTest.qml:36
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1385
+#: package/contents/ui/FullView.qml:1387
 msgid "Suggestions for your hardware"
 msgstr "Предложения для вашего оборудования"
 
-#: package/contents/ui/FullView.qml:1385
+#: package/contents/ui/FullView.qml:1387
 msgid "No further suggestions"
 msgstr "Других предложений нет"
 
-#: package/contents/ui/FullView.qml:1414
+#: package/contents/ui/FullView.qml:1416
 msgid "Own tile …"
 msgstr "Своя плитка …"
 
-#: package/contents/ui/FullView.qml:1601
+#: package/contents/ui/FullView.qml:1603
 msgid "No sensors configured"
 msgstr "Датчики не настроены"
 
-#: package/contents/ui/FullView.qml:1607
+#: package/contents/ui/FullView.qml:1609
 msgid "Configure …"
 msgstr "Настроить …"
 
@@ -2618,11 +2648,11 @@ msgstr "Видеокарта · PCIe"
 msgid "Disk used"
 msgstr "Занято на диске"
 
-#: package/contents/ui/Hardware.js:586
+#: package/contents/ui/Hardware.js:592
 msgid "Case temperature"
 msgstr "Температура корпуса"
 
-#: package/contents/ui/Hardware.js:594 package/contents/ui/HwInfo.js:333
+#: package/contents/ui/Hardware.js:600 package/contents/ui/HwInfo.js:333
 msgid "Upload"
 msgstr "Отдача"
 
@@ -4030,15 +4060,15 @@ msgstr "Значение снова выше порога."
 msgid "The value is below the threshold again."
 msgstr "Значение снова ниже порога."
 
-#: package/contents/ui/SensorTile.qml:157
+#: package/contents/ui/SensorTile.qml:174
 msgid "Fan %1 at %2"
 msgstr "Вентилятор %1 при %2"
 
-#: package/contents/ui/SensorTile.qml:163
+#: package/contents/ui/SensorTile.qml:180
 msgid "Highest since start: %1"
 msgstr "Максимум с момента запуска: %1"
 
-#: package/contents/ui/SensorTile.qml:169
+#: package/contents/ui/SensorTile.qml:186
 msgid ""
 "Fan stop: the card has switched its fans off because it is cool enough. That"
 " is intended."
@@ -4046,51 +4076,51 @@ msgstr ""
 "Вентилятор остановлен: карта отключила вентиляторы, потому что достаточно "
 "холодная. Так и задумано."
 
-#: package/contents/ui/SensorTile.qml:174
+#: package/contents/ui/SensorTile.qml:191
 msgid "Now: %1"
 msgstr "Сейчас: %1"
 
-#: package/contents/ui/SensorTile.qml:191
+#: package/contents/ui/SensorTile.qml:208
 msgid "Critical – below the threshold of %1."
 msgstr "Критично – ниже порога %1."
 
-#: package/contents/ui/SensorTile.qml:192
+#: package/contents/ui/SensorTile.qml:209
 msgid "Low – below the warning threshold of %1."
 msgstr "Низко – ниже порога предупреждения %1."
 
-#: package/contents/ui/SensorTile.qml:194
+#: package/contents/ui/SensorTile.qml:211
 msgid "In the normal range between %1 and %2."
 msgstr "В нормальном диапазоне между %1 и %2."
 
-#: package/contents/ui/SensorTile.qml:196
+#: package/contents/ui/SensorTile.qml:213
 msgid "In the normal range · warning below %1, critical below %2."
 msgstr "В нормальном диапазоне · предупреждение ниже %1, критично ниже %2."
 
-#: package/contents/ui/SensorTile.qml:197
+#: package/contents/ui/SensorTile.qml:214
 msgid "In the normal range · warning below %1."
 msgstr "В нормальном диапазоне · предупреждение ниже %1."
 
-#: package/contents/ui/SensorTile.qml:197
+#: package/contents/ui/SensorTile.qml:214
 msgid "In the normal range · critical below %1."
 msgstr "В нормальном диапазоне · критично ниже %1."
 
-#: package/contents/ui/SensorTile.qml:199
+#: package/contents/ui/SensorTile.qml:216
 msgid "Critical – above the threshold of %1."
 msgstr "Критично – выше порога %1."
 
-#: package/contents/ui/SensorTile.qml:200
+#: package/contents/ui/SensorTile.qml:217
 msgid "Elevated – above the warning threshold of %1."
 msgstr "Повышено – выше порога предупреждения %1."
 
-#: package/contents/ui/SensorTile.qml:201
+#: package/contents/ui/SensorTile.qml:218
 msgid "In the normal range · warning from %1, critical from %2."
 msgstr "В норме · предупреждение от %1, критично от %2."
 
-#: package/contents/ui/SensorTile.qml:202
+#: package/contents/ui/SensorTile.qml:219
 msgid "In the normal range · warning from %1."
 msgstr "В норме · предупреждение от %1."
 
-#: package/contents/ui/SensorTile.qml:202
+#: package/contents/ui/SensorTile.qml:219
 msgid "In the normal range · critical from %1."
 msgstr "В норме · критично от %1."
 

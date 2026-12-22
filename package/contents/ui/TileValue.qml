@@ -66,6 +66,7 @@ RowLayout {
         Behavior on color { ColorAnimation { duration: 400 } }
     }
     QQC2.Label {
+        color: val.tile.fg
         Layout.alignment: Qt.AlignBaseline
         visible: text !== ""
         text: val.unit
@@ -74,6 +75,7 @@ RowLayout {
         opacity: val.tile.lightTheme ? 0.72 : 0.6
     }
     QQC2.Label {
+        color: val.tile.fg
         Layout.alignment: Qt.AlignBaseline
         Layout.leftMargin: Math.round(val.size * 0.05)
         visible: text !== ""

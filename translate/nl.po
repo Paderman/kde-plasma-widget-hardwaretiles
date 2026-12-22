@@ -21,11 +21,11 @@ msgstr ""
 msgid "Sensors"
 msgstr "Sensoren"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1278
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1280
 msgid "Notifications"
 msgstr "Meldingen"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1247
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1249
 msgid "Appearance"
 msgstr "Uiterlijk"
 
@@ -343,7 +343,7 @@ msgstr ""
 "aankomt."
 
 #: package/contents/ui/ConfigAlerts.qml:179
-#: package/contents/ui/ConfigAppearance.qml:326
+#: package/contents/ui/ConfigAppearance.qml:349
 msgid ""
 "Reset a single setting: right-click it, or click it with the middle mouse "
 "button (scroll wheel)."
@@ -352,12 +352,12 @@ msgstr ""
 "middelste muisknop (scrollwiel)."
 
 #: package/contents/ui/ConfigAlerts.qml:184
-#: package/contents/ui/ConfigAppearance.qml:331
+#: package/contents/ui/ConfigAppearance.qml:354
 msgid "Restore defaults"
 msgstr "Standaardwaarden herstellen"
 
 #: package/contents/ui/ConfigAlerts.qml:195
-#: package/contents/ui/ConfigAppearance.qml:342
+#: package/contents/ui/ConfigAppearance.qml:365
 msgid ""
 "Reset. It takes effect only after “Apply” – “Cancel” keeps everything as it "
 "was."
@@ -385,17 +385,17 @@ msgstr ""
 "Kritieke drempel van 100 °C overschreden.\n"
 "(Dit is slechts een test van Hardware Tiles.)"
 
-#: package/contents/ui/ConfigAppearance.qml:78
+#: package/contents/ui/ConfigAppearance.qml:80
 msgid "Columns:"
 msgstr "Kolommen:"
 
-#: package/contents/ui/ConfigAppearance.qml:83
+#: package/contents/ui/ConfigAppearance.qml:85
 #: package/contents/ui/ConfigSensors.qml:480
 #: package/contents/ui/ConfigSensors.qml:679
 msgid "Automatic"
 msgstr "Automatisch"
 
-#: package/contents/ui/ConfigAppearance.qml:88
+#: package/contents/ui/ConfigAppearance.qml:90
 msgid ""
 "“Automatic”: the number of columns at which the tiles get biggest in the "
 "widget's size."
@@ -403,15 +403,15 @@ msgstr ""
 "‘Automatisch’: het aantal kolommen waarbij de tegels in de grootte van het "
 "widget het grootst worden."
 
-#: package/contents/ui/ConfigAppearance.qml:92
+#: package/contents/ui/ConfigAppearance.qml:94
 msgid "On the desktop:"
 msgstr "Op het bureaublad:"
 
-#: package/contents/ui/ConfigAppearance.qml:96
+#: package/contents/ui/ConfigAppearance.qml:98
 msgid "Shrink tiles so everything fits without scrolling"
 msgstr "Tegels verkleinen zodat alles zonder scrollen past"
 
-#: package/contents/ui/ConfigAppearance.qml:99
+#: package/contents/ui/ConfigAppearance.qml:101
 msgid ""
 "All tiles get smaller together until they fit into the widget – no scroll "
 "bar needed. Without it, the tiles keep their size and the view can be "
@@ -421,46 +421,75 @@ msgstr ""
 "schuifbalk. Zonder deze optie houden de tegels hun grootte en kan de "
 "weergave scrollen."
 
-#: package/contents/ui/ConfigAppearance.qml:103
+#: package/contents/ui/ConfigAppearance.qml:105
 msgid "Tile style:"
 msgstr "Tegelstijl:"
 
-#: package/contents/ui/ConfigAppearance.qml:110
-#: package/contents/ui/FullView.qml:1144
+#: package/contents/ui/ConfigAppearance.qml:112
+#: package/contents/ui/FullView.qml:1145
 msgid "Glass (subtle)"
 msgstr "Glas (subtiel)"
 
-#: package/contents/ui/ConfigAppearance.qml:111
-#: package/contents/ui/FullView.qml:1145
+#: package/contents/ui/ConfigAppearance.qml:113
+#: package/contents/ui/FullView.qml:1146
 msgid "Filled"
 msgstr "Gevuld"
 
-#: package/contents/ui/ConfigAppearance.qml:112
-#: package/contents/ui/FullView.qml:1146
+#: package/contents/ui/ConfigAppearance.qml:114
+#: package/contents/ui/FullView.qml:1147
 msgid "Outline (accent colour)"
 msgstr "Omtrek (accentkleur)"
 
-#: package/contents/ui/ConfigAppearance.qml:118
+#: package/contents/ui/ConfigAppearance.qml:115
+#: package/contents/ui/FullView.qml:1148
+msgid "Transparent (frame only)"
+msgstr "Transparant (alleen rand)"
+
+#: package/contents/ui/ConfigAppearance.qml:121
 msgid ""
 "Glass: subtly see-through · Filled: solid surface · Outline: only a frame in"
-" the accent colour"
+" the accent colour · Transparent: no surface, values with a soft shadow"
 msgstr ""
-"Glas: licht doorschijnend · Gevuld: dekkend vlak · Omtrek: alleen een rand "
-"in de accentkleur"
+"Glas: subtiel doorschijnend · Gevuld: dekkend vlak · Omtrek: alleen een rand"
+" in de accentkleur · Transparant: geen vlak, waarden met een zachte schaduw"
 
-#: package/contents/ui/ConfigAppearance.qml:122
+#: package/contents/ui/ConfigAppearance.qml:125
+msgid "Text:"
+msgstr "Tekst:"
+
+#: package/contents/ui/ConfigAppearance.qml:133
+msgid "Like the colour scheme"
+msgstr "Zoals het kleurenschema"
+
+#: package/contents/ui/ConfigAppearance.qml:134
+msgid "Always light"
+msgstr "Altijd licht"
+
+#: package/contents/ui/ConfigAppearance.qml:135
+msgid "Always dark"
+msgstr "Altijd donker"
+
+#: package/contents/ui/ConfigAppearance.qml:141
+msgid ""
+"Without a tile surface the wallpaper decides what is readable: light text "
+"for dark wallpapers, dark text for light ones"
+msgstr ""
+"Zonder tegelvlak bepaalt de achtergrond wat leesbaar is: lichte tekst voor "
+"donkere achtergronden, donkere voor lichte"
+
+#: package/contents/ui/ConfigAppearance.qml:145
 msgid "Size:"
 msgstr "Grootte:"
 
-#: package/contents/ui/ConfigAppearance.qml:131
+#: package/contents/ui/ConfigAppearance.qml:154
 msgid "Scales text, rings and spacing of all tiles."
 msgstr "Schaalt tekst, ringen en afstanden van alle tegels."
 
-#: package/contents/ui/ConfigAppearance.qml:135
+#: package/contents/ui/ConfigAppearance.qml:158
 msgid "Background opacity:"
 msgstr "Dekking van de achtergrond:"
 
-#: package/contents/ui/ConfigAppearance.qml:144
+#: package/contents/ui/ConfigAppearance.qml:167
 msgid ""
 "Only on the desktop. The less background, the more solid the tiles get, so "
 "values stay readable on any wallpaper – “Tile opacity” sets how solid they "
@@ -471,11 +500,11 @@ msgstr ""
 "‘Dekking van de tegels’ bepaalt hoe dekkend ze bij 0 % zijn. 100 % "
 "achtergrond is de normale Plasma-achtergrond."
 
-#: package/contents/ui/ConfigAppearance.qml:148
+#: package/contents/ui/ConfigAppearance.qml:171
 msgid "Tile opacity:"
 msgstr "Dekking van de tegels:"
 
-#: package/contents/ui/ConfigAppearance.qml:159
+#: package/contents/ui/ConfigAppearance.qml:182
 #, no-javascript-format
 msgid ""
 "How solid the tiles get when the background is faded out completely. Only "
@@ -484,15 +513,15 @@ msgstr ""
 "Hoe dekkend de tegels worden als de achtergrond helemaal is uitgefaded. "
 "Alleen beschikbaar onder 100 % achtergrond."
 
-#: package/contents/ui/ConfigAppearance.qml:163
+#: package/contents/ui/ConfigAppearance.qml:186
 msgid "Tooltips:"
 msgstr "Tooltips:"
 
-#: package/contents/ui/ConfigAppearance.qml:167
+#: package/contents/ui/ConfigAppearance.qml:190
 msgid "Show details when the mouse pointer rests on a tile"
 msgstr "Details tonen wanneer de muisaanwijzer op een tegel rust"
 
-#: package/contents/ui/ConfigAppearance.qml:170
+#: package/contents/ui/ConfigAppearance.qml:193
 msgid ""
 "The tooltip shows the full name, the current values and a short explanation "
 "of the tile."
@@ -500,58 +529,58 @@ msgstr ""
 "De tooltip toont de volledige naam, de huidige waarden en een korte uitleg "
 "van de tegel."
 
-#: package/contents/ui/ConfigAppearance.qml:174
+#: package/contents/ui/ConfigAppearance.qml:197
 msgid "Tooltip delay:"
 msgstr "Vertraging van tooltips:"
 
-#: package/contents/ui/ConfigAppearance.qml:178
-#: package/contents/ui/ConfigAppearance.qml:185
-#: package/contents/ui/ConfigAppearance.qml:196
-#: package/contents/ui/ConfigAppearance.qml:205
-#: package/contents/ui/ConfigAppearance.qml:216
-#: package/contents/ui/ConfigAppearance.qml:229
-#: package/contents/ui/ConfigAppearance.qml:287
+#: package/contents/ui/ConfigAppearance.qml:201
+#: package/contents/ui/ConfigAppearance.qml:208
+#: package/contents/ui/ConfigAppearance.qml:219
+#: package/contents/ui/ConfigAppearance.qml:228
+#: package/contents/ui/ConfigAppearance.qml:239
+#: package/contents/ui/ConfigAppearance.qml:252
+#: package/contents/ui/ConfigAppearance.qml:310
 msgid "%1 s"
 msgstr "%1 s"
 
-#: package/contents/ui/ConfigAppearance.qml:184
+#: package/contents/ui/ConfigAppearance.qml:207
 msgid "Immediately"
 msgstr "Direct"
 
-#: package/contents/ui/ConfigAppearance.qml:188
+#: package/contents/ui/ConfigAppearance.qml:211
 msgid ""
 "How long the mouse pointer has to rest on a tile before its tooltip appears."
 msgstr ""
 "Hoe lang de muisaanwijzer op een tegel moet rusten voordat de tooltip "
 "verschijnt."
 
-#: package/contents/ui/ConfigAppearance.qml:192
+#: package/contents/ui/ConfigAppearance.qml:215
 msgid "Tooltip duration:"
 msgstr "Weergaveduur van tooltips:"
 
-#: package/contents/ui/ConfigAppearance.qml:196
-#: package/contents/ui/ConfigAppearance.qml:205
+#: package/contents/ui/ConfigAppearance.qml:219
+#: package/contents/ui/ConfigAppearance.qml:228
 msgid "Unlimited"
 msgstr "Onbeperkt"
 
-#: package/contents/ui/ConfigAppearance.qml:208
+#: package/contents/ui/ConfigAppearance.qml:231
 msgid ""
 "“Unlimited”: the tooltip stays as long as the mouse pointer rests on the "
 "tile."
 msgstr ""
 "‘Onbeperkt’: de tooltip blijft zolang de muisaanwijzer op de tegel rust."
 
-#: package/contents/ui/ConfigAppearance.qml:212
+#: package/contents/ui/ConfigAppearance.qml:235
 msgid "Highlight moved tile:"
 msgstr "Verplaatste tegel markeren:"
 
-#: package/contents/ui/ConfigAppearance.qml:216
-#: package/contents/ui/ConfigAppearance.qml:229
+#: package/contents/ui/ConfigAppearance.qml:239
+#: package/contents/ui/ConfigAppearance.qml:252
 #: package/contents/ui/HwInfo.js:492 package/contents/ui/ResetHandler.qml:33
 msgid "Off"
 msgstr "Uit"
 
-#: package/contents/ui/ConfigAppearance.qml:221
+#: package/contents/ui/ConfigAppearance.qml:244
 msgid ""
 "In “Edit tiles”: how long a tile flashes at its new place after it was "
 "moved."
@@ -559,11 +588,11 @@ msgstr ""
 "In „Tegels bewerken”: hoe lang een tegel na het verplaatsen op zijn nieuwe "
 "plek oplicht."
 
-#: package/contents/ui/ConfigAppearance.qml:225
+#: package/contents/ui/ConfigAppearance.qml:248
 msgid "Fade out removed tile:"
 msgstr "Verwijderde tegel laten vervagen:"
 
-#: package/contents/ui/ConfigAppearance.qml:234
+#: package/contents/ui/ConfigAppearance.qml:257
 msgid ""
 "In “Edit tiles”: how long a removed tile (× or Delete) turns red and fades "
 "out before the others move up. “Off”: it disappears at once."
@@ -572,45 +601,45 @@ msgstr ""
 "kleurt en vervaagt voordat de andere opschuiven. „Uit”: hij verdwijnt "
 "meteen."
 
-#: package/contents/ui/ConfigAppearance.qml:239
+#: package/contents/ui/ConfigAppearance.qml:262
 msgid "Sections per graphics card:"
 msgstr "Secties per grafische kaart:"
 
-#: package/contents/ui/ConfigAppearance.qml:246
-#: package/contents/ui/FullView.qml:1155
+#: package/contents/ui/ConfigAppearance.qml:269
+#: package/contents/ui/FullView.qml:1157
 msgid "From two graphics cards"
 msgstr "Vanaf twee grafische kaarten"
 
-#: package/contents/ui/ConfigAppearance.qml:247
-#: package/contents/ui/FullView.qml:1156
+#: package/contents/ui/ConfigAppearance.qml:270
+#: package/contents/ui/FullView.qml:1158
 msgid "Always (even with one card)"
 msgstr "Altijd (ook bij één kaart)"
 
-#: package/contents/ui/ConfigAppearance.qml:248
-#: package/contents/ui/FullView.qml:1157
+#: package/contents/ui/ConfigAppearance.qml:271
+#: package/contents/ui/FullView.qml:1159
 msgid "Never (several cards: coloured edge)"
 msgstr "Nooit (meerdere kaarten: gekleurde rand)"
 
-#: package/contents/ui/ConfigAppearance.qml:254
+#: package/contents/ui/ConfigAppearance.qml:277
 msgid "Every graphics card gets its own heading, its tiles below it."
 msgstr "Elke grafische kaart krijgt een eigen kop, met de tegels eronder."
 
-#: package/contents/ui/ConfigAppearance.qml:262
+#: package/contents/ui/ConfigAppearance.qml:285
 msgid ""
 "Move, remove or add tiles right in the widget: right-click → “Edit tiles”."
 msgstr ""
 "Tegels direct in het widget verplaatsen, verwijderen of toevoegen: "
 "rechtsklik → ‘Tegels bewerken’."
 
-#: package/contents/ui/ConfigAppearance.qml:268
+#: package/contents/ui/ConfigAppearance.qml:291
 msgid "Update:"
 msgstr "Bijwerken:"
 
-#: package/contents/ui/ConfigAppearance.qml:273
+#: package/contents/ui/ConfigAppearance.qml:296
 msgid "every %1 s"
 msgstr "elke %1 s"
 
-#: package/contents/ui/ConfigAppearance.qml:278
+#: package/contents/ui/ConfigAppearance.qml:301
 msgid ""
 "How often the values are read. Shorter looks smoother but costs a little "
 "more computing time."
@@ -618,31 +647,31 @@ msgstr ""
 "Hoe vaak de waarden worden gelezen. Korter oogt vloeiender, maar kost iets "
 "meer rekentijd."
 
-#: package/contents/ui/ConfigAppearance.qml:282
+#: package/contents/ui/ConfigAppearance.qml:305
 msgid "History in graphs:"
 msgstr "Geschiedenis in grafieken:"
 
-#: package/contents/ui/ConfigAppearance.qml:287
+#: package/contents/ui/ConfigAppearance.qml:310
 msgid "%1 min"
 msgstr "%1 min"
 
-#: package/contents/ui/ConfigAppearance.qml:292
+#: package/contents/ui/ConfigAppearance.qml:315
 msgid "Which period of time a history graph shows."
 msgstr "Welke periode een verloopgrafiek toont."
 
-#: package/contents/ui/ConfigAppearance.qml:296
+#: package/contents/ui/ConfigAppearance.qml:319
 msgid "Panel"
 msgstr "Paneel"
 
-#: package/contents/ui/ConfigAppearance.qml:299
+#: package/contents/ui/ConfigAppearance.qml:322
 msgid "In the panel:"
 msgstr "In het paneel:"
 
-#: package/contents/ui/ConfigAppearance.qml:303
+#: package/contents/ui/ConfigAppearance.qml:326
 msgid "Show mini rings"
 msgstr "Mini-ringen tonen"
 
-#: package/contents/ui/ConfigAppearance.qml:306
+#: package/contents/ui/ConfigAppearance.qml:329
 msgid ""
 "Which sensors appear in the panel is set per entry on the “Sensors” page. "
 "The widget's background on the desktop can be switched in edit mode."
@@ -651,15 +680,15 @@ msgstr ""
 "pagina ‘Sensoren’. De achtergrond van het widget op het bureaublad is in de "
 "bewerkmodus te wijzigen."
 
-#: package/contents/ui/ConfigAppearance.qml:313
+#: package/contents/ui/ConfigAppearance.qml:336
 msgid "Show labels"
 msgstr "Labels tonen"
 
-#: package/contents/ui/ConfigAppearance.qml:316
+#: package/contents/ui/ConfigAppearance.qml:339
 msgid "Shows the name of the sensor next to the value in the panel."
 msgstr "Toont de naam van de sensor naast de waarde in het paneel."
 
-#: package/contents/ui/ConfigAppearance.qml:343
+#: package/contents/ui/ConfigAppearance.qml:366
 msgid ""
 "Only affects the settings on this page – your sensor tiles and notifications"
 " are kept."
@@ -789,7 +818,7 @@ msgstr ""
 "De weergave van vóór het laatste laden van een profiel is te herstellen."
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1190
+#: package/contents/ui/FullView.qml:1192
 msgid "Undo profile change"
 msgstr "Profielwissel ongedaan maken"
 
@@ -870,22 +899,22 @@ msgstr ""
 "dezelfde fabrikant; geleerde ventilatorcurves horen niet bij een profiel."
 
 #: package/contents/ui/ConfigSensors.qml:43
-#: package/contents/ui/FullView.qml:1251
+#: package/contents/ui/FullView.qml:1253
 msgid "Ring"
 msgstr "Ring"
 
 #: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1256
+#: package/contents/ui/FullView.qml:1258
 msgid "Bar"
 msgstr "Balk"
 
 #: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1261
+#: package/contents/ui/FullView.qml:1263
 msgid "History graph"
 msgstr "Geschiedenisgrafiek"
 
 #: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1266
+#: package/contents/ui/FullView.qml:1268
 msgid "Value only"
 msgstr "Alleen waarde"
 
@@ -1059,12 +1088,12 @@ msgid "Label (empty = automatic)"
 msgstr "Label (leeg = automatisch)"
 
 #: package/contents/ui/ConfigSensors.qml:493
-#: package/contents/ui/FullView.qml:956
+#: package/contents/ui/FullView.qml:957
 msgid "Move up"
 msgstr "Omhoog"
 
 #: package/contents/ui/ConfigSensors.qml:499
-#: package/contents/ui/FullView.qml:960
+#: package/contents/ui/FullView.qml:961
 msgid "Move down"
 msgstr "Omlaag"
 
@@ -1136,7 +1165,7 @@ msgid "Style:"
 msgstr "Stijl:"
 
 #: package/contents/ui/ConfigSensors.qml:647
-#: package/contents/ui/FullView.qml:1271
+#: package/contents/ui/FullView.qml:1273
 msgid "Double width"
 msgstr "Dubbele breedte"
 
@@ -1268,7 +1297,7 @@ msgid "Template …"
 msgstr "Sjabloon …"
 
 #: package/contents/ui/ConfigSensors.qml:906
-#: package/contents/ui/FullView.qml:1408
+#: package/contents/ui/FullView.qml:1410
 msgid "Mainboard & other sensors"
 msgstr "Moederbord en andere sensoren"
 
@@ -1383,7 +1412,7 @@ msgid "Folder size (~/.cache)"
 msgstr "Mapgrootte (~/.cache)"
 
 #: package/contents/ui/ConfigSensors.qml:955
-#: package/contents/ui/Hardware.js:600
+#: package/contents/ui/Hardware.js:587
 msgid "Cache"
 msgstr "Cache"
 
@@ -1392,7 +1421,7 @@ msgid "Network download"
 msgstr "Netwerkdownload"
 
 #: package/contents/ui/ConfigSensors.qml:956
-#: package/contents/ui/Hardware.js:593 package/contents/ui/HwInfo.js:332
+#: package/contents/ui/Hardware.js:599 package/contents/ui/HwInfo.js:332
 msgid "Download"
 msgstr "Download"
 
@@ -1822,25 +1851,25 @@ msgstr "Middelste stand."
 msgid "Power saving – the card has little to do right now."
 msgstr "Energiebesparing – de kaart heeft nu weinig te doen."
 
-#: package/contents/ui/FanCurve.qml:200
+#: package/contents/ui/FanCurve.qml:202
 msgid "So far only measured at %1 °C."
 msgstr "Tot nu toe alleen gemeten bij %1 °C."
 
-#: package/contents/ui/FanCurve.qml:201
+#: package/contents/ui/FanCurve.qml:203
 msgid "So far only %1–%2 °C measured."
 msgstr "Tot nu toe alleen %1–%2 °C gemeten."
 
-#: package/contents/ui/FanCurve.qml:202
+#: package/contents/ui/FanCurve.qml:204
 msgid "The curve grows as the graphics card gets warmer, e.g. while gaming."
 msgstr ""
 "De curve groeit naarmate de grafische kaart warmer wordt, bijv. tijdens het "
 "gamen."
 
-#: package/contents/ui/FanCurve.qml:212
+#: package/contents/ui/FanCurve.qml:215
 msgid "No data from the sensors"
 msgstr "Geen gegevens van de sensoren"
 
-#: package/contents/ui/FanCurve.qml:212
+#: package/contents/ui/FanCurve.qml:215
 msgid "Collecting data points …"
 msgstr "Meetpunten verzamelen …"
 
@@ -1848,7 +1877,7 @@ msgstr "Meetpunten verzamelen …"
 msgid "Comparison"
 msgstr "Vergelijking"
 
-#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1108
+#: package/contents/ui/FullView.qml:157 package/contents/ui/FullView.qml:1109
 msgid "System"
 msgstr "Systeem"
 
@@ -1978,7 +2007,7 @@ msgstr ""
 "verwijdert een tegel, + voegt er een toe. Wijzigingen worden direct "
 "opgeslagen; Esc beëindigt het bewerken."
 
-#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1070
+#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:1071
 #: package/contents/ui/main.qml:620
 msgid "Restore “%1”"
 msgstr "‘%1’ herstellen"
@@ -1987,108 +2016,108 @@ msgstr "‘%1’ herstellen"
 msgid "Done"
 msgstr "Klaar"
 
-#: package/contents/ui/FullView.qml:964
+#: package/contents/ui/FullView.qml:965
 msgid "Move left"
 msgstr "Naar links"
 
-#: package/contents/ui/FullView.qml:968
+#: package/contents/ui/FullView.qml:969
 msgid "Move right"
 msgstr "Naar rechts"
 
-#: package/contents/ui/FullView.qml:982 package/contents/ui/FullView.qml:1002
+#: package/contents/ui/FullView.qml:983 package/contents/ui/FullView.qml:1003
 msgid "Remove tile"
 msgstr "Tegel verwijderen"
 
-#: package/contents/ui/FullView.qml:1064 package/contents/ui/main.qml:614
+#: package/contents/ui/FullView.qml:1065 package/contents/ui/main.qml:614
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 is beschikbaar – downloadpagina openen"
 
-#: package/contents/ui/FullView.qml:1076
+#: package/contents/ui/FullView.qml:1077
 msgid "Finish editing"
 msgstr "Bewerken beëindigen"
 
-#: package/contents/ui/FullView.qml:1076
+#: package/contents/ui/FullView.qml:1077
 msgid "Edit tiles"
 msgstr "Tegels bewerken"
 
-#: package/contents/ui/FullView.qml:1088 package/contents/ui/main.qml:632
+#: package/contents/ui/FullView.qml:1089 package/contents/ui/main.qml:632
 msgid "Restore original arrangement"
 msgstr "Oorspronkelijke indeling herstellen"
 
-#: package/contents/ui/FullView.qml:1094 package/contents/ui/main.qml:638
+#: package/contents/ui/FullView.qml:1095 package/contents/ui/main.qml:638
 msgid "Straighten widget (rotated by %1°)"
 msgstr "Widget recht zetten (%1° gedraaid)"
 
-#: package/contents/ui/FullView.qml:1100
+#: package/contents/ui/FullView.qml:1101
 msgid "Hardware information …"
 msgstr "Hardware-informatie …"
 
-#: package/contents/ui/FullView.qml:1108
+#: package/contents/ui/FullView.qml:1109
 msgid "Monitors"
 msgstr "Monitoren"
 
-#: package/contents/ui/FullView.qml:1114
+#: package/contents/ui/FullView.qml:1115
 msgid "Configure Hardware Tiles …"
 msgstr "Hardware Tiles instellen …"
 
-#: package/contents/ui/FullView.qml:1141
+#: package/contents/ui/FullView.qml:1142
 msgid "Tile style"
 msgstr "Tegelstijl"
 
-#: package/contents/ui/FullView.qml:1152
+#: package/contents/ui/FullView.qml:1154
 msgid "Sections per graphics card"
 msgstr "Secties per grafische kaart"
 
-#: package/contents/ui/FullView.qml:1167
+#: package/contents/ui/FullView.qml:1169
 msgid "Profile"
 msgstr "Profiel"
 
-#: package/contents/ui/FullView.qml:1170
+#: package/contents/ui/FullView.qml:1172
 msgid "No profiles saved yet"
 msgstr "Nog geen profielen opgeslagen"
 
-#: package/contents/ui/FullView.qml:1180
+#: package/contents/ui/FullView.qml:1182
 msgid "changed"
 msgstr "gewijzigd"
 
-#: package/contents/ui/FullView.qml:1196
+#: package/contents/ui/FullView.qml:1198
 msgid "Manage profiles …"
 msgstr "Profielen beheren …"
 
-#: package/contents/ui/FullView.qml:1207
+#: package/contents/ui/FullView.qml:1209
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
 msgstr ""
 "Tip: een lege plek ingedrukt houden – widget verplaatsen, "
 "vergroten/verkleinen, verwijderen"
 
-#: package/contents/ui/FullView.qml:1238
+#: package/contents/ui/FullView.qml:1240
 msgid "Edit in settings …"
 msgstr "Bewerken in de instellingen …"
 
-#: package/contents/ui/FullView.qml:1287 package/contents/ui/FullView.qml:1428
+#: package/contents/ui/FullView.qml:1289 package/contents/ui/FullView.qml:1430
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:347 package/contents/ui/HwInfo.js:550
 #: package/contents/ui/main.qml:662 package/contents/ui/ScreenTest.qml:36
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1385
+#: package/contents/ui/FullView.qml:1387
 msgid "Suggestions for your hardware"
 msgstr "Suggesties voor deze hardware"
 
-#: package/contents/ui/FullView.qml:1385
+#: package/contents/ui/FullView.qml:1387
 msgid "No further suggestions"
 msgstr "Geen verdere suggesties"
 
-#: package/contents/ui/FullView.qml:1414
+#: package/contents/ui/FullView.qml:1416
 msgid "Own tile …"
 msgstr "Eigen tegel …"
 
-#: package/contents/ui/FullView.qml:1601
+#: package/contents/ui/FullView.qml:1603
 msgid "No sensors configured"
 msgstr "Geen sensoren ingesteld"
 
-#: package/contents/ui/FullView.qml:1607
+#: package/contents/ui/FullView.qml:1609
 msgid "Configure …"
 msgstr "Instellen …"
 
@@ -2627,11 +2656,11 @@ msgstr "Grafische kaart · PCIe"
 msgid "Disk used"
 msgstr "Schijf gebruikt"
 
-#: package/contents/ui/Hardware.js:586
+#: package/contents/ui/Hardware.js:592
 msgid "Case temperature"
 msgstr "Behuizingstemperatuur"
 
-#: package/contents/ui/Hardware.js:594 package/contents/ui/HwInfo.js:333
+#: package/contents/ui/Hardware.js:600 package/contents/ui/HwInfo.js:333
 msgid "Upload"
 msgstr "Upload"
 
@@ -4043,15 +4072,15 @@ msgstr "De waarde ligt weer boven de drempel."
 msgid "The value is below the threshold again."
 msgstr "De waarde ligt weer onder de drempel."
 
-#: package/contents/ui/SensorTile.qml:157
+#: package/contents/ui/SensorTile.qml:174
 msgid "Fan %1 at %2"
 msgstr "Ventilator %1 op %2"
 
-#: package/contents/ui/SensorTile.qml:163
+#: package/contents/ui/SensorTile.qml:180
 msgid "Highest since start: %1"
 msgstr "Hoogste waarde sinds de start: %1"
 
-#: package/contents/ui/SensorTile.qml:169
+#: package/contents/ui/SensorTile.qml:186
 msgid ""
 "Fan stop: the card has switched its fans off because it is cool enough. That"
 " is intended."
@@ -4059,51 +4088,51 @@ msgstr ""
 "Ventilatorstop: de kaart heeft de ventilatoren uitgezet omdat hij koel "
 "genoeg is. Dat is zo bedoeld."
 
-#: package/contents/ui/SensorTile.qml:174
+#: package/contents/ui/SensorTile.qml:191
 msgid "Now: %1"
 msgstr "Nu: %1"
 
-#: package/contents/ui/SensorTile.qml:191
+#: package/contents/ui/SensorTile.qml:208
 msgid "Critical – below the threshold of %1."
 msgstr "Kritiek – onder de drempel van %1."
 
-#: package/contents/ui/SensorTile.qml:192
+#: package/contents/ui/SensorTile.qml:209
 msgid "Low – below the warning threshold of %1."
 msgstr "Laag – onder de waarschuwingsdrempel van %1."
 
-#: package/contents/ui/SensorTile.qml:194
+#: package/contents/ui/SensorTile.qml:211
 msgid "In the normal range between %1 and %2."
 msgstr "Binnen het normale bereik tussen %1 en %2."
 
-#: package/contents/ui/SensorTile.qml:196
+#: package/contents/ui/SensorTile.qml:213
 msgid "In the normal range · warning below %1, critical below %2."
 msgstr "Binnen het normale bereik · waarschuwing onder %1, kritiek onder %2."
 
-#: package/contents/ui/SensorTile.qml:197
+#: package/contents/ui/SensorTile.qml:214
 msgid "In the normal range · warning below %1."
 msgstr "Binnen het normale bereik · waarschuwing onder %1."
 
-#: package/contents/ui/SensorTile.qml:197
+#: package/contents/ui/SensorTile.qml:214
 msgid "In the normal range · critical below %1."
 msgstr "Binnen het normale bereik · kritiek onder %1."
 
-#: package/contents/ui/SensorTile.qml:199
+#: package/contents/ui/SensorTile.qml:216
 msgid "Critical – above the threshold of %1."
 msgstr "Kritiek – boven de drempel van %1."
 
-#: package/contents/ui/SensorTile.qml:200
+#: package/contents/ui/SensorTile.qml:217
 msgid "Elevated – above the warning threshold of %1."
 msgstr "Verhoogd – boven de waarschuwingsdrempel van %1."
 
-#: package/contents/ui/SensorTile.qml:201
+#: package/contents/ui/SensorTile.qml:218
 msgid "In the normal range · warning from %1, critical from %2."
 msgstr "In het normale bereik · waarschuwing vanaf %1, kritiek vanaf %2."
 
-#: package/contents/ui/SensorTile.qml:202
+#: package/contents/ui/SensorTile.qml:219
 msgid "In the normal range · warning from %1."
 msgstr "In het normale bereik · waarschuwing vanaf %1."
 
-#: package/contents/ui/SensorTile.qml:202
+#: package/contents/ui/SensorTile.qml:219
 msgid "In the normal range · critical from %1."
 msgstr "In het normale bereik · kritiek vanaf %1."
 

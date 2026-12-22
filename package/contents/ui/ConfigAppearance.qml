@@ -25,6 +25,7 @@ KCM.SimpleKCM {
     // duration slider: 1…10 s, the last step (11) = unlimited (-1)
     function durationStep(ms) { return ms < 0 ? 11 : Math.max(1, Math.min(10, Math.round(ms / 1000))); }
     property string cfg_tileStyle
+    property string cfg_clearText
     property alias cfg_panelShowLabels: panelLabels.checked
     property alias cfg_panelShowRings: panelRings.checked
     property bool cfg_gpuSections
@@ -33,7 +34,7 @@ KCM.SimpleKCM {
 
     // live preview: every unsaved value of this page shows in the widget right
     // away; stored only with OK / Apply, closing the settings brings back the rest
-    readonly property var previewKeys: ["columns", "fitToSize", "tileStyle", "tileScale", "backgroundOpacity",
+    readonly property var previewKeys: ["columns", "fitToSize", "tileStyle", "clearText", "tileScale", "backgroundOpacity",
         "tileOpacity", "gpuSectionMode", "gpuSections", "panelShowLabels", "panelShowRings",
         "tooltipsEnabled", "tooltipDelay", "tooltipDuration", "moveFlashDuration", "removeFadeDuration"]
     property bool previewOn: false
@@ -69,6 +70,7 @@ KCM.SimpleKCM {
     // controls that are not bound to their cfg_ value
     function syncControls() {
         styleBox.currentIndex = Math.max(0, styleBox.indexOfValue(cfg_tileStyle));
+        textBox.currentIndex = Math.max(0, textBox.indexOfValue(cfg_clearText));
         sectionBox.currentIndex = Math.max(0, sectionBox.indexOfValue(cfg_gpuSectionMode));
         tipDuration.value = durationStep(cfg_tooltipDuration);
     }
@@ -109,13 +111,34 @@ KCM.SimpleKCM {
                 model: [
                     { text: i18n("Glass (subtle)"), value: "glass" },
                     { text: i18n("Filled"), value: "solid" },
-                    { text: i18n("Outline (accent colour)"), value: "outline" }
+                    { text: i18n("Outline (accent colour)"), value: "outline" },
+                    { text: i18n("Transparent (frame only)"), value: "clear" }
                 ]
                 Component.onCompleted: currentIndex = Math.max(0, indexOfValue(cfg_tileStyle))
                 onActivated: cfg_tileStyle = currentValue
             }
             Kirigami.ContextualHelpButton {
-                toolTipText: i18n("Glass: subtly see-through · Filled: solid surface · Outline: only a frame in the accent colour")
+                toolTipText: i18n("Glass: subtly see-through · Filled: solid surface · Outline: only a frame in the accent colour · Transparent: no surface, values with a soft shadow")
+            }
+        }
+        RowLayout {
+            Kirigami.FormData.label: i18n("Text:")
+            visible: page.cfg_tileStyle === "clear"
+            QQC2.ComboBox {
+                wheelEnabled: false
+                id: textBox
+                ResetHandler { page: page; keys: ["clearText"] }
+                textRole: "text"; valueRole: "value"
+                model: [
+                    { text: i18n("Like the colour scheme"), value: "theme" },
+                    { text: i18n("Always light"), value: "light" },
+                    { text: i18n("Always dark"), value: "dark" }
+                ]
+                Component.onCompleted: currentIndex = Math.max(0, indexOfValue(cfg_clearText))
+                onActivated: cfg_clearText = currentValue
+            }
+            Kirigami.ContextualHelpButton {
+                toolTipText: i18n("Without a tile surface the wallpaper decides what is readable: light text for dark wallpapers, dark text for light ones")
             }
         }
         RowLayout {

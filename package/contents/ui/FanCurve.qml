@@ -23,6 +23,7 @@ ColumnLayout {
         TileHeader { tile: fc.tile; Layout.fillWidth: true; keepCloseFree: false }
         // live values: "48 %  @ 51 °C"
         QQC2.Label {
+            color: fc.tile.fg
             text: fc.src && fc.src.yReader.valid ? fc.src.yReader.formatted : "–"
             font.pixelSize: Math.round(fc.tile.u * 1.05)
             font.weight: Font.Bold
@@ -189,6 +190,7 @@ ColumnLayout {
             return k.length ? { lo: Math.min(...k), hi: Math.max(...k) } : null;
         }
         QQC2.Label {
+            color: fc.tile.fg
             x: canvas.padL + canvas.labelPx * 0.4
             y: canvas.padT + canvas.labelPx * 0.3
             width: Math.max(0, parent.width - x - canvas.padR - canvas.labelPx * 0.4)
@@ -202,6 +204,7 @@ ColumnLayout {
                     + " " + i18n("The curve grows as the graphics card gets warmer, e.g. while gaming.")
         }
         QQC2.Label {
+            color: fc.tile.fg
             // centred over the plot area and wrapped there (narrow tile: no overflow)
             x: canvas.padL
             width: Math.max(0, parent.width - canvas.padL - canvas.padR)

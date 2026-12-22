@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
+import QtQuick.Effects
 import org.kde.kirigami as Kirigami
 import org.kde.quickcharts as Charts
 import org.kde.plasma.plasmoid
@@ -18,6 +19,16 @@ Rectangle {
     property var src: null
     property string style: "ring"
     property string tileStyle: "glass"
+    // text colour of the "clear" style: "theme", "light" or "dark". Without a tile
+    // surface the wallpaper decides what is readable, not the colour scheme – the
+    // tile then takes the text and background colour of a dark or light scheme,
+    // so rings, warning colours and the halo follow as well
+    property string textMode: "theme"
+    readonly property string forcedText: tileStyle === "clear" && (textMode === "light" || textMode === "dark") ? textMode : ""
+    Kirigami.Theme.textColor: forcedText === "light" ? "#fcfcfc" : forcedText === "dark" ? "#232629"
+                              : parent ? parent.Kirigami.Theme.textColor : "#fcfcfc"
+    Kirigami.Theme.backgroundColor: forcedText === "light" ? "#202326" : forcedText === "dark" ? "#ffffff"
+                                    : parent ? parent.Kirigami.Theme.backgroundColor : "#202326"
     // background opacity of the widget (0…1). The less of it there is, the more
     // solid the tile's own backing gets – text keeps its contrast on any wallpaper
     property real fillFactor: 1
@@ -56,6 +67,10 @@ Rectangle {
     readonly property bool lightTheme: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Light
     readonly property color accent: ready ? src.color : Kirigami.Theme.highlightColor
     readonly property real u: Kirigami.Units.gridUnit * scale_
+    // "clear": no fill at all, only a thin frame; the content gets a soft halo
+    // (dark behind light text, light behind dark text) so it stays readable on
+    // any wallpaper
+    readonly property bool clear: tileStyle === "clear"
 
     radius: Math.round(u * 0.75)
     clip: true
@@ -66,12 +81,14 @@ Rectangle {
     readonly property color bg: Kirigami.Theme.backgroundColor
     // light: filled = nearly opaque, glass = clearly see-through, outline = only a
     // faint brightening so the grey background does not shine through untouched
-    color: lightTheme ? Qt.rgba(bg.r, bg.g, bg.b, tileStyle === "solid" ? 0.95 : tileStyle === "outline" ? 0.3 : 0.4)
+    color: clear ? "transparent"
+         : lightTheme ? Qt.rgba(bg.r, bg.g, bg.b, tileStyle === "solid" ? 0.95 : tileStyle === "outline" ? 0.3 : 0.4)
          : tileStyle === "outline" ? "transparent"
          : tileStyle === "solid" ? Qt.rgba(fg.r, fg.g, fg.b, 0.07)
          : Qt.rgba(fg.r, fg.g, fg.b, 0.045)
     border.width: tileStyle === "solid" && !lightTheme ? 0 : 1
-    border.color: tileStyle === "outline" ? Qt.rgba(accent.r, accent.g, accent.b, 0.45)
+    border.color: clear ? Qt.rgba(fg.r, fg.g, fg.b, lightTheme ? 0.45 : 0.38)
+                : tileStyle === "outline" ? Qt.rgba(accent.r, accent.g, accent.b, 0.45)
                                           : Qt.rgba(fg.r, fg.g, fg.b, lightTheme ? 0.13 : 0.09)
     Behavior on border.color { ColorAnimation { duration: 400 } }
 
@@ -81,7 +98,7 @@ Rectangle {
         anchors.fill: parent
         z: -1
         radius: card.radius
-        visible: card.fillFactor < 1
+        visible: card.fillFactor < 1 && !card.clear
         color: Qt.rgba(card.bg.r, card.bg.g, card.bg.b, (1 - card.fillFactor) * card.backing)
     }
 
@@ -101,7 +118,7 @@ Rectangle {
 
     // soft accent wash in the corner – reacts to warn/crit colour
     Rectangle {
-        visible: card.tileStyle !== "outline"
+        visible: card.tileStyle !== "outline" && !card.clear
         anchors.fill: parent
         radius: card.radius
         opacity: card.ready && card.src.level > 0 ? (card.lightTheme ? 0.12 : 0.22) : (card.lightTheme ? 0.05 : 0.10)
@@ -223,16 +240,33 @@ Rectangle {
                   : Math.max(u * 5.0, loader.item ? loader.item.implicitHeight + pad * 2 : 0)
     readonly property real pad: Math.round(u * 0.7)
 
-    Loader {
-        id: loader
+    // "clear": soft halo behind the content. Dark text on a light theme needs a
+    // denser halo than light text needs a shadow – there the halo is laid twice
+    component Halo: MultiEffect {
+        shadowEnabled: true
+        shadowColor: card.lightTheme ? "white" : Qt.rgba(0, 0, 0, 0.85)
+        shadowBlur: card.lightTheme ? 0.3 : 0.45
+        blurMax: 12
+        shadowHorizontalOffset: 0
+        shadowVerticalOffset: card.lightTheme ? 0 : 1
+    }
+    Item {
         anchors.fill: parent
         anchors.margins: card.pad
-        sourceComponent: card.comparing ? compareStyle
-                       : card.style === "curve" ? curveStyle
-                       : card.style === "bar" ? barStyle
-                       : card.style === "graph" ? graphStyle
-                       : card.style === "value" ? valueStyle
-                       : ringStyle
+        layer.enabled: card.clear && card.lightTheme
+        layer.effect: Halo { }
+        Loader {
+            id: loader
+            anchors.fill: parent
+            layer.enabled: card.clear
+            layer.effect: Halo { }
+            sourceComponent: card.comparing ? compareStyle
+                           : card.style === "curve" ? curveStyle
+                           : card.style === "bar" ? barStyle
+                           : card.style === "graph" ? graphStyle
+                           : card.style === "value" ? valueStyle
+                           : ringStyle
+        }
     }
 
     // ------------------------------------------------------------------ ring
@@ -301,6 +335,7 @@ Rectangle {
                 }
                 Item { Layout.fillWidth: true }
                 QQC2.Label {
+                    color: card.fg
                     Layout.alignment: Qt.AlignBottom
                     // only if it fits next to the value – narrow tiles would cut it off ("100 9")
                     visible: card.ready && card.src.valid && !card.src.isText && card.src.totalText === ""
@@ -430,6 +465,7 @@ Rectangle {
                 visible: card.ready && card.src.subtitleText !== "" && !valueCol.compact
                 spacing: 0
                 QQC2.Label {
+                    color: card.fg
                     Layout.fillWidth: true
                     text: card.ready ? card.src.subtitleText : ""
                     wrapMode: Text.WordWrap
@@ -440,6 +476,7 @@ Rectangle {
                     opacity: 0.9
                 }
                 QQC2.Label {
+                    color: card.fg
                     Layout.fillWidth: true
                     visible: text !== ""
                     text: card.ready ? card.src.subtitleInfo : ""

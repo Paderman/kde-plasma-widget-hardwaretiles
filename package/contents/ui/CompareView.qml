@@ -61,6 +61,7 @@ ColumnLayout {
             color: cv.colorOf(lg.entry)
         }
         QQC2.Label {
+            color: cv.fg
             visible: lg.showTag
             Layout.fillWidth: true
             text: lg.tag

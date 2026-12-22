@@ -38,6 +38,8 @@
     <entry name="updateInterval" type="Int"><default>1500</default></entry>
     <entry name="historyLength" type="Int"><default>60</default></entry>
     <entry name="tileStyle" type="String"><default>glass</default></entry>
+    <!-- text colour of the "clear" tile style: theme | light | dark -->
+    <entry name="clearText" type="String"><default>theme</default></entry>
     <entry name="tileScale" type="Int"><default>100</default></entry>
     <!-- background on the desktop in percent; 100 = the normal Plasma frame -->
     <entry name="backgroundOpacity" type="Int"><default>100</default></entry>
