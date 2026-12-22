@@ -308,10 +308,9 @@ var VRAM_CMD = "cat /run/gddr6/vram-{gpuaddr} 2>/dev/null || cat /run/gddr6/vram
 // power service (power-service/): processor and built-in graphics, in W
 var CPU_POWER_CMD = "cat /run/hardwaretiles-power/cpu";
 // folders: /tmp (often a tmpfs in RAM) as a share of its size; a folder's size in
-// GiB counted at most every 5 minutes (counting a big cache on a slow disk takes
-// seconds), kept per path in XDG_RUNTIME_DIR – the path is the p=… at the start
+// GiB, counted as often as its disk allows (see code/folder-size.sh)
 var TMP_USED_CMD = "df --output=pcent /tmp | tail -1";
-var FOLDER_SIZE_CMD = 'p=~/.cache; f="${XDG_RUNTIME_DIR:-/tmp}/hardwaretiles-size-$(printf %s "$p" | cksum | cut -d" " -f1)"; [ -n "$(find "$f" -mmin -5 2>/dev/null)" ] || { du -sxk "$p" 2>/dev/null | awk "{printf \\"%.2f\\\\n\\", \\$1/1048576}" > "$f.tmp" && mv "$f.tmp" "$f"; }; cat "$f"';
+var FOLDER_SIZE_CMD = 'sh "{code}/folder-size.sh" ~/.cache';
 function tmpTile(label) {
     return { label: label, source: "command", command: TMP_USED_CMD, unit: "%", style: "bar", max: 100, warn: 50, crit: 80, notify: false };
 }

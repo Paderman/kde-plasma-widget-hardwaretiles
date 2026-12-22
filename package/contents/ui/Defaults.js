@@ -9,7 +9,7 @@
 //              | "pcie" (PCIe link of the graphics card from sysfs; key = PCI address, "" = auto)
 //              | "igpu" (Intel graphics in the processor; key = "load" | "clock" | "render" | "video" | "memory")
 // sensorId:    ksystemstats id, e.g. "gpu/gpu5/temperature"
-// command:     shell command, e.g. "cat /run/gddr6/vram"
+// command:     shell command, e.g. "cat /run/gddr6/vram"; {code} = folder of the helper scripts
 // key:         nvidia-smi field, e.g. "fan.speed"
 // unit:        unit text for command sources
 // refSensorId: optional ksystemstats sensor used as maximum + "/ total" (e.g. totalVram)
@@ -111,6 +111,10 @@ function normalize(it, index) {
     // migrate: the old nvidia-smi PCIe field -> sysfs source (knows the slot limit)
     if (b.source === "nvidia" && b.key === "pcie.link.gen.current") { b.source = "pcie"; b.key = ""; }
     if (!b.id) b.id = "a" + (index || 0) + "-" + hash(b.source + b.sensorId + b.command + b.key + b.label).toString(36);
+    // migrate: the folder size was counted by a long command every 5 minutes -> script
+    // (after the id, so it stays stable; the folder may have been changed by hand)
+    var folder = typeof b.command === "string" && b.command.match(/^p=([^;]+); f="\$\{XDG_RUNTIME_DIR:-\/tmp\}\/hardwaretiles-size-/);
+    if (folder) b.command = 'sh "{code}/folder-size.sh" ' + folder[1];
     // migrate: the old default label "VRAM" of the memory temperature tile (after the id, so it stays stable)
     if ((b.label === "VRAM" || b.label === "VRAM-Temp") && (/\/run\/gddr6\/vram/.test(b.command) || /^lmsensors\/.*\/temp3$/.test(b.sensorId)))
         b.label = "VRAM-Temperatur";

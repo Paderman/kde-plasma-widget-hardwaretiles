@@ -498,6 +498,8 @@ Item {
         interval: reader.interval
         repeat: true
         triggeredOnStart: true
-        onTriggered: exec.connectSource(reader.command)
+        // {code} = folder of the widget's helper scripts
+        onTriggered: exec.connectSource(reader.command.replace(/\{code\}/g,
+            () => Qt.resolvedUrl("../code").toString().replace(/^file:\/\//, "")))
     }
 }
