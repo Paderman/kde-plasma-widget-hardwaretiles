@@ -203,6 +203,8 @@ Item {
     readonly property string lights: isBattery && battery.dev ? battery.dev.lights : ""
     readonly property int player: Battery.player(lights)
     readonly property bool chargeUnknown: isBattery && !!battery.dev && Battery.blind(battery.dev)
+    // tooltip: minutes since the charge last changed
+    readonly property alias chargeAge: battery.age
     // tooltip: battery or cable, Bluetooth or USB
     readonly property string supplyText: isBattery && battery.dev ? Battery.supply(battery.dev, (...a) => i18n(...a)) : ""
     // switched off or out of reach: the tile stays, but dimmed
@@ -210,6 +212,7 @@ Item {
     QtObject {
         id: battery
         property var dev: null
+        property int age: 0
         property bool asked: false      // the first answer is there
         property bool failed: false     // UPower does not answer
         readonly property string detail: !asked ? "" : failed ? i18n("UPower does not answer")
@@ -224,9 +227,10 @@ Item {
     function onBattery(data) {
         battery.failed = data["exit code"] !== 0;
         battery.dev = Battery.parse(data["stdout"]).find(d => d.key === reader.key) || null;
+        battery.age = battery.dev ? Battery.unchangedMinutes(battery.dev, Date.now()) : 0;
         battery.asked = true;
     }
-    onKeyChanged: if (isBattery) { battery.asked = false; battery.dev = null; }
+    onKeyChanged: if (isBattery) { battery.asked = false; battery.dev = null; battery.age = 0; }
     Timer {
         running: reader.enabled_ && reader.isBattery
         // the charge changes slowly; this is about noticing a device that was switched on

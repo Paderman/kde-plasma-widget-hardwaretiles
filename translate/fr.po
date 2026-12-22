@@ -38,61 +38,61 @@ msgstr "Profils"
 msgid "About & updates"
 msgstr "À propos et mises à jour"
 
-#: package/contents/ui/Battery.js:56
+#: package/contents/ui/Battery.js:57
 msgid "Charging cable connected"
 msgstr "Câble de charge branché"
 
-#: package/contents/ui/Battery.js:57 package/contents/ui/HwInfo.js:529
+#: package/contents/ui/Battery.js:58 package/contents/ui/HwInfo.js:529
 msgid "Running on battery"
 msgstr "Sur batterie"
 
-#: package/contents/ui/Battery.js:95 package/contents/ui/Battery.js:97
+#: package/contents/ui/Battery.js:101 package/contents/ui/Battery.js:103
 #: package/contents/ui/HwInfo.js:577
 msgid "%1 controller"
 msgstr "Manette %1"
 
-#: package/contents/ui/Battery.js:99 package/contents/ui/HwInfo.js:599
+#: package/contents/ui/Battery.js:105 package/contents/ui/HwInfo.js:599
 msgid "Battery"
 msgstr "Batterie"
 
-#: package/contents/ui/Battery.js:99 package/contents/ui/HwInfo.js:519
+#: package/contents/ui/Battery.js:105 package/contents/ui/HwInfo.js:519
 msgid "Mouse"
 msgstr "Souris"
 
-#: package/contents/ui/Battery.js:99 package/contents/ui/HwInfo.js:519
+#: package/contents/ui/Battery.js:105 package/contents/ui/HwInfo.js:519
 msgid "Keyboard"
 msgstr "Clavier"
 
-#: package/contents/ui/Battery.js:100
+#: package/contents/ui/Battery.js:106
 msgid "Controller"
 msgstr "Manette"
 
-#: package/contents/ui/Battery.js:100 package/contents/ui/HwInfo.js:520
+#: package/contents/ui/Battery.js:106 package/contents/ui/HwInfo.js:520
 msgid "Headphones"
 msgstr "Casque"
 
-#: package/contents/ui/Battery.js:100
+#: package/contents/ui/Battery.js:106
 msgid "Device with battery"
 msgstr "Appareil avec batterie"
 
-#: package/contents/ui/Battery.js:143
+#: package/contents/ui/Battery.js:149
 msgid "Low"
 msgstr "Faible"
 
-#: package/contents/ui/Battery.js:143
+#: package/contents/ui/Battery.js:149
 msgid "Critical"
 msgstr "Critique"
 
-#: package/contents/ui/Battery.js:143
+#: package/contents/ui/Battery.js:149
 msgid "Normal"
 msgstr "Normale"
 
-#: package/contents/ui/Battery.js:143 package/contents/ui/NvidiaKeys.js:89
+#: package/contents/ui/Battery.js:149 package/contents/ui/NvidiaKeys.js:89
 msgid "High"
 msgstr "Élevé"
 
-#: package/contents/ui/Battery.js:143 package/contents/ui/HwInfo.js:528
-#: package/contents/ui/Reader.qml:216
+#: package/contents/ui/Battery.js:149 package/contents/ui/HwInfo.js:528
+#: package/contents/ui/Reader.qml:219
 msgid "Full"
 msgstr "Pleine"
 
@@ -2300,7 +2300,7 @@ msgid "can be raised to %1"
 msgstr "peut monter à %1"
 
 #: package/contents/ui/HwInfo.js:102 package/contents/ui/NvidiaKeys.js:34
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:422
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:426
 msgid "Power limit"
 msgstr "Limite de puissance"
 
@@ -2337,7 +2337,7 @@ msgid "PCIe errors since the start"
 msgstr "Erreurs PCIe depuis le démarrage"
 
 #: package/contents/ui/HwInfo.js:120 package/contents/ui/NvidiaKeys.js:114
-#: package/contents/ui/Reader.qml:426
+#: package/contents/ui/Reader.qml:430
 msgid "None"
 msgstr "Aucun"
 
@@ -2823,7 +2823,7 @@ msgstr "Ordinateur"
 msgid "Bluetooth device"
 msgstr "Périphérique Bluetooth"
 
-#: package/contents/ui/HwInfo.js:527 package/contents/ui/Reader.qml:216
+#: package/contents/ui/HwInfo.js:527 package/contents/ui/Reader.qml:219
 msgid "Charging"
 msgstr "En charge"
 
@@ -2863,7 +2863,7 @@ msgstr "Numéro de modèle"
 msgid "Blocked"
 msgstr "Bloqué"
 
-#: package/contents/ui/HwInfo.js:593 package/contents/ui/Reader.qml:216
+#: package/contents/ui/HwInfo.js:593 package/contents/ui/Reader.qml:219
 #: package/contents/ui/SourceEditor.qml:107
 msgid "Not connected"
 msgstr "Non connecté"
@@ -3038,15 +3038,15 @@ msgstr "Mo/s"
 msgid "GB/s"
 msgstr "Go/s"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:425
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:429
 msgid "Hardware slowdown"
 msgstr "Ralentissement matériel"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:424
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:428
 msgid "Temperature target"
 msgstr "Température cible"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:423
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:427
 msgid "Overheating!"
 msgstr "Surchauffe !"
 
@@ -3184,52 +3184,52 @@ msgstr "Commande shell : %1"
 msgid "PCIe"
 msgstr "PCIe"
 
-#: package/contents/ui/Reader.qml:215
+#: package/contents/ui/Reader.qml:218
 msgid "UPower does not answer"
 msgstr "UPower ne répond pas"
 
-#: package/contents/ui/Reader.qml:308
+#: package/contents/ui/Reader.qml:312
 msgid "Gen %1 ×%2"
 msgstr "Gen %1 ×%2"
 
-#: package/contents/ui/Reader.qml:324 package/contents/ui/SetupWizard.qml:39
+#: package/contents/ui/Reader.qml:328 package/contents/ui/SetupWizard.qml:39
 msgid "Built into CPU"
 msgstr "Intégrée au CPU"
 
-#: package/contents/ui/Reader.qml:325 package/contents/ui/SetupWizard.qml:40
+#: package/contents/ui/Reader.qml:329 package/contents/ui/SetupWizard.qml:40
 msgctxt "graphics without PCIe link, built into the mainboard"
 msgid "Built in"
 msgstr "Intégrée"
 
-#: package/contents/ui/Reader.qml:325
+#: package/contents/ui/Reader.qml:329
 msgid "No link"
 msgstr "Pas de liaison"
 
-#: package/contents/ui/Reader.qml:326
+#: package/contents/ui/Reader.qml:330
 msgid "Gen %1 · max %2 ×%3"
 msgstr "Gen %1 · max %2 ×%3"
 
-#: package/contents/ui/Reader.qml:329
+#: package/contents/ui/Reader.qml:333
 msgid "Graphics built into the processor – uses the main memory, no PCIe slot"
 msgstr "Graphique intégré au processeur – utilise la mémoire vive, pas d’emplacement PCIe"
 
-#: package/contents/ui/Reader.qml:330
+#: package/contents/ui/Reader.qml:334
 msgid "Graphics built into the mainboard – uses the main memory, not connected via PCIe"
 msgstr "Graphique intégré à la carte mère – utilise la mémoire principale, pas de liaison PCIe"
 
-#: package/contents/ui/Reader.qml:334
+#: package/contents/ui/Reader.qml:338
 msgid "Only ×%1 of ×%2 possible lanes – check contact/slot"
 msgstr "Seulement ×%1 sur ×%2 lignes possibles – vérifier le contact/le slot"
 
-#: package/contents/ui/Reader.qml:336
+#: package/contents/ui/Reader.qml:340
 msgid "Max. %1 · currently power saving"
 msgstr "Max. %1 · actuellement en économie d'énergie"
 
-#: package/contents/ui/Reader.qml:338
+#: package/contents/ui/Reader.qml:342
 msgid "Maximum for this slot"
 msgstr "Maximum pour ce slot"
 
-#: package/contents/ui/Reader.qml:339
+#: package/contents/ui/Reader.qml:343
 msgid "Card %1 · slot %2"
 msgstr "Carte %1 · slot %2"
 
@@ -3577,58 +3577,70 @@ msgid "This controller does not report its charge while it is charging."
 msgstr "Cette manette n’indique pas son niveau de charge pendant qu’elle se recharge."
 
 #: package/contents/ui/SensorTile.qml:185
+msgid "Charge last changed %1 hour ago"
+msgid_plural "Charge last changed %1 hours ago"
+msgstr[0] "Dernier changement de la charge il y a %1 heure"
+msgstr[1] "Dernier changement de la charge il y a %1 heures"
+
+#: package/contents/ui/SensorTile.qml:186
+msgid "Charge last changed %1 minute ago"
+msgid_plural "Charge last changed %1 minutes ago"
+msgstr[0] "Dernier changement de la charge il y a %1 minute"
+msgstr[1] "Dernier changement de la charge il y a %1 minutes"
+
+#: package/contents/ui/SensorTile.qml:188
 msgid "Player %1"
 msgstr "Joueur %1"
 
-#: package/contents/ui/SensorTile.qml:189
+#: package/contents/ui/SensorTile.qml:192
 msgid "Fan stop: the card has switched its fans off because it is cool enough. That is intended."
 msgstr "Arrêt ventilateur : la carte a coupé ses ventilateurs car elle est assez froide. C'est voulu."
 
-#: package/contents/ui/SensorTile.qml:194
+#: package/contents/ui/SensorTile.qml:197
 msgid "Now: %1"
 msgstr "Actuellement : %1"
 
-#: package/contents/ui/SensorTile.qml:211
+#: package/contents/ui/SensorTile.qml:214
 msgid "Critical – below the threshold of %1."
 msgstr "Critique – sous le seuil de %1."
 
-#: package/contents/ui/SensorTile.qml:212
+#: package/contents/ui/SensorTile.qml:215
 msgid "Low – below the warning threshold of %1."
 msgstr "Bas – sous le seuil d’avertissement de %1."
 
-#: package/contents/ui/SensorTile.qml:214
+#: package/contents/ui/SensorTile.qml:217
 msgid "In the normal range between %1 and %2."
 msgstr "Dans la plage normale entre %1 et %2."
 
-#: package/contents/ui/SensorTile.qml:216
+#: package/contents/ui/SensorTile.qml:219
 msgid "In the normal range · warning below %1, critical below %2."
 msgstr "Dans la plage normale · avertissement sous %1, critique sous %2."
 
-#: package/contents/ui/SensorTile.qml:217
+#: package/contents/ui/SensorTile.qml:220
 msgid "In the normal range · warning below %1."
 msgstr "Dans la plage normale · avertissement sous %1."
 
-#: package/contents/ui/SensorTile.qml:217
+#: package/contents/ui/SensorTile.qml:220
 msgid "In the normal range · critical below %1."
 msgstr "Dans la plage normale · critique sous %1."
 
-#: package/contents/ui/SensorTile.qml:219
+#: package/contents/ui/SensorTile.qml:222
 msgid "Critical – above the threshold of %1."
 msgstr "Critique – au-dessus du seuil de %1."
 
-#: package/contents/ui/SensorTile.qml:220
+#: package/contents/ui/SensorTile.qml:223
 msgid "Elevated – above the warning threshold of %1."
 msgstr "Élevée – au-dessus du seuil d'avertissement de %1."
 
-#: package/contents/ui/SensorTile.qml:221
+#: package/contents/ui/SensorTile.qml:224
 msgid "In the normal range · warning from %1, critical from %2."
 msgstr "Dans la plage normale · avertissement à partir de %1, critique à partir de %2."
 
-#: package/contents/ui/SensorTile.qml:222
+#: package/contents/ui/SensorTile.qml:225
 msgid "In the normal range · warning from %1."
 msgstr "Dans la plage normale · avertissement à partir de %1."
 
-#: package/contents/ui/SensorTile.qml:222
+#: package/contents/ui/SensorTile.qml:225
 msgid "In the normal range · critical from %1."
 msgstr "Dans la plage normale · critique à partir de %1."
 

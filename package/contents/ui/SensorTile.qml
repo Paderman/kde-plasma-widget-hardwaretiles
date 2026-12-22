@@ -181,6 +181,9 @@ Rectangle {
             }
             if (card.src.detailText) lines.push(card.src.detailText);
             if (card.src.reader.chargeUnknown) lines.push(i18n("This controller does not report its charge while it is charging."));
+            const age = card.src.reader.chargeAge;
+            if (age >= 60) lines.push(i18np("Charge last changed %1 hour ago", "Charge last changed %1 hours ago", Math.floor(age / 60)));
+            else if (age > 0) lines.push(i18np("Charge last changed %1 minute ago", "Charge last changed %1 minutes ago", age));
             if (card.src.reader.supplyText) lines.push(card.src.reader.supplyText);
             if (card.src.reader.player > 0) lines.push(i18n("Player %1", card.src.reader.player));
             if (card.src.reader.clientsText) lines.push(card.src.reader.clientsText);

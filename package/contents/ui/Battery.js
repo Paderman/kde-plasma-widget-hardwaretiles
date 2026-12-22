@@ -17,11 +17,12 @@ var LOW_WARN = 20, LOW_CRIT = 10;
 
 // one line of batteries.sh, split at the tabs -> device, null = not readable
 function device(f) {
-    if (f.length < 9 || !/^\d+$/.test(f[0])) return null;
+    if (f.length < 10 || !/^\d+$/.test(f[0])) return null;
     var model = "";
-    try { model = String(JSON.parse(f.slice(8).join("\t")) || "").trim(); } catch (e) { }
+    try { model = String(JSON.parse(f.slice(9).join("\t")) || "").trim(); } catch (e) { }
     return { key: f[0], type: Number(f[1]), percent: Number(f[2]), state: Number(f[3]),
-             level: Number(f[4]), driver: f[5], lights: f[6] === "-" ? "" : f[6], power: f[7], model: model };
+             level: Number(f[4]), driver: f[5], lights: f[6] === "-" ? "" : f[6], power: f[7],
+             since: Number(f[8]) || 0, model: model };
 }
 
 // a device can be listed twice (kernel driver and Bluetooth): the first one counts
@@ -58,6 +59,11 @@ function supply(d, translate) {
     if (d.power.charAt(1) === "B") out.push("Bluetooth");
     if (d.power.charAt(1) === "U") out.push("USB");
     return out.join(" · ");
+}
+// whole minutes since the charge last changed, 0 = just now or unknown. Some
+// devices rarely report it (keyboards on the cable): the value may be out of date
+function unchangedMinutes(d, now) {
+    return d.since > 0 && known(d) ? Math.max(0, Math.floor((now / 1000 - d.since) / 60)) : 0;
 }
 // devices that only know steps: the English word, "" = exact percentage
 function levelWord(d) {

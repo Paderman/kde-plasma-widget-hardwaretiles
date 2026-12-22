@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Batteries known to UPower: controllers, mice, keyboards, headsets, laptops.
 # One tab separated line per device:
-#   <id> <type> <percent> <state> <level> <driver> <lights> <power> <model as JSON string>
+#   <id> <type> <percent> <state> <level> <driver> <lights> <power> <since> <model as JSON string>
 #   id     checksum of the serial number (for Bluetooth devices their address) –
 #          the same after every reconnect; the number itself is not handed on
 #   type   UPower device type (2 laptop battery, 5 mouse, 6 keyboard, 12 controller …)
@@ -15,6 +15,8 @@
 #          - = none
 #   power  two letters from the kernel: C charging, F full and still on the cable,
 #          D running on battery, - unknown; then B Bluetooth, U USB, - unknown
+#   since  when the percentage last changed or was reported anew after connecting
+#          (seconds since 1970, from UPower's history), - = unknown
 # Exit code 1: UPower does not answer.
 
 UP=org.freedesktop.UPower
@@ -66,6 +68,17 @@ power() {
     printf %s "$s$c"
 }
 
+# since <object path> <percentage>: start of the newest run of entries with this
+# value. The history is newest first: [time,value,state],…; a reconnect puts a 0
+# in between. The last number of the call is the most entries wanted – with
+# fewer UPower would average them.
+since() {
+    busctl --system --timeout=3 --json=short call $UP "$1" $UP.Device GetHistory suu charge 604800 1000 2>/dev/null |
+        grep -o '\[[0-9][^][]*\]' | tr -d '[]' | LC_ALL=C awk -F, -v p="$2" '
+            { d = $2 - p; if (d > 0.01 || d < -0.01) exit; t = $1 }
+            END { print t ? t : "-" }'
+}
+
 for p in $(printf '%s\n' "$list" | grep -o '/org/freedesktop/UPower/devices/[A-Za-z0-9_]*'); do
     # one line {"type":…,"data":…} per property, in this order
     props=$(busctl --system --timeout=3 --json=short get-property $UP "$p" $UP.Device \
@@ -89,6 +102,8 @@ EOT
         /org/bluez/*) pw=-B ;;
         *) pw=$(power "${name##*/}") ;;
     esac
-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$type" "$percent" "$state" "$level" "$driver" "$(lights "${name##*/}")" "$pw" "$model"
+    # laptop batteries change all the time and are never out of date
+    [ "$type" = 2 ] && t=- || t=$(since "$p" "$percent")
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$type" "$percent" "$state" "$level" "$driver" "$(lights "${name##*/}")" "$pw" "$t" "$model"
 done
 exit 0
