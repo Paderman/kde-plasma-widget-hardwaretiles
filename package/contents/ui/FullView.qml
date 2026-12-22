@@ -208,8 +208,23 @@ Item {
 
     Layout.minimumWidth: Kirigami.Units.gridUnit * 8
     Layout.minimumHeight: Kirigami.Units.gridUnit * 5
-    Layout.preferredWidth: root.needsSetup ? Kirigami.Units.gridUnit * 30 : grid.implicitWidth + gap * 2
-    Layout.preferredHeight: root.needsSetup ? Kirigami.Units.gridUnit * 30 : grid.implicitHeight + gap * 2
+    // Fitting makes the tiles follow the size of the widget. The size asked for must
+    // then not come from the tiles as drawn: the desktop would resize the widget, the
+    // tiles would change, ask for another size, and so on without end (one processor
+    // core busy all the time). So it is estimated from the tiles alone: the column
+    // count that gives a slightly wide shape, at the configured size.
+    readonly property size fitSize: {
+        const u = Kirigami.Units.gridUnit * userScale;
+        let best = null;
+        for (let c = autoCols ? 1 : Math.min(8, columnsSetting); c <= (autoCols ? 8 : Math.min(8, columnsSetting)); ++c) {
+            const w = 8 * c + 0.5 * (c + 1), h = measure(c, 8).units;
+            const off = Math.abs(Math.log(w / h / 1.3));
+            if (!best || off < best.off) best = { off: off, w: w, h: h };
+        }
+        return Qt.size(Math.round(best.w * u), Math.round(best.h * u));
+    }
+    Layout.preferredWidth: root.needsSetup ? Kirigami.Units.gridUnit * 30 : fit ? fitSize.width : grid.implicitWidth + gap * 2
+    Layout.preferredHeight: root.needsSetup ? Kirigami.Units.gridUnit * 30 : fit ? fitSize.height : grid.implicitHeight + gap * 2
 
     // ---- drag & drop --------------------------------------------------------
     // dragTo: entry the tile is put next to, dropBefore: in front of it (else behind)
