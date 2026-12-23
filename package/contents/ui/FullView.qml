@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import QtQuick
+import "Battery.js" as Battery
 import "UpdateCheck.js" as UpdateCheck
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
@@ -1188,6 +1189,57 @@ Item {
         current: Plasmoid.configuration.viewMode || "tiles"
         onChosen: value => Plasmoid.configuration.viewMode = value
     }
+    // controllers, mice, keyboards, headsets …: add the connected ones, hide the
+    // others, what to do with new ones (the last two as on the "Alerts" page)
+    BatteryList { id: batteryDevices }
+    readonly property var addableBatteries: {
+        const have = Battery.keysOfTiles(root.rawItems);
+        return Battery.tiles(batteryDevices.devices, root.tr).filter(e => have.indexOf(e.tile.key) < 0);
+    }
+    component BatteryMenu: KeyMenu {
+        id: bm
+        popupType: QQC2.Popup.Window
+        title: i18n("Devices with battery")
+        icon.name: "battery"
+        HidingItem {
+            text: full.addableBatteries.length ? i18n("Add tile") : i18n("No other device connected")
+            enabled: false
+        }
+        Instantiator {
+            model: full.addableBatteries
+            delegate: QQC2.MenuItem {
+                required property var modelData
+                text: modelData.text
+                icon.name: "list-add"
+                enabled: full.canEdit
+                onTriggered: root.addBatteryTile(modelData)
+            }
+            onObjectAdded: (index, object) => bm.insertItem(index + 1, object)
+            onObjectRemoved: (index, object) => bm.removeItem(object)
+        }
+        QQC2.MenuSeparator { }
+        QQC2.MenuItem {
+            id: hideAbsent
+            text: i18n("Hide devices that are not connected")
+            checkable: true
+            checked: Plasmoid.configuration.batteryHideAbsent
+            onTriggered: {
+                Plasmoid.configuration.batteryHideAbsent = !Plasmoid.configuration.batteryHideAbsent;
+                // clicking breaks the binding – restore it
+                hideAbsent.checked = Qt.binding(() => Plasmoid.configuration.batteryHideAbsent);
+            }
+        }
+        ChoiceMenu {
+            title: i18n("New devices")
+            options: [
+                { text: i18n("Ask first"), value: "ask" },
+                { text: i18n("Add a tile automatically"), value: "auto" },
+                { text: i18n("Do nothing"), value: "off" }
+            ]
+            current: Plasmoid.configuration.batteryDetect
+            onChosen: value => Plasmoid.configuration.batteryDetect = value
+        }
+    }
     component TileStyleMenu: ChoiceMenu {
         title: i18n("Tile style")
         icon.name: "preferences-desktop-color"
@@ -1265,6 +1317,7 @@ Item {
     // ---- context menu of a tile -------------------------------------------------
     KeyMenu {
         id: tileMenu
+        onAboutToShow: batteryDevices.refresh()
         // own window: the compositor keeps it on screen and above the panel
         popupType: QQC2.Popup.Window
         property int idx: -1
@@ -1345,6 +1398,7 @@ Item {
         ResetOrderItem { }
         StraightenItem { }
         ViewMenu { }
+        BatteryMenu { }
         TileStyleMenu { }
         SectionsMenu { }
         ProfilesMenu { }
@@ -1477,6 +1531,7 @@ Item {
     // alternatives stay with Plasma's handle (long press on the widget).
     KeyMenu {
         id: deckMenu
+        onAboutToShow: batteryDevices.refresh()
         // own window: the compositor keeps it on screen and above the panel
         popupType: QQC2.Popup.Window
         HidingItem { text: i18n("Hardware Tiles"); enabled: false }
@@ -1488,6 +1543,7 @@ Item {
         StraightenItem { }
         QQC2.MenuSeparator { }
         ViewMenu { }
+        BatteryMenu { }
         TileStyleMenu { }
         SectionsMenu { }
         ProfilesMenu { }

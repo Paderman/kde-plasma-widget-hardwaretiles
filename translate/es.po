@@ -21,11 +21,11 @@ msgstr ""
 msgid "Sensors"
 msgstr "Sensores"
 
-#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1331
+#: package/contents/config/config.qml:14 package/contents/ui/FullView.qml:1384
 msgid "Notifications"
 msgstr "Notificaciones"
 
-#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1299
+#: package/contents/config/config.qml:19 package/contents/ui/FullView.qml:1352
 msgid "Appearance"
 msgstr "Apariencia"
 
@@ -92,7 +92,7 @@ msgid "High"
 msgstr "Alto"
 
 #: package/contents/ui/Battery.js:149 package/contents/ui/HwInfo.js:528
-#: package/contents/ui/Reader.qml:221
+#: package/contents/ui/Reader.qml:222
 msgid "Full"
 msgstr "Llena"
 
@@ -180,7 +180,7 @@ msgstr "Todavía no se ha publicado ninguna versión."
 msgid "GitHub could not be reached (%1)."
 msgstr "No se pudo conectar con GitHub (%1)."
 
-#: package/contents/ui/ConfigAbout.qml:165 package/contents/ui/FullView.qml:615
+#: package/contents/ui/ConfigAbout.qml:165 package/contents/ui/FullView.qml:616
 msgid "Open download page"
 msgstr "Abrir la página de descarga"
 
@@ -315,7 +315,7 @@ msgstr "Un ventilador se considera demasiado lento cuando gira más despacio que
 
 #: package/contents/ui/ConfigAlerts.qml:163
 #: package/contents/ui/ConfigSensors.qml:936
-#: package/contents/ui/Hardware.js:301
+#: package/contents/ui/FullView.qml:1202 package/contents/ui/Hardware.js:301
 msgid "Devices with battery"
 msgstr "Dispositivos con batería"
 
@@ -324,14 +324,17 @@ msgid "New devices:"
 msgstr "Dispositivos nuevos:"
 
 #: package/contents/ui/ConfigAlerts.qml:173
+#: package/contents/ui/FullView.qml:1235
 msgid "Ask first"
 msgstr "Preguntar primero"
 
 #: package/contents/ui/ConfigAlerts.qml:174
+#: package/contents/ui/FullView.qml:1236
 msgid "Add a tile automatically"
 msgstr "Añadir un mosaico automáticamente"
 
 #: package/contents/ui/ConfigAlerts.qml:175
+#: package/contents/ui/FullView.qml:1237
 msgid "Do nothing"
 msgstr "No hacer nada"
 
@@ -395,12 +398,12 @@ msgid "View:"
 msgstr "Vista:"
 
 #: package/contents/ui/ConfigAppearance.qml:89
-#: package/contents/ui/FullView.qml:1185
+#: package/contents/ui/FullView.qml:1186
 msgid "Tiles"
 msgstr "Mosaicos"
 
 #: package/contents/ui/ConfigAppearance.qml:90
-#: package/contents/ui/FullView.qml:1186
+#: package/contents/ui/FullView.qml:1187
 #: package/contents/ui/HardwareInfo.qml:693
 msgid "List"
 msgstr "Lista"
@@ -440,22 +443,22 @@ msgid "Tile style:"
 msgstr "Estilo de mosaico:"
 
 #: package/contents/ui/ConfigAppearance.qml:132
-#: package/contents/ui/FullView.qml:1195
+#: package/contents/ui/FullView.qml:1247
 msgid "Glass (subtle)"
 msgstr "Cristal (discreto)"
 
 #: package/contents/ui/ConfigAppearance.qml:133
-#: package/contents/ui/FullView.qml:1196
+#: package/contents/ui/FullView.qml:1248
 msgid "Filled"
 msgstr "Relleno"
 
 #: package/contents/ui/ConfigAppearance.qml:134
-#: package/contents/ui/FullView.qml:1197
+#: package/contents/ui/FullView.qml:1249
 msgid "Outline (accent colour)"
 msgstr "Contorno (color de acento)"
 
 #: package/contents/ui/ConfigAppearance.qml:135
-#: package/contents/ui/FullView.qml:1198
+#: package/contents/ui/FullView.qml:1250
 msgid "Transparent (frame only)"
 msgstr "Transparente (solo marco)"
 
@@ -583,17 +586,17 @@ msgid "Sections per graphics card:"
 msgstr "Secciones por tarjeta gráfica:"
 
 #: package/contents/ui/ConfigAppearance.qml:289
-#: package/contents/ui/FullView.qml:1207
+#: package/contents/ui/FullView.qml:1259
 msgid "From two graphics cards"
 msgstr "A partir de dos tarjetas gráficas"
 
 #: package/contents/ui/ConfigAppearance.qml:290
-#: package/contents/ui/FullView.qml:1208
+#: package/contents/ui/FullView.qml:1260
 msgid "Always (even with one card)"
 msgstr "Siempre (incluso con una tarjeta)"
 
 #: package/contents/ui/ConfigAppearance.qml:291
-#: package/contents/ui/FullView.qml:1209
+#: package/contents/ui/FullView.qml:1261
 msgid "Never (several cards: coloured edge)"
 msgstr "Nunca (varias tarjetas: borde de color)"
 
@@ -757,7 +760,7 @@ msgid "The view before the last profile was loaded can be restored."
 msgstr "La vista anterior a la última carga de un perfil se puede restaurar."
 
 #: package/contents/ui/ConfigProfiles.qml:216
-#: package/contents/ui/FullView.qml:1242
+#: package/contents/ui/FullView.qml:1294
 msgid "Undo profile change"
 msgstr "Deshacer cambio de perfil"
 
@@ -832,22 +835,22 @@ msgid "Exported files can be imported on another computer. Tiles of a graphics c
 msgstr "Los archivos exportados se pueden importar en otro equipo. Los mosaicos de una tarjeta gráfica que ese equipo no tiene pasan a una tarjeta del mismo fabricante; las curvas de ventilador aprendidas no forman parte del perfil."
 
 #: package/contents/ui/ConfigSensors.qml:44
-#: package/contents/ui/FullView.qml:1303
+#: package/contents/ui/FullView.qml:1356
 msgid "Ring"
 msgstr "Anillo"
 
 #: package/contents/ui/ConfigSensors.qml:45
-#: package/contents/ui/FullView.qml:1308
+#: package/contents/ui/FullView.qml:1361
 msgid "Bar"
 msgstr "Barra"
 
 #: package/contents/ui/ConfigSensors.qml:46
-#: package/contents/ui/FullView.qml:1313
+#: package/contents/ui/FullView.qml:1366
 msgid "History graph"
 msgstr "Gráfico de historial"
 
 #: package/contents/ui/ConfigSensors.qml:47
-#: package/contents/ui/FullView.qml:1318
+#: package/contents/ui/FullView.qml:1371
 msgid "Value only"
 msgstr "Solo valor"
 
@@ -995,12 +998,12 @@ msgid "Label (empty = automatic)"
 msgstr "Etiqueta (vacía = automática)"
 
 #: package/contents/ui/ConfigSensors.qml:497
-#: package/contents/ui/FullView.qml:996
+#: package/contents/ui/FullView.qml:997
 msgid "Move up"
 msgstr "Subir"
 
 #: package/contents/ui/ConfigSensors.qml:503
-#: package/contents/ui/FullView.qml:999
+#: package/contents/ui/FullView.qml:1000
 msgid "Move down"
 msgstr "Bajar"
 
@@ -1009,7 +1012,7 @@ msgid "Duplicate"
 msgstr "Duplicar"
 
 #: package/contents/ui/ConfigSensors.qml:518
-#: package/contents/ui/FullView.qml:686
+#: package/contents/ui/FullView.qml:687
 msgid "Remove"
 msgstr "Eliminar"
 
@@ -1060,7 +1063,7 @@ msgid "Style:"
 msgstr "Estilo:"
 
 #: package/contents/ui/ConfigSensors.qml:651
-#: package/contents/ui/FullView.qml:1323
+#: package/contents/ui/FullView.qml:1376
 msgid "Double width"
 msgstr "Doble ancho"
 
@@ -1172,7 +1175,7 @@ msgid "Template …"
 msgstr "Plantilla …"
 
 #: package/contents/ui/ConfigSensors.qml:910
-#: package/contents/ui/FullView.qml:1462
+#: package/contents/ui/FullView.qml:1516
 msgid "Mainboard & other sensors"
 msgstr "Placa base y otros sensores"
 
@@ -1195,7 +1198,7 @@ msgstr "Comparación de GPU: carga (gráfico)"
 #: package/contents/ui/Hardware.js:335 package/contents/ui/Hardware.js:340
 #: package/contents/ui/Hardware.js:496 package/contents/ui/Hardware.js:503
 #: package/contents/ui/Hardware.js:509 package/contents/ui/Hardware.js:517
-#: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:141
+#: package/contents/ui/NvidiaKeys.js:29 package/contents/ui/Reader.qml:142
 #: package/contents/ui/SourceEditor.qml:85
 msgid "GPU load"
 msgstr "Carga de la GPU"
@@ -1242,7 +1245,7 @@ msgstr "Limitación de la GPU (NVIDIA)"
 
 #: package/contents/ui/ConfigSensors.qml:968
 #: package/contents/ui/Hardware.js:537 package/contents/ui/Hardware.js:551
-#: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:141
+#: package/contents/ui/NvidiaKeys.js:42 package/contents/ui/Reader.qml:142
 msgid "Throttling"
 msgstr "Limitación"
 
@@ -1557,229 +1560,241 @@ msgstr "Sin datos de los sensores"
 msgid "Collecting data points …"
 msgstr "Recopilando puntos de medición …"
 
-#: package/contents/ui/FullView.qml:166
+#: package/contents/ui/FullView.qml:167
 msgid "Comparison"
 msgstr "Comparación"
 
-#: package/contents/ui/FullView.qml:168 package/contents/ui/FullView.qml:1149
+#: package/contents/ui/FullView.qml:169 package/contents/ui/FullView.qml:1150
 msgid "System"
 msgstr "Sistema"
 
-#: package/contents/ui/FullView.qml:598
+#: package/contents/ui/FullView.qml:599
 msgid "Should Hardware Tiles look for new versions once a week? It then connects to github.com – GitHub sees your IP address, as with any website visit; nothing else is sent. You can change this any time in the settings."
 msgstr "¿Debe Hardware Tiles buscar nuevas versiones una vez por semana? Para ello se conecta a github.com – GitHub ve la dirección IP, como en cualquier visita a un sitio web; no se envía nada más. Se puede cambiar en cualquier momento en la configuración."
 
-#: package/contents/ui/FullView.qml:599
+#: package/contents/ui/FullView.qml:600
 msgid "Hardware Tiles %1 is available (installed: %2)."
 msgstr "Hardware Tiles %1 está disponible (instalada: %2)."
 
-#: package/contents/ui/FullView.qml:603
+#: package/contents/ui/FullView.qml:604
 msgid "Yes, check weekly"
 msgstr "Sí, comprobar semanalmente"
 
-#: package/contents/ui/FullView.qml:609
+#: package/contents/ui/FullView.qml:610
 msgid "No, thanks"
 msgstr "No, gracias"
 
-#: package/contents/ui/FullView.qml:642
+#: package/contents/ui/FullView.qml:643
 msgid "Hardware moved – the tiles now follow it: %1"
 msgstr "Hardware cambiado de ranura – los mosaicos ahora lo siguen: %1"
 
-#: package/contents/ui/FullView.qml:643
+#: package/contents/ui/FullView.qml:644
 msgid "Identical devices cannot be told apart – please check that each section shows the right one."
 msgstr "Los dispositivos idénticos no se pueden distinguir – comprueba que cada sección muestre el correcto."
 
-#: package/contents/ui/FullView.qml:648
+#: package/contents/ui/FullView.qml:649
 msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. Move the tiles to the new card?"
 msgstr "¿Tarjeta gráfica sustituida? %1 (PCI %2) ya no se encuentra, %3 (PCI %4) es nueva. ¿Pasar los mosaicos a la nueva tarjeta?"
 
-#: package/contents/ui/FullView.qml:650
+#: package/contents/ui/FullView.qml:651
 msgid "Graphics card replaced? %1 (PCI %2) is no longer found, %3 (PCI %4) is new. It reports other values – make new tiles for it?"
 msgstr "¿Tarjeta gráfica sustituida? %1 (PCI %2) ya no se encuentra, %3 (PCI %4) es nueva. Ofrece otros valores – ¿crear mosaicos nuevos para ella?"
 
-#: package/contents/ui/FullView.qml:653
+#: package/contents/ui/FullView.qml:654
 msgid "New graphics card found: %1 (PCI %2). Add tiles for it?"
 msgstr "Nueva tarjeta gráfica encontrada: %1 (PCI %2). ¿Añadir mosaicos para ella?"
 
-#: package/contents/ui/FullView.qml:655
+#: package/contents/ui/FullView.qml:656
 msgid "New SSD found: %1. Add a temperature tile for it?"
 msgstr "Nuevo SSD encontrado: %1. ¿Añadir un mosaico de temperatura para él?"
 
-#: package/contents/ui/FullView.qml:657
+#: package/contents/ui/FullView.qml:658
 msgid "New device with battery: %1. Add a tile for it?"
 msgstr "Nuevo dispositivo con batería: %1. ¿Añadir un mosaico para él?"
 
-#: package/contents/ui/FullView.qml:659
+#: package/contents/ui/FullView.qml:660
 msgid "Graphics card no longer found: %2 (PCI %3). Remove its tile?"
 msgid_plural "Graphics card no longer found: %2 (PCI %3). Remove its %1 tiles?"
 msgstr[0] "Tarjeta gráfica ya no encontrada: %2 (PCI %3). ¿Quitar su mosaico?"
 msgstr[1] "Tarjeta gráfica ya no encontrada: %2 (PCI %3). ¿Quitar sus %1 mosaicos?"
 
-#: package/contents/ui/FullView.qml:662
+#: package/contents/ui/FullView.qml:663
 msgid "SSD no longer found: %2. Remove its tile?"
 msgid_plural "SSD no longer found: %2. Remove its %1 tiles?"
 msgstr[0] "SSD ya no encontrado: %2. ¿Quitar su mosaico?"
 msgstr[1] "SSD ya no encontrado: %2. ¿Quitar sus %1 mosaicos?"
 
-#: package/contents/ui/FullView.qml:670
+#: package/contents/ui/FullView.qml:671
 msgid "Undo"
 msgstr "Deshacer"
 
-#: package/contents/ui/FullView.qml:676
+#: package/contents/ui/FullView.qml:677
 msgid "OK"
 msgstr "Aceptar"
 
-#: package/contents/ui/FullView.qml:683
+#: package/contents/ui/FullView.qml:684
 msgid "Move tiles"
 msgstr "Pasar mosaicos"
 
-#: package/contents/ui/FullView.qml:683
+#: package/contents/ui/FullView.qml:684
 msgid "Make new tiles"
 msgstr "Crear mosaicos nuevos"
 
-#: package/contents/ui/FullView.qml:684
+#: package/contents/ui/FullView.qml:685
 msgid "Add tiles"
 msgstr "Añadir mosaicos"
 
-#: package/contents/ui/FullView.qml:685 package/contents/ui/FullView.qml:817
-#: package/contents/ui/FullView.qml:855
+#: package/contents/ui/FullView.qml:686 package/contents/ui/FullView.qml:818
+#: package/contents/ui/FullView.qml:856 package/contents/ui/FullView.qml:1205
 msgid "Add tile"
 msgstr "Añadir mosaico"
 
-#: package/contents/ui/FullView.qml:692
+#: package/contents/ui/FullView.qml:693
 msgid "Always add"
 msgstr "Añadir siempre"
 
-#: package/contents/ui/FullView.qml:699 package/contents/ui/HwInfo.js:281
+#: package/contents/ui/FullView.qml:700 package/contents/ui/HwInfo.js:281
 #: package/contents/ui/HwInfo.js:536 package/contents/ui/HwInfo.js:595
 msgid "No"
 msgstr "No"
 
-#: package/contents/ui/FullView.qml:700
+#: package/contents/ui/FullView.qml:701
 msgid "Ignore"
 msgstr "Ignorar"
 
-#: package/contents/ui/FullView.qml:701
+#: package/contents/ui/FullView.qml:702
 msgid "Keep"
 msgstr "Conservar"
 
-#: package/contents/ui/FullView.qml:718
+#: package/contents/ui/FullView.qml:719
 msgid "Drag a tile or use its arrows to move it within its section. Keyboard: the arrow keys choose a tile, Space picks it up and puts it down again – on “+” it opens the list. × or Delete removes a tile, + adds one. Changes are saved at once; Esc ends editing."
 msgstr "Arrastra un mosaico o usa sus flechas para moverlo dentro de su sección. Teclado: las teclas de flecha eligen un mosaico, Espacio lo toma y lo vuelve a soltar; sobre «+» abre la lista. × o Supr elimina un mosaico, + añade uno. Los cambios se guardan al instante; Esc termina la edición."
 
-#: package/contents/ui/FullView.qml:722 package/contents/ui/FullView.qml:1111
-#: package/contents/ui/main.qml:694
+#: package/contents/ui/FullView.qml:723 package/contents/ui/FullView.qml:1112
+#: package/contents/ui/main.qml:705
 msgid "Restore “%1”"
 msgstr "Restaurar «%1»"
 
-#: package/contents/ui/FullView.qml:733
+#: package/contents/ui/FullView.qml:734
 msgid "Done"
 msgstr "Listo"
 
-#: package/contents/ui/FullView.qml:1002
+#: package/contents/ui/FullView.qml:1003
 msgid "Move left"
 msgstr "Mover a la izquierda"
 
-#: package/contents/ui/FullView.qml:1005
+#: package/contents/ui/FullView.qml:1006
 msgid "Move right"
 msgstr "Mover a la derecha"
 
-#: package/contents/ui/FullView.qml:1018 package/contents/ui/FullView.qml:1038
+#: package/contents/ui/FullView.qml:1019 package/contents/ui/FullView.qml:1039
 msgid "Remove tile"
 msgstr "Eliminar mosaico"
 
-#: package/contents/ui/FullView.qml:1105 package/contents/ui/main.qml:688
+#: package/contents/ui/FullView.qml:1106 package/contents/ui/main.qml:699
 msgid "Hardware Tiles %1 is available – open download page"
 msgstr "Hardware Tiles %1 está disponible – abrir la página de descarga"
 
-#: package/contents/ui/FullView.qml:1117
+#: package/contents/ui/FullView.qml:1118
 msgid "Finish editing"
 msgstr "Terminar edición"
 
-#: package/contents/ui/FullView.qml:1117
+#: package/contents/ui/FullView.qml:1118
 msgid "Edit tiles"
 msgstr "Editar mosaicos"
 
-#: package/contents/ui/FullView.qml:1129 package/contents/ui/main.qml:706
+#: package/contents/ui/FullView.qml:1130 package/contents/ui/main.qml:717
 msgid "Restore original arrangement"
 msgstr "Restaurar disposición original"
 
-#: package/contents/ui/FullView.qml:1135 package/contents/ui/main.qml:712
+#: package/contents/ui/FullView.qml:1136 package/contents/ui/main.qml:723
 msgid "Straighten widget (rotated by %1°)"
 msgstr "Enderezar el widget (girado %1°)"
 
-#: package/contents/ui/FullView.qml:1141
+#: package/contents/ui/FullView.qml:1142
 msgid "Hardware information …"
 msgstr "Información del hardware …"
 
-#: package/contents/ui/FullView.qml:1149
+#: package/contents/ui/FullView.qml:1150
 msgid "Monitors"
 msgstr "Monitores"
 
-#: package/contents/ui/FullView.qml:1155
+#: package/contents/ui/FullView.qml:1156
 msgid "Configure Hardware Tiles …"
 msgstr "Configurar Hardware Tiles …"
 
-#: package/contents/ui/FullView.qml:1182
+#: package/contents/ui/FullView.qml:1183
 msgid "View"
 msgstr "Vista"
 
-#: package/contents/ui/FullView.qml:1192
+#: package/contents/ui/FullView.qml:1205
+msgid "No other device connected"
+msgstr "Ningún otro dispositivo conectado"
+
+#: package/contents/ui/FullView.qml:1223
+msgid "Hide devices that are not connected"
+msgstr "Ocultar los dispositivos no conectados"
+
+#: package/contents/ui/FullView.qml:1233
+msgid "New devices"
+msgstr "Dispositivos nuevos"
+
+#: package/contents/ui/FullView.qml:1244
 msgid "Tile style"
 msgstr "Estilo de mosaico"
 
-#: package/contents/ui/FullView.qml:1204
+#: package/contents/ui/FullView.qml:1256
 msgid "Sections per graphics card"
 msgstr "Secciones por tarjeta gráfica"
 
-#: package/contents/ui/FullView.qml:1219
+#: package/contents/ui/FullView.qml:1271
 msgid "Profile"
 msgstr "Perfil"
 
-#: package/contents/ui/FullView.qml:1222
+#: package/contents/ui/FullView.qml:1274
 msgid "No profiles saved yet"
 msgstr "Aún no hay perfiles guardados"
 
-#: package/contents/ui/FullView.qml:1232
+#: package/contents/ui/FullView.qml:1284
 msgid "changed"
 msgstr "modificado"
 
-#: package/contents/ui/FullView.qml:1248
+#: package/contents/ui/FullView.qml:1300
 msgid "Manage profiles …"
 msgstr "Gestionar perfiles …"
 
-#: package/contents/ui/FullView.qml:1259
+#: package/contents/ui/FullView.qml:1311
 msgid "Tip: press and hold an empty spot – move, resize, remove widget"
 msgstr "Consejo: mantén pulsado un espacio vacío – mover, redimensionar, quitar el widget"
 
-#: package/contents/ui/FullView.qml:1290
+#: package/contents/ui/FullView.qml:1343
 msgid "Edit in settings …"
 msgstr "Editar en la configuración …"
 
-#: package/contents/ui/FullView.qml:1340 package/contents/ui/FullView.qml:1482
+#: package/contents/ui/FullView.qml:1393 package/contents/ui/FullView.qml:1537
 #: package/contents/ui/HardwareInfo.qml:25
 #: package/contents/ui/HardwareInfo.qml:366 package/contents/ui/HwInfo.js:646
-#: package/contents/ui/main.qml:736 package/contents/ui/ScreenTest.qml:36
+#: package/contents/ui/main.qml:747 package/contents/ui/ScreenTest.qml:36
 msgid "Hardware Tiles"
 msgstr "Hardware Tiles"
 
-#: package/contents/ui/FullView.qml:1439
+#: package/contents/ui/FullView.qml:1493
 msgid "Suggestions for your hardware"
 msgstr "Sugerencias para este hardware"
 
-#: package/contents/ui/FullView.qml:1439
+#: package/contents/ui/FullView.qml:1493
 msgid "No further suggestions"
 msgstr "No hay más sugerencias"
 
-#: package/contents/ui/FullView.qml:1468
+#: package/contents/ui/FullView.qml:1522
 msgid "Own tile …"
 msgstr "Mosaico propio …"
 
-#: package/contents/ui/FullView.qml:1656
+#: package/contents/ui/FullView.qml:1712
 msgid "No sensors configured"
 msgstr "No hay sensores configurados"
 
-#: package/contents/ui/FullView.qml:1662
+#: package/contents/ui/FullView.qml:1718
 msgid "Configure …"
 msgstr "Configurar …"
 
@@ -2152,7 +2167,7 @@ msgid "Voltage %1"
 msgstr "Tensión %1"
 
 #: package/contents/ui/Hardware.js:433 package/contents/ui/NvidiaKeys.js:72
-#: package/contents/ui/Reader.qml:83
+#: package/contents/ui/Reader.qml:84
 msgid "RPM"
 msgstr "RPM"
 
@@ -2187,7 +2202,7 @@ msgstr "Ventilador de la GPU %1"
 
 #: package/contents/ui/Hardware.js:533 package/contents/ui/Hardware.js:543
 #: package/contents/ui/Hardware.js:546 package/contents/ui/Hardware.js:558
-#: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:141
+#: package/contents/ui/NvidiaKeys.js:35 package/contents/ui/Reader.qml:142
 #: package/contents/ui/SourceEditor.qml:85
 msgid "GPU clock"
 msgstr "Frecuencia de la GPU"
@@ -2209,17 +2224,17 @@ msgstr "Decodificación de vídeo"
 msgid "Performance level"
 msgstr "Nivel de rendimiento"
 
-#: package/contents/ui/Hardware.js:547 package/contents/ui/Reader.qml:141
+#: package/contents/ui/Hardware.js:547 package/contents/ui/Reader.qml:142
 #: package/contents/ui/SourceEditor.qml:86
 msgid "3D load"
 msgstr "Carga 3D"
 
-#: package/contents/ui/Hardware.js:548 package/contents/ui/Reader.qml:141
+#: package/contents/ui/Hardware.js:548 package/contents/ui/Reader.qml:142
 #: package/contents/ui/SourceEditor.qml:86
 msgid "Video load"
 msgstr "Carga de vídeo"
 
-#: package/contents/ui/Hardware.js:549 package/contents/ui/Reader.qml:141
+#: package/contents/ui/Hardware.js:549 package/contents/ui/Reader.qml:142
 #: package/contents/ui/SourceEditor.qml:87
 msgid "Graphics memory"
 msgstr "Memoria gráfica"
@@ -2331,7 +2346,7 @@ msgid "can be raised to %1"
 msgstr "ampliable a %1"
 
 #: package/contents/ui/HwInfo.js:102 package/contents/ui/NvidiaKeys.js:34
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:428
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:433
 msgid "Power limit"
 msgstr "Límite de potencia"
 
@@ -2343,7 +2358,7 @@ msgstr "la tarjeta admite %1"
 msgid "slot can do %1"
 msgstr "la ranura admite %1"
 
-#: package/contents/ui/HwInfo.js:110 package/contents/ui/Reader.qml:116
+#: package/contents/ui/HwInfo.js:110 package/contents/ui/Reader.qml:117
 msgid "PCIe link"
 msgstr "Conexión PCIe"
 
@@ -2368,7 +2383,7 @@ msgid "PCIe errors since the start"
 msgstr "Errores PCIe desde el inicio"
 
 #: package/contents/ui/HwInfo.js:120 package/contents/ui/NvidiaKeys.js:114
-#: package/contents/ui/Reader.qml:432
+#: package/contents/ui/Reader.qml:437
 msgid "None"
 msgstr "Ninguna"
 
@@ -2854,7 +2869,7 @@ msgstr "Ordenador"
 msgid "Bluetooth device"
 msgstr "Dispositivo Bluetooth"
 
-#: package/contents/ui/HwInfo.js:527 package/contents/ui/Reader.qml:221
+#: package/contents/ui/HwInfo.js:527 package/contents/ui/Reader.qml:222
 msgid "Charging"
 msgstr "Cargando"
 
@@ -2894,7 +2909,7 @@ msgstr "Número de modelo"
 msgid "Blocked"
 msgstr "Bloqueado"
 
-#: package/contents/ui/HwInfo.js:593 package/contents/ui/Reader.qml:221
+#: package/contents/ui/HwInfo.js:593 package/contents/ui/Reader.qml:222
 #: package/contents/ui/SourceEditor.qml:107
 msgid "Not connected"
 msgstr "No conectado"
@@ -2991,13 +3006,13 @@ msgstr "Tarjeta gráfica %1 (no encontrada)"
 msgid "Graphics card %1"
 msgstr "Tarjeta gráfica %1"
 
-#: package/contents/ui/main.qml:595
+#: package/contents/ui/main.qml:606
 msgid "Undo last move (%1 step)"
 msgid_plural "Undo last move (%1 steps)"
 msgstr[0] "Deshacer último movimiento (%1 paso)"
 msgstr[1] "Deshacer último movimiento (%1 pasos)"
 
-#: package/contents/ui/main.qml:595
+#: package/contents/ui/main.qml:606
 msgid "Undo last move"
 msgstr "Deshacer último movimiento"
 
@@ -3065,19 +3080,19 @@ msgstr "PCIe enviado (al procesador)"
 msgid "MB/s"
 msgstr "MB/s"
 
-#: package/contents/ui/NvidiaKeys.js:72 package/contents/ui/Reader.qml:171
+#: package/contents/ui/NvidiaKeys.js:72 package/contents/ui/Reader.qml:172
 msgid "GB/s"
 msgstr "GB/s"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:431
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:436
 msgid "Hardware slowdown"
 msgstr "Limitación por hardware"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:430
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:435
 msgid "Temperature target"
 msgstr "Temperatura objetivo"
 
-#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:429
+#: package/contents/ui/NvidiaKeys.js:73 package/contents/ui/Reader.qml:434
 msgid "Overheating!"
 msgstr "¡Sobrecalentamiento!"
 
@@ -3113,154 +3128,154 @@ msgstr "Ahorro de energía"
 msgid "Idle"
 msgstr "Reposo"
 
-#: package/contents/ui/Reader.qml:53
+#: package/contents/ui/Reader.qml:54
 msgid "In use by: %1"
 msgstr "En uso por: %1"
 
-#: package/contents/ui/Reader.qml:54
+#: package/contents/ui/Reader.qml:55
 msgid "Opened, but idle: %1"
 msgstr "Abierto, pero inactivo: %1"
 
-#: package/contents/ui/Reader.qml:77
+#: package/contents/ui/Reader.qml:78
 #, no-javascript-format
 msgid "The fan is not turning, although the card wants %1 %."
 msgstr "El ventilador no gira, aunque la tarjeta pide un %1 %."
 
-#: package/contents/ui/Reader.qml:79
+#: package/contents/ui/Reader.qml:80
 #, no-javascript-format
 msgid "Fan %1 is not turning, although the card wants %2 %."
 msgstr "El ventilador %1 no gira, aunque la tarjeta pide un %2 %."
 
-#: package/contents/ui/Reader.qml:80
+#: package/contents/ui/Reader.qml:81
 msgid "Fans %1 are not turning, although the card wants them to."
 msgstr "Los ventiladores %1 no giran, aunque la tarjeta lo pide."
 
-#: package/contents/ui/Reader.qml:85
+#: package/contents/ui/Reader.qml:86
 msgid "Fan %1 runs much slower than fan %2 (%3 instead of %4)."
 msgstr "El ventilador %1 gira mucho más lento que el ventilador %2 (%3 en lugar de %4)."
 
-#: package/contents/ui/Reader.qml:99
+#: package/contents/ui/Reader.qml:100
 msgid "Fan %1: %2"
 msgstr "Ventilador %1: %2"
 
-#: package/contents/ui/Reader.qml:115
+#: package/contents/ui/Reader.qml:116
 msgid "PCIe device %1 on slot port %2"
 msgstr "Dispositivo PCIe %1 en el puerto de ranura %2"
 
-#: package/contents/ui/Reader.qml:117
+#: package/contents/ui/Reader.qml:118
 msgid "Throttling of the graphics built into the processor (from the kernel driver)"
 msgstr "Limitación de la gráfica integrada en el procesador (del controlador del kernel)"
 
-#: package/contents/ui/Reader.qml:118
+#: package/contents/ui/Reader.qml:119
 msgid "Current clock of the graphics built into the processor (from the kernel driver)"
 msgstr "Frecuencia actual de los gráficos integrados en el procesador (controlador del kernel)"
 
-#: package/contents/ui/Reader.qml:119
+#: package/contents/ui/Reader.qml:120
 msgid "Main memory used by programs on the graphics built into the processor"
 msgstr "Memoria RAM ocupada por programas en los gráficos integrados en el procesador"
 
-#: package/contents/ui/Reader.qml:120
+#: package/contents/ui/Reader.qml:121
 msgid "3D and compute unit of the graphics built into the processor"
 msgstr "Unidad 3D y de cálculo de los gráficos integrados en el procesador"
 
-#: package/contents/ui/Reader.qml:121
+#: package/contents/ui/Reader.qml:122
 msgid "Video unit (encoding/decoding) of the graphics built into the processor"
 msgstr "Unidad de vídeo (codificación/decodificación) de los gráficos integrados en el procesador"
 
-#: package/contents/ui/Reader.qml:122
+#: package/contents/ui/Reader.qml:123
 msgid "Unit “%1” of the graphics built into the processor"
 msgstr "Unidad «%1» de los gráficos integrados en el procesador"
 
-#: package/contents/ui/Reader.qml:123
+#: package/contents/ui/Reader.qml:124
 msgid "Load of the graphics built into the processor (from the kernel driver)"
 msgstr "Carga de los gráficos integrados en el procesador (controlador del kernel)"
 
-#: package/contents/ui/Reader.qml:124 package/contents/ui/Reader.qml:141
+#: package/contents/ui/Reader.qml:125 package/contents/ui/Reader.qml:142
 msgid "Battery charge"
 msgstr "Carga de la batería"
 
-#: package/contents/ui/Reader.qml:131
+#: package/contents/ui/Reader.qml:132
 msgid "Memory temperature (VRAM), measured by the gddr6 service"
 msgstr "Temperatura de la memoria (VRAM), medida por el servicio gddr6"
 
-#: package/contents/ui/Reader.qml:132
+#: package/contents/ui/Reader.qml:133
 msgid "Graphics card PCI %1"
 msgstr "Tarjeta gráfica PCI %1"
 
-#: package/contents/ui/Reader.qml:134
+#: package/contents/ui/Reader.qml:135
 msgid "Power draw of the graphics built into the processor"
 msgstr "Consumo de los gráficos integrados en el procesador"
 
-#: package/contents/ui/Reader.qml:135
+#: package/contents/ui/Reader.qml:136
 msgid "Power draw of the processor cores"
 msgstr "Consumo de los núcleos del procesador"
 
-#: package/contents/ui/Reader.qml:136
+#: package/contents/ui/Reader.qml:137
 msgid "Power draw of the memory"
 msgstr "Consumo de la memoria"
 
-#: package/contents/ui/Reader.qml:137
+#: package/contents/ui/Reader.qml:138
 msgid "Power draw of the whole processor"
 msgstr "Consumo del procesador completo"
 
-#: package/contents/ui/Reader.qml:138
+#: package/contents/ui/Reader.qml:139
 msgid "measured by the processor, published by the Hardware Tiles power service"
 msgstr "medido por el procesador, publicado por el servicio de consumo de Hardware Tiles"
 
-#: package/contents/ui/Reader.qml:139
+#: package/contents/ui/Reader.qml:140
 msgid "Shell command: %1"
 msgstr "Orden de shell: %1"
 
-#: package/contents/ui/Reader.qml:141
+#: package/contents/ui/Reader.qml:142
 msgid "PCIe"
 msgstr "PCIe"
 
-#: package/contents/ui/Reader.qml:220
+#: package/contents/ui/Reader.qml:221
 msgid "UPower does not answer"
 msgstr "UPower no responde"
 
-#: package/contents/ui/Reader.qml:314
+#: package/contents/ui/Reader.qml:319
 msgid "Gen %1 ×%2"
 msgstr "Gen %1 ×%2"
 
-#: package/contents/ui/Reader.qml:330 package/contents/ui/SetupWizard.qml:39
+#: package/contents/ui/Reader.qml:335 package/contents/ui/SetupWizard.qml:39
 msgid "Built into CPU"
 msgstr "Integrada en la CPU"
 
-#: package/contents/ui/Reader.qml:331 package/contents/ui/SetupWizard.qml:40
+#: package/contents/ui/Reader.qml:336 package/contents/ui/SetupWizard.qml:40
 msgctxt "graphics without PCIe link, built into the mainboard"
 msgid "Built in"
 msgstr "Integrada"
 
-#: package/contents/ui/Reader.qml:331
+#: package/contents/ui/Reader.qml:336
 msgid "No link"
 msgstr "Sin conexión"
 
-#: package/contents/ui/Reader.qml:332
+#: package/contents/ui/Reader.qml:337
 msgid "Gen %1 · max %2 ×%3"
 msgstr "Gen %1 · máx %2 ×%3"
 
-#: package/contents/ui/Reader.qml:335
+#: package/contents/ui/Reader.qml:340
 msgid "Graphics built into the processor – uses the main memory, no PCIe slot"
 msgstr "Gráficos integrados en el procesador: usa la memoria RAM, sin ranura PCIe"
 
-#: package/contents/ui/Reader.qml:336
+#: package/contents/ui/Reader.qml:341
 msgid "Graphics built into the mainboard – uses the main memory, not connected via PCIe"
 msgstr "Gráficos integrados en la placa base: usan la memoria principal, sin conexión PCIe"
 
-#: package/contents/ui/Reader.qml:340
+#: package/contents/ui/Reader.qml:345
 msgid "Only ×%1 of ×%2 possible lanes – check contact/slot"
 msgstr "Solo ×%1 de ×%2 líneas posibles: conviene revisar el contacto/la ranura"
 
-#: package/contents/ui/Reader.qml:342
+#: package/contents/ui/Reader.qml:347
 msgid "Max. %1 · currently power saving"
 msgstr "Máx. %1 · ahora en ahorro de energía"
 
-#: package/contents/ui/Reader.qml:344
+#: package/contents/ui/Reader.qml:349
 msgid "Maximum for this slot"
 msgstr "Máximo para esta ranura"
 
-#: package/contents/ui/Reader.qml:345
+#: package/contents/ui/Reader.qml:350
 msgid "Card %1 · slot %2"
 msgstr "Tarjeta %1 · ranura %2"
 

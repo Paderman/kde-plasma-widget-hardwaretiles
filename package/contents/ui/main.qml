@@ -268,6 +268,12 @@ PlasmoidItem {
         });
         return storeItems(JSON.stringify(arr));
     }
+    // chosen in the context menu, also for a device whose tile was removed before
+    function addBatteryTile(e) {
+        if (!addBatteries([e])) return;
+        rememberBatteries([e.tile.key]);
+        batteryNew = batteryNew.filter(n => n.tile.key !== e.tile.key);
+    }
     function checkBatteries(data) {
         if (needsSetup || previewing || batteryDetect === "off") return;
         batteryWatch.failed = data["exit code"] !== 0;
