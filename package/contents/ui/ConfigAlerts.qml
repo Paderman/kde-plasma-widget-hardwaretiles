@@ -20,6 +20,7 @@ KCM.SimpleKCM {
     property alias cfg_fanWatch: fanBox.checked
     property int cfg_fanSlowPercent
     property string cfg_batteryDetect
+    property alias cfg_batteryHideAbsent: hideAbsentBox.checked
 
     // only this page's values (thresholds per sensor stay); saved with "Anwenden"
     function resetToDefaults() {
@@ -178,6 +179,18 @@ KCM.SimpleKCM {
             }
             Kirigami.ContextualHelpButton {
                 toolTipText: i18n("What happens when a controller, mouse, keyboard or headset with a battery connects for the first time. Every device is handled only once – a tile you remove does not come back by itself.")
+            }
+        }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("Devices not connected:")
+            QQC2.CheckBox {
+                id: hideAbsentBox
+                ResetHandler { page: page; keys: ["batteryHideAbsent"] }
+                text: i18n("Hide their tiles")
+            }
+            Kirigami.ContextualHelpButton {
+                toolTipText: i18n("The tile of a controller, mouse, keyboard or headset disappears while the device is switched off and comes back when it connects. Without this, the tile keeps its place, dimmed. “Edit tiles” always shows all tiles.")
             }
         }
 

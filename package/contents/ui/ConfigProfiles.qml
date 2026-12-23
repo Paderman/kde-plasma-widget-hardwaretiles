@@ -24,7 +24,7 @@ KCM.SimpleKCM {
     readonly property string active: Profiles.find(profiles, cfg.activeProfile) ? cfg.activeProfile : ""
     readonly property var backup: { cfg.profileBackup; return Profiles.backup(cfg); }
     readonly property bool activeChanged: {
-        cfg.items; cfg.tileStyle; cfg.tileScale; cfg.columns;
+        cfg.items; cfg.viewMode; cfg.tileStyle; cfg.tileScale; cfg.columns;
         return active !== "" && !Profiles.sameAs(cfg, Profiles.find(profiles, active));
     }
 

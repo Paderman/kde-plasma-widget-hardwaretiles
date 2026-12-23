@@ -31,9 +31,14 @@ Item {
     // extra height of the highest two-line ring name – rings stay level (see ringTimer)
     property real ringExtra: 0
     readonly property real minFitScale: 0.55
+    // list view: every tile is a line (SensorTile style "row"), in columns when wide
+    readonly property bool listMode: root.setting("viewMode") === "list"
+    readonly property real minCol: listMode ? 18 : 7.5          // narrowest column, in grid units
+    readonly property real rowGap: listMode ? 0.2 : 0.5         // between rows, in grid units
 
     // estimated height of a tile in grid units (mirrors SensorTile.implicitHeight)
     function tileUnits(it) {
+        if (listMode) return 1.9;
         const n = it.compare && root.multiGpu ? root.shownGpus.filter(g => !!g.gpu).length : 1;
         const st = it.style;
         if (st === "curve") return 9.5;
@@ -45,7 +50,7 @@ Item {
     // grid height in grid units for a column count (colW = column width in units)
     // -> {units, holes}; holes = empty cells at the end of rows
     function measure(c, colW) {
-        const minW = st => st === "curve" ? 13 : st === "graph" ? 9 : 7.5;
+        const minW = st => listMode ? minCol : st === "curve" ? 13 : st === "graph" ? 9 : 7.5;
         let total = 1.0;          // outer margins (2 × gap)
         let rowH = 0, col = 0, rows = 0, holes = 0;
         const endRow = () => {
@@ -61,7 +66,7 @@ Item {
             }
             const it = root.items[e.idx] || {};
             const left = c - col;
-            let span = it.wide ? Math.min(2, c) : 1;
+            let span = it.wide && !listMode ? Math.min(2, c) : 1;
             if (span > left) {
                 if (left * colW + (left - 1) * 0.5 >= minW(it.style)) span = left;
                 else endRow();
@@ -71,7 +76,7 @@ Item {
             if (col >= c) endRow();
         });
         endRow();
-        return { units: total + Math.max(0, rows - 1) * 0.5, holes: holes };
+        return { units: total + Math.max(0, rows - 1) * rowGap, holes: holes };
     }
     // -> {cols, scale}
     readonly property var plan: {
@@ -80,8 +85,8 @@ Item {
         const fixed = Math.max(1, Math.min(8, columnsSetting));
         const cands = [];
         for (let c = autoCols ? 1 : fixed; c <= (autoCols ? 8 : fixed); ++c) {
-            // tiles must stay at least ~7.5 units wide
-            const widthU = W / (7.5 * c + 0.5 * (c + 1));
+            // tiles must stay at least ~7.5 units wide (lines 18)
+            const widthU = W / (minCol * c + 0.5 * (c + 1));
             let u = g * userScale;
             if (autoCols && widthU < u && c > 1) {
                 if (!fit) continue;          // without fitting: only columns that keep the size
@@ -95,7 +100,7 @@ Item {
                     m = measure(c, (W / u - 0.5 * (c + 1)) / c);
                 }
             }
-            cands.push({ cols: c, u: u, holes: m.holes });
+            cands.push({ cols: c, u: u, holes: m.holes, colW: (W / u - 0.5 * (c + 1)) / c });
         }
         // fit: biggest tiles win (compared before clamping, so even when nothing fits
         // the layout that needs the least scrolling wins); among (nearly) equal sizes
@@ -104,7 +109,10 @@ Item {
         let best = null;
         if (fit) {
             const maxU = Math.max.apply(null, cands.map(x => x.u));
-            cands.filter(x => x.u >= maxU * 0.99).forEach(x => {
+            const top = cands.filter(x => x.u >= maxU * 0.99);
+            // lines: no longer than needed – name and value would drift apart
+            if (listMode) best = top.find(x => x.colW <= 32) || top[top.length - 1];
+            else top.forEach(x => {
                 if (!best || x.holes < best.holes) best = x;
             });
         } else if (cands.length) {
@@ -139,8 +147,11 @@ Item {
                                    : sectionMode === "never" ? false : root.multiGpu
     readonly property var entries: {
         const its = root.items;
+        // devices that are switched off, if wanted – but never all there is
+        const hide = !editing && !its.every((it, i) => root.absentHidden(i));
+        const skip = i => root.compareCollapsed(i) || (hide && root.absentHidden(i));
         if (!sections) {
-            const flat = its.map((it, i) => ({ idx: i, group: "" })).filter(e => !root.compareCollapsed(e.idx));
+            const flat = its.map((it, i) => ({ idx: i, group: "" })).filter(e => !skip(e.idx));
             if (editing) flat.push({ add: true, group: "" });
             return flat;
         }
@@ -164,7 +175,7 @@ Item {
             // the PCIe link of a card is shown in its section header instead
             // (a card without any other tile still gets its section, e.g. Radeon HD 4200)
             if (it.source === "pcie" && g.addr && (!it.key || it.key === g.addr)) { g.linkOnly = true; return; }
-            if (root.compareCollapsed(i)) return;
+            if (skip(i)) return;
             g.idxs.push(i);
         });
         const out = [];
@@ -187,7 +198,7 @@ Item {
             if (e.header) { out.push(cols); col = 0; return; }
             const it = root.items[e.idx] || {};
             const left = cols - col;
-            let span = it.wide ? Math.min(2, cols) : 1;
+            let span = it.wide && !listMode ? Math.min(2, cols) : 1;
             if (span > left) {
                 const w = left * colWidth + (left - 1) * gap;
                 if (w >= minTileWidth(it.style)) span = left;
@@ -217,7 +228,8 @@ Item {
         const u = Kirigami.Units.gridUnit * userScale;
         let best = null;
         for (let c = autoCols ? 1 : Math.min(8, columnsSetting); c <= (autoCols ? 8 : Math.min(8, columnsSetting)); ++c) {
-            const w = 8 * c + 0.5 * (c + 1), h = measure(c, 8).units;
+            const cw = listMode ? 20 : 8;
+            const w = cw * c + 0.5 * (c + 1), h = measure(c, cw).units;
             const off = Math.abs(Math.log(w / h / 1.3));
             if (!best || off < best.off) best = { off: off, w: w, h: h };
         }
@@ -773,7 +785,7 @@ Item {
             width: parent.width
             columns: full.cols
             columnSpacing: full.gap
-            rowSpacing: full.gap
+            rowSpacing: full.listMode ? Math.floor(full.u * full.rowGap) : full.gap
             uniformCellWidths: true
 
             Repeater {
@@ -799,7 +811,7 @@ Item {
                     property Component addComponent: QQC2.AbstractButton {
                         id: addField
                         implicitWidth: full.u * 7.5
-                        implicitHeight: full.u * 5.4
+                        implicitHeight: full.u * (full.listMode ? 1.9 : 5.4)
                         hoverEnabled: true
                         focusPolicy: Qt.NoFocus   // rebuilt with the grid, see ArrowButton
                         Accessible.name: i18n("Add tile")
@@ -832,12 +844,13 @@ Item {
                             Kirigami.Icon {
                                 Layout.alignment: Qt.AlignHCenter
                                 source: "list-add"
-                                implicitWidth: Math.round(full.u * 1.6)
+                                implicitWidth: Math.round(full.u * (full.listMode ? 1 : 1.6))
                                 implicitHeight: implicitWidth
                                 color: Kirigami.Theme.highlightColor
                             }
                             QQC2.Label {
                                 Layout.alignment: Qt.AlignHCenter
+                                visible: !full.listMode
                                 Layout.maximumWidth: addField.width - Kirigami.Units.smallSpacing * 2
                                 text: i18n("Add tile")
                                 font.pixelSize: Math.max(9, Math.round(full.u * 0.75))
@@ -877,7 +890,9 @@ Item {
                         srcs: root.compareSources(itemIndex)
                         // compare tile with only one card left: show that card like a normal tile
                         src: srcs.length === 1 ? srcs[0].src : root.source(itemIndex)
-                        style: (root.items[itemIndex] || {}).style || "ring"
+                        readonly property string ownStyle: (root.items[itemIndex] || {}).style || "ring"
+                        style: full.listMode ? "row" : ownStyle
+                        rowGraph: ownStyle === "graph"
                         tileStyle: root.setting("tileStyle")
                         textMode: root.setting("clearText")
                         fillFactor: full.bgFactor
@@ -979,19 +994,15 @@ Item {
                         }
                         ArrowButton {
                             tile: tileDelegate; dir: "up"; iconName: "arrow-up"; tip: i18n("Move up")
-                            anchors { top: parent.top; horizontalCenter: parent.horizontalCenter }
                         }
                         ArrowButton {
                             tile: tileDelegate; dir: "down"; iconName: "arrow-down"; tip: i18n("Move down")
-                            anchors { bottom: parent.bottom; horizontalCenter: parent.horizontalCenter }
                         }
                         ArrowButton {
                             tile: tileDelegate; dir: "left"; iconName: "arrow-left"; tip: i18n("Move left")
-                            anchors { left: parent.left; verticalCenter: parent.verticalCenter }
                         }
                         ArrowButton {
                             tile: tileDelegate; dir: "right"; iconName: "arrow-right"; tip: i18n("Move right")
-                            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                         }
 
                         // edit mode: small red × in the top right corner removes the tile
@@ -1045,7 +1056,12 @@ Item {
         z: 200
         width: Math.round(Math.max(Kirigami.Units.iconSizes.small + 8, full.u * 1.5))
         height: width
-        anchors.margins: Math.round(full.u * 0.25)
+        // at the four edges; in the list side by side in the middle of the line
+        readonly property real edge: Math.round(full.u * 0.25)
+        x: full.listMode ? Math.round(tile.width / 2 + ({ left: -2, up: -1, down: 0, right: 1 })[dir] * (width + 2))
+           : dir === "left" ? edge : dir === "right" ? tile.width - width - edge : Math.round((tile.width - width) / 2)
+        y: full.listMode || dir === "left" || dir === "right" ? Math.round((tile.height - height) / 2)
+           : dir === "up" ? edge : tile.height - height - edge
         hoverEnabled: true
         // the click rebuilds the tiles and destroys this button: it must not hold the
         // keyboard focus (a later menu would hand focus on from a deleted item), and
@@ -1161,6 +1177,16 @@ Item {
             onObjectAdded: (index, object) => choice.insertItem(index, object)
             onObjectRemoved: (index, object) => choice.removeItem(object)
         }
+    }
+    component ViewMenu: ChoiceMenu {
+        title: i18n("View")
+        icon.name: "view-list-details"
+        options: [
+            { text: i18n("Tiles"), value: "tiles" },
+            { text: i18n("List"), value: "list" }
+        ]
+        current: Plasmoid.configuration.viewMode || "tiles"
+        onChosen: value => Plasmoid.configuration.viewMode = value
     }
     component TileStyleMenu: ChoiceMenu {
         title: i18n("Tile style")
@@ -1295,6 +1321,7 @@ Item {
         }
         QQC2.MenuItem {
             text: i18n("Double width")
+            enabled: !full.listMode
             checkable: true
             id: miWide
             checked: !!tileMenu.it.wide
@@ -1317,6 +1344,7 @@ Item {
         UndoMoveItem { }
         ResetOrderItem { }
         StraightenItem { }
+        ViewMenu { }
         TileStyleMenu { }
         SectionsMenu { }
         ProfilesMenu { }
@@ -1459,6 +1487,7 @@ Item {
         ResetOrderItem { }
         StraightenItem { }
         QQC2.MenuSeparator { }
+        ViewMenu { }
         TileStyleMenu { }
         SectionsMenu { }
         ProfilesMenu { }

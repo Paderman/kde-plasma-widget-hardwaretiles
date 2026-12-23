@@ -28,6 +28,7 @@ als Ringe, Balken und Verlaufsgraphen.
 ## Funktionen
 
 - **Ringe, Balken, Verlaufsgraphen und reine Werte** – pro Kachel, per Rechtsklick änderbar
+- **Kacheln oder Liste**: Die Liste zeigt eine Zeile je Wert – viele Werte auf wenig Platz
 - **Grafikkarten**: Temperatur, Hotspot, VRAM-Temperatur, Last, Verbrauch, Takte,
   Video-Kodierung/-Dekodierung, Grund der Taktbremse, Leistungsstufe, PCIe-Verbindung
   (inkl. ob Karte oder Slot begrenzt) – NVIDIA über `nvidia-smi`, AMD/Intel über ksystemstats
@@ -54,7 +55,7 @@ als Ringe, Balken und Verlaufsgraphen.
 - **Mainboard-Batterie und Netzteilspannungen**: Die Knopfzelle (CMOS) warnt, bevor BIOS-Einstellungen verloren gehen;
   +12 V, +5 V, +3,3 V mit Schwellen nach ATX-Norm (±5 %) – Schwellen gelten nach oben und nach unten
 - **Akku von Controllern, Mäusen, Tastaturen und Headsets** (über UPower): warnt bei niedrigem Stand und zeigt, wenn
-  geladen wird; ein ausgeschaltetes Gerät behält seine Kachel, nur gedämpft. Spieler-LEDs und Leuchtleiste von Controllern sind in der Kachel zu sehen. Neue Geräte fallen beim ersten
+  geladen wird; ein ausgeschaltetes Gerät behält seine Kachel, nur gedämpft, oder wird ausgeblendet. Spieler-LEDs und Leuchtleiste von Controllern sind in der Kachel zu sehen. Neue Geräte fallen beim ersten
   Verbinden auf – das Widget fragt nach, fügt die Kachel selbst hinzu oder tut nichts, wie du möchtest
 - **Jeder Sensor der Hardware**: alle Spannungen, Temperaturen und Lüfter, die die Sensorchips melden, lassen sich
   aus einem Menü hinzufügen, jeweils mit aktuellem Wert – auch die einzelnen Prozessorkerne (so, wie ksystemstats sie meldet)

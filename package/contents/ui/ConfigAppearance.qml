@@ -24,6 +24,7 @@ KCM.SimpleKCM {
     property int cfg_removeFadeDuration
     // duration slider: 1…10 s, the last step (11) = unlimited (-1)
     function durationStep(ms) { return ms < 0 ? 11 : Math.max(1, Math.min(10, Math.round(ms / 1000))); }
+    property string cfg_viewMode
     property string cfg_tileStyle
     property string cfg_clearText
     property alias cfg_panelShowLabels: panelLabels.checked
@@ -34,7 +35,7 @@ KCM.SimpleKCM {
 
     // live preview: every unsaved value of this page shows in the widget right
     // away; stored only with OK / Apply, closing the settings brings back the rest
-    readonly property var previewKeys: ["columns", "fitToSize", "tileStyle", "clearText", "tileScale", "backgroundOpacity",
+    readonly property var previewKeys: ["columns", "fitToSize", "viewMode", "tileStyle", "clearText", "tileScale", "backgroundOpacity",
         "tileOpacity", "gpuSectionMode", "gpuSections", "panelShowLabels", "panelShowRings",
         "tooltipsEnabled", "tooltipDelay", "tooltipDuration", "moveFlashDuration", "removeFadeDuration"]
     property bool previewOn: false
@@ -69,6 +70,7 @@ KCM.SimpleKCM {
     }
     // controls that are not bound to their cfg_ value
     function syncControls() {
+        viewBox.currentIndex = Math.max(0, viewBox.indexOfValue(cfg_viewMode));
         styleBox.currentIndex = Math.max(0, styleBox.indexOfValue(cfg_tileStyle));
         textBox.currentIndex = Math.max(0, textBox.indexOfValue(cfg_clearText));
         sectionBox.currentIndex = Math.max(0, sectionBox.indexOfValue(cfg_gpuSectionMode));
@@ -76,6 +78,24 @@ KCM.SimpleKCM {
     }
 
     Kirigami.FormLayout {
+        RowLayout {
+            Kirigami.FormData.label: i18n("View:")
+            QQC2.ComboBox {
+                wheelEnabled: false
+                id: viewBox
+                ResetHandler { page: page; keys: ["viewMode"] }
+                textRole: "text"; valueRole: "value"
+                model: [
+                    { text: i18n("Tiles"), value: "tiles" },
+                    { text: i18n("List"), value: "list" }
+                ]
+                Component.onCompleted: currentIndex = Math.max(0, indexOfValue(cfg_viewMode))
+                onActivated: cfg_viewMode = currentValue
+            }
+            Kirigami.ContextualHelpButton {
+                toolTipText: i18n("List: one line per value with name, bar and value – shows many values in little space. Both views show the same values in the same order.")
+            }
+        }
         RowLayout {
             Kirigami.FormData.label: i18n("Columns:")
             StepSlider {

@@ -31,6 +31,7 @@ Item {
     // shared runner for the helper scripts (ShellCache) – the same script for the
     // same card runs once for all tiles and headers; null = each reader runs its own
     property var shell: null
+    // (the answer can come after the tile was rebuilt: the callers check for that)
     function runShell(ds, cmd, maxAge, cb) {
         if (shell) shell.run(cmd, maxAge, cb);
         else ds.connectSource(cmd);
@@ -208,6 +209,8 @@ Item {
     // tooltip: battery or cable, Bluetooth or USB
     readonly property string supplyText: isBattery && battery.dev ? Battery.supply(battery.dev, (...a) => i18n(...a)) : ""
     // switched off or out of reach: the tile stays, but dimmed
+    // surely not there – not just UPower failing to answer
+    readonly property bool gone: absent && !battery.failed
     readonly property bool absent: isBattery && battery.asked && !battery.dev
     QtObject {
         id: battery
@@ -225,9 +228,13 @@ Item {
         onNewData: (source, data) => { disconnectSource(source); reader.onBattery(data); }
     }
     function onBattery(data) {
-        battery.failed = data["exit code"] !== 0;
+        // in this order: "not there, UPower fine" (gone) must not show up in between,
+        // tiles would be hidden and shown again
+        const bad = data["exit code"] !== 0;
+        if (bad) battery.failed = true;
         battery.dev = Battery.parse(data["stdout"]).find(d => d.key === reader.key) || null;
         battery.age = battery.dev ? Battery.unchangedMinutes(battery.dev, Date.now()) : 0;
+        if (!bad) battery.failed = false;
         battery.asked = true;
     }
     onKeyChanged: if (isBattery) { battery.asked = false; battery.dev = null; battery.age = 0; }
@@ -239,7 +246,7 @@ Item {
         triggeredOnStart: true
         onTriggered: {
             const script = Qt.resolvedUrl("../code/batteries.sh").toString().replace(/^file:\/\//, "");
-            reader.runShell(batteryExec, "sh '" + script + "'", interval - 500, d => reader.onBattery(d));
+            reader.runShell(batteryExec, "sh '" + script + "'", interval - 500, d => { if (reader) reader.onBattery(d); });
         }
     }
 
@@ -391,7 +398,7 @@ Item {
             const addr = /^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(k) ? k : "";
             // lspci (the names) only until they came – it costs more than the rest
             const cmd = "sh '" + script + "' " + (addr || "auto") + (reader.pcieNamed ? "" : " names");
-            reader.runShell(pcieExec, cmd, interval - 500, d => reader.onPcie(d));
+            reader.runShell(pcieExec, cmd, interval - 500, d => { if (reader) reader.onPcie(d); });
         }
     }
 
@@ -450,7 +457,7 @@ Item {
             const script = Qt.resolvedUrl("../code/igpu-info.sh").toString().replace(/^file:\/\//, "");
             const a = reader.gpuAddr.trim();
             if (!/^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(a)) return;
-            reader.runShell(igpuExec, "sh '" + script + "' " + a, interval - 500, (d, t) => reader.onIgpu(d, t));
+            reader.runShell(igpuExec, "sh '" + script + "' " + a, interval - 500, (d, t) => { if (reader) reader.onIgpu(d, t); });
         }
     }
 
@@ -527,7 +534,7 @@ Item {
             const script = Qt.resolvedUrl("../code/igpu-clients.sh").toString().replace(/^file:\/\//, "");
             const a = reader.gpuAddr.trim();
             if (!/^([0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]$/.test(a)) return;
-            reader.runShell(igcExec, "sh '" + script + "' " + a, interval - 500, (d, t) => reader.onClients(d, t));
+            reader.runShell(igcExec, "sh '" + script + "' " + a, interval - 500, (d, t) => { if (reader) reader.onClients(d, t); });
         }
     }
 

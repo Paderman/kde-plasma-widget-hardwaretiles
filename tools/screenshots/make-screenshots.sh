@@ -38,6 +38,9 @@ for shot in "${SHOTS[@]}"; do
     # optional: other tile style (glass | solid | outline), e.g. TILE_STYLE=outline
     [ -n "${TILE_STYLE:-}" ] && sed -i "s|<entry name=\"tileStyle\" type=\"String\"><default>[a-z]*</default>|<entry name=\"tileStyle\" type=\"String\"><default>$TILE_STYLE</default>|" "$W_/pkg/contents/config/main.xml"
 
+    # optional: list view, VIEW_MODE=list
+    [ -n "${VIEW_MODE:-}" ] && sed -i "s|<entry name=\"viewMode\" type=\"String\"><default>[a-z]*</default>|<entry name=\"viewMode\" type=\"String\"><default>$VIEW_MODE</default>|" "$W_/pkg/contents/config/main.xml"
+
     # tile names in the shot's language
     tr="$W_/tr.json"
     python3 - "$SRC/translate/$lang.po" "$tr" <<'PY'

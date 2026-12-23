@@ -17,9 +17,9 @@ var OLD_FORMATS = ["sensordeck-profiles"];
 var KEYS = {
     items: "s", gpuAddress: "s", layoutPreset: "s", layoutHash: "s", baseOrder: "s",
     gpuSectionMode: "s", fitToSize: "b", columns: "i", updateInterval: "i", historyLength: "i",
-    tileStyle: "s", clearText: "s", tileScale: "i", backgroundOpacity: "i", tileOpacity: "i", tooltipsEnabled: "b", tooltipDelay: "i", tooltipDuration: "i", moveFlashDuration: "i", removeFadeDuration: "i", panelShowLabels: "b", panelShowRings: "b",
+    viewMode: "s", tileStyle: "s", clearText: "s", tileScale: "i", backgroundOpacity: "i", tileOpacity: "i", tooltipsEnabled: "b", tooltipDelay: "i", tooltipDuration: "i", moveFlashDuration: "i", removeFadeDuration: "i", panelShowLabels: "b", panelShowRings: "b",
     alertsEnabled: "b", alertOnWarn: "b", alertRecovery: "b", alertDelay: "i",
-    alertCooldown: "i", alertHysteresis: "i", fanWatch: "b", fanSlowPercent: "i"
+    alertCooldown: "i", alertHysteresis: "i", fanWatch: "b", fanSlowPercent: "i", batteryHideAbsent: "b"
 };
 
 function list(json) {

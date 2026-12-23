@@ -380,8 +380,13 @@ PlasmoidItem {
             }
             keep[it.id] = true;
         });
-        for (const id in sourceMap) {
-            if (!keep[id]) { sourceMap[id].destroy(); delete sourceMap[id]; }
+        // a new object instead of "delete" (see ShellCache)
+        const gone = Object.keys(sourceMap).filter(id => !keep[id]);
+        if (gone.length) {
+            const old = sourceMap, next = {};
+            for (const id in keep) next[id] = old[id];
+            sourceMap = next;
+            gone.forEach(id => old[id].destroy());
         }
         sourcesRevision++;
     }
@@ -559,6 +564,12 @@ PlasmoidItem {
         Plasmoid.internalAction("configure").trigger();
     }
 
+    // tile of a battery device that is not connected, hidden by the setting
+    function absentHidden(i) {
+        if (!Plasmoid.configuration.batteryHideAbsent || !items[i] || items[i].source !== "battery") return false;
+        const s = source(i);
+        return !!s && s.reader.gone;
+    }
     // ---- undo / reset of the tile order ------------------------------------
     // ---- profiles (Profiles.js) ---------------------------------------------------
     readonly property var profiles: Profiles.list(Plasmoid.configuration.profiles)
@@ -567,7 +578,7 @@ PlasmoidItem {
     readonly property var profileBackup: { Plasmoid.configuration.profileBackup; return Profiles.backup(Plasmoid.configuration); }
     // the current view differs from the loaded profile
     readonly property bool profileChanged: {
-        Plasmoid.configuration.items; Plasmoid.configuration.tileStyle; Plasmoid.configuration.tileScale;
+        Plasmoid.configuration.items; Plasmoid.configuration.viewMode; Plasmoid.configuration.tileStyle; Plasmoid.configuration.tileScale;
         return activeProfile !== "" && !Profiles.sameAs(Plasmoid.configuration, Profiles.find(profiles, activeProfile));
     }
     function loadProfile(name) { undoStack = []; const r = Profiles.load(Plasmoid.configuration, name, probe.gpus); rememberHardware(); return r; }

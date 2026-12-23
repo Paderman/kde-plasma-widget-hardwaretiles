@@ -14,6 +14,8 @@ RowLayout {
     property bool showTotal: true
     // how far the text may reach past maxWidth into the tile's inner margin
     property real slack: 0
+    // size of the unit next to the number
+    property real unitShare: 0.48
 
     // idle fan stop of a graphics card: a word instead of "0 RPM" / "0 %"
     readonly property bool fanStop: tile.ready && tile.src.valid && !!tile.src.reader && tile.src.reader.fanStopped
@@ -25,14 +27,14 @@ RowLayout {
     readonly property int base: isText && num.length > 4 ? Math.round(big * 0.62) : big
 
     TextMetrics { id: mNum; font.pixelSize: val.base; font.weight: Font.Bold; text: val.num }
-    TextMetrics { id: mUnit; font.pixelSize: Math.round(val.base * 0.48); font.weight: Font.Medium; text: val.unit }
+    TextMetrics { id: mUnit; font.pixelSize: Math.round(val.base * val.unitShare); font.weight: Font.Medium; text: val.unit }
     TextMetrics { id: mTot; font.pixelSize: Math.round(val.base * 0.42); text: val.fullTotal }
     // widths at size px, with the smallest font sizes the labels below keep (7 px)
     function widthAt(px, withTotal) {
         const k = px / base;
-        const uPx = Math.max(7, Math.round(px * 0.48)), tPx = Math.max(7, Math.round(px * 0.42));
+        const uPx = Math.max(7, Math.round(px * unitShare)), tPx = Math.max(7, Math.round(px * 0.42));
         return mNum.advanceWidth * k
-             + (unit ? mUnit.advanceWidth * uPx / Math.max(1, Math.round(base * 0.48)) + px * 0.1 : 0)
+             + (unit ? mUnit.advanceWidth * uPx / Math.max(1, Math.round(base * unitShare)) + px * 0.1 : 0)
              + (withTotal ? mTot.advanceWidth * tPx / Math.max(1, Math.round(base * 0.42)) + px * 0.15 : 0);
     }
     // "/ total" only if it really fits at the size it would get – otherwise narrow
@@ -41,7 +43,7 @@ RowLayout {
     // a few pixels, which is just what decides here).
     readonly property int sizeWithTotal: Math.max(8, Math.floor(Math.min(base, base * maxWidth / Math.max(1, widthAt(base, true)))))
     TextMetrics { id: tNum; font.pixelSize: val.sizeWithTotal; font.weight: Font.Bold; font.features: { "tnum": 1 }; text: val.num }
-    TextMetrics { id: tUnit; font.pixelSize: Math.max(7, Math.round(val.sizeWithTotal * 0.48)); font.weight: Font.Medium; text: val.unit }
+    TextMetrics { id: tUnit; font.pixelSize: Math.max(7, Math.round(val.sizeWithTotal * val.unitShare)); font.weight: Font.Medium; text: val.unit }
     TextMetrics { id: tTot; font.pixelSize: Math.max(7, Math.round(val.sizeWithTotal * 0.42)); text: val.fullTotal }
     readonly property bool totalFits: {
         if (fullTotal === "") return false;
@@ -70,7 +72,7 @@ RowLayout {
         Layout.alignment: Qt.AlignBaseline
         visible: text !== ""
         text: val.unit
-        font.pixelSize: Math.max(7, Math.round(val.size * 0.48))
+        font.pixelSize: Math.max(7, Math.round(val.size * val.unitShare))
         font.weight: Font.Medium
         opacity: val.tile.lightTheme ? 0.72 : 0.6
     }

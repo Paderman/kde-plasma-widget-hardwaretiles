@@ -20,7 +20,7 @@ MouseArea {
         const r = [];
         for (let i = 0; i < root.items.length; ++i) {
             const it = root.items[i];
-            if (!it.showInPanel || root.compareCollapsed(i)) continue;
+            if (!it.showInPanel || root.compareCollapsed(i) || root.absentHidden(i)) continue;
             const c = root.compareSources(i);
             if (c.length > 1) c.forEach(e => r.push({ src: e.src, slot: e.slot }));
             else if (c.length === 1) r.push({ src: c[0].src, slot: c[0].slot });

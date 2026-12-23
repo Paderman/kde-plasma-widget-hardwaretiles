@@ -72,7 +72,11 @@ Rectangle {
     // any wallpaper
     readonly property bool clear: tileStyle === "clear"
 
-    radius: Math.round(u * 0.75)
+    // list view: a line instead of a tile; graph = its own style is the history graph
+    readonly property bool row: style === "row"
+    property bool rowGraph: false
+
+    radius: Math.round(u * (row ? 0.4 : 0.75))
     clip: true
 
     // dark themes: a faint light film over the background; light themes: bright,
@@ -237,7 +241,8 @@ Rectangle {
     }
 
     implicitWidth: u * 8
-    implicitHeight: style === "ring" ? u * 7.4
+    implicitHeight: row ? u * 1.9
+                  : style === "ring" ? u * 7.4
                   : style === "curve" ? u * 9.5
                   : style === "graph" ? u * 7.4
                   : style === "bar" ? (comparing ? Math.max(u * 5.0, u * (2.8 + srcs.length * 1.75))
@@ -259,6 +264,8 @@ Rectangle {
     Item {
         anchors.fill: parent
         anchors.margins: card.pad
+        anchors.topMargin: card.row ? 0 : card.pad
+        anchors.bottomMargin: card.row ? 0 : card.pad
         layer.enabled: card.clear && card.lightTheme
         layer.effect: Halo { }
         Loader {
@@ -269,12 +276,27 @@ Rectangle {
             Behavior on opacity { NumberAnimation { duration: 400 } }
             layer.enabled: card.clear
             layer.effect: Halo { }
-            sourceComponent: card.comparing ? compareStyle
+            sourceComponent: card.row ? rowStyle
+                           : card.comparing ? compareStyle
                            : card.style === "curve" ? curveStyle
                            : card.style === "bar" ? barStyle
                            : card.style === "graph" ? graphStyle
                            : card.style === "value" ? valueStyle
                            : ringStyle
+        }
+    }
+
+    // ------------------------------------------------------------------ list
+    Component {
+        id: rowStyle
+        Item {
+            ListRow {
+                tile: card
+                graph: card.rowGraph
+                anchors.fill: parent
+                // "Edit tiles": the × sits at the right end
+                anchors.rightMargin: card.arranging ? Math.round(card.u * 1.3) : 0
+            }
         }
     }
 

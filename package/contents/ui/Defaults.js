@@ -183,7 +183,7 @@ function renamed(b) {
 // read from the old gpuSections switch).
 var settings = {
     appearance: {
-        columns: 0, fitToSize: true, tileStyle: "glass", clearText: "theme", tileScale: 100, backgroundOpacity: 100, tileOpacity: 85,
+        columns: 0, fitToSize: true, viewMode: "tiles", tileStyle: "glass", clearText: "theme", tileScale: 100, backgroundOpacity: 100, tileOpacity: 85,
         tooltipsEnabled: true, tooltipDelay: 700, tooltipDuration: 8000, moveFlashDuration: 2500, removeFadeDuration: 800,
         gpuSectionMode: "auto", gpuSections: true,
         updateInterval: 1500, historyLength: 60,
@@ -192,7 +192,7 @@ var settings = {
     alerts: {
         alertsEnabled: true, alertOnWarn: false, alertRecovery: true,
         alertDelay: 5, alertHysteresis: 3, alertCooldown: 10,
-        fanWatch: true, fanSlowPercent: 50, batteryDetect: "ask"
+        fanWatch: true, fanSlowPercent: 50, batteryDetect: "ask", batteryHideAbsent: false
     }
 };
 
